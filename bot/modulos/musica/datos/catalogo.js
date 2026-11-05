@@ -5,17 +5,11 @@ const { viewTrack } = require("../../../../handlers/music/tracks")
 const { allowedMusicTrack, assertMusicQuery } = require("../../../../handlers/music/nodes-config")
 const { rankMusicTracks, recordingArtist } = require("../../../../handlers/music/recordings")
 
+const { catalogFailure } = require("../../../../handlers/music/catalog-errors")
+
 const catalogs = new WeakMap()
 const SOURCES = { spotify: 'spsearch', applemusic: 'amsearch', ytmusic: 'ytmsearch', youtube: 'ytsearch' }
 const KINDS = ['tracks', 'albums', 'artists']
-function catalogFailure(error) {
-  // Public, finite reason codes; never return provider exception messages.
-  const reason = String(error?.code || error?.message || '').toLowerCase()
-  if (/timed out|timeout|abort|cancel/.test(reason)) return 'timeout'
-  if (/plugin|metadata|loadsearch|unsupported/.test(reason)) return 'plugin_unavailable'
-  if (/provider|spotify|401|403|429|rate.limit/.test(reason)) return 'provider_unavailable'
-  return 'search_failed'
-}
 function searchOptions(query, { kind = 'all', source = 'auto' } = {}) {
   query = assertMusicQuery(query)
   source = source === 'all' ? 'auto' : source
