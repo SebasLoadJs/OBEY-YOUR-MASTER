@@ -1050,14 +1050,14 @@
     "handlers/music/recording-recovery.js": "7715e1ad92925ab0f645837776058412e0115fcfa261d7a2d94c0e6993db2963",
     "handlers/music/session-lifecycle.js": "22a2963462267dbac0a85366dc2ea4665b6f41f20f1ce85d682cbce3fec183be",
     "handlers/music/tracks.js": "f22ecabe5b41a70e9df9288098945a72a91b80e4f60d8d0744eea64219c787b1",
-    "handlers/music/artists.js": "b14ecf55625bad2ed1d64cb7cedfed9f1b867bb8f88c562e6397b1a0e499e61a",
-    "bot/modulos/musica/servicios/catalogo.js": "4a6174658ce3df19f185042557cd1af2907dd870e9403f4af902c89b1112f319",
-    "bot/modulos/musica/datos/catalogo.js": "c851c6189161e0dbc21e7d6fcf2f7adde192a25030d0a0e288ab0f53430d4e62",
+    "handlers/music/artists.js": "f633624a966add73c140a8c06629fa74be8fbe988867d9aa06410e7afdea0115",
+    "bot/modulos/musica/servicios/catalogo.js": "d3cdc64454e21ed241150c6a29adac59711a203beaa1097b5e76098b3b4f75f3",
+    "bot/modulos/musica/datos/catalogo.js": "f2713b3d0e47ecf2145deabd5a6242369d66de5c136913680825f8204e943335",
     "bot/modulos/musica/comandos/buscar.js": "20bb47060e88d36f3c6d2d64e478321cd4596d0bbd07094c180b7f6f8251aed6",
     "bot/modulos/musica/vistas/catalogo.js": "4066d1a20a89aceb3f716b6f68138522cc6785e0d770508d871657f140fb60a7",
     "bot/modulos/musica/vistas/respuestas.js": "2e1e6d8eaa7ce3c3283d58059f5d16f6712cb47a678d7a944d55f8535a2b09d0",
     "bot/modulos/musica/comandos/controlar.js": "bbef11f2c0739079afceb45cbd10ba276db8a60a35279f6c5ac7a51bf31d838a",
-    "api/rutas/musica/http.js": "704728914a689ff6fc3a2b7b1ea2cccd81c23de483c53fcae3801896d04076d6"
+    "api/rutas/musica/http.js": "162d37d38894ad1122984ebb946fc58f62da245e9062bf430766f3c518a1b2cd"
   },
   "owners": {
     "commands/MiniGames/2024.js": {
