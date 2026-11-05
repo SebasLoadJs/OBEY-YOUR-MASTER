@@ -53,6 +53,9 @@ async function getArtist(client, value, { guildId, signal } = {}) {
   const score = node => Number(Boolean(client.nodePool?.supportsPlugin?.(node.name, 'lavasrc'))) * 2 + Number(Boolean(client.nodePool?.supportsPlugin?.(node.name, 'lavasearch')))
   const nodes = candidates.slice().sort((a, b) => score(b) - score(a))
   if (!nodes.length) throw Object.assign(Error('No hay nodos disponibles.'), { code: 'artist_unavailable' })
+  // Preserve a verified artist's identity if its provider omits Top Tracks.
+  // Prefer a complete response from another node over metadata-only results.
+  const partialProfiles = []
   const resolve = async node => {
     const requestSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(5500)]) : AbortSignal.timeout(5500)
     const result = await lookupWithTimeout(() => node.rest.resolve(uri, { signal: requestSignal }), 5500, signal)
@@ -62,11 +65,18 @@ async function getArtist(client, value, { guildId, signal } = {}) {
     const artist = normalizeArtist({ info: { title: plugin.author || name.replace(/(?:'s|’s)?\s+Top Tracks$/i, ''), uri }, pluginInfo: plugin })
     if (!artist || artist.uri !== uri) throw Error('artist_unavailable')
     const tracks = tracksFromResolve(result).filter(allowedMusicTrack).slice(0, 50).map(track => ({ ...track, _resolvedNode: node.name }))
-    if (!tracks.length) throw Error('artist_unavailable')
+    if (!tracks.length) {
+      partialProfiles.push([{ artist, tracks: [], albums: [], ranking: 'provider-top',
+        totalTracks: 0, availability: 'top_tracks_unavailable' }, node])
+      throw Error('artist_no_top_tracks')
+    }
     return [{ artist, tracks, albums: albumsFromTracks(tracks).slice(0, 5), ranking: 'provider-top', totalTracks: tracks.length }, node]
   }
   try {
-    const [profile, node] = await Promise.any(nodes.slice(0, 3).map(resolve))
+    const [profile, node] = await Promise.any(nodes.slice(0, 3).map(resolve)).catch(error => {
+      if (signal?.aborted || !partialProfiles.length) throw error
+      return partialProfiles[0]
+    })
     profile.albums = (await Promise.all(profile.albums.map(async album => {
       if (album.title) return album
       try {
@@ -80,7 +90,7 @@ async function getArtist(client, value, { guildId, signal } = {}) {
     }))).filter(Boolean)
     if (signal?.aborted) throw Error('artist_cancelled')
     if (cache.size >= 100) cache.delete(cache.keys().next().value)
-    cache.set(uri, { expires: Date.now() + 60000, value: profile })
+    cache.set(uri, { expires: Date.now() + (profile.availability ? 10000 : 60000), value: profile })
     return profile
   } catch {
     throw Object.assign(Error('No se pudieron cargar las canciones populares del artista. Vuelve a intentarlo.'), { code: signal?.aborted ? 'artist_cancelled' : 'artist_unavailable' })

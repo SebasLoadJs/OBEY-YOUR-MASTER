@@ -17,7 +17,7 @@ module.exports = ({ client, canManageGuild }) => async (req, res) => {
       const { searchCatalog } = require("../../../bot/modulos/musica/servicios/catalogo")
       const result = await searchCatalog(client, query, { guildId, limit: 50, kind, source })
       const tracks = result.tracks.map(t => normalizePublicTrack(t))
-      res.json({ results: tracks, tracks, albums: result.albums, artists: result.artists, preferredTab: result.preferredTab, statuses: result.statuses, sources: result.sources, source: result.source, kind: result.kind, query: result.query })
+      res.json({ results: tracks, tracks, albums: result.albums, artists: result.artists, preferredTab: result.preferredTab, statuses: result.statuses, sources: result.sources, issues: result.issues, source: result.source, kind: result.kind, query: result.query })
     } catch (e) {
       res.status(['invalid_artist', 'invalid_search_options'].includes(e.code) ? 400 : e.code === 'music_search_busy' ? 429 : 503).json({ results: [], tracks: [], albums: [], artists: [], error: e.code === 'invalid_search_options' ? 'invalid_search_options' : e.code === 'music_search_busy' ? 'search_busy' : 'search_unavailable' })
     }

@@ -8,6 +8,14 @@ const { rankMusicTracks, recordingArtist } = require("../../../../handlers/music
 const catalogs = new WeakMap()
 const SOURCES = { spotify: 'spsearch', applemusic: 'amsearch', ytmusic: 'ytmsearch', youtube: 'ytsearch' }
 const KINDS = ['tracks', 'albums', 'artists']
+function catalogFailure(error) {
+  // Public, finite reason codes; never return provider exception messages.
+  const reason = String(error?.code || error?.message || '').toLowerCase()
+  if (/timed out|timeout|abort|cancel/.test(reason)) return 'timeout'
+  if (/plugin|metadata|loadsearch|unsupported/.test(reason)) return 'plugin_unavailable'
+  if (/provider|spotify|401|403|429|rate.limit/.test(reason)) return 'provider_unavailable'
+  return 'search_failed'
+}
 function searchOptions(query, { kind = 'all', source = 'auto' } = {}) {
   query = assertMusicQuery(query)
   source = source === 'all' ? 'auto' : source
@@ -23,13 +31,13 @@ function searchOptions(query, { kind = 'all', source = 'auto' } = {}) {
 }
 async function collect(client, nodes, options) {
   const deadline = Date.now() + 6500
-  const result = { loadType: 'search', tracks: [], albums: [], artists: [], playlists: [], statuses: {}, sources: {}, query: options.query, source: options.source, kind: options.kind, playlistName: null }
+  const result = { loadType: 'search', tracks: [], albums: [], artists: [], playlists: [], statuses: {}, sources: {}, issues: {}, query: options.query, source: options.source, kind: options.kind, playlistName: null }
   const kinds = options.kind === 'all' ? KINDS : [options.kind]
   await Promise.all(kinds.map(async kind => {
     const supported = kind === 'tracks' ? Object.keys(SOURCES) : kind === 'playlists' ? [] : ['spotify', 'applemusic']
     const sources = options.source === 'auto' ? supported : supported.includes(options.source) ? [options.source] : []
-    if (!sources.length) { result.statuses[kind] = 'unsupported'; return }
-    let successful = false
+    if (!sources.length) { result.statuses[kind] = 'unsupported'; result.issues[kind] = { source: options.source, reason: 'source_unsupported' }; return }
+    let successful = false, lastIssue = null
     for (const source of sources) {
       if (Date.now() >= deadline) break
       let responded = false
@@ -42,7 +50,7 @@ async function collect(client, nodes, options) {
           if (kind === 'tracks') {
             const platform = source === 'ytmusic' ? 'youtubemusic' : source === 'youtube' ? 'youtube' : SOURCES[source]
             const response = await lookupWithTimeout(() => client.nyxlink.search({ query: options.query, source: platform, node: node.name, signal }), timeout, signal)
-            if (response?.loadType === 'error') throw Error('provider_unavailable')
+            if (response?.loadType === 'error') throw Object.assign(Error('provider_unavailable'), { code: 'provider_unavailable' })
             rows = (response?.tracks || []).map(viewTrack).filter(allowedMusicTrack)
               .filter(track => !track.pluginInfo?.type || track.pluginInfo.type === 'track')
               .map(track => ({ ...track, _resolvedNode: node.name }))
@@ -50,7 +58,7 @@ async function collect(client, nodes, options) {
             const type = kind === 'artists' ? 'artist' : 'album'
             if (node.native?.isNodeLink) {
               const response = await lookupWithTimeout(() => node.rest.resolve(`${SOURCES[source]}:${type}:${options.query}`, { signal, timeoutMs: timeout }), timeout, signal)
-              if (response?.loadType === 'error') throw Error('provider_unavailable')
+              if (response?.loadType === 'error') throw Object.assign(Error('provider_unavailable'), { code: 'provider_unavailable' })
               rows = tracksFromResolve(response)
             } else {
               if (!node.rest?.fetch) throw Error('metadata_unavailable')
@@ -66,7 +74,10 @@ async function collect(client, nodes, options) {
           if (kind === 'tracks') rows = rankMusicTracks(rows, options.query).slice(0, 50)
           responded = true
           if (rows.length) return { rows }
-        } catch { /* A catalog failure does not change audio-node health. */ }
+        } catch (error) {
+          // A catalog failure does not change the health of an audio node.
+          if (!responded) lastIssue = { source, reason: catalogFailure(error) }
+        }
         throw Error('no_catalog_result')
       })
       const found = await Promise.any(attempts).catch(() => null)
@@ -86,6 +97,7 @@ async function collect(client, nodes, options) {
       result.statuses[kind] = 'ready'; result.sources[kind] = source; return
     }
     result.statuses[kind] = successful ? 'empty' : 'unavailable'
+    if (!successful && lastIssue) result.issues[kind] = lastIssue
   }))
   return result
 }
