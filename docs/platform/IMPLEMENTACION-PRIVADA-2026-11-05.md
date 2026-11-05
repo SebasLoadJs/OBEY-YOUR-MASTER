@@ -22,3 +22,10 @@ Estas correcciones no aseguran que Spotify, artista y álbum funcionen en todos 
 Fuentes de planificación: `docs/platform/PLAN-RENOVACION-2026-11-05.md`, `docs/platform/AUDITORIA-MUSICA-CATALOGO-2026-11-05.md`.
 
 **Protecciones:** materiales visuales, landing, `master` público, VPS, Mongo y dependencias intactas.
+
+
+## Unidad M1.1 — metadatos raíz de NodeLink
+
+Los resultados de NodeLink con `loadType: album` o `artist` pueden devolver un objeto de catálogo como `data`, sin lista de pistas. El adaptador anterior utilizaba `tracksFromResolve` y perdía ese objeto. Ahora conserva el recurso raíz para que pase por los normalizadores de URL canónica y fuente; los resultados tipo pista no se convierten falsamente a álbum o artista. Dos pruebas nuevas cubren álbum y artista sin pista cargada.
+
+No se afirma que los proveedores reales ya estén verificados: falta capturar fixtures del nodo y comprobar su capacidad de resolver las colecciones.

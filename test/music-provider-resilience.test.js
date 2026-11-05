@@ -59,3 +59,38 @@ test('metadata plugin failure differs from a valid empty album result', async ()
   assert.equal(result.statuses.albums, 'unavailable')
   assert.deepEqual(result.issues.albums, { source: 'spotify', reason: 'plugin_unavailable' })
 })
+
+
+test('NodeLink album root metadata remains visible without any loaded tracks', async () => {
+  const uri = 'https://open.spotify.com/album/3333333333333333333333'
+  const node = { name: 'nodelink-album', native: { isNodeLink: true },
+    rest: { resolve: async query => {
+      assert.equal(query, 'spsearch:album:Discovery')
+      return { loadType: 'album', data: {
+        info: { name: 'Discovery' },
+        pluginInfo: { type: 'album', url: uri, totalTracks: 14 },
+        tracks: [],
+      } }
+    } } }
+  const result = await searchCatalogNodes({}, [node], 'Discovery', undefined,
+    { kind: 'albums', source: 'spotify' })
+  assert.equal(result.statuses.albums, 'ready')
+  assert.equal(result.albums[0].uri, uri)
+  assert.equal(result.albums[0].totalTracks, 14)
+})
+
+test('NodeLink artist root metadata stays a canonical artist, not a song', async () => {
+  const node = { name: 'nodelink-artist', native: { isNodeLink: true },
+    rest: { resolve: async query => {
+      assert.equal(query, 'spsearch:artist:Adela')
+      return { loadType: 'artist', data: {
+        info: { name: 'Adela', uri: artistUri },
+        pluginInfo: { type: 'artist', url: artistUri },
+      } }
+    } } }
+  const result = await searchCatalogNodes({}, [node], 'Adela', undefined,
+    { kind: 'artists', source: 'spotify' })
+  assert.equal(result.statuses.artists, 'ready')
+  assert.equal(result.artists[0].uri, artistUri)
+  assert.deepEqual(result.tracks, [])
+})

@@ -60,6 +60,13 @@ async function collect(client, nodes, options) {
               const response = await lookupWithTimeout(() => node.rest.resolve(`${SOURCES[source]}:${type}:${options.query}`, { signal, timeoutMs: timeout }), timeout, signal)
               if (response?.loadType === 'error') throw Object.assign(Error('provider_unavailable'), { code: 'provider_unavailable' })
               rows = tracksFromResolve(response)
+              // NodeLink can return one artist/album entity with its own
+              // metadata instead of a search-array. The root must pass the
+              // same canonical URI/source normalization as ordinary results.
+              if (response?.data && !Array.isArray(response.data) &&
+                  ['artist', 'album', 'playlist'].includes(response.loadType)) {
+                rows = [response.data, ...rows]
+              }
             } else {
               if (!node.rest?.fetch) throw Error('metadata_unavailable')
               const response = await lookupWithTimeout(() => node.rest.fetch({ endpoint: '/loadsearch', options: { params: { query: `${SOURCES[source]}:${options.query}`, types: type }, signal } }), timeout, signal)

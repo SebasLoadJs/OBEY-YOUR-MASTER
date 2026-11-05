@@ -1052,7 +1052,7 @@
     "handlers/music/tracks.js": "f22ecabe5b41a70e9df9288098945a72a91b80e4f60d8d0744eea64219c787b1",
     "handlers/music/artists.js": "f633624a966add73c140a8c06629fa74be8fbe988867d9aa06410e7afdea0115",
     "bot/modulos/musica/servicios/catalogo.js": "d3cdc64454e21ed241150c6a29adac59711a203beaa1097b5e76098b3b4f75f3",
-    "bot/modulos/musica/datos/catalogo.js": "f2713b3d0e47ecf2145deabd5a6242369d66de5c136913680825f8204e943335",
+    "bot/modulos/musica/datos/catalogo.js": "6861026bb1be0efd73a13112cb1d9a0ab5ccd34ff19f742cd1e20ea1d5353590",
     "bot/modulos/musica/comandos/buscar.js": "20bb47060e88d36f3c6d2d64e478321cd4596d0bbd07094c180b7f6f8251aed6",
     "bot/modulos/musica/vistas/catalogo.js": "4066d1a20a89aceb3f716b6f68138522cc6785e0d770508d871657f140fb60a7",
     "bot/modulos/musica/vistas/respuestas.js": "2e1e6d8eaa7ce3c3283d58059f5d16f6712cb47a678d7a944d55f8535a2b09d0",
