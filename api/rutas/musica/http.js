@@ -19,6 +19,15 @@ module.exports = ({ client, canManageGuild }) => async (req, res) => {
       const tracks = result.tracks.map(t => normalizePublicTrack(t))
       res.json({ results: tracks, tracks, albums: result.albums, artists: result.artists, preferredTab: result.preferredTab, statuses: result.statuses, sources: result.sources, issues: result.issues, source: result.source, kind: result.kind, query: result.query })
     } catch (e) {
-      res.status(['invalid_artist', 'invalid_search_options'].includes(e.code) ? 400 : e.code === 'music_search_busy' ? 429 : 503).json({ results: [], tracks: [], albums: [], artists: [], error: e.code === 'invalid_search_options' ? 'invalid_search_options' : e.code === 'music_search_busy' ? 'search_busy' : 'search_unavailable' })
+      const code = String(e?.code || '')
+      const invalid = ['invalid_artist', 'invalid_search_options'].includes(code)
+      const busy = code === 'music_search_busy'
+      const artist = kind === 'artist'
+      const publicError = invalid ? code : busy ? 'search_busy'
+        : artist && code === 'artist_cancelled' ? 'search_timeout'
+        : artist && code === 'artist_unavailable' ? 'artist_unavailable'
+        : 'search_unavailable'
+      res.status(invalid ? 400 : busy ? 429 : code === 'artist_cancelled' ? 504 : 503)
+        .json({ results: [], tracks: [], albums: [], artists: [], error: publicError })
     }
 }
