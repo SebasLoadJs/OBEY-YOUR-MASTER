@@ -62,6 +62,11 @@ async function collect(client, nodes, options) {
                 rows = [response.data, ...rows]
               }
             } else {
+              // Java Lavalink only supports this endpoint when LavaSearch is installed.
+              // Unknown capability remains probeable; explicitly absent plugins are not.
+              if (client.nodePool?.pluginState?.(node.name, 'lavasearch') === 'unsupported') {
+                throw Object.assign(Error('plugin_unavailable'), { code: 'plugin_unavailable' })
+              }
               if (!node.rest?.fetch) throw Error('metadata_unavailable')
               const response = await lookupWithTimeout(() => node.rest.fetch({ endpoint: '/loadsearch', options: { params: { query: `${SOURCES[source]}:${options.query}`, types: type }, signal } }), timeout, signal)
               if (!Array.isArray(response?.[kind])) throw Error('metadata_unavailable')
