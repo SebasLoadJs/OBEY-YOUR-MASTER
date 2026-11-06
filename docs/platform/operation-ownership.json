@@ -528,7 +528,7 @@
     "commands/Soundboard/wetfart.js": "c90170c828433336209bb205b7cc86dbbb269f48c462b43409735949217302e3",
     "commands/Soundboard/wow.js": "c90170c828433336209bb205b7cc86dbbb269f48c462b43409735949217302e3",
     "commands/Voice/voice.js": "ebebc1df85565fd8f0d69d137dba5facc7c91b603083abf9346ed645c796c2c4",
-    "dashboard/architect-routes.js": "b67231d1141cc48510e588d3cebaa5696fe744012f8d05a6242cb4e5ceebaf5e",
+    "dashboard/architect-routes.js": "cf7eabd969e8dfd3f53bde4975daf8e251f43f2d18f0e5c4d425b3e6532e2b45",
     "dashboard/auth.js": "6e687264cda3f08abc64e96628a668cff76a457e8a28f48e8b77ed33dca385d9",
     "dashboard/cards-routes.js": "16fd1a55ab746c241ee9c0e11112be5dbc9fc2f7ad0d79b3d15874b1b50d8e5a",
     "dashboard/configuration-routes.js": "6637add63b556cf4a08431a3dd2f8e6e458391a7f00542fa1c137e60d9bb5fb2",
