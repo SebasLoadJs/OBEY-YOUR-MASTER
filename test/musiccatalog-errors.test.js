@@ -36,3 +36,17 @@ test('artist lookup failure keeps a public error code and never includes upstrea
   assert.equal(payload.error, 'artist_unavailable')
   assert.deepEqual(payload.tracks, [])
 })
+
+test('artist lookup reports rate limits without leaking a private provider exception', async () => {
+  const { getArtist } = require('../handlers/music/artists')
+  const client = { nodePool: { candidates: () => [{
+    name: 'node', rest: { resolve: async () => {
+      throw Object.assign(Error('private token=secret'), { status: 429 })
+    } }
+  }] } }
+  const uri = 'https://open.spotify.com/artist/1111111111111111111111'
+  await assert.rejects(getArtist(client, uri), error =>
+    error.code === 'artist_unavailable' &&
+    error.reason === 'rate_limited' &&
+    !/secret|token=/.test(error.message))
+})
