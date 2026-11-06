@@ -868,12 +868,27 @@ function showResults(label) {
 
 let activeSource = 'auto'
 let activeResultKind = 'all'
-let lastCatalog = { tracks: [], albums: [], playlists: [], artists: [] }
+let lastCatalog = { tracks: [], albums: [], playlists: [], artists: [], issues: {} }
 let lastSearchQuery = ''
 let artistGeneration = 0
 let serverSeedTracks = []
 let serverMixItems = []
 
+function musicCatalogErrorMessage(reason, fallback = 'La fuente no respondió. Reintenta o elige otra fuente.') {
+  return ({
+    provider_auth: 'El proveedor rechazó la consulta. Probá otra fuente o revisá su configuración.',
+    rate_limited: 'El proveedor alcanzó su límite de solicitudes. Reintentá más tarde.',
+    timeout: 'La consulta agotó el tiempo de espera. Probá nuevamente.',
+    plugin_unavailable: 'El nodo actual no admite esta consulta de álbumes o artistas.',
+    source_unsupported: 'Esta categoría requiere una fuente compatible, como Spotify o Apple Music.',
+    collection_not_supported: 'El nodo encontró el enlace, pero no permite consultar las pistas de esta colección.',
+    collection_no_tracks: 'La colección está disponible, pero el nodo no devolvió pistas.',
+    collection_unavailable: 'No se pudo resolver la colección con los nodos actuales.',
+    artist_unavailable: 'El nodo no pudo abrir el perfil de este artista.',
+    search_timeout: 'La búsqueda del artista agotó el tiempo de espera.',
+    provider_unavailable: 'El proveedor musical no está disponible actualmente.',
+  })[reason] || fallback
+}
 async function searchAPI(query, source = activeSource, kind = 'all') {
   return fetch(`/api/player/${GID}/search`, {
     method: 'POST',
@@ -936,7 +951,7 @@ async function selectSearchKind(kind) {
   try {
     const next = await searchAPI(lastSearchQuery, activeSource, kind)
     if (generation !== artistGeneration) return
-    lastCatalog = { ...lastCatalog, [kind]: next[kind] || [], statuses: { ...lastCatalog.statuses, ...next.statuses }, sources: { ...lastCatalog.sources, ...next.sources } }
+    lastCatalog = { ...lastCatalog, [kind]: next[kind] || [], statuses: { ...lastCatalog.statuses, ...next.statuses }, sources: { ...lastCatalog.sources, ...next.sources }, issues: { ...lastCatalog.issues, ...next.issues } }
     renderCatalog(container, lastCatalog)
   } catch {
     if (generation !== artistGeneration) return
@@ -959,10 +974,18 @@ async function openArtist(item) {
     const header = document.createElement('section'); header.className = 'artist-profile'
     const title = document.createElement('h2'); title.tabIndex = -1; title.textContent = profile.artist.title
     const source = document.createElement('p'); source.textContent = 'Top del catálogo · ' + (profile.artist.sourceName === 'spotify' ? 'Spotify' : 'Apple Music')
-    header.append(back, title, source); container.prepend(header); title.focus()
-  } catch {
+    header.append(back, title, source)
+    if (profile.availability === 'top_tracks_unavailable') {
+      const notice = document.createElement('p')
+      notice.className = 'artist-status'
+      notice.textContent = 'El proveedor identificó al artista, pero no devolvió canciones populares.'
+      header.appendChild(notice)
+    }
+    container.prepend(header); title.focus()
+  } catch (error) {
     if (generation !== artistGeneration) return
-    loading.setAttribute('role', 'alert'); loading.textContent = 'No pude cargar este artista. Vuelve a resultados e inténtalo de nuevo.'
+    loading.setAttribute('role', 'alert')
+    loading.textContent = musicCatalogErrorMessage(error.message, 'No pude cargar este artista. Volvé a resultados e intentá de nuevo.')
   }
 }
 
@@ -1023,6 +1046,7 @@ function renderCatalog(container, catalog, artist = null) {
     preferredTab: catalog?.preferredTab,
     statuses: catalog?.statuses || {},
     sources: catalog?.sources || {},
+    issues: catalog?.issues || {},
   }
   const counts = {
     tracks: lastCatalog.tracks.length,
@@ -1041,7 +1065,14 @@ function renderCatalog(container, catalog, artist = null) {
   if (!visible.length) {
     const status = activeResultKind === 'all' && Object.values(lastCatalog.statuses).includes('unavailable') ? 'unavailable' : lastCatalog.statuses[activeResultKind]
     const label = { tracks: 'canciones', albums: 'álbumes', artists: 'artistas', all: 'resultados' }[activeResultKind] || 'resultados'
-    container.innerHTML = `<div class="r-empty" role="${status === 'unavailable' ? 'alert' : 'status'}">${status === 'unavailable' ? 'La fuente no respondió. Reintenta o elige otra fuente.' : status === 'unsupported' ? 'Elige Spotify o Apple Music para consultar esta categoría.' : `Sin ${label} para esta búsqueda.`}</div>`
+    const issue = activeResultKind === 'all'
+      ? ['tracks', 'albums', 'artists'].map(kind => lastCatalog.issues?.[kind]).find(Boolean)
+      : lastCatalog.issues?.[activeResultKind]
+    const explanation = status === 'unavailable'
+      ? musicCatalogErrorMessage(issue?.reason)
+      : status === 'unsupported' ? musicCatalogErrorMessage('source_unsupported')
+      : `Sin ${label} para esta búsqueda.`
+    container.innerHTML = `<div class="r-empty" role="${status === 'unavailable' ? 'alert' : 'status'}">${explanation}</div>`
     if (status === 'unavailable') {
       const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'r-back'; retry.textContent = 'Reintentar'
       retry.addEventListener('click', () => activeResultKind === 'all' ? doSearch() : selectSearchKind(activeResultKind)); container.appendChild(retry)
