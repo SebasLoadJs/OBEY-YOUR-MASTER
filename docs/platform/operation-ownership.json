@@ -807,7 +807,7 @@
     "handlers/welcome-access.js": "300717ada88a19c944ca8d42610a4d5f4c04f11deb0ad15b3702cb1110c799f7",
     "handlers/welcome-configuration.js": "7b19eb8ed1fdd3513d70076d2f0121c04bb4dd4a1eeddea86c6f5d7f87caee84",
     "handlers/welcome-message.js": "2e7c3199de2de0f422dcbc24c92e6aa07a3662cbe2037b60fec3b4708b54a2a4",
-    "handlers/welcome.js": "7db534021935c90700c02dc4b4f1682b7978436888ecad34ba9639b01878fef9",
+    "handlers/welcome.js": "45c656fe2c43c843ea880d8f879865006da9bcf5e197985ea23ac4fd47213687",
     "handlers/welcome/contract.js": "624d2d0bacc4bf3a5c87d08b07349b6c8e9d83b90fc69a0aa04d9d007ee9d6d9",
     "handlers/welcome/error.js": "757791deabe922234c722cca3ebc8775e179d62cf17b35e840bc7868342a6862",
     "handlers/welcome/index.js": "9f5ac7a731de6e488f0b012bd78895a2ac9fe397e3c3a75d9a679b4670fb42d2",
