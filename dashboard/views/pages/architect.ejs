@@ -1,10 +1,10 @@
-<%- include('../includes/header', { title: guild.name + ' — Architect', user, activePage: 'architect', breadcrumb: [{ label: 'Mis Servidores', url: '/dashboard' }, { label: guild.name, url: '/dashboard/' + guild.id }, { label: 'Architect' }] }) %>
+<%- include('../includes/header', { title: guild.name + ' — OBEY Builder', user, activePage: 'architect', breadcrumb: [{ label: 'Mis Servidores', url: '/dashboard' }, { label: guild.name, url: '/dashboard/' + guild.id }, { label: 'Architect' }] }) %>
 <link rel="stylesheet" href="/css/architect.css">
 <link rel="stylesheet" href="/css/architect-permissions.css">
 <link rel="stylesheet" href="/css/architect-wizard.css">
 <section id="architect-app" data-guild-id="<%= guild.id %>">
   <div class="architect-heading">
-    <div><a class="architect-back" href="/dashboard/<%= guild.id %>">← <%= guild.name %></a><h1>Server Architect</h1><p>Diseña la estructura de tu servidor y revisa cada cambio.</p></div>
+    <div><a class="architect-back" href="/dashboard/<%= guild.id %>">← <%= guild.name %></a><h1>OBEY Builder</h1><p>Diseña la estructura de tu servidor y revisa cada cambio.</p></div>
     <button type="button" class="btn btn-sec" id="architect-refresh">Actualizar estructura</button>
   </div>
   <p id="architect-status" class="architect-status" role="status">Leyendo la estructura del servidor…</p>
