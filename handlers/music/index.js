@@ -12,6 +12,7 @@ const { buildNPEmbed, buildControls, buildQueueEmbed, buildQueueRows } = require
 const { toggleLike, buildLikeEmbed } = require('./likes')
 const { startLiveUpdate, stopLiveUpdate, scheduleNpUpdate, updatePanel } = require('./liveupdate')
 const clock = require('./playback-clock')
+const shuffleOrder = require('./shuffle-order')
 
 module.exports = client => {
   const manager = client.nyxlink
@@ -170,6 +171,7 @@ module.exports = client => {
         assertCurrent(id, state, epoch)
         if (front) player.queue.insert(0, tracks)
         else player.queue.add(tracks)
+        if (state.shuffle && !front && !skip && player.queue.size > 1) player.shuffle()
         if (skip && player.current) { if (!await player.skip()) throw Error('No se pudo avanzar la reproducción.') }
         else if (!player.playing && !player.current && !await player.play()) throw Error('El nodo no aceptó la reproducción.')
         assertCurrent(id, state, epoch)
@@ -226,6 +228,7 @@ module.exports = client => {
         // Calling stop now invalidates native pending playback before waiting
         // on either the SDK command queue or application requests.
         if (player) {
+          shuffleOrder.forget(player)
           player.setAutoPlay(false)
           const stopping = player.stop()
           if (!player.connected) void player.disconnect().catch(() => {})
@@ -254,8 +257,25 @@ module.exports = client => {
     setLoop(id, mode) { required(id).setLoop(['track', 'queue'].includes(mode) ? mode : 'off'); emitState(id); return getState(id).loop },
     setAutoplay(id, enabled = null) { const player = required(id); player.setAutoPlay(enabled == null ? !player.autoPlay : Boolean(enabled)); emitState(id); return player.autoPlay },
     setRadioMode(id, enabled = null) { const state = getState(id); state.radioMode = enabled == null ? !state.radioMode : Boolean(enabled); if (state.radioMode) this.setAutoplay(id, true); emitState(id); return state.radioMode },
-    async shuffle(id) { const state = getState(id); state.shuffle = !state.shuffle; if (state.shuffle) required(id).shuffle(); emitState(id); return state.shuffle },
-    clearQueue(id) { const player = required(id), count = player.queue.size, enabled = player.autoPlay; player.setAutoPlay(false); player.setAutoPlay(enabled); player.queue.clear(); emitState(id); return count },
+    async shuffle(id, enabled = null) {
+      const player = required(id), state = getState(id)
+      const desired = enabled === null ? !state.shuffle : Boolean(enabled)
+      if (desired === state.shuffle) return desired
+      if (desired) {
+        shuffleOrder.remember(player)
+        try {
+          if (player.queue.size > 1) player.shuffle()
+        } catch (error) {
+          shuffleOrder.forget(player)
+          throw error
+        }
+      } else shuffleOrder.restore(player)
+      state.shuffle = desired
+      emitState(id)
+      return desired
+    },
+    async unshuffle(id) { return this.shuffle(id, false) },
+    clearQueue(id) { const player = required(id), count = player.queue.size, enabled = player.autoPlay; shuffleOrder.forget(player); player.setAutoPlay(false); player.setAutoPlay(enabled); player.queue.clear(); getState(id).shuffle = false; emitState(id); return count }
     removeDuplicates(id) { const player = required(id), count = player.queue.size; player.queue.removeDuplicates(); emitState(id); return count - player.queue.size },
     async remove(id, position) { const player = required(id); if (!Number.isInteger(position) || position < 1 || position > player.queue.size) throw Error('Posición inválida.'); const row = player.queue.remove(position - 1); emitState(id); return viewTrack(row) },
     async jump(id, position) { const player = required(id); if (!Number.isInteger(position) || position < 1 || position > player.queue.size) throw Error('Posición inválida.'); const ok = await player.skip(position - 1); if (!ok) throw Error('No se pudo avanzar la reproducción.'); confirmed(id); return true },
@@ -458,7 +478,7 @@ module.exports = client => {
 
   // Serialize application metadata with other guild requests. Audio commands
   // themselves still go through NyxLink's native command queue.
-  for (const name of ['joinChannel', 'pause', 'skip', 'previous', 'setVolume', 'seek', 'setFilter', 'setAudioParameter', 'jump', 'remove', 'move', 'shuffle']) {
+  for (const name of ['joinChannel', 'pause', 'skip', 'previous', 'setVolume', 'seek', 'setFilter', 'setAudioParameter', 'jump', 'remove', 'move', 'shuffle', 'unshuffle']) {
     const operation = client.music[name]
     client.music[name] = function (id, ...args) {
       const state = getState(id), epoch = state.stopRequestEpoch || 0
