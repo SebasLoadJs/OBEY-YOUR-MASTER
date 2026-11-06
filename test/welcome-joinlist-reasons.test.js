@@ -5,7 +5,7 @@ const path = require('node:path')
 const { joinlistReason } = require('../handlers/welcome-joinlist')
 
 test('joinlist messages interpolate values as ordinary text, never executable expressions', () => {
-  const malicious = '${process.exit(99)}`\\n @everyone'
+  const malicious = '${process.exit(99)}`\n @everyone'
   const reason = joinlistReason('username_contain', { data: malicious })
   assert.ok(reason.includes('${process.exit(99)}'))
   assert.ok(reason.includes('@everyone'))
@@ -22,6 +22,6 @@ test('joinlist reason is bounded and handles missing rule or guild names', () =>
 
 test('joinlist member enforcement has no direct eval of rule reasons', () => {
   const source = fs.readFileSync(path.join(__dirname, '../handlers/welcome.js'), 'utf8')
-  assert.doesNotMatch(source, /eval\\(reason\\)/)
-  assert.match(source, /joinlistReason\\(/)
+  assert.doesNotMatch(source, /eval\(reason\)/)
+  assert.match(source, /joinlistReason\(/)
 })
