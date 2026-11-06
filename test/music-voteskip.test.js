@@ -65,12 +65,11 @@ test('new track or playback ID invalidates votes and pending fetches', async () 
 
 test('concurrent votes never send two skips and a rejected skip cannot announce success', async () => {
   const data = fixture(['one'])
-  let release
-  data.client.music.skip = async () => new Promise(resolve => { release = resolve })
+  let release, notifyEntered
+  const entered = new Promise(resolve => { notifyEntered = resolve })
+  data.client.music.skip = async () => new Promise(resolve => { release = resolve; notifyEntered() })
   const pending = voteSkip(data.client, data.guild, 'one')
-  // Wait for the async member fetch to resolve.
-  await Promise.resolve()
-  await Promise.resolve()
+  await entered
   assert.equal((await voteSkip(data.client, data.guild, 'one')).status, 'skip_pending')
   release()
   assert.equal((await pending).status, 'skipped')
