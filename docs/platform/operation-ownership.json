@@ -796,7 +796,7 @@
     "handlers/templates/repository.js": "a6803b977c623fd120335894666b1ae2a18d564d7cd756932eb630260bf23db4",
     "handlers/templates/service.js": "988fa5c38f5872774b21991d96e23d0b04fb6a9acf307dc73921fcb67985c337",
     "handlers/text-utils.js": "5a24941fe46a3aec61d8cab700a2cd150ecf79d6323039f3436870ffd259d945",
-    "handlers/ticket.js": "cdbd894a214fc085f4ddea63a433ea1e52c4d9b02f7708f8f56e657080e2351c",
+    "handlers/ticket.js": "51e6fa285ea33878588f6756e6c1f7b7d213bf6757e9bc33af1dc6eac118240a",
     "handlers/ticketevent.js": "3412ec30564e2c84fd476795af3744734e8e701a0b24753158b3282d7aa14ebf",
     "handlers/tickets/application-buttons.js": "c63bbeea7c67ff086937c5dc606a6fe3b6d24d0ef399c91abf89b672adaf5fee",
     "handlers/tickets/presentation.js": "7c10441028df931157021b18a252cecf7114fb132c6e858e99bbab5e48bbdb54",
