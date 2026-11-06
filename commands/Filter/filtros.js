@@ -37,12 +37,27 @@ module.exports = {
     if (!sent) return
 
     const collector = sent.createMessageComponentCollector({ time: 120000 })
+    let busy = false
     collector.on('collect', async i => {
       if (i.user.id !== message.author.id) return i.reply({ content: 'Este menú no es tuyo.', ephemeral: true }).catch(() => {})
-      const f = i.values[0]
-      await client.music.setFilter(message.guild.id, f).catch(() => {})
-      state.filter = f === 'off' ? 'none' : f
-      await i.update({ embeds: [render()], components: [new ActionRowBuilder().addComponents(menu)] }).catch(() => {})
+      if (busy) return i.reply({ content: 'Ya se está aplicando un filtro.', ephemeral: true }).catch(() => {})
+      const selected = i.values?.[0]
+      if (selected !== 'off' && !FILTER_NAMES.includes(selected)) return i.reply({ content: 'Filtro inválido.', ephemeral: true }).catch(() => {})
+      const live = client.music?.getState(message.guild.id)
+      if (!live?.currentTrack || live.voiceChannelId && i.member?.voice?.channelId !== live.voiceChannelId) {
+        return i.reply({ content: 'Debés estar escuchando en el canal de voz del bot.', ephemeral: true }).catch(() => {})
+      }
+      busy = true
+      try {
+        await i.deferUpdate()
+        const applied = await client.music.setFilter(message.guild.id, selected)
+        if (applied !== (selected === 'off' ? 'none' : selected)) throw Error('filter_unconfirmed')
+        await sent.edit({ embeds: [render()], components: [new ActionRowBuilder().addComponents(menu)] })
+      } catch {
+        await i.followUp({ content: 'No se pudo confirmar el filtro con el nodo actual.', ephemeral: true }).catch(() => {})
+      } finally {
+        busy = false
+      }
     })
     collector.on('end', () => sent.edit({ components: [] }).catch(() => {}))
   },

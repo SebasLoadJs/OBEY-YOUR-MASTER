@@ -43,15 +43,19 @@ module.exports = {
 
     const state = client.music.getState(interaction.guild.id)
     if (!state.currentTrack) return interaction.reply({ embeds: [err(obeyUi.owned('❌ No hay música reproduciéndose.'))], ephemeral: true })
+    if (state.voiceChannelId && voiceChannel.id !== state.voiceChannelId) return interaction.reply({
+      embeds: [err(obeyUi.owned('❌ Tenés que estar en el mismo canal de voz que el bot.'))], ephemeral: true
+    })
 
     const preset = interaction.options.getString('preset')
     await interaction.deferReply()
     try {
-      await client.music.setFilter(interaction.guild.id, preset)
+      const applied = await client.music.setFilter(interaction.guild.id, preset)
+      if (applied !== (preset === 'off' ? 'none' : preset)) throw Error('filter_unconfirmed')
       const label = filterLabel(preset) || preset
       await interaction.editReply({ embeds: [ok(preset === 'off' ? `${obeyUi.markup("icon.music")} Filtro **desactivado**` : `${obeyUi.markup("icon.settings")} Filtro aplicado: **${label}**`)] })
     } catch (e) {
-      await interaction.editReply({ embeds: [err(`${obeyUi.markup("icon.error")} ${e.message || e}`)] })
+      await interaction.editReply({ embeds: [err(obeyUi.owned('❌ El nodo no confirmó el filtro. Reintentá.'))] })
     }
   },
 }
