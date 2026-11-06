@@ -53,6 +53,7 @@ async function voteSkip(client, guild, userId, { remove = false } = {}) {
   if (!stillCurrent(refreshed, entry.marker) || refreshed.voiceChannelId !== voiceId || votes.get(guild.id) !== entry) {
     return { status: 'stale_track' }
   }
+  if (entry.pending) return { status: 'skip_pending' }
   if (member?.user?.bot || member?.voice?.channelId !== voiceId) return { status: 'not_in_voice' }
 
   const eligible = eligibleListeners(channel, member)
@@ -62,6 +63,12 @@ async function voteSkip(client, guild, userId, { remove = false } = {}) {
   const required = Math.floor(eligible.size / 2) + 1
   if (entry.voters.size < required) {
     return { status: repeated ? 'already_voted' : 'added', votes: entry.voters.size, required }
+  }
+  // A natural track change between vote confirmation and skip must not
+  // accidentally skip the next recording.
+  if (!stillCurrent(client.music.getState(guild.id), entry.marker)) {
+    votes.delete(guild.id)
+    return { status: 'stale_track' }
   }
   // Lock synchronously before awaiting the native skip operation.
   entry.pending = true
