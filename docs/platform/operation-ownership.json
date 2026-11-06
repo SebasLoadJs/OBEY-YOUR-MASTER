@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "capturedDate": "2026-11-03",
+  "capturedDate": "2026-11-06",
   "meaning": "Owner identifies the current orchestration file, not completion of a canonical business-service migration",
   "capture": {
     "commandLoaders": "executed without login",
@@ -8,7 +8,7 @@
     "network": "disabled",
     "schedulerAndSessionFixtures": true,
     "baseImage": "271e2efd2a2f2202b8171458e3c0a0268c9f9905b8c2b07a49bac3e210029d84",
-    "sourceRefresh": "Public node rotation and artist catalog: source hashes/static calls/imports refreshed; command and HTTP composition unchanged"
+    "sourceRefresh": "P1 catalog/artist/preview and voteskip corrections: tracked source hashes refreshed; command and HTTP route inventory unchanged"
   },
   "sourceHashes": {
     "commands/Administration/addrole.js": "ae836ae3423fbfc779e4f95569de4e8fb7daa107f4893b0d56d87b25e7c3e42f",
@@ -341,7 +341,7 @@
     "commands/Music/reconnect.js": "7a950d8083bccaf17bcff57edc9e6b2dcf701428e832a9a562c999c5998a06a4",
     "commands/Music/removedupes.js": "ac2971799d61240c8ef0935e2acbfb61569e4ed778093474fb7709148cc80f16",
     "commands/Music/removetrack.js": "1db55fe19244768d04831e04e7d4e322d299759132c3be75d3908beefcc404a9",
-    "commands/Music/removevoteskip.js": "3822a678d70c29806b962f40b4dac7c03bce9bf2b97da02583d38b695d518c46",
+    "commands/Music/removevoteskip.js": "e62bf3a1cb8af3bd9dc33158034a4e5151866ed00416c53e65f5afca80898542",
     "commands/Music/restart.js": "18961b57b63e1afd35dad2a20e451b904a3754f338a92b7cf88da118310701d8",
     "commands/Music/resume.js": "8e2abce24d3486e25dc7a30c0382400eacd9acccfc9f54e0d521072a9b4de798",
     "commands/Music/rewind.js": "1e06ee31c4d48641903f17a329da43d10d73d50175ca480314679369631c1de7",
@@ -358,7 +358,7 @@
     "commands/Music/stoploop.js": "a2b59a78f8c5549bf993b0f82f3657361f3da0deec2a967936385821f4177540",
     "commands/Music/unshuffle.js": "f7d9bf9596489894876e5c9274196d5c0e2964beddc8cfb866f5c37b3eb60301",
     "commands/Music/volume.js": "822d845db2e8285dd60c66a7887bfd3b719706328b517f42aeccf0e39dbc600c",
-    "commands/Music/voteskip.js": "00e50a950fd5e703bfff04eb1dee40cdfb8835b70e020d5fd371e21546dfcbc9",
+    "commands/Music/voteskip.js": "1876ee2e632a3a8e6f888f83b0818cf093a3d14a7970046d091c9ca2ba2c4dbe",
     "commands/Owner/addmoney.js": "edc53365e72e61b100d627c044a34215601cf139fab5f03592987a25cb2f9253",
     "commands/Owner/botfilename.js": "53e7eb5a3182e08b097fa33eae1ba2e8254ad1145f8930b08fd8f33e83262197",
     "commands/Owner/changeavatar.js": "9813f7e12a47d5619aab744fddb2d9486596173f1c96da39bd8c41dfb5a8b337",
@@ -534,7 +534,7 @@
     "dashboard/configuration-routes.js": "6637add63b556cf4a08431a3dd2f8e6e458391a7f00542fa1c137e60d9bb5fb2",
     "dashboard/frontend-routes.js": "b35c58423cb3d31b9005eed00990883c348761019e5dea86c1c0065cbf82d2d7",
     "dashboard/help-routes.js": "bb0056da7c903c2a060ae37a70e00f2e64e25b311600f6f0c55a65f641501d55",
-    "dashboard/index.js": "3002ad60ff795e642fd3cd87769c9bcfc3ccfadae8e8ba8686e0d701c06e7067",
+    "dashboard/index.js": "4806ace6363c34fa53772e3e753ad353ca8e6e7e14057eb30e2b1858245a68b9",
     "dashboard/logs-routes.js": "498fd9eec71c2bf9186fbe061d7c87eff5e40beab0a464bd484af7d829ad8774",
     "dashboard/music-realtime.js": "6ebc153dd540d7d77bbc1c91fc28b7e9d06aedc1ebfea664adeb8f8f9a81341c",
     "dashboard/music-visibility.js": "69ccb986fef629933848cf9baac403e7e672b3a29f28182bf8d5e2214bd5c927",
@@ -702,7 +702,7 @@
     "handlers/music/nodes-command.js": "41885d180d9f3dfbdffcedd1cff7264728bc36ada2392a3c108601df787ac76b",
     "handlers/music/nodes-config.js": "136165aa80f410cdc5161e93af33725ddad2bdd5287940429a10db9d9159da50",
     "handlers/music/nodes-runtime.js": "c377463fcb4daee31781fc1c45d3823d8063efb6a3ee2f605d358445fcb83083",
-    "handlers/music/nodes.js": "bd0da6423d360d589727c0679423c36742c566d1a5005bf1efcc7a914851ac62",
+    "handlers/music/nodes.js": "58e95cefb073a39191eb5061d1c0ba4cc9660a35400373edd4171fd60da1c836",
     "handlers/music/permissions.js": "5b765e40e7e3ed30441f7c55039a8757e8e7d830b974064dc57e3f8dbe7959da",
     "handlers/music/platforms.js": "3ed887868996409032425904009b43786eee273d23dec9b9960af0e6ace82a3e",
     "handlers/music/playback-clock.js": "851374eb573c362c635bd6f23dbd02b3119983b44bf62657763ce54a259bf979",
@@ -1046,18 +1046,18 @@
     "dashboard/oauth.js": "266ce8b91a50fee6c59399a239ea3a8b96de3f1f50fcb5ef2c32f72233dd7e11",
     "dashboard/statistics.js": "89702fa0dfe723d027fc3c0f17095704e2ccce4fbae2a3ff0e6deaae5327df67",
     "handlers/music/voice-session.js": "453ea02f7cd0211cd6f15bb82bd03dd36df4f8433e91c1bf227baefa779d577d",
-    "handlers/music/node-view.js": "a4ffbbb4bdec185fef9b5cc87cec39e7cbfe84f8be21a2ecb4be80e9286985e1",
+    "handlers/music/node-view.js": "7cc4fb67ff92c7bb8db4f952536e3609c20f89a48c612d8c0835f87ec4f146d0",
     "handlers/music/recording-recovery.js": "7715e1ad92925ab0f645837776058412e0115fcfa261d7a2d94c0e6993db2963",
     "handlers/music/session-lifecycle.js": "22a2963462267dbac0a85366dc2ea4665b6f41f20f1ce85d682cbce3fec183be",
     "handlers/music/tracks.js": "f22ecabe5b41a70e9df9288098945a72a91b80e4f60d8d0744eea64219c787b1",
-    "handlers/music/artists.js": "f633624a966add73c140a8c06629fa74be8fbe988867d9aa06410e7afdea0115",
+    "handlers/music/artists.js": "097cdf39e5b109f1ca832158c1e57f68078f99508c21f82db06e53a0f1685dae",
     "bot/modulos/musica/servicios/catalogo.js": "d3cdc64454e21ed241150c6a29adac59711a203beaa1097b5e76098b3b4f75f3",
-    "bot/modulos/musica/datos/catalogo.js": "6861026bb1be0efd73a13112cb1d9a0ab5ccd34ff19f742cd1e20ea1d5353590",
+    "bot/modulos/musica/datos/catalogo.js": "c20dee75ea8029a6340e2a931e88660348df3a32438774a762274e1b4066a810",
     "bot/modulos/musica/comandos/buscar.js": "20bb47060e88d36f3c6d2d64e478321cd4596d0bbd07094c180b7f6f8251aed6",
     "bot/modulos/musica/vistas/catalogo.js": "4066d1a20a89aceb3f716b6f68138522cc6785e0d770508d871657f140fb60a7",
     "bot/modulos/musica/vistas/respuestas.js": "2e1e6d8eaa7ce3c3283d58059f5d16f6712cb47a678d7a944d55f8535a2b09d0",
     "bot/modulos/musica/comandos/controlar.js": "bbef11f2c0739079afceb45cbd10ba276db8a60a35279f6c5ac7a51bf31d838a",
-    "api/rutas/musica/http.js": "162d37d38894ad1122984ebb946fc58f62da245e9062bf430766f3c518a1b2cd"
+    "api/rutas/musica/http.js": "3f1df7a0e44389f8e9f076beb45f1d6d5754277e95697f89aca4af8ab1f196f3"
   },
   "owners": {
     "commands/MiniGames/2024.js": {
