@@ -800,7 +800,7 @@
     "handlers/ticketevent.js": "3412ec30564e2c84fd476795af3744734e8e701a0b24753158b3282d7aa14ebf",
     "handlers/tickets/application-buttons.js": "c63bbeea7c67ff086937c5dc606a6fe3b6d24d0ef399c91abf89b672adaf5fee",
     "handlers/tickets/presentation.js": "7c10441028df931157021b18a252cecf7114fb132c6e858e99bbab5e48bbdb54",
-    "handlers/tickets/service.js": "555cbbb5a9cf2b8957df2a6c371cc8d85133f04e428fb08a1a4bcd427d01b2d9",
+    "handlers/tickets/service.js": "003fe457dc68046f94d810f632a81dc696c31f2690c82a63c76ff798ffa6a011",
     "handlers/timedmessages.js": "923ecb62706476d397d17f03d5875b3a0ccca59278caae0ce7cc40010f754e68",
     "handlers/utilities.js": "e867b888e2478d7d3fb8fc91d57e1b6d609d33b14bd949a536f18d481779d9c6",
     "handlers/validcode.js": "e58462e9829800e3a62054978f1658fb60184996dbfe36edde21a453673e6c3f",
