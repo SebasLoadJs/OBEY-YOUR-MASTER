@@ -387,3 +387,28 @@ test('authorized voice relocation moves through the native gateway and preserves
   assert.deepEqual(player.queue.all.map(track => track.identifier), ['next'])
   assert.equal(client.music.getState(GUILD).nodeTransition, false)
 })
+
+test('shuffle/unshuffle restores original native queue order without a second playback queue', async t => {
+  const { client, player } = nativeClient(t)
+  const tracks = ['a', 'b', 'c', 'd'].map(id => new Track(rawTrack(id, id)))
+  player.queue.add(tracks)
+  assert.equal(await client.music.shuffle(GUILD), true)
+  assert.equal(client.music.getState(GUILD).shuffle, true)
+  assert.deepEqual(new Set(player.queue.all), new Set(tracks))
+  assert.equal(await client.music.unshuffle(GUILD), false)
+  assert.equal(client.music.getState(GUILD).shuffle, false)
+  assert.deepEqual(player.queue.all, tracks)
+  assert.equal(await client.music.unshuffle(GUILD), false, 'turning off an already-off mode is idempotent')
+  assert.deepEqual(player.queue.all, tracks)
+})
+
+test('unshuffle preserves newly queued tracks and never resurrects removed tracks', async t => {
+  const { client, player } = nativeClient(t)
+  const [a, b, c, d] = ['a', 'b', 'c', 'd'].map(id => new Track(rawTrack(id, id)))
+  player.queue.add([a, b, c])
+  await client.music.shuffle(GUILD)
+  player.queue.remove(player.queue.all.indexOf(b))
+  player.queue.add(d)
+  await client.music.unshuffle(GUILD)
+  assert.deepEqual(player.queue.all, [a, c, d])
+})
