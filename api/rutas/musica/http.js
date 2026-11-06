@@ -27,7 +27,11 @@ module.exports = ({ client, canManageGuild }) => async (req, res) => {
         : artist && code === 'artist_cancelled' ? 'search_timeout'
         : artist && code === 'artist_unavailable' ? 'artist_unavailable'
         : 'search_unavailable'
+      const reason = artist && !invalid && !busy
+        ? require('../../../handlers/music/catalog-errors').publicCatalogReason(e?.reason)
+        : undefined
       res.status(invalid ? 400 : busy ? 429 : code === 'artist_cancelled' ? 504 : 503)
-        .json({ results: [], tracks: [], albums: [], artists: [], error: publicError })
+        .json({ results: [], tracks: [], albums: [], artists: [], error: publicError,
+          ...(reason ? { reason } : {}) })
     }
 }
