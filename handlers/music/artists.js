@@ -1,6 +1,7 @@
 const { tracksFromResolve } = require('./utils')
 const { allowedMusicTrack } = require('./nodes-config')
 const { lookupWithTimeout } = require('./resolve-timeout')
+const { catalogFailure } = require('./catalog-errors')
 
 function catalogUri(value, kind) {
   try {
@@ -56,7 +57,9 @@ async function getArtist(client, value, { guildId, signal } = {}) {
   // Preserve a verified artist's identity if its provider omits Top Tracks.
   // Prefer a complete response from another node over metadata-only results.
   const partialProfiles = []
+  const failureReasons = []
   const resolve = async node => {
+    try {
     const requestSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(5500)]) : AbortSignal.timeout(5500)
     const result = await lookupWithTimeout(() => node.rest.resolve(uri, { signal: requestSignal }), 5500, signal)
     const plugin = result?.data?.pluginInfo || {}, name = String(result?.data?.info?.name || '')
@@ -71,6 +74,10 @@ async function getArtist(client, value, { guildId, signal } = {}) {
       throw Error('artist_no_top_tracks')
     }
     return [{ artist, tracks, albums: albumsFromTracks(tracks).slice(0, 5), ranking: 'provider-top', totalTracks: tracks.length }, node]
+    } catch (error) {
+      failureReasons.push(catalogFailure(error))
+      throw error
+    }
   }
   try {
     const [profile, node] = await Promise.any(nodes.slice(0, 3).map(resolve)).catch(error => {
@@ -93,7 +100,11 @@ async function getArtist(client, value, { guildId, signal } = {}) {
     cache.set(uri, { expires: Date.now() + (profile.availability ? 10000 : 60000), value: profile })
     return profile
   } catch {
-    throw Object.assign(Error('No se pudieron cargar las canciones populares del artista. Vuelve a intentarlo.'), { code: signal?.aborted ? 'artist_cancelled' : 'artist_unavailable' })
+    const reason = signal?.aborted ? 'timeout'
+      : ['rate_limited', 'provider_auth', 'timeout', 'plugin_unavailable', 'provider_unavailable']
+        .find(value => failureReasons.includes(value)) || 'search_failed'
+    throw Object.assign(Error('No se pudieron cargar las canciones populares del artista. Vuelve a intentarlo.'),
+      { code: signal?.aborted ? 'artist_cancelled' : 'artist_unavailable', reason })
   }
 }
 module.exports = { artistUri, normalizeArtist, normalizeAlbum, albumsFromTracks, getArtist }
