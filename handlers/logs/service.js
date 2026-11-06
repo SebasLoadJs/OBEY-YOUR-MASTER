@@ -3,9 +3,10 @@ const { PermissionFlagsBits: F } = require('discord.js')
 const { localeFor, normalizeLocale } = require('../i18n')
 const { resolveLogDestination, mayRevealSource, mayRevealAudit, includeMessageContent, CATEGORIES } = require('./policy')
 const { buildLogPayload } = require('./presentation')
+const { createAuditDeduplication } = require('./deduplication')
 
 function createLogService(client, { write = row => console.info(JSON.stringify(row)), now = Date.now } = {}) {
-  const queues = new Map(), pauses = new Map()
+  const queues = new Map(), pauses = new Map(), auditDedupe = createAuditDeduplication(now)
   const counts = { sent: 0, failed: 0, skipped: 0, dropped: 0 }
   let closing = false
   const active = () => !closing && !client._shuttingDown && client._dbReady && client.isReady()
@@ -46,7 +47,10 @@ function createLogService(client, { write = row => console.info(JSON.stringify(r
         (!sourceIds.length || sources.every(channel => mayRevealSource(channel, target, guild) && (!channel || channel.permissionsFor(bot)?.has(F.ViewChannel))))
       const locale = normalizeLocale(localeFor(client, guild.id)) === 'en' ? 'en' : 'es'
       const payload = buildLogPayload(record, { guild, locale, reveal, sourceAvailable: Boolean(source), content: includeMessageContent(current, source, target, guild) })
-      const sent = await target.send({ ...payload, nonce: record.requestId.replaceAll('-', '').slice(0, 25), enforceNonce: true })
+      const nonce = /^\d{17,20}$/.test(record.auditEntryId || '')
+        ? createHash('sha256').update([record.guildId, record.category, record.kind, record.auditEntryId].join(':')).digest('hex').slice(0, 25)
+        : record.requestId.replaceAll('-', '').slice(0, 25)
+      const sent = await target.send({ ...payload, nonce, enforceNonce: true })
       return result(record, 'sent', undefined, sent?.id)
     } catch (error) {
       return pause(record, destination.channelId, error?.code === 10003 ? 'destination_missing' : error?.code === 50013 || error?.code === 50001 ? 'missing_permissions' : 'delivery_unconfirmed')
@@ -55,15 +59,25 @@ function createLogService(client, { write = row => console.info(JSON.stringify(r
   return {
     emit(input) {
       if (!active() || !input || !/^\d{17,20}$/.test(input.guildId || '') || !CATEGORIES.includes(input.category)) return Promise.resolve({ status: 'skipped' })
+      const token = auditDedupe.begin(input)
+      if (token === false) return Promise.resolve({ status: 'skipped', code: 'duplicate_audit' })
       const record = { ...input, requestId: randomUUID(), observedAt: new Date(now()) }, state = queues.get(record.guildId) || { tail: Promise.resolve(), pending: 0 }
-      if (state.pending >= 100) return Promise.resolve(result(record, 'dropped', 'queue_full'))
+      if (state.pending >= 100) {
+        auditDedupe.finish(token, false)
+        return Promise.resolve(result(record, 'dropped', 'queue_full'))
+      }
       queues.set(record.guildId, state); state.pending++
       const operation = state.tail.then(() => deliver(record))
       state.tail = operation.catch(() => {}).finally(() => { state.pending--; if (!state.pending && queues.get(record.guildId) === state) queues.delete(record.guildId) })
-      return operation
+      return operation.then(
+        outcome => { auditDedupe.finish(token, outcome.status === 'sent'); return outcome },
+        error => { auditDedupe.finish(token, false); throw error }
+      )
     },
-    stats: () => ({ ...counts, pending: [...queues.values()].reduce((n, queue) => n + queue.pending, 0), paused: [...pauses.values()].filter(value => value.until > now()).length }),
-    forget(guildId) { for (const key of pauses.keys()) if (key.startsWith(guildId + ':')) pauses.delete(key) },
+    stats: () => ({ ...counts, pending: [...queues.values()].reduce((n, queue) => n + queue.pending, 0),
+      paused: [...pauses.values()].filter(value => value.until > now()).length,
+      auditDeduplication: auditDedupe.stats() }),
+    forget(guildId) { for (const key of pauses.keys()) if (key.startsWith(guildId + ':')) pauses.delete(key); auditDedupe.forget(guildId) },
     async drain() { await Promise.allSettled([...queues.values()].map(state => state.tail)) },
     async stop() { closing = true; await this.drain(); pauses.clear() },
   }
