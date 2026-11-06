@@ -678,13 +678,17 @@ module.exports = async client => {
       const { normalizePublicTrack } = require('../handlers/music/utils')
       const identifier = uri.replace(/^spotify:(album|playlist):([A-Za-z0-9]{22})$/, 'https://open.spotify.com/$1/$2')
       const result = await music.search(identifier, req.session.user.username, { guildId })
-      if (!result || !['playlist', 'album'].includes(result.loadType) || !result.tracks?.length) {
-        return res.json({ ok: false, error: 'not_a_collection' })
+      if (!result) return res.json({ ok: false, error: 'collection_unavailable' })
+      if (!['playlist', 'album'].includes(result.loadType)) {
+        return res.json({ ok: false, error: 'collection_not_supported' })
       }
-      const tracks = result.tracks.map(t => normalizePublicTrack(t))
+      const tracks = (result.tracks || []).map(t => normalizePublicTrack(t)).filter(Boolean)
+      if (!tracks.length) return res.json({ ok: false, error: 'collection_no_tracks' })
       res.json({ ok: true, title: result.playlistName || 'Colección', tracks })
     } catch (e) {
-      res.json({ ok: false, error: e.message || String(e) })
+      // Never pass upstream provider/transport exception messages to the browser.
+      const { catalogFailure } = require('../handlers/music/catalog-errors')
+      return res.json({ ok: false, error: 'collection_unavailable', reason: catalogFailure(e) })
     }
   })
 
