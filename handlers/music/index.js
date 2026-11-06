@@ -275,7 +275,7 @@ module.exports = client => {
       return desired
     },
     async unshuffle(id) { return this.shuffle(id, false) },
-    clearQueue(id) { const player = required(id), count = player.queue.size, enabled = player.autoPlay; shuffleOrder.forget(player); player.setAutoPlay(false); player.setAutoPlay(enabled); player.queue.clear(); getState(id).shuffle = false; emitState(id); return count }
+    clearQueue(id) { const player = required(id), count = player.queue.size, enabled = player.autoPlay; shuffleOrder.forget(player); player.setAutoPlay(false); player.setAutoPlay(enabled); player.queue.clear(); getState(id).shuffle = false; emitState(id); return count },
     removeDuplicates(id) { const player = required(id), count = player.queue.size; player.queue.removeDuplicates(); emitState(id); return count - player.queue.size },
     async remove(id, position) { const player = required(id); if (!Number.isInteger(position) || position < 1 || position > player.queue.size) throw Error('Posición inválida.'); const row = player.queue.remove(position - 1); emitState(id); return viewTrack(row) },
     async jump(id, position) { const player = required(id); if (!Number.isInteger(position) || position < 1 || position > player.queue.size) throw Error('Posición inválida.'); const ok = await player.skip(position - 1); if (!ok) throw Error('No se pudo avanzar la reproducción.'); confirmed(id); return true },
