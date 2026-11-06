@@ -26,7 +26,7 @@ function nodeView(node) {
         if (url.origin !== base.origin) throw Error('invalid_node_plugin_route')
         const response = await fetch(url, { method: options.method || 'GET', headers: { Authorization: node.password, ...options.headers },
           body: options.body == null ? undefined : JSON.stringify(options.body), signal: options.signal || AbortSignal.timeout(8000) })
-        if (!response.ok) throw Error('node_plugin_unavailable')
+        if (!response.ok) throw Object.assign(Error('node_plugin_unavailable'), { status: response.status })
         return response.status === 204 ? null : response.json()
       },
     },
