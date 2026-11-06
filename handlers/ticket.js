@@ -9,6 +9,7 @@ const { EmbedBuilder, ButtonBuilder, ActionRowBuilder, StringSelectMenuBuilder, 
 const moment = require("moment");
 const { dbEnsure } = require("./functions");
 const { allEmojis } = require("../botconfig/emojiFunctions");
+const { keyFor, withTicketCreation } = require('./tickets/create-guard');
 
 module.exports = (client, preindex) => {
     const maxTicketsAmount = 100;
@@ -30,9 +31,12 @@ module.exports = (client, preindex) => {
             }
         }
         if (!index) {
-            return interaction?.editReply(obeyUi.owned("❌ Could not find the Database for your Ticket!"));
+            return interaction?.reply({ content: obeyUi.owned("❌ No encontré la configuración de este ticket."), ephemeral: true }).catch(() => {});
         }
 
+        let result;
+        try {
+          result = await withTicketCreation(keyFor(guild.id, user.id, `ticketsystem${index}`), async () => {
         let filename = `ticket${index}`;
         let systempath = `ticketsystem${index}`;
         let ticketspath = `tickets${index}`;
@@ -74,7 +78,7 @@ module.exports = (client, preindex) => {
         //if invalid return
         if (guild.id !== ticket.guildid || interaction?.message.id !== ticket.messageid) return;
 
-        if (client.setups.get("TICKETS", ticketspath).includes(user.id)) {
+        if ((client.setups.get("TICKETS", ticketspath) || []).includes(user.id)) {
             try {
                 var ticketchannel = guild.channels.cache.get(client.setups.get(user.id, idpath));
                 if (!ticketchannel || ticketchannel == null || !ticketchannel.id || ticketchannel.id == null)
@@ -209,7 +213,7 @@ module.exports = (client, preindex) => {
             content: `${obeyUi.markup("motion.cargando")} **Creating your Ticket...** (Usually takes 0-2 Seconds)`,
             ephemeral: true,
         });
-        guild.channels
+        await guild.channels
             .create({ name: channelname.substring(0, 31), ...optionsData })
             .then(async ch => {
                 let es = client.settings.get(guild.id, "embed");
@@ -364,5 +368,16 @@ module.exports = (client, preindex) => {
                 interaction?.editReply({ content: obeyUi.owned("❌ **¡Algo salió mal!**"), ephemeral: true });
                 console.error(e);
             });
+          });
+        } catch (error) {
+          console.warn('[Tickets] Ticket creation failed:', error?.code || 'unexpected')
+          const payload = { content: obeyUi.owned('❌ No se pudo completar la creación. Reintentá.'), ephemeral: true }
+          if (interaction.deferred || interaction.replied) await interaction.editReply(payload).catch(() => {})
+          else await interaction.reply(payload).catch(() => {})
+          return
+        }
+        if (result?.status === 'pending') {
+          await interaction.reply({ content: obeyUi.owned('⏳ Ya estás creando un ticket. Esperá a que termine esa solicitud.'), ephemeral: true }).catch(() => {})
+        }
     });
 };
