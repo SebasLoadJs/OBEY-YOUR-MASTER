@@ -921,7 +921,7 @@ async function doSearch() {
   const q = document.getElementById('s-inp').value.trim()
   if (!q) return
   showResults(`"${q}"`)
-  const generation = artistGeneration, source = activeSource
+  const generation = ++artistGeneration, source = activeSource
   lastSearchQuery = q
   lastCatalog = { tracks: [], albums: [], artists: [], playlists: [], statuses: {}, sources: {} }
   document.getElementById('r-list').innerHTML =
@@ -1237,13 +1237,20 @@ function closeVcModal() {
 // ── Preview modal (album/playlist tracks) ─────────────────────────
 let _pvUri = null
 let _pvTracks = []
+let _pvGeneration = 0
 
 function closePreview() {
+  _pvGeneration++
   document.getElementById('preview-modal').classList.remove('show')
+  document.getElementById('pv-add-all').disabled = true
   _pvUri = null; _pvTracks = []
 }
 
 async function previewCollection(uri, meta = {}) {
+  const generation = ++_pvGeneration
+  _pvTracks = []
+  const addAll = document.getElementById('pv-add-all')
+  addAll.disabled = true
   const title = meta.title || 'Colección'
   const art   = meta.artworkUrl || ''
   const sub   = meta.subtitle || ''
@@ -1264,13 +1271,20 @@ async function previewCollection(uri, meta = {}) {
       body: JSON.stringify({ uri }),
     }).then(r => r.json())
 
+    if (generation !== _pvGeneration || _pvUri !== uri) return
     if (!r.ok || !r.tracks?.length) {
-      document.getElementById('pv-list').innerHTML =
-        '<div class="pr-empty"><i class="fas fa-circle-exclamation"></i>No se pudieron cargar las pistas</div>'
+      const issue = musicCatalogErrorMessage(r.reason || r.error,
+        'No se pudieron cargar las pistas de esta colección.')
+      const message = document.createElement('div')
+      message.className = 'pr-empty'
+      message.setAttribute('role', 'alert')
+      message.textContent = issue
+      document.getElementById('pv-list').replaceChildren(message)
       return
     }
 
     _pvTracks = r.tracks
+    addAll.disabled = false
     const list = document.getElementById('pv-list')
     list.innerHTML = r.tracks.map((t, i) => `
       <div class="pr-tr" data-uri="${esc(t.uri)}">
@@ -1287,13 +1301,15 @@ async function previewCollection(uri, meta = {}) {
       })
     })
   } catch {
+    if (generation !== _pvGeneration || _pvUri !== uri) return
     document.getElementById('pv-list').innerHTML =
-      '<div class="pr-empty"><i class="fas fa-circle-exclamation"></i>Error al cargar</div>'
+      '<div class="pr-empty" role="alert">Error de red al cargar la colección.</div>'
   }
 }
 
 async function previewAddAll() {
-  if (!_pvUri) return
+  if (!_pvUri || !_pvTracks.length) return
+  const generation = _pvGeneration
   const btn = document.getElementById('pv-add-all')
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Añadiendo…'
   btn.disabled = true
@@ -1319,7 +1335,7 @@ async function previewAddAll() {
     toast('Error de red', 'err')
   } finally {
     btn.innerHTML = '<i class="fas fa-circle-plus"></i> Añadir todo'
-    btn.disabled = false
+    btn.disabled = generation !== _pvGeneration || !_pvUri || !_pvTracks.length
   }
 }
 
