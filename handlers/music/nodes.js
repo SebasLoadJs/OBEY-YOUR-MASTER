@@ -38,13 +38,20 @@ function createNodePool(entries, { preferenceFor = () => 'auto', now = Date.now,
     if (!available(id)) throw new Error('node_unavailable')
     return id
   }
+  function pluginState(name, plugin) {
+    const plugins = information.get(name)?.plugins
+    if (!Array.isArray(plugins)) return 'unknown'
+    return plugins.some(value => typeof value?.name === 'string' &&
+      value.name.toLowerCase().includes(String(plugin).toLowerCase())) ? 'supported' : 'unsupported'
+  }
   return {
     attach(value) { manager = value; manager.on('nodeReady', onReady); for (const name of manager.nodes.nodes.keys()) readInfo(name) },
     candidates, choose: (guildId, options) => candidates(guildId, options)[0], view, validateSelection,
     pin(guildId, name) { if (!registry.has(name)) throw new Error('node_not_available'); pins.set(guildId, name) },
     unpin: guildId => pins.delete(guildId),
     fail: name => cooldowns.set(name, now() + 30000), recover: name => cooldowns.delete(name),
-    supportsPlugin: (name, plugin) => Boolean(information.get(name)?.plugins?.some(value => value.name.toLowerCase().includes(plugin))),
+    pluginState,
+    supportsPlugin: (name, plugin) => pluginState(name, plugin) === 'supported',
     dispose() { disposed = true; manager?.off('nodeReady', onReady); pins.clear(); cooldowns.clear(); information.clear() },
   }
 }
