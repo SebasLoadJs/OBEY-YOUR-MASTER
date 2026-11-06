@@ -666,7 +666,7 @@
     "handlers/logs/events.js": "8d1cd2d7b2074570dfc84958a58268912668831e96b665120bebf27144f0efa1",
     "handlers/logs/policy.js": "188b2901ce96e8abb6946d27d2bd099809b7ca5846f098f332fd185585289516",
     "handlers/logs/presentation.js": "142cf9e5a11e89fc7b636ed431af6568c9a949e1714cca399fdf0423bcb8998b",
-    "handlers/logs/service.js": "5e1e2ad728e1c6f35961cf6054bcbe909139f3efffd21bb257470cea7d8721b5",
+    "handlers/logs/service.js": "4b54cee9ffb8afc864102c51dd201d5b17d714b01b6c2c01ba4aaffe3c939d7e",
     "handlers/logs/snapshots.js": "1d0a91b8c2b7403f090a9b42ab32cc456940cf411e7dfd570c8f621b9e8d8f33",
     "handlers/member-counter-settings.js": "6ac75120dcc0b63ba1484c77e007a50ca3dc20ee8fbf05f05c67f23986f9002b",
     "handlers/membercount.js": "208914607571e8d063659acb4cbc574882935846b622f084cde157b7f0f1425b",
