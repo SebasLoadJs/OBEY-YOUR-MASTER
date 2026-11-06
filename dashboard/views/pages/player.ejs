@@ -894,7 +894,15 @@ async function searchAPI(query, source = activeSource, kind = 'all') {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, source, kind }),
-  }).then(async r => { const data = await r.json(); if (!r.ok || data.error) throw Error(data.error || 'search_unavailable'); return data })
+  }).then(async r => {
+    const data = await r.json()
+    if (!r.ok || data.error) {
+      const error = Error(data.error || 'search_unavailable')
+      error.reason = data.reason
+      throw error
+    }
+    return data
+  })
 }
 let discoverySearch = Promise.resolve()
 function backgroundSearchAPI(...args) {
@@ -985,7 +993,7 @@ async function openArtist(item) {
   } catch (error) {
     if (generation !== artistGeneration) return
     loading.setAttribute('role', 'alert')
-    loading.textContent = musicCatalogErrorMessage(error.message, 'No pude cargar este artista. Volvé a resultados e intentá de nuevo.')
+    loading.textContent = musicCatalogErrorMessage(error.reason || error.message, 'No pude cargar este artista. Volvé a resultados e intentá de nuevo.')
   }
 }
 
