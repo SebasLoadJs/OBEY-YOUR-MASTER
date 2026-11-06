@@ -12,11 +12,15 @@ function createTicketService(model=Ticket) {
   throw new TicketError('notTicket')
  }
  async function staff(interaction){
-  const actor=await interaction.guild?.members?.fetch?.({user:interaction.user.id,force:true}).catch(()=>null)
+  let actor=null
+  try { actor=await interaction.guild.members.fetch({user:interaction.user.id,force:true}) }
+  catch { return false }
   return Boolean(actor?.permissions?.has?.(PermissionFlagsBits.ManageChannels))
  }
  async function botPermission(interaction) {
-  const bot=await interaction.guild?.members?.fetchMe?.({force:true}).catch(()=>null)
+  let bot=null
+  try { bot=await interaction.guild.members.fetchMe({force:true}) }
+  catch { throw new TicketError('botPermission') }
   const permissions=bot && interaction.channel?.permissionsFor?.(bot)
   if(!permissions?.has?.(PermissionFlagsBits.ManageChannels))throw new TicketError('botPermission')
  }
