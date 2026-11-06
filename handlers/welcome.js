@@ -8,6 +8,7 @@ const { ChannelType,
 const { renderConfiguredWelcomeCard } = require('./cards')
 const { sendMembershipCard } = require('./card-delivery')
 const { membershipTitle } = require('./membership-title')
+const { joinlistReason } = require('./welcome-joinlist')
 // require functions from files
 const config = require(`${process.cwd()}/botconfig/config.json`);
 const ee = require(`${process.cwd()}/botconfig/embed.json`);
@@ -1346,7 +1347,7 @@ module.exports = client => {
         let notInthere = false;
 
         if (!member.user.avatarURL() && joinlist.noavatar.filter(d => d.data == "enable").length > 0) {
-            const reason = "`User not having an Avatar (joinlist)`";
+            const reason = joinlistReason('noavatar');
             const datas = joinlist.noavatar.filter(d => d.data == "enable");
             await handleDatas(datas, reason);
         }
@@ -1356,7 +1357,7 @@ module.exports = client => {
                 .map(d => d.data)
                 .some(d => member.user.username.toLowerCase().includes(d.toLowerCase()))
         ) {
-            const reason = "`Username contains ${data.data} (joinlist)`";
+            const reason = data => joinlistReason('username_contain', data);
             const datas = joinlist.username_contain.filter(d =>
                 member.user.username.toLowerCase().includes(d.data.toLowerCase())
             );
@@ -1364,13 +1365,13 @@ module.exports = client => {
         }
 
         if (joinlist.username_equal.map(d => d.data).some(d => d.toLowerCase() == member.user.username.toLowerCase())) {
-            const reason = "`Username is equal to ${data.data} (joinlist)`";
+            const reason = data => joinlistReason('username_equal', data);
             const datas = joinlist.username_equal.filter(d => d.data.toLowerCase() == member.user.username.toLowerCase());
             await handleDatas(datas, reason);
         }
 
         if (joinlist.userid.map(d => d.data).some(d => d == member.id)) {
-            const reason = "`User ID is equal to ${data.data} (joinlist)`";
+            const reason = data => joinlistReason('userid', data);
             const datas = joinlist.userid.filter(d => d.data == member.id);
             await handleDatas(datas, reason);
         }
@@ -1387,7 +1388,7 @@ module.exports = client => {
                     }
                 }
             }
-            const reason = "`You are in the Guild ${inthere.name} (joinlist)`";
+            const reason = joinlistReason('server_in_common', {}, inthere?.name);
             const datas = joinlist.server_in_common.filter(d => d.data == inthere.id);
             await handleDatas(datas, reason, true);
         }
@@ -1404,7 +1405,7 @@ module.exports = client => {
                     }
                 }
             }
-            const reason = "`You are not in the Guild ${notInthere.name} (joinlist)`";
+            const reason = joinlistReason('server_not_in_common', {}, notInthere?.name);
             const datas = joinlist.server_not_in_common.filter(d => d.data == notInthere.id);
             await handleDatas(datas, reason);
         }
@@ -1413,32 +1414,33 @@ module.exports = client => {
             return new Promise(async (resolve, reject) => {
                 if (datas.length > 0) {
                     for (const data of datas) {
+                        const safeReason = typeof reason === 'function' ? reason(data) : String(reason);
                         if (data.action == "kick") {
                             if (member.kickable) {
                                 await member
-                                    .send(`You got kicked from \`${member.guild.name}\` because:\n> ${eval(reason)}`)
+                                    .send(`You got kicked from \`${member.guild.name}\` because:\n> ${safeReason}`)
                                     .catch(() => {});
-                                await member.kick({ reason: `${eval(reason)}` }).catch(console.warn);
+                                await member.kick({ reason: `${safeReason}` }).catch(console.warn);
                             }
                         }
                         if (data.action == "ban") {
                             if (member.bannable) {
                                 await member
                                     .send(
-                                        `You got banned from \`${member.guild.name}\` for ${data.days != 0 ? `${data.days} Days` : `ever`} because:\n> ${eval(reason)}`
+                                        `You got banned from \`${member.guild.name}\` for ${data.days != 0 ? `${data.days} Days` : `ever`} because:\n> ${safeReason}`
                                     )
                                     .catch(() => {});
-                                await member.ban({ reason: `${eval(reason)}`, days: data.days }).catch(console.warn);
+                                await member.ban({ reason: `${safeReason}`, days: data.days }).catch(console.warn);
                             }
                         }
                         if (data.time && data.time > 0 && data.action == "timeout") {
                             if (member.manageable) {
                                 await member
                                     .send(
-                                        `You got timeouted until <t:${Math.floor((Date.now() + data.time) / 1000)}:F> from \`${member.guild.name}\` because:\n> ${eval(reason)}`
+                                        `You got timeouted until <t:${Math.floor((Date.now() + data.time) / 1000)}:F> from \`${member.guild.name}\` because:\n> ${safeReason}`
                                     )
                                     .catch(() => {});
-                                await member.timeout(data.time, `${eval(reason)}`).catch(console.warn);
+                                await member.timeout(data.time, `${safeReason}`).catch(console.warn);
                             }
                         }
                         if (
@@ -1448,7 +1450,7 @@ module.exports = client => {
                             data.action == "setnickname"
                         ) {
                             if (member.manageable) {
-                                await member.setNickname(data.nickname, `${eval(reason)}`).catch(console.warn);
+                                await member.setNickname(data.nickname, `${safeReason}`).catch(console.warn);
                             }
                         }
                     }
