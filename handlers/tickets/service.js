@@ -11,9 +11,13 @@ function createTicketService(model=Ticket) {
   if(legacy?.guild===guildId && legacy.channel===channelId && typeof legacy.user==='string')return {kind:'legacy',record:legacy,userId:legacy.user,status:legacy.state,claimedBy:legacy.claimedBy}
   throw new TicketError('notTicket')
  }
- function staff(interaction){return Boolean(interaction.member?.permissions?.has?.(PermissionFlagsBits.ManageChannels))}
- function botPermission(client,interaction) {
-  const permissions=interaction.appPermissions||interaction.channel?.permissionsFor?.(client.user)
+ async function staff(interaction){
+  const actor=await interaction.guild?.members?.fetch?.({user:interaction.user.id,force:true}).catch(()=>null)
+  return Boolean(actor?.permissions?.has?.(PermissionFlagsBits.ManageChannels))
+ }
+ async function botPermission(interaction) {
+  const bot=await interaction.guild?.members?.fetchMe?.({force:true}).catch(()=>null)
+  const permissions=bot && interaction.channel?.permissionsFor?.(bot)
   if(!permissions?.has?.(PermissionFlagsBits.ManageChannels))throw new TicketError('botPermission')
  }
  async function save(client,context,fields) {
@@ -26,9 +30,9 @@ function createTicketService(model=Ticket) {
     if(!['add','remove','claim','close'].includes(action))throw new TicketError('unknownAction')
     const context=await find(client,interaction.guild.id,interaction.channelId)
     if(!['open','claimed'].includes(context.status))throw new TicketError('closed')
-    const isStaff=staff(interaction)
+    const isStaff=await staff(interaction)
     if(action==='close' ? !(isStaff||context.userId===interaction.user.id) : !isStaff)throw new TicketError('permission')
-    botPermission(client,interaction)
+    await botPermission(interaction)
     if(action==='claim') {
      if(context.claimedBy)throw new TicketError('alreadyClaimed')
      if(context.kind==='model') {
@@ -48,7 +52,7 @@ function createTicketService(model=Ticket) {
      }
     } else {
      if(!target)throw new TicketError('unknownMember')
-     const member=await interaction.guild.members.fetch(target.id).catch(()=>null)
+     const member=await interaction.guild.members.fetch({user:target.id,force:true}).catch(()=>null)
      if(!member)throw new TicketError('unknownMember')
      if(action==='remove'&&target.id===context.userId)throw new TicketError('ownerProtected')
      if(action==='remove'&&member.permissions?.has?.(PermissionFlagsBits.Administrator))throw new TicketError('privilegedMember')
