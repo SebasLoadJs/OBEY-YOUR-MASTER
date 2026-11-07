@@ -42,3 +42,5 @@ Base revisada: `c5e0cb60`. Se revisaron los cambios de catálogo, controles, Bui
 No se importaron carpetas de Soundy: las referencias existentes a ese proyecto preceden a esta revisión. NyxLink continúa como autoridad única del reproductor y la cola. No se incorporaron nodos privados, credenciales ni modificaciones de datos.
 
 Límites: falta aceptación audible y de failover en voz. Las comprobaciones del panel verifican lógica y compilación; el navegador no pudo arrancar con su sandbox en este entorno, por lo que no se afirma una revisión visual. El catálogo inicial completo y la sustitución integral de EJS por React siguen pendientes del plan.
+
+También se reprodujeron y corrigieron dos carreras en «Añadir todo»: solicitudes repetidas mientras una colección espera respuesta y respuestas de una colección anterior que cerraban o desbloqueaban la nueva. Se conservan los datos de la colección actualmente abierta.

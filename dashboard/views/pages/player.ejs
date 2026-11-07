@@ -1255,6 +1255,7 @@ async function previewCollection(uri, meta = {}) {
   const generation = ++_pvGeneration
   _pvTracks = []
   const addAll = document.getElementById('pv-add-all')
+  addAll.innerHTML = '<i class="fas fa-circle-plus"></i> Añadir todo'
   addAll.disabled = true
   const title = meta.title || 'Colección'
   const art   = meta.artworkUrl || ''
@@ -1316,6 +1317,7 @@ async function previewAddAll() {
   if (!_pvUri || !_pvTracks.length) return
   const generation = _pvGeneration
   const btn = document.getElementById('pv-add-all')
+  if (btn.disabled) return
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Añadiendo…'
   btn.disabled = true
   try {
@@ -1325,6 +1327,7 @@ async function previewAddAll() {
       body: JSON.stringify({ uri: _pvUri }),
     }).then(r => r.json())
 
+    if (generation !== _pvGeneration) return
     if (r.ok) {
       toast(r.added > 1 ? `✅ ${r.added} pistas añadidas a la cola` : '▶️ Reproduciendo ahora')
       closePreview()
@@ -1337,10 +1340,13 @@ async function previewAddAll() {
       toast('❌ ' + (r.error || 'Error al añadir'), 'err')
     }
   } catch {
+    if (generation !== _pvGeneration) return
     toast('Error de red', 'err')
   } finally {
-    btn.innerHTML = '<i class="fas fa-circle-plus"></i> Añadir todo'
-    btn.disabled = generation !== _pvGeneration || !_pvUri || !_pvTracks.length
+    if (generation === _pvGeneration) {
+      btn.innerHTML = '<i class="fas fa-circle-plus"></i> Añadir todo'
+      btn.disabled = !_pvUri || !_pvTracks.length
+    }
   }
 }
 
