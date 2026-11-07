@@ -8,6 +8,8 @@
     "commandError": "Ocurrió un error al ejecutar el comando."
   },
   "music": {
+    "queueDeduplicated": "Eliminadas **{count}** pistas pendientes duplicadas.",
+    "queueNoDuplicates": "No hay pistas pendientes duplicadas para eliminar.",
     "queueRemoved": "Eliminado **{title}** de la cola.",
     "queueMoved": "**{title}** movida de la posición {from} a la {to}.",
     "queueCleared": "Eliminadas **{count}** pistas pendientes de la cola.",

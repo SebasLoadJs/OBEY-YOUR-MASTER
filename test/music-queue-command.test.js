@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const test = require('node:test')
 const fs = require('node:fs'), vm = require('node:vm'), { createRequire } = require('node:module')
 
-const variants = ['remove', 'move', 'clearqueue'].flatMap(action => [false, true].map(slash => ({ action, slash })))
+const variants = [...['remove', 'move', 'clearqueue'].flatMap(action => [false, true].map(slash => ({ action, slash }))), { action: 'removedupes', slash: false }]
 function fixture({ action, slash }, args = action === 'move' ? ['1', '2'] : ['1']) {
   const replies = [], calls = [], guild = { id: 'guild', available: true }
   const actor = { id: 'actor', username: 'Listener' }, bot = { id: 'bot', guild, voice: { channelId: 'voice' } }
@@ -12,7 +12,7 @@ function fixture({ action, slash }, args = action === 'move' ? ['1', '2'] : ['1'
   guild.members = { fetch: async () => member, fetchMe: async () => bot }; guild.channels = { fetch: async id => id === voice.id ? voice : text }
   const state = { currentTrack: { title: 'Current' }, queue: [{ title: 'First' }, { title: 'Second' }], voiceChannelId: voice.id, stopRequestEpoch: 0 }
   const client = { user: { id: bot.id }, settings: { get: (_id, key) => key === 'language' ? 'en' : key ? true : {} }, music: { getState: () => state } }
-  for (const method of ['remove', 'move', 'clearQueue']) client.music[method] = async (...input) => {
+  for (const method of ['remove', 'move', 'clearQueue', 'removeDuplicates']) client.music[method] = async (...input) => {
     const options = input.at(-1)
     if (options?.authorize) await options.authorize()
     calls.push({ method, input })
@@ -32,7 +32,7 @@ test('queue adapters share confirmed operations and capture selected native view
     assert.equal(f.calls.length, 1)
     const options = f.calls[0].input.at(-1)
     assert.equal(typeof options.authorize, 'function')
-    assert.deepEqual(options.expected, variant.action === 'clearqueue' ? [] : variant.action === 'remove' ? [f.state.queue[0]] : f.state.queue)
+    assert.deepEqual(options.expected, ['clearqueue', 'removedupes'].includes(variant.action) ? [] : variant.action === 'remove' ? [f.state.queue[0]] : f.state.queue)
     assert.notEqual(f.replies.at(-1).embeds[0].toJSON().color, 0xED4245)
   }
 })
@@ -47,7 +47,7 @@ test('prefix queue edits reject malformed whole positions before execution', asy
 test('queue adapters hide failures and never turn a missing result into success', async () => {
   for (const variant of variants) for (const rejects of [false, true]) {
     const f = fixture(variant)
-    const method = variant.action === 'clearqueue' ? 'clearQueue' : variant.action
+    const method = variant.action === 'clearqueue' ? 'clearQueue' : variant.action === 'removedupes' ? 'removeDuplicates' : variant.action
     f.client.music[method] = async () => { if (rejects) throw Error('private credential=secret') }
     await f.run()
     assert.match(f.replies.at(-1).embeds[0].toJSON().description, /could not confirm/i)
@@ -64,6 +64,30 @@ test('clearqueue waits for its returned count and accepts an already empty queue
     release(0); await pending
     assert.equal(premature, false)
     assert.match(f.replies.at(-1).embeds[0].toJSON().description, /already empty/i)
+  }
+})
+
+test('removedupes awaits its count before confirming deduplication', async () => {
+  const f = fixture({ action: 'removedupes', slash: false }); let release
+  f.client.music.removeDuplicates = () => new Promise(resolve => { release = resolve })
+  const pending = f.run(); await new Promise(resolve => setImmediate(resolve))
+  const premature = f.replies.some(reply => reply.embeds?.length)
+  release(2); await pending
+  assert.equal(premature, false)
+  assert.match(f.replies.at(-1).embeds[0].toJSON().description, /2.*duplicate/i)
+})
+
+test('removedupes reports a zero count without inventing removed tracks', async () => {
+  const f = fixture({ action: 'removedupes', slash: false }); f.state.queue = []
+  await f.run()
+  assert.match(f.replies.at(-1).embeds[0].toJSON().description, /no duplicate/i)
+})
+
+test('deduplication rechecks canonical and alias restrictions', async () => {
+  for (const policy of ['removedupes', 'dedup']) {
+    const f = fixture({ action: 'removedupes', slash: false }); f.member.permissions.has = () => false
+    f.client.settings.get = (_id, key) => key === 'language' ? 'en' : key ? true : { djonlycmds: [policy], djroles: [] }
+    await f.run(); assert.equal(f.calls.length, 0)
   }
 })
 

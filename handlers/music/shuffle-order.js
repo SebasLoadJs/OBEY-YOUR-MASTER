@@ -14,7 +14,8 @@ function restore(player) {
   snapshots.delete(player)
   if (!original) return false
   const rows = nativeTracks(player)
-  const order = new Map(original.map((track, index) => [track, index]))
+  const order = new Map()
+  for (const [index, track] of original.entries()) if (!order.has(track)) order.set(track, index)
   const known = rows.filter(track => order.has(track)).sort((a, b) => order.get(a) - order.get(b))
   // New songs were not in the snapshot; keep their current relative order.
   const added = rows.filter(track => !order.has(track))

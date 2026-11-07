@@ -548,6 +548,71 @@ test('Stop invalidates all queued edits before they can mutate the stopped sessi
   assert.equal(client.music.getState(GUILD).queue.length, 0)
 })
 
+test('native deduplication preserves the first pending occurrence and current playback', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  const first = new Track(rawTrack('duplicate', 'Same'), { id: 'first', username: 'First' })
+  const repeated = new Track(rawTrack('duplicate', 'Same'), { id: 'second', username: 'Second' })
+  const distinct = new Track(rawTrack('different', 'Same'))
+  player.queue.insert(0, [first, repeated, distinct])
+  assert.equal(await client.music.removeDuplicates(GUILD), 1)
+  assert.deepEqual(player.queue.all, [first, distinct])
+  assert.equal(player.queue.first.requester.id, 'first')
+  assert.equal(player.current.title, 'Current')
+  assert.equal(requests.some(({ payload }) => payload.track?.encoded), false)
+})
+
+test('deduplication waits for rejected playback so restored duplicates cannot return', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  const first = new Track(rawTrack('duplicate', 'Same'))
+  player.queue.insert(0, [first, new Track(rawTrack('duplicate', 'Same')), new Track(rawTrack('duplicate', 'Same')), new Track(rawTrack('unique', 'Unique'))])
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  node.rest.updatePlayer = async (_id, payload) => { if (payload.track?.encoded) { entered(); await waiting; return null } return {} }
+  const rejected = assert.rejects(client.music.jump(GUILD, 3)); await waitForBoundary(ready)
+  const pending = client.music.removeDuplicates(GUILD)
+  release(); await rejected
+  assert.equal(await pending, 2)
+  assert.deepEqual(player.queue.all.map(track => track.encoded), ['duplicate', 'unique'])
+  assert.equal(player.queue.first, first)
+})
+
+test('deduplication requires current authorization before changing pending tracks', async t => {
+  const { client, player } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.insert(0, [new Track(rawTrack('duplicate', 'Same')), new Track(rawTrack('duplicate', 'Same'))])
+  await assert.rejects(Promise.resolve(client.music.removeDuplicates(GUILD, { authorize: async () => { throw Error('access_revoked') } })))
+  assert.equal(player.queue.size, 2)
+})
+
+test('Stop cancels pending deduplication before it touches another session', async t => {
+  const { client, player, node, manager } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.insert(0, [new Track(rawTrack('duplicate', 'Same')), new Track(rawTrack('duplicate', 'Same'))])
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => { if (Object.hasOwn(payload, 'volume')) { entered(); await waiting } return update(id, payload) }
+  const volume = Promise.allSettled([client.music.setVolume(GUILD, 40)]); await waitForBoundary(ready)
+  const pending = Promise.allSettled([client.music.removeDuplicates(GUILD)])
+  const stopping = client.music.stop(GUILD); release(); await stopping; await volume
+  assert.equal((await pending)[0].status, 'rejected')
+  assert.equal(manager.players.has(GUILD), false)
+  assert.equal(client.music.getState(GUILD).queue.length, 0)
+})
+
+test('unshuffle after deduplication retains the first original position of a repeated native instance', async t => {
+  const { client, player } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  const shared = new Track(rawTrack('duplicate', 'Same')), unique = new Track(rawTrack('unique', 'Unique'))
+  player.queue.insert(0, [shared, unique, shared])
+  await client.music.shuffle(GUILD, true)
+  await client.music.removeDuplicates(GUILD)
+  await client.music.unshuffle(GUILD)
+  assert.deepEqual(player.queue.all, [shared, unique])
+})
+
 test('changing audio presets clears previous effects', async t => {
   const { client, player, requests } = nativeClient(t)
   player.current = new Track(rawTrack('current', 'Filter test')); player.playing = true

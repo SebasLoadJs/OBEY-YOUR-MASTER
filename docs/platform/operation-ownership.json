@@ -339,7 +339,7 @@
     "commands/Music/queuestatus.js": "525b4cf1ce732aaa2a3cc92414a701a331e46e7c850f30a23f42ec5346d86196",
     "commands/Music/radio.js": "adc432229355c16825e077a99281b0947e0fb0d67460e62393c2142e9bf49d58",
     "commands/Music/reconnect.js": "7a950d8083bccaf17bcff57edc9e6b2dcf701428e832a9a562c999c5998a06a4",
-    "commands/Music/removedupes.js": "ac2971799d61240c8ef0935e2acbfb61569e4ed778093474fb7709148cc80f16",
+    "commands/Music/removedupes.js": "918dc4180d77f202c2d53c0eb153fec19b15e861aab3fb38924f64ab51957b5a",
     "commands/Music/removetrack.js": "76f1ce934d284407f61ecc5289efbd1c9457620283ae7e1c64e5699bbb8673a2",
     "commands/Music/removevoteskip.js": "e62bf3a1cb8af3bd9dc33158034a4e5151866ed00416c53e65f5afca80898542",
     "commands/Music/restart.js": "18961b57b63e1afd35dad2a20e451b904a3754f338a92b7cf88da118310701d8",
@@ -686,7 +686,7 @@
     "handlers/music/database.js": "354757d024f98657c4faf1281c11874b7611e696da6ad32c90b43db69e500b83",
     "handlers/music/embeds.js": "a6905539cce27fe65e1dd190a5b3107541b1e2f3b0fdd385493d27ad414ab0c6",
     "handlers/music/filters.js": "a021be930d84e8df6335b144ad5eb668dfc981d93bb260d6801cfe05df0eac07",
-    "handlers/music/index.js": "8ca6eff6529e546a1597f0f9bd239b491dfc58cc670f0fdfd6a2c51111283e0f",
+    "handlers/music/index.js": "d8023716f42b83f47e62123109a544d1a24741bd9ebecdbd4ad2752bdce1e4d8",
     "handlers/music/library-view.js": "92ff1e24304ebc175460a82886bf2863716b6f345b5f62e1476b270dd56bc72a",
     "handlers/music/liked-playlist.js": "f772b8dde9f9f24a981343dce0cef43b7d3d71a07133e9b0f695021e51f648f6",
     "handlers/music/likes.js": "b9c185b29d73c63d58b8c26e92ff7ebf83bb26d896555cf42d12a21c720baf34",
@@ -815,8 +815,8 @@
     "handlers/welcome/ui.js": "12ec009bf7230ba812283c16735cb9422b4fae8a1647ffe6760b4b418832bf43",
     "index.js": "39cde3e0e92abb1a44b261e27b46fc5a4d75e6496d60d855a95be391867cf968",
     "languages/es.json": "45171ba8adaec9ab39601c9f391f12904e0ce4cd85da4c8ea9db448fd6c0e48b",
-    "locales/en.json": "8fbf3e1a6938096bba2b2820cbf52be107d81ecf6f366b1f884a07cb0c17edda",
-    "locales/es.json": "66df61d27f55233329ead85d5dfa2ad97c33ddc5aba73e11627898f3526d87de",
+    "locales/en.json": "4d2d0a4faca5feb78ab7510257d3b589c9568b1172b4fe840dcd35697927ad55",
+    "locales/es.json": "4a0c968e0958cbe8e1849e97d3720b5e1d12205d8c4735aee47257263ae009bf",
     "slashCommands/Admin/embed.js": "72613169798af232f63499f76b00f5fc30a1351b50e9b274535d1d57d4bd2040",
     "slashCommands/Admin/say.js": "a40417f736c5d8a772cf810fd39655782d7ec5705bbe9094b4f096a483d0e809",
     "slashCommands/Anime/emote.js": "d0ee4af2a83cb7a16c1cda84a59ec35a8d239ed393c3e258656700b3f025dd5b",
@@ -1064,7 +1064,8 @@
     "handlers/music/queue-position.js": "d5e8b79a5f58bdc6a80caaf231f312bfa3c4061e7405d5af02abd118bafbfa8e",
     "bot/modulos/musica/comandos/saltar.js": "b9504516a0969530acc196d5b8769d51bf0c4f1beccd56ff1c1afb01a6a849a9",
     "handlers/music/control-access.js": "4abfe10e88bfe02dfb007c3aae87b7ada5324159cf5a40005d0cb46400683f6b",
-    "bot/modulos/musica/comandos/editar-cola.js": "ddfeace5b240efe12eb7824faf2bbc210211ea36c09cdb50949217ae28504457"
+    "bot/modulos/musica/comandos/editar-cola.js": "a3adad51ad9a971e866f3890e94ad57699d9aaafd56f6d8f093aac23bc911891",
+    "handlers/music/shuffle-order.js": "873dec6adcc4d428b78e96e4ee74e82639b25dfc7608598b57bdf19771bd8ded"
   },
   "owners": {
     "commands/MiniGames/2024.js": {

@@ -8,6 +8,8 @@
     "commandError": "An error occurred while running the command."
   },
   "music": {
+    "queueDeduplicated": "Removed **{count}** duplicate pending tracks.",
+    "queueNoDuplicates": "There are no duplicate pending tracks to remove.",
     "queueRemoved": "Removed **{title}** from the queue.",
     "queueMoved": "Moved **{title}** from position {from} to {to}.",
     "queueCleared": "Removed **{count}** pending tracks from the queue.",

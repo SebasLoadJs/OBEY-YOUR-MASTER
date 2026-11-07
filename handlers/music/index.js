@@ -327,7 +327,13 @@ module.exports = client => {
         return count
       })
     },
-    removeDuplicates(id) { const player = required(id), count = player.queue.size; player.queue.removeDuplicates(); emitState(id); return count - player.queue.size },
+    async removeDuplicates(id, options) {
+      return editQueue(id, [], options, player => {
+        const count = player.queue.size
+        player.queue.removeDuplicates()
+        return count - player.queue.size
+      })
+    },
     async remove(id, position, options) {
       return editQueue(id, [position], options, player => viewTrack(player.queue.remove(position - 1)))
     },

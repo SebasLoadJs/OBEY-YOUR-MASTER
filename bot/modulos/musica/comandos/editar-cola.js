@@ -7,7 +7,7 @@ const failure = code => Object.assign(Error(code), { code })
 
 async function runQueueEdit(client, context, { action, values = [], slash = false }) {
   const guildId = context.guild.id, tr = (key, variables) => t(localeFor(client, guildId), 'music.' + key, variables)
-  const methods = { remove: 'remove', move: 'move', clearqueue: 'clearQueue' }
+  const methods = { remove: 'remove', move: 'move', clearqueue: 'clearQueue', removedupes: 'removeDuplicates' }
   const state = client.music?.getState(guildId), epoch = state?.stopRequestEpoch || 0, voiceId = state?.voiceChannelId
   const positions = values.map(parseQueuePosition), expected = positions.map(position => state?.queue?.[position - 1])
   const assertCurrent = () => {
@@ -23,7 +23,7 @@ async function runQueueEdit(client, context, { action, values = [], slash = fals
     if (slash) { await context.deferReply(); acknowledged = true }
     else waiting = await context.reply({ content: tr('controlLoading'), allowedMentions: { parse: [] } })
     assertCurrent()
-    const names = action === 'remove' ? ['removetrack', 'remove'] : action
+    const names = { remove: ['removetrack', 'remove'], removedupes: ['removedupes', 'dedup'] }[action] || action
     const options = { expected, authorize: () => authorizeQueueControl(client, context, voiceId, names) }
     const result = await client.music[methods[action]](guildId, ...positions, options)
     assertCurrent()
@@ -36,7 +36,8 @@ async function runQueueEdit(client, context, { action, values = [], slash = fals
       description = tr('queueMoved', { title: (expected[0].info || expected[0]).title || '?', from: positions[0], to: positions[1] })
     } else {
       if (!Number.isSafeInteger(result) || result < 0) throw failure('music_queue_unconfirmed')
-      description = tr(result ? 'queueCleared' : 'queueAlreadyEmpty', { count: result })
+      const labels = action === 'removedupes' ? ['queueDeduplicated', 'queueNoDuplicates'] : ['queueCleared', 'queueAlreadyEmpty']
+      description = tr(labels[result ? 0 : 1], { count: result })
     }
     return await edit({ content: '', embeds: [fx(emoji, obeyUi.limit(description, 3900))], allowedMentions: { parse: [] } })
   } catch (error) {
