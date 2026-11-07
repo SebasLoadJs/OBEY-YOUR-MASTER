@@ -196,8 +196,13 @@ module.exports = client => {
       if (player.paused !== desired) throw Error('No se pudo confirmar la pausa.')
       confirmed(id); clock.anchor(state, elapsed); scheduleNpUpdate(client, id); return player.paused
     },
-    async skip(id, count = 1) {
+    async skip(id, count = 1, expected = null) {
       const player = required(id), state = getState(id), track = player.current, epoch = state.stopRequestEpoch || 0
+      // Validate inside the serialized operation, after earlier controls finish.
+      if (expected && (state.currentTrack !== expected.track ||
+        (state.playbackId || null) !== expected.playbackId)) {
+        throw Object.assign(Error('La canción de la votación cambió.'), { code: 'music_stale_track' })
+      }
       if (!track) throw Error('No hay música reproduciéndose.')
       if (!Number.isSafeInteger(count) || count < 1 || count > player.queue.size + 1) throw Error('Cantidad de canciones inválida.')
       const removed = player.queue.slice(0, count - 1), loop = player.loop

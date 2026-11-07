@@ -686,7 +686,7 @@
     "handlers/music/database.js": "354757d024f98657c4faf1281c11874b7611e696da6ad32c90b43db69e500b83",
     "handlers/music/embeds.js": "a6905539cce27fe65e1dd190a5b3107541b1e2f3b0fdd385493d27ad414ab0c6",
     "handlers/music/filters.js": "a021be930d84e8df6335b144ad5eb668dfc981d93bb260d6801cfe05df0eac07",
-    "handlers/music/index.js": "4f41d33410a52bc413beb43a2c9308b39957be5b72e84be026d8d67a138525b5",
+    "handlers/music/index.js": "de107497fe5c6b88a6da49f6967cbdf90fa99ca9781799033c900ba61e17165c",
     "handlers/music/library-view.js": "92ff1e24304ebc175460a82886bf2863716b6f345b5f62e1476b270dd56bc72a",
     "handlers/music/liked-playlist.js": "f772b8dde9f9f24a981343dce0cef43b7d3d71a07133e9b0f695021e51f648f6",
     "handlers/music/likes.js": "b9c185b29d73c63d58b8c26e92ff7ebf83bb26d896555cf42d12a21c720baf34",

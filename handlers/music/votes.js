@@ -73,13 +73,13 @@ async function voteSkip(client, guild, userId, { remove = false } = {}) {
   // Lock synchronously before awaiting the native skip operation.
   entry.pending = true
   try {
-    await client.music.skip(guild.id)
-    votes.delete(guild.id)
+    await client.music.skip(guild.id, 1, entry.marker)
+    if (votes.get(guild.id) === entry) votes.delete(guild.id)
     return { status: 'skipped', votes: entry.voters.size, required }
-  } catch {
+  } catch (error) {
     // No success message if the backend rejects the transition.
     if (votes.get(guild.id) === entry) votes.delete(guild.id)
-    return { status: 'skip_failed', votes: entry.voters.size, required }
+    return { status: error?.code === 'music_stale_track' ? 'stale_track' : 'skip_failed', votes: entry.voters.size, required }
   }
 }
 

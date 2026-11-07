@@ -402,6 +402,37 @@ test('shuffle/unshuffle restores original native queue order without a second pl
   assert.deepEqual(player.queue.all, tracks)
 })
 
+test('a voted skip queued behind another control cannot skip a newer recording', async t => {
+  const { client, player, node, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(new Track(rawTrack('next', 'Next')))
+  let release, entered, queued
+  const boundary = new Promise(resolve => { entered = resolve })
+  const waiting = new Promise(resolve => { release = resolve })
+  const queuedSkip = new Promise(resolve => { queued = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => {
+    if (Object.hasOwn(payload, 'paused')) { entered(); await waiting }
+    return update(id, payload)
+  }
+  const pausing = assert.rejects(client.music.pause(GUILD, true))
+  await waitForBoundary(boundary)
+  const skip = client.music.skip
+  client.music.skip = function (...args) { const result = skip.apply(this, args); queued(); return result }
+  const member = { id: 'voter', user: { bot: false }, voice: { channelId: VOICE } }
+  const guild = { id: GUILD, channels: { cache: new Map([[VOICE, { id: VOICE, members: new Map([[member.id, member]]) }]]) },
+    members: { fetch: async () => member } }
+  const voting = require('../handlers/music/votes').voteSkip(client, guild, member.id)
+  await waitForBoundary(queuedSkip)
+  player.current = new Track(rawTrack('new-recording', 'New recording'))
+  release()
+  await pausing
+  assert.equal((await voting).status, 'stale_track')
+  assert.equal(player.current.identifier, 'new-recording')
+  assert.deepEqual(player.queue.all.map(track => track.identifier), ['next'])
+  assert.equal(requests.filter(row => row.payload.track?.encoded).length, 0)
+})
+
 test('unshuffle preserves newly queued tracks and never resurrects removed tracks', async t => {
   const { client, player } = nativeClient(t)
   const [a, b, c, d] = ['a', 'b', 'c', 'd'].map(id => new Track(rawTrack(id, id)))

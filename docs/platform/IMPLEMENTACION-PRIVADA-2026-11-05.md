@@ -29,3 +29,16 @@ Fuentes de planificación: `docs/platform/PLAN-RENOVACION-2026-11-05.md`, `docs/
 Los resultados de NodeLink con `loadType: album` o `artist` pueden devolver un objeto de catálogo como `data`, sin lista de pistas. El adaptador anterior utilizaba `tracksFromResolve` y perdía ese objeto. Ahora conserva el recurso raíz para que pase por los normalizadores de URL canónica y fuente; los resultados tipo pista no se convierten falsamente a álbum o artista. Dos pruebas nuevas cubren álbum y artista sin pista cargada.
 
 No se afirma que los proveedores reales ya estén verificados: falta capturar fixtures del nodo y comprobar su capacidad de resolver las colecciones.
+
+## Revisión de integración — 07/11/2026
+
+Base revisada: `c5e0cb60`. Se revisaron los cambios de catálogo, controles, Builder, reservas de tickets, permisos actuales, deduplicación de logs y razones de bienvenida.
+
+- Los perfiles parciales de artista conservan su identidad y explican en Discord (ES/EN) y web que el proveedor no ofrece canciones populares; no se presentan como una búsqueda vacía.
+- Se incorporaron muestras sanitizadas de respuestas reales de NodeLink, con pistas truncadas y codificaciones sustituidas. Las pruebas verifican el contrato real de álbum y Top Tracks Spotify/Apple Music.
+- Se reprodujo una carrera con NyxLink real: un voteskip esperando detrás de otro control saltaba una grabación nueva. Ahora el salto valida la identidad de reproducción dentro de la operación serializada y devuelve `stale_track` sin modificar la cola.
+- Consulta HTTP de solo lectura a nodos públicos: búsqueda Adela devolvió 20 artistas; Discovery de Daft Punk resolvió 14 pistas; ADÉLA en Spotify y Adele en Apple Music devolvieron 10 Top Tracks cada uno. Estos resultados reflejan la respuesta observada, no una garantía de disponibilidad permanente.
+
+No se importaron carpetas de Soundy: las referencias existentes a ese proyecto preceden a esta revisión. NyxLink continúa como autoridad única del reproductor y la cola. No se incorporaron nodos privados, credenciales ni modificaciones de datos.
+
+Límites: falta aceptación audible y de failover en voz. Las comprobaciones del panel verifican lógica y compilación; el navegador no pudo arrancar con su sandbox en este entorno, por lo que no se afirma una revisión visual. El catálogo inicial completo y la sustitución integral de EJS por React siguen pendientes del plan.
