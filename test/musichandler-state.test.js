@@ -162,6 +162,87 @@ test('plain text searches try spsearch first and return its list result', async 
   assert.equal(result.tracks[0].info.requester, 'Tester')
 })
 
+test('priority collections insert next without changing the current recording', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(new Track(rawTrack('queued', 'Queued')))
+  await client.music.playCollection(GUILD, VOICE, TEXT, [rawTrack('priority', 'Priority')], 'Tester', { front: true })
+  assert.equal(player.current.title, 'Current')
+  assert.deepEqual(player.queue.all.map(track => track.title), ['Priority', 'Queued'])
+  assert.equal(requests.filter(({ payload }) => payload.track?.encoded).length, 0)
+})
+
+test('priority play-now replaces once and preserves the existing queue', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(new Track(rawTrack('queued', 'Queued')))
+  await client.music.playCollection(GUILD, VOICE, TEXT, [rawTrack('priority', 'Priority')], 'Tester', { front: true, skip: true })
+  assert.equal(player.current.title, 'Priority')
+  assert.deepEqual(player.queue.all.map(track => track.title), ['Queued'])
+  assert.deepEqual(requests.filter(({ payload }) => payload.track?.encoded).map(({ payload }) => payload.track.encoded), ['priority'])
+})
+
+test('rejected priority playback removes only the unconfirmed insertion', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(new Track(rawTrack('queued', 'Queued')))
+  node.rest.updatePlayer = async () => null
+  await assert.rejects(client.music.enqueue(GUILD, [rawTrack('priority', 'Priority')], { front: true, skip: true }))
+  assert.equal(player.current.title, 'Current')
+  assert.deepEqual(player.queue.all.map(track => track.title), ['Queued'])
+})
+
+test('priority rollback preserves an existing occurrence of the same native track', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  const duplicate = new Track(rawTrack('same', 'Same'))
+  player.queue.add(duplicate)
+  node.rest.updatePlayer = async () => null
+  await assert.rejects(client.music.enqueue(GUILD, [duplicate], { front: true, skip: true }))
+  assert.deepEqual(player.queue.all, [duplicate])
+})
+
+test('priority rollback removes the candidate re-encoded by the native stream resolver', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(new Track(rawTrack('queued', 'Queued')))
+  node.backend = { kind: 'nodelink' }
+  node.rest.loadTracks = async () => ({ loadType: 'track', data: rawTrack('resolved', 'Priority') })
+  node.rest.updatePlayer = async () => null
+  const priority = { ...rawTrack('priority', 'Priority'), pluginInfo: { needsStream: true } }
+  await assert.rejects(client.music.enqueue(GUILD, [priority], { front: true, skip: true }))
+  assert.deepEqual(player.queue.all.map(track => track.title), ['Queued'])
+})
+
+test('revoked authorization after preparation prevents native queue mutation', async t => {
+  const { client, player } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(new Track(rawTrack('queued', 'Queued')))
+  let checks = 0
+  await assert.rejects(client.music.playCollection(GUILD, VOICE, TEXT, [rawTrack('priority', 'Priority')], 'Tester', {
+    front: true, authorize: async () => { if (++checks === 2) throw Error('access_revoked') },
+  }))
+  assert.equal(checks, 2)
+  assert.deepEqual(player.queue.all.map(track => track.title), ['Queued'])
+})
+
+test('Stop during priority playback prevents a rejected candidate from restoring the queue', async t => {
+  const { client, player, node, manager } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(new Track(rawTrack('queued', 'Queued')))
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => { if (payload.track?.encoded) { entered(); await waiting; return null } return update(id, payload) }
+  const pending = client.music.enqueue(GUILD, [rawTrack('priority', 'Priority')], { front: true, skip: true })
+  const rejected = assert.rejects(pending)
+  await waitForBoundary(ready)
+  const stopped = client.music.stop(GUILD)
+  release(); await stopped; await rejected
+  assert.equal(manager.players.has(GUILD), false)
+  assert.equal(client.music.getState(GUILD).queue.length, 0)
+})
+
 test('a valid single catalog recording is retained without mixing in another platform', async t => {
   const { client, node } = nativeClient(t)
   const identifiers = []

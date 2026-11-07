@@ -1,3 +1,7 @@
+## 07/11/2026 · P1/G2: reproducción prioritaria compartida
+
+`playtop`/`playskip` por prefijo y `playtop` por slash comparten búsqueda previa a voz, cancelación por Stop y comprobaciones de acceso fresco dentro de la operación nativa. El rechazo del nodo retira la inserción sin alterar la cola anterior, incluidos duplicados y recodificación. Suite 157/157; 1050 hashes conciliados, sin promover aceptación de G2/G3. [Contrato y pendientes](../docs/platform/PRIORIDAD-MUSICAL-2026-11-07.md).
+
 ## 07/11/2026 · Observabilidad de catálogo desplegada
 
 Se añadieron eventos JSON correlacionados por operación/solicitud y origen, resultados por intento, caché compartida e histogramas acotados p50/p95. Sin consultas, usuarios ni credenciales en logs. Código `30cc605e`, imagen `f5e0f965accc`; suite 143/143 en host e imagen Node22.23.4, 1048 hashes verificados. Desplegado únicamente `obey_bot`, diez muestras saludables consecutivas y cero reinicios. Búsqueda HTTP real: tres pistas en 1277 ms y caché en 11 ms; ruta privada 401 sin sesión. Copia CRC/configuración y reversión conservadas. [Contrato, operación y límites](../docs/platform/CATALOGO-OBSERVABILIDAD-2026-11-07.md). La aceptación audible y de failover sigue pendiente.

@@ -154,27 +154,47 @@ module.exports = client => {
       await this.playCollection(id, voice, text, result.loadType === 'playlist' ? result.tracks : [result.tracks[0]], requester)
       return { result, state: getState(id) }
     },
-    async playCollection(id, voice, text, rows, requester) {
+    async playCollection(id, voice, text, rows, requester, { front = false, skip = false, authorize } = {}) {
       const state = getState(id), epoch = state.stopRequestEpoch || 0
       if (!Array.isArray(rows) || !rows.length || rows.some(row => !allowedMusicTrack(viewTrack(row)))) throw Error('invalid_collection')
       return actions.run(id, async () => {
         assertCurrent(id, state, epoch)
+        if (authorize) await authorize()
+        assertCurrent(id, state, epoch)
         await this.joinChannel(id, voice, text)
         assertCurrent(id, state, epoch)
-        return this.enqueue(id, rows, { requester })
+        return this.enqueue(id, rows, { requester, front, skip, authorize })
       })
     },
-    async enqueue(id, rows, { front = false, skip = false, requester } = {}) {
+    async enqueue(id, rows, { front = false, skip = false, requester, authorize } = {}) {
       const state = getState(id), epoch = state.stopRequestEpoch || 0
       if (!Array.isArray(rows) || !rows.length) throw Error('No hay pistas para añadir.')
       return actions.run(id, async () => {
         const tracks = await prepare(id, rows, requester, state, epoch), player = required(id)
+        if (authorize) await authorize()
         assertCurrent(id, state, epoch)
+        const previousTrack = player.current, previousQueue = player.queue.all.slice()
         if (front) player.queue.insert(0, tracks)
         else player.queue.add(tracks)
         if (state.shuffle && !front && !skip && player.queue.size > 1) player.shuffle()
-        if (skip && player.current) { if (!await player.skip()) throw Error('No se pudo avanzar la reproducción.') }
-        else if (!player.playing && !player.current && !await player.play()) throw Error('El nodo no aceptó la reproducción.')
+        try {
+          if (skip && player.current) { if (!await player.skip()) throw Error('No se pudo avanzar la reproducción.') }
+          else if (!player.playing && !player.current && !await player.play()) throw Error('El nodo no aceptó la reproducción.')
+        } catch (error) {
+          if (front && current(id, state, epoch) && !player.destroyed && player.current === previousTrack) {
+            // On a rejected play NyxLink restores its attempted candidate at
+            // the head, possibly as a freshly resolved native track.
+            if (player.queue.first && !previousQueue.includes(player.queue.first)) player.queue.remove(0)
+            // Remove each unconfirmed insertion once; retain preexisting duplicates.
+            for (const track of tracks) {
+              if (previousQueue.includes(track) && player.queue.all.filter(row => row === track).length <= previousQueue.filter(row => row === track).length) continue
+              const index = player.queue.all.indexOf(track)
+              if (index >= 0) player.queue.remove(index)
+            }
+            confirmed(id)
+          }
+          throw error
+        }
         assertCurrent(id, state, epoch)
         confirmed(id)
         scheduleNpUpdate(client, id)

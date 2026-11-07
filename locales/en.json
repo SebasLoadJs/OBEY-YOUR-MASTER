@@ -8,6 +8,9 @@
     "commandError": "An error occurred while running the command."
   },
   "music": {
+    "priorityQueued": "**{title}** added to the front of the queue.",
+    "priorityDenied": "You no longer have permission to perform this action.",
+    "priorityQueryRequired": "Enter a song name or link.",
     "controlLoading": "Applying the control…",
     "controlFailed": "I could not confirm the change. Check the current state before trying again.",
     "controlCancelled": "The action was cancelled when the player stopped.",
