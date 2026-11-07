@@ -1,6 +1,6 @@
 ## 07/11/2026 · P1/G3: transporte y traslado de nodo en OBEY
 
-Con autorización para THZ y OBEY, una sesión temporal confirmó voz y pista en OBEY durante diez segundos. Otra mantuvo reproducción tras un traslado controlado `nazha` → `trinium-nodelink-1`. Los reproductores temporales se destruyeron; OBEY quedó desconectado y THZ conservó su conexión. [Evidencia y límites](../docs/platform/VOZ-OBEY-2026-11-07.md). No se acredita todavía escucha humana, fallo automático ni cierre G3/P1.
+Con autorización para THZ y OBEY, una sesión temporal confirmó voz y pista en OBEY durante diez segundos. Otra mantuvo reproducción tras un traslado controlado `nazha` → `trinium-nodelink-1`. Una caída simulada en el websocket temporal trasladó la pista automáticamente: el primer intento falló la muestra de cinco segundos; el segundo mantuvo conexión y reproducción a los 5, 10 y 15 segundos. Los reproductores temporales se destruyeron; OBEY quedó desconectado y THZ conservó su conexión. [Evidencia y límites](../docs/platform/VOZ-OBEY-2026-11-07.md). Escucha humana, fiabilidad de failover y cierre G3/P1 siguen abiertos.
 
 ## 07/11/2026 · P1/G2: confirmación de `forceskip` desplegada
 
