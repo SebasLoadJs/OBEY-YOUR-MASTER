@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "revision": "d73ad83d49fd8b88006c35047ca0611179cbefd8",
+  "image": "localhost/obey-your-master_bot:release-forceskip-ack-20261107-d73ad83d",
+  "imageId": "003965f63bb659fb9710c5df78b12dcdfd883e130ec262b9abfe7568a09dc8bd",
+  "previousImage": "localhost/obey-your-master_bot:release-shuffle-ack-20261107-e9f32791",
+  "startedAt": "2026-11-07T19:49:40.402Z",
+  "completedAt": "2026-11-07T19:50:43.615Z",
+  "status": "deployed",
+  "validation": {
+    "node": "v22.23.4",
+    "uid": 1000,
+    "sourceHashes": 1055,
+    "commands": 661,
+    "routes": 95,
+    "tests": 200,
+    "passed": 200,
+    "network": "none",
+    "commandMetadata": "unchanged",
+    "configurationBackupFiles": 3,
+    "backup": "/home/backups/obey-releases/2026-11-07T19-48-21-471Z",
+    "backupCrc": "ok",
+    "backupBytes": 59366109,
+    "dependenciesUnchanged": true,
+    "auditReused": true,
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 37,
+      "high": 0,
+      "critical": 0,
+      "total": 37
+    }
+  },
+  "health": {
+    "samples": 20,
+    "consecutiveHealthy": 10,
+    "restarts": 0,
+    "last": {
+      "at": "2026-11-07T19:50:43.529Z",
+      "image": "localhost/obey-your-master_bot:release-forceskip-ack-20261107-d73ad83d",
+      "health": "healthy",
+      "running": true,
+      "restarts": 0,
+      "http": 200
+    }
+  },
+  "http": [
+    {
+      "name": "/health",
+      "status": 200
+    },
+    {
+      "name": "/",
+      "status": 200
+    },
+    {
+      "name": "/api/music/health",
+      "status": 200
+    },
+    {
+      "name": "remove_without_session",
+      "status": 401
+    },
+    {
+      "name": "move_without_session",
+      "status": 401
+    },
+    {
+      "name": "clearqueue_without_session",
+      "status": 401
+    }
+  ],
+  "startup": {
+    "fatalPatterns": 0,
+    "audioNodeReady": true
+  },
+  "backup": {
+    "path": "/home/backups/obey-releases/2026-11-07T19-48-21-471Z",
+    "reused": false,
+    "bytes": 59366109,
+    "crc": "ok",
+    "configurationFiles": 3
+  },
+  "rollback": {
+    "configuration": "/home/OBEY-YOUR-MASTER/.runtime/forceskip-ack-release-20261107/before.yml",
+    "image": "localhost/obey-your-master_bot:release-shuffle-ack-20261107-e9f32791",
+    "prepared": true,
+    "executed": false
+  },
+  "limits": [
+    "Forced skip acknowledgement verified in isolated command tests",
+    "Live HTTP verifies public health and unauthenticated denial of existing queue actions",
+    "No live Discord forced skip or audible acceptance in this release",
+    "G2 parity and G3 two-guild acceptance remain open"
+  ]
+}

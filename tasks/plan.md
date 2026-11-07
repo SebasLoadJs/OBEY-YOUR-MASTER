@@ -1,6 +1,6 @@
-## 07/11/2026 · P1/G2: confirmación de `forceskip` verificada
+## 07/11/2026 · P1/G2: confirmación de `forceskip` desplegada
 
-El prefijo espera un salto confirmado; rechazo o resultado ausente producen error seguro. Dos regresiones nuevas, suite 200/200 en host, tipos/fronteras y 1055 hashes. [Contrato y límites](../docs/platform/CONFIRMACION-FORCESKIP-2026-11-07.md). Entrega operativa pendiente; G2/G3 abiertos.
+El prefijo espera un salto confirmado; rechazo o resultado ausente producen error seguro. Código `d73ad83d`, imagen `003965f63bb6`; dos regresiones nuevas, suite 200/200 en host/imagen, tipos/fronteras y 1055 hashes. [Contrato y límites](../docs/platform/CONFIRMACION-FORCESKIP-2026-11-07.md). Solo `obey_bot` recreado: diez muestras saludables, cero reinicios y respaldo nuevo verificado. G2/G3 abiertos.
 
 ## 07/11/2026 · P1/G2: confirmación de `/shuffle` desplegada
 
