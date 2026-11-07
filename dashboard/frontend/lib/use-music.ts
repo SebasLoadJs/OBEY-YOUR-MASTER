@@ -19,7 +19,7 @@ export function useMusic(guildId: string, csrfToken: string) {
     latest.current = null; busy.current = false; accessDenied.current = false; setPending(false); setState(null); setConnection('loading'); setError('')
     const active = () => generation.current === epoch
     receive.current = (value, live = false) => {
-      if (!active() || accessDenied.current || disconnected) return
+      if (!active() || accessDenied.current) return
       const parsed = parsePlayer(value, guildId)
       if (!parsed || !isNewer(latest.current, parsed)) return
       latest.current = parsed; setState(parsed); setError(''); setConnection(current => live || current === 'live' ? 'live' : 'ready')
@@ -33,13 +33,14 @@ export function useMusic(guildId: string, csrfToken: string) {
       })
     const socket = io({ autoConnect: false, withCredentials: true })
     socket.on('connect', () => { if (active() && !accessDenied.current) { disconnected = false; socket.emit('join', guildId) } })
-    const update = (value: unknown) => { if (active()) receive.current(value, true) }
+    const update = (value: unknown) => { if (active() && !disconnected) receive.current(value, true) }
     socket.on('player:state', update); socket.on('player:tick', update)
     socket.on('player:error', () => deny('El acceso ya no está disponible. Vuelve a comprobar tus permisos.'))
     const offline = () => {
       if (active() && !accessDenied.current) {
         disconnected = true
-        latest.current = null; setState(null); setConnection('offline'); setError('No pude conectar con el servidor. Puedes volver a intentarlo.')
+        if (latest.current) { setConnection('ready'); setError('Las actualizaciones en vivo no están disponibles. El estado se consultará al confirmar cada control.') }
+        else { setConnection('offline'); setError('No pude conectar con el servidor. Puedes volver a intentarlo.') }
       }
     }
     socket.on('connect_error', offline)
@@ -47,7 +48,7 @@ export function useMusic(guildId: string, csrfToken: string) {
     socket.connect()
     return () => { generation.current++; controller.abort(); socket.emit('leave', guildId); socket.removeAllListeners(); socket.disconnect() }
   }, [guildId, attempt])
-  const action = useCallback(async (name: string, value?: number) => {
+  const action = useCallback(async (name: string, value?: number | string | { from: number; to: number }) => {
     if (busy.current || accessDenied.current || !['ready', 'live'].includes(connection)) return
     const epoch = generation.current
     busy.current = true; setPending(true); setError('')

@@ -11,9 +11,9 @@ const config: NextConfig = {
   experimental: { cpus: 2 },
   ...(development ? {
     async rewrites() {
-      return ['api', 'socket.io', 'fonts', 'css', 'obey-icons', 'login', 'auth', 'logout', 'dashboard', 'panel', 'music', 'library', 'configuration', 'help'].map(route => ({
+      return ['api', 'socket.io', 'fonts', 'css', 'img', 'obey-icons', 'login', 'auth', 'logout', 'dashboard', 'panel', 'music', 'library', 'configuration', 'help'].map(route => ({
         source: `/${route}/:path*`, destination: `${backend}/${route}/:path*`, basePath: false as const,
-      }))
+      })).concat([{ source: '/bot.png', destination: `${backend}/bot.png`, basePath: false as const }])
     },
   } : {}),
 }

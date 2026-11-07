@@ -59,7 +59,7 @@ function sessionAuth(refreshUser, { refreshWindowMs = 60000 } = {}) {
   return async (req, res, next) => {
     res.set('Cache-Control', 'private, no-store').vary('Cookie')
     const reject = (reason, error) => req.path?.startsWith('/api/')
-      ? res.status(401).json({ error }) : res.redirect(`/login?reason=${reason}${req.path === '/app' || req.path?.startsWith('/app/') ? '&returnTo=%2Fapp' : ''}`)
+      ? res.status(401).json({ error }) : res.redirect(`/login?reason=${reason}${req.path === '/app' || req.path?.startsWith('/app/') ? '&returnTo=%2Fapp' : req.path === '/panel' ? '&returnTo=%2Fpanel' : ''}`)
     if (!validUser(req.session?.user)) return reject('not_logged_in', 'not_authenticated')
     const expected = { authVersion: req.session.authVersion, user: { ...req.session.user } }
     try {
@@ -171,7 +171,7 @@ async function establishSession(req, user, { pendingId } = {}) {
   } finally { release?.(); rotation?.close() }
 }
 
-const dashboardReturnTo = value => value === '/app' ? '/app' : '/dashboard'
+const dashboardReturnTo = value => value === '/app' || value === '/app/' ? '/app/' : value === '/panel' ? '/panel' : '/dashboard'
 const publicUser = user => ({
   id: typeof user?.id === 'string' && /^\d{17,20}$/.test(user.id) ? user.id : null,
   username: String(user?.username || 'Usuario').slice(0, 80),

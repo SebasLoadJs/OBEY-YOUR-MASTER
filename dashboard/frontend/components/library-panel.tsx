@@ -37,7 +37,7 @@ export function LibraryPanel({ userId, guild, csrfToken, verify, onEditingChange
   const title = collection === 'playlist' ? library.data?.playlists.find(item => item.id === playlistId)?.name || 'Playlist no disponible' : labels[collection]
   return <section className="library-panel" aria-labelledby="library-title" aria-busy={library.loading || library.pending}>
     <header className="settings-heading"><div><h2 id="library-title">Mi biblioteca</h2><p>Tus canciones y playlists son personales. El top muestra la actividad de {guild.name}.</p></div><button className="secondary" disabled={library.loading || library.pending} onClick={library.denied ? verify : library.refresh}>{library.denied ? 'Volver a verificar' : 'Actualizar biblioteca'}</button></header>
-    {library.error && <div className="library-notice" role="alert" tabIndex={-1} ref={alert}><p>{library.error}</p><a href={`/music/${guild.id}`}>Abrir reproductor y consultar la cola →</a></div>}
+    {library.error && <div className="library-notice" role="alert" tabIndex={-1} ref={alert}><p>{library.error}</p><a href={`/app/?server=${guild.id}&view=music`}>Abrir reproductor y consultar la cola →</a></div>}
     <p className="library-status" role="status">{library.loading ? 'Cargando tu biblioteca…' : library.status || '\u00a0'}</p>
     {library.data && <>
       <nav className="library-navigation" aria-label="Colecciones de la biblioteca">{(['liked', 'playlists', 'recent', 'top'] as const).map(item => <button key={item} aria-pressed={collection === item || item === 'playlists' && collection === 'playlist'} disabled={library.pending} onClick={() => choose(item)}>{labels[item]}{item === 'liked' && <span>{library.data!.liked.length}</span>}</button>)}</nav>

@@ -118,6 +118,7 @@ function routeFixture() {
   const valid = value => Number.isSafeInteger(value) && value > 0 && value < 3
   const client = { settings: { get: () => 'en' }, guilds: { cache: new Map([['guild', {}]]) }, music: {
     getPublicState: () => ({}), remove: async (_id, value) => { if (failure) throw failure; if (!valid(value)) throw Object.assign(Error('invalid'), { code: 'music_queue_invalid' }); return {} },
+    pause: async () => { throw Error('private backend password=secret') },
     move: async (_id, from, to) => { if (failure) throw failure; if (![from, to].every(valid)) throw Object.assign(Error('invalid'), { code: 'music_queue_invalid' }); return true },
     clearQueue: () => new Promise(resolve => { finish = resolve }),
   } }
@@ -136,6 +137,55 @@ test('HTTP queue edits validate whole positions and redact private errors', asyn
   assert.equal((await f.request('move', { from: '1', to: '2' })).ok, true)
   f.fail(Error('private credential=secret'))
   for (const action of ['remove', 'move']) assert.doesNotMatch(JSON.stringify(await f.request(action, action === 'remove' ? 1 : { from: 1, to: 2 })), /private|credential|secret/)
+})
+
+test('HTTP player controls do not expose private backend exceptions', async () => {
+  const response = await routeFixture().request('pause')
+  assert.equal(response.ok, false)
+  assert.doesNotMatch(JSON.stringify(response), /private|password|secret/)
+})
+
+test('HTTP add never returns a private provider exception', async () => {
+  const file = require.resolve('../dashboard/index.js'), source = fs.readFileSync(file, 'utf8')
+  const start = source.indexOf("  app.post('/api/player/:guildId/add'")
+  const end = source.indexOf('  // ─── Socket.IO', start)
+  assert.ok(start >= 0 && end > start)
+  let handler
+  const client = { guilds: { cache: new Map([['guild', { channels: { cache: new Map() }, systemChannelId: 'text' }]]) },
+    music: { getState: () => ({ voiceChannelId: 'voice', textChannelId: 'text' }), play: async () => { throw Error('private provider token=secret') } } }
+  vm.runInNewContext(source.slice(start, end), { client, canManageGuild: () => true, requireAuth: () => {}, requireFreshGuildPermissions: () => {},
+    app: { post: (_path, _auth, _permissions, callback) => { handler = callback } } })
+  let response
+  await handler({ params: { guildId: 'guild' }, session: { user: { username: 'Tester' } }, body: { uri: 'https://example.com/song' } },
+    { json: data => { response = data } })
+  assert.equal(response.ok, false)
+  assert.doesNotMatch(JSON.stringify(response), /private|provider|token=|secret/)
+})
+
+test('HTTP queue pages preserve positions and deny access before reading tracks', () => {
+  const file = require.resolve('../dashboard/index.js'), source = fs.readFileSync(file, 'utf8')
+  const start = source.indexOf("  app.get('/api/player/:guildId/queue'")
+  const end = source.indexOf("  app.post('/api/player/:guildId/action'", start)
+  assert.ok(start >= 0 && end > start)
+  let handler, allowed = true, reads = 0
+  const state = { revision: 7, queue: Array.from({ length: 151 }, (_, index) => ({ info: { title: `Track ${index + 1}`, author: 'Artist', uri: `https://example.com/${index + 1}` } })) }
+  const auth = () => {}, permissions = () => {}
+  vm.runInNewContext(source.slice(start, end), { require: createRequire(file), canManageGuild: () => allowed,
+    requireAuth: auth, requireFreshGuildPermissions: permissions,
+    client: { music: { getState: () => { reads++; return state } } },
+    app: { get: (_route, a, b, callback) => { assert.equal(a, auth); assert.equal(b, permissions); handler = callback } } })
+  const invoke = query => {
+    let code = 200, body
+    handler({ params: { guildId: 'guild' }, session: { user: {} }, query }, { status: value => { code = value; return { json: value => { body = value } } }, json: value => { body = value } })
+    return { code, body }
+  }
+  assert.equal(invoke({ offset: '50', limit: '50' }).body.tracks[0].pos, 51)
+  assert.equal(invoke({ offset: '150', limit: '50' }).body.tracks[0].pos, 151)
+  assert.equal(invoke({ offset: '1.5' }).code, 400)
+  allowed = false
+  const before = reads
+  assert.equal(invoke({ offset: '0' }).code, 403)
+  assert.equal(reads, before)
 })
 
 test('HTTP clearqueue responds only after the serialized mutation completes', async () => {

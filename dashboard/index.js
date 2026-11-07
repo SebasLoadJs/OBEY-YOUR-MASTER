@@ -542,24 +542,13 @@ module.exports = async client => {
   // /player migrado a /music (la app completa). Redirección permanente.
   app.get('/player/:guildId', requireAuth, (req, res) => res.redirect('/music/' + req.params.guildId))
 
-  // ─── Música (experiencia completa: hero, raíles, reproductor en vivo) ────────
+  // ─── Música ────────────────────────────────────────────────────────────────
   app.get('/music/:guildId', requireAuth, (req, res) => {
     const guild = client.guilds.cache.get(req.params.guildId)
     if (!guild) return res.redirect('/dashboard')
     if (!canManageGuild(req.session.user, req.params.guildId))
       return res.redirect('/dashboard?error=no_permission')
-    const u = req.session.user
-    const avatarUrl = u.avatar
-      ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`
-      : `https://cdn.discordapp.com/embed/avatars/0.png`
-    let prefix = '!'
-    try { prefix = client.settings.get(req.params.guildId, 'prefix') || config.prefix || process.env.PREFIX || '!' } catch {}
-    res.render('pages/music', {
-      layout: false,
-      guild: { id: guild.id, name: guild.name, icon: guild.iconURL() },
-      muser: { username: u.username, avatarUrl },
-      prefix,
-    })
+    res.redirect(302, `/app/?server=${encodeURIComponent(guild.id)}&view=music`)
   })
 
   // ─── Mi Biblioteca (favoritos/playlists/recientes/top) ───────────────────────
@@ -590,6 +579,20 @@ module.exports = async client => {
     res.json(music.getPublicState?.(req.params.guildId) || { active: false })
   })
 
+  app.get('/api/player/:guildId/queue', requireAuth, requireFreshGuildPermissions, (req, res) => {
+    const guildId = req.params.guildId
+    if (!canManageGuild(req.session.user, guildId)) return res.status(403).json({ error: 'no_permission' })
+    const offset = Number(req.query.offset ?? 0), limit = Number(req.query.limit ?? 50)
+    if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
+      return res.status(400).json({ error: 'invalid_page' })
+    }
+    const state = client.music?.getState(guildId)
+    if (!state) return res.json({ revision: 0, total: 0, offset, tracks: [] })
+    const { normalizePublicTrack } = require('../handlers/music/utils')
+    res.json({ revision: state.revision, total: state.queue.length, offset,
+      tracks: state.queue.slice(offset, offset + limit).map((row, index) => normalizePublicTrack(row, { pos: offset + index + 1 })) })
+  })
+
   app.post('/api/player/:guildId/action', requireAuth, requireFreshGuildPermissions, async (req, res) => {
     const guildId   = req.params.guildId
     const guild     = client.guilds.cache.get(guildId)
@@ -603,20 +606,33 @@ module.exports = async client => {
 
     try {
       switch (action) {
-        case 'pause':    await music.pause(guildId);                 break
-        case 'skip':     await music.skip(guildId);                  break
-        case 'previous': await music.previous(guildId);              break
-        case 'stop':     await music.stop(guildId);                  break
-        case 'shuffle':  await music.shuffle(guildId);               break
-        case 'autoplay': music.setAutoplay(guildId);                  break
-        case 'loop':     music.setLoop(guildId, value || 'none');    break
-        case 'volume':   await music.setVolume(guildId, value === null || value === '' || value === undefined ? NaN : Number(value)); break
-        case 'clearqueue': await music.clearQueue(guildId); break
-        case 'filter': await music.setFilter(guildId, value); break
-        case 'remove':   await music.remove(guildId, require('../handlers/music/queue-position').parseQueuePosition(value)); break
-        case 'jump':     await music.jump(guildId, require('../handlers/music/queue-position').parseQueuePosition(value)); break
-        case 'move':     await music.move(guildId, require('../handlers/music/queue-position').parseQueuePosition(value?.from), require('../handlers/music/queue-position').parseQueuePosition(value?.to)); break
-        case 'seek':     await music.seek(guildId, parseInt(value) || 0); break
+        case 'pause':    if (typeof await music.pause(guildId) !== 'boolean') throw Error('control_unconfirmed'); break
+        case 'skip':     if (await music.skip(guildId) !== true) throw Error('control_unconfirmed'); break
+        case 'previous': if (await music.previous(guildId) !== true) throw Error('control_unconfirmed'); break
+        case 'stop':     if ((await music.stop(guildId))?.stopped !== true) throw Error('control_unconfirmed'); break
+        case 'shuffle':  if (typeof await music.shuffle(guildId) !== 'boolean') throw Error('control_unconfirmed'); break
+        case 'autoplay': if (typeof music.setAutoplay(guildId) !== 'boolean') throw Error('control_unconfirmed'); break
+        case 'loop': {
+          if (!['none', 'track', 'queue'].includes(value)) return res.json({ ok: false, error: 'invalid_loop' })
+          if (music.setLoop(guildId, value) !== value) throw Error('control_unconfirmed')
+          break
+        }
+        case 'volume': {
+          const amount = value === null || value === '' || value === undefined ? NaN : Number(value)
+          if (await music.setVolume(guildId, amount) !== amount) throw Error('control_unconfirmed')
+          break
+        }
+        case 'clearqueue': if (!Number.isSafeInteger(await music.clearQueue(guildId))) throw Error('control_unconfirmed'); break
+        case 'filter': if (await music.setFilter(guildId, value) !== (value === 'off' ? 'none' : value)) throw Error('control_unconfirmed'); break
+        case 'remove':   if (!await music.remove(guildId, require('../handlers/music/queue-position').parseQueuePosition(value))) throw Error('control_unconfirmed'); break
+        case 'jump':     if (await music.jump(guildId, require('../handlers/music/queue-position').parseQueuePosition(value)) !== true) throw Error('control_unconfirmed'); break
+        case 'move':     if (await music.move(guildId, require('../handlers/music/queue-position').parseQueuePosition(value?.from), require('../handlers/music/queue-position').parseQueuePosition(value?.to)) !== true) throw Error('control_unconfirmed'); break
+        case 'seek': {
+          const position = Number(value)
+          if (!Number.isSafeInteger(position) || position < 0 || value === null || value === '') return res.json({ ok: false, error: 'invalid_position' })
+          if (!Number.isSafeInteger((await music.seek(guildId, position))?.positionMs)) throw Error('control_unconfirmed')
+          break
+        }
         default: return res.json({ ok: false, error: 'unknown_action' })
       }
       res.json({ ok: true, state: music.getPublicState(guildId) })
@@ -626,7 +642,7 @@ module.exports = async client => {
         const keys = { music_jump_invalid: 'jumpInvalid', music_queue_invalid: 'jumpInvalid', music_queue_changed: 'jumpChanged', music_playback_cancelled: 'controlCancelled' }
         return res.json({ ok: false, error: t(localeFor(client, guildId), 'music.' + (keys[e?.code] || 'controlFailed')) })
       }
-      res.json({ ok: false, error: e.message || String(e) })
+      res.json({ ok: false, error: 'control_failed' })
     }
   })
 
@@ -737,7 +753,7 @@ module.exports = async client => {
       const nowPlaying  = !!result.state?.currentTrack && result.state.currentTrack?.info?.uri === result.result?.tracks?.[0]?.info?.uri
       res.json({ ok: true, added: isPlaylist ? result.result.tracks.length : 1, nowPlaying, playlistName: result.result?.playlistName })
     } catch (e) {
-      res.json({ ok: false, error: e.message || String(e) })
+      res.json({ ok: false, error: 'add_unavailable' })
     }
   })
 
