@@ -6,10 +6,11 @@
 - El reproductor muestra estado, controles, letras, favoritos y cola paginada. La nueva página de cola exige sesión, permisos vigentes y gestión del servidor. Las respuestas de controles y de añadir no revelan excepciones del proveedor.
 - `/music/:guildId` conserva el control de acceso y redirige al panel React. La portada sigue intacta.
 - OAuth conserva `/panel` y `/app/` como destinos permitidos tras autorizar en Discord. Otros destinos vuelven a `/dashboard`.
+- Una sesión real informó `/?error=auth_failed` después del despliegue. El retorno de ruta anterior es un problema separado; se añadió diagnóstico por etapa del callback sin registrar credenciales ni datos de usuario. El cierre de esta incidencia depende de un nuevo intento de autorización.
 
 ## Verificación
 
-- Suite Node: 205 casos; tipos y frontera de dependencias; build estático de Next.js; clasificación e inventario de fuentes.
+- Suite Node: 206 casos; tipos y frontera de dependencias; build estático de Next.js; clasificación e inventario de fuentes.
 - Navegador automatizado con API simulada: búsqueda, preview, añadir, 55 pistas paginadas, letras, favorito y ancho móvil de 375 px sin desbordamiento. Los 404 de Socket.IO ocurren en el proxy de `next dev`; el fallback HTTP mantiene el estado. La conexión de producción se comprueba después del despliegue.
 - No se enviaron mensajes ni se inició audio en THZ u OBEY durante este checkpoint.
 

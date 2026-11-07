@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
 const { dashboardReturnTo, sessionAuth } = require('../dashboard/auth')
+const { createDiscordOAuth } = require('../dashboard/oauth')
 
 test('OAuth keeps only approved panel destinations', () => {
   assert.equal(dashboardReturnTo('/panel'), '/panel')
@@ -17,4 +18,10 @@ test('unauthenticated panel requests preserve their destination through login', 
     redirect: value => { location = value },
   }, () => { throw Error('should not continue') })
   assert.equal(location, '/login?reason=not_logged_in&returnTo=%2Fpanel')
+})
+
+test('OAuth errors identify the failing exchange stage without logging tokens', async () => {
+  const providerError = Object.assign(new Error('private provider response'), { response: { status: 400, data: { error: 'invalid_grant' } } })
+  const oauth = createDiscordOAuth({ post: async () => { throw providerError } }, { clientId: 'client', clientSecret: 'secret', redirectUri: 'https://example.com/auth/callback' })
+  await assert.rejects(oauth.exchange('invalid'), error => error === providerError && error.oauthPhase === 'token')
 })

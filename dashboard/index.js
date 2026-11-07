@@ -145,13 +145,24 @@ module.exports = async client => {
     catch { return res.redirect('/?error=invalid_state') }
     if (error) return res.redirect('/?error=access_denied')
     if (typeof code !== 'string' || !code || code.length > 2048) return res.redirect('/?error=no_code')
+    let phase = 'exchange'
     try {
       const user = await oauth.exchange(code)
       const previousId = req.sessionID
+      phase = 'session'
       await establishSession(req, user, { pendingId: consumed.pendingId })
       realtime.disconnectSession(previousId)
       return res.redirect(consumed.returnTo)
-    } catch { return res.redirect('/?error=auth_failed') }
+    } catch (error) {
+      const providerCode = String(error?.response?.data?.error || '')
+      const safeProviderCode = ['invalid_grant', 'invalid_client', 'invalid_scope', 'server_error', 'temporarily_unavailable'].includes(providerCode) ? providerCode : null
+      const sessionCode = String(error?.code || '')
+      const safeSessionCode = ['session_revoked', 'session_changed', 'session_unavailable', 'not_authenticated', 'invalid_oauth_response'].includes(sessionCode) ? sessionCode : null
+      console.warn('[Dashboard OAuth] callback_failed', JSON.stringify({ phase: error?.oauthPhase || phase,
+        status: Number.isSafeInteger(error?.response?.status) ? error.response.status : null,
+        providerCode: safeProviderCode, sessionCode: safeSessionCode }))
+      return res.redirect('/?error=auth_failed')
+    }
   })
 
   app.post('/logout', async (req, res) => {

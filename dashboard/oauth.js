@@ -1,6 +1,7 @@
 const { publicUser } = require('./auth')
 const { sanitizeGuilds } = require('./permissions')
 function createDiscordOAuth(axios, { clientId, clientSecret, redirectUri }) {
+  const phase = (name, promise) => promise.catch(error => { error.oauthPhase = name; throw error })
   const options = { timeout: 10000, maxRedirects: 0, maxContentLength: 1024 * 1024 }
   const post = (endpoint, parameters) => axios.post(`https://discord.com/api/oauth2/${endpoint}`, new URLSearchParams({
     client_id: clientId, client_secret: clientSecret, ...parameters
@@ -8,13 +9,13 @@ function createDiscordOAuth(axios, { clientId, clientSecret, redirectUri }) {
   const get = (endpoint, token) => axios.get(`https://discord.com/api/${endpoint}`, {
     ...options, timeout: 5000, headers: { Authorization: `Bearer ${token}` }
   })
-  async function fetchGuilds(token) { return sanitizeGuilds((await get('users/@me/guilds', token)).data) }
+  async function fetchGuilds(token) { return sanitizeGuilds((await phase('guilds', get('users/@me/guilds', token))).data) }
   async function resolve(parameters, previous) {
-    const token = (await post('token', parameters)).data
+    const token = (await phase('token', post('token', parameters))).data
     if (typeof token?.access_token !== 'string' || !token.access_token || typeof token.refresh_token !== 'string' || !token.refresh_token ||
       !Number.isSafeInteger(token.expires_in) || token.expires_in <= 0 || token.expires_in > 30 * 86400 ||
       String(token.token_type).toLowerCase() !== 'bearer') throw new Error('invalid_oauth_response')
-    const [profile, guilds] = await Promise.all([get('users/@me', token.access_token), fetchGuilds(token.access_token)])
+    const [profile, guilds] = await Promise.all([phase('profile', get('users/@me', token.access_token)), fetchGuilds(token.access_token)])
     const user = publicUser(profile.data)
     if (!user.id || previous && user.id !== previous.id) throw Object.assign(new Error('not_authenticated'), { code: 'not_authenticated' })
     return { ...user, guilds, access_token: token.access_token, refresh_token: token.refresh_token,
