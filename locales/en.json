@@ -8,6 +8,10 @@
     "commandError": "An error occurred while running the command."
   },
   "music": {
+    "queueRemoved": "Removed **{title}** from the queue.",
+    "queueMoved": "Moved **{title}** from position {from} to {to}.",
+    "queueCleared": "Removed **{count}** pending tracks from the queue.",
+    "queueAlreadyEmpty": "The queue was already empty.",
     "jumpInvalid": "Enter a whole position from 1 to the end of the pending queue.",
     "jumpChanged": "The queue changed. Select the song again.",
     "jumped": "Jumped to **{title}** (queue position {position}).",

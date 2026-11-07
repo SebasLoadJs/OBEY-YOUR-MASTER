@@ -8,6 +8,10 @@
     "commandError": "Ocurrió un error al ejecutar el comando."
   },
   "music": {
+    "queueRemoved": "Eliminado **{title}** de la cola.",
+    "queueMoved": "**{title}** movida de la posición {from} a la {to}.",
+    "queueCleared": "Eliminadas **{count}** pistas pendientes de la cola.",
+    "queueAlreadyEmpty": "La cola ya estaba vacía.",
     "jumpInvalid": "Ingresa una posición entera desde 1 hasta el final de la cola pendiente.",
     "jumpChanged": "La cola cambió. Vuelve a elegir la pista.",
     "jumped": "Saltado a **{title}** (posición {position} de la cola).",

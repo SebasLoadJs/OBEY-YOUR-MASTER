@@ -611,19 +611,19 @@ module.exports = async client => {
         case 'autoplay': music.setAutoplay(guildId);                  break
         case 'loop':     music.setLoop(guildId, value || 'none');    break
         case 'volume':   await music.setVolume(guildId, value === null || value === '' || value === undefined ? NaN : Number(value)); break
-        case 'clearqueue': music.clearQueue(guildId); break
+        case 'clearqueue': await music.clearQueue(guildId); break
         case 'filter': await music.setFilter(guildId, value); break
-        case 'remove':   await music.remove(guildId, parseInt(value));           break
+        case 'remove':   await music.remove(guildId, require('../handlers/music/queue-position').parseQueuePosition(value)); break
         case 'jump':     await music.jump(guildId, require('../handlers/music/queue-position').parseQueuePosition(value)); break
-        case 'move':     await music.move(guildId, parseInt(value?.from), parseInt(value?.to)); break
+        case 'move':     await music.move(guildId, require('../handlers/music/queue-position').parseQueuePosition(value?.from), require('../handlers/music/queue-position').parseQueuePosition(value?.to)); break
         case 'seek':     await music.seek(guildId, parseInt(value) || 0); break
         default: return res.json({ ok: false, error: 'unknown_action' })
       }
       res.json({ ok: true, state: music.getPublicState(guildId) })
     } catch (e) {
-      if (action === 'jump') {
+      if (['jump', 'remove', 'move', 'clearqueue'].includes(action)) {
         const { localeFor, t } = require('../handlers/i18n')
-        const keys = { music_jump_invalid: 'jumpInvalid', music_queue_changed: 'jumpChanged', music_playback_cancelled: 'controlCancelled' }
+        const keys = { music_jump_invalid: 'jumpInvalid', music_queue_invalid: 'jumpInvalid', music_queue_changed: 'jumpChanged', music_playback_cancelled: 'controlCancelled' }
         return res.json({ ok: false, error: t(localeFor(client, guildId), 'music.' + (keys[e?.code] || 'controlFailed')) })
       }
       res.json({ ok: false, error: e.message || String(e) })

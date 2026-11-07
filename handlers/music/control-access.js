@@ -16,7 +16,8 @@ async function authorizeQueueControl(client, context, voiceId, command) {
       !text.permissionsFor(bot)?.has([F.ViewChannel, F.SendMessages, F.EmbedLinks])) throw accessDenied()
   if (client.settings.get(guild.id, 'MUSIC') === false) throw accessDenied()
   if (client.music.getState(guild.id).voiceChannelId !== voiceId || bot.voice?.channelId !== voiceId) throw accessDenied()
-  if (commandDenial(client, member, command, client.music.getState(guild.id).currentTrack, { checkDj: true })) throw accessDenied()
+  const names = Array.isArray(command) ? command : [command]
+  if (names.some(name => commandDenial(client, member, name, client.music.getState(guild.id).currentTrack, { checkDj: true }))) throw accessDenied()
 }
 
 module.exports = { authorizeQueueControl }

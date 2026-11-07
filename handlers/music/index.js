@@ -93,6 +93,24 @@ module.exports = client => {
     }
     return result
   }
+  function editQueue(id, positions, { expected, authorize } = {}, change) {
+    const player = required(id), state = getState(id), epoch = state.stopRequestEpoch || 0
+    if (positions.some(position => !Number.isSafeInteger(position) || position < 1 || position > player.queue.size)) {
+      throw Object.assign(Error('Posición inválida.'), { code: 'music_queue_invalid' })
+    }
+    const selected = expected || positions.map(position => state.queue[position - 1])
+    return actions.run(id, async () => {
+      assertCurrent(id, state, epoch)
+      if (authorize) await authorize()
+      assertCurrent(id, state, epoch)
+      if (active(id) !== player || positions.some((position, index) => state.queue[position - 1] !== selected[index])) {
+        throw Object.assign(Error('La cola cambió. Vuelve a elegir la pista.'), { code: 'music_queue_changed' })
+      }
+      const result = change(player, state)
+      emitState(id)
+      return result
+    })
+  }
   client.music = {
     getState, getPublicState: publicState, playerStates, liveMessages,
     getPlayer: active,
@@ -301,9 +319,18 @@ module.exports = client => {
       return desired
     },
     async unshuffle(id) { return this.shuffle(id, false) },
-    clearQueue(id) { const player = required(id), count = player.queue.size, enabled = player.autoPlay; shuffleOrder.forget(player); player.setAutoPlay(false); player.setAutoPlay(enabled); player.queue.clear(); getState(id).shuffle = false; emitState(id); return count },
+    async clearQueue(id, options) {
+      return editQueue(id, [], options, (player, state) => {
+        const count = player.queue.size, enabled = player.autoPlay
+        shuffleOrder.forget(player); player.setAutoPlay(false); player.setAutoPlay(enabled)
+        player.queue.clear(); state.shuffle = false
+        return count
+      })
+    },
     removeDuplicates(id) { const player = required(id), count = player.queue.size; player.queue.removeDuplicates(); emitState(id); return count - player.queue.size },
-    async remove(id, position) { const player = required(id); if (!Number.isInteger(position) || position < 1 || position > player.queue.size) throw Error('Posición inválida.'); const row = player.queue.remove(position - 1); emitState(id); return viewTrack(row) },
+    async remove(id, position, options) {
+      return editQueue(id, [position], options, player => viewTrack(player.queue.remove(position - 1)))
+    },
     async jump(id, position, { expected, authorize } = {}) {
       const player = required(id), state = getState(id), epoch = state.stopRequestEpoch || 0
       if (!Number.isSafeInteger(position) || position < 1 || position > player.queue.size) throw Object.assign(Error('Posición inválida.'), { code: 'music_jump_invalid' })
@@ -319,7 +346,12 @@ module.exports = client => {
         return this.skip(id, position, marker)
       })
     },
-    async move(id, from, to) { const player = required(id); if (![from, to].every(n => Number.isInteger(n) && n >= 1 && n <= player.queue.size)) throw Error('Posición inválida.'); if (!player.queue.move(from - 1, to - 1)) throw Error('Posición inválida.'); emitState(id); return true },
+    async move(id, from, to, options) {
+      return editQueue(id, [from, to], options, player => {
+        if (!player.queue.move(from - 1, to - 1)) throw Object.assign(Error('Posición inválida.'), { code: 'music_queue_invalid' })
+        return true
+      })
+    },
     async seek(id, value) {
       const player = required(id), state = getState(id)
       if (!player.current || player.current.isStream || player.current.isSeekable === false) throw Error('Esta pista no permite cambiar de posición.')
@@ -518,7 +550,7 @@ module.exports = client => {
 
   // Serialize application metadata with other guild requests. Audio commands
   // themselves still go through NyxLink's native command queue.
-  for (const name of ['joinChannel', 'pause', 'skip', 'previous', 'setVolume', 'seek', 'setFilter', 'setAudioParameter', 'remove', 'move', 'shuffle', 'unshuffle']) {
+  for (const name of ['joinChannel', 'pause', 'skip', 'previous', 'setVolume', 'seek', 'setFilter', 'setAudioParameter', 'shuffle', 'unshuffle']) {
     const operation = client.music[name]
     client.music[name] = function (id, ...args) {
       const state = getState(id), epoch = state.stopRequestEpoch || 0

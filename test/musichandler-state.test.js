@@ -446,9 +446,106 @@ test('queue editing rejects invalid positions and clearing keeps the playing son
   }
   await assert.rejects(client.music.move(GUILD, NaN, 1), /Posición/)
   assert.equal(state.queue.length, 1)
-  assert.equal(client.music.clearQueue(GUILD), 1)
+  assert.equal(await client.music.clearQueue(GUILD), 1)
   assert.equal(state.currentTrack, current)
   assert.equal(state.queue.length, 0)
+})
+
+test('remove cannot delete a replacement track after a preceding queued move', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => { if (Object.hasOwn(payload, 'volume')) { entered(); await waiting } return update(id, payload) }
+  const volume = client.music.setVolume(GUILD, 40); await waitForBoundary(ready)
+  const move = client.music.move(GUILD, 1, 2)
+  const rejected = assert.rejects(client.music.remove(GUILD, 1), error => error.code === 'music_queue_changed')
+  release(); await volume; await move; await rejected
+  assert.deepEqual(player.queue.all.map(track => track.title), ['second', 'first', 'third'])
+})
+
+test('move cannot target replacement positions after a preceding queued removal', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => { if (Object.hasOwn(payload, 'volume')) { entered(); await waiting } return update(id, payload) }
+  const volume = client.music.setVolume(GUILD, 40); await waitForBoundary(ready)
+  const remove = client.music.remove(GUILD, 1)
+  const rejected = assert.rejects(client.music.move(GUILD, 1, 2), error => error.code === 'music_queue_changed')
+  release(); await volume; await remove; await rejected
+  assert.deepEqual(player.queue.all.map(track => track.title), ['second', 'third'])
+})
+
+test('clearQueue runs after a pending rejected jump so removed tracks cannot return', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  node.rest.updatePlayer = async (_id, payload) => { if (payload.track?.encoded) { entered(); await waiting; return null } return {} }
+  const rejected = assert.rejects(client.music.jump(GUILD, 3)); await waitForBoundary(ready)
+  const clearing = client.music.clearQueue(GUILD)
+  release(); await rejected
+  assert.equal(await clearing, 3)
+  assert.equal(player.queue.size, 0)
+  assert.equal(player.current.title, 'Current')
+})
+
+test('queue mutations revalidate authorization before changing native tracks', async t => {
+  const { client, player } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second'].map(id => new Track(rawTrack(id, id))))
+  const options = { authorize: async () => { throw Error('access_revoked') } }
+  await assert.rejects(client.music.remove(GUILD, 1, options))
+  await assert.rejects(client.music.move(GUILD, 1, 2, options))
+  await assert.rejects(Promise.resolve(client.music.clearQueue(GUILD, options)))
+  assert.deepEqual(player.queue.all.map(track => track.title), ['first', 'second'])
+})
+
+test('clearQueue keeps current playback and autoplay while resetting shuffle', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true; player.setAutoPlay(true)
+  player.queue.add(['first', 'second'].map(id => new Track(rawTrack(id, id))))
+  await client.music.shuffle(GUILD, true)
+  assert.equal(await client.music.clearQueue(GUILD), 2)
+  assert.equal(player.current.title, 'Current')
+  assert.equal(player.autoPlay, true)
+  assert.equal(client.music.getState(GUILD).shuffle, false)
+  assert.equal(requests.some(({ payload }) => payload.track?.encoded), false)
+})
+
+test('valid queue edits report the removed track without requesting audio playback', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  assert.equal(await client.music.move(GUILD, 3, 1), true)
+  assert.deepEqual(player.queue.all.map(track => track.title), ['third', 'first', 'second'])
+  const removed = await client.music.remove(GUILD, 2)
+  assert.equal(removed.info.title, 'first')
+  assert.deepEqual(player.queue.all.map(track => track.title), ['third', 'second'])
+  assert.equal(player.current.title, 'Current')
+  assert.equal(requests.some(({ payload }) => payload.track?.encoded), false)
+})
+
+test('Stop invalidates all queued edits before they can mutate the stopped session', async t => {
+  const { client, player, node, manager } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second'].map(id => new Track(rawTrack(id, id))))
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => { if (Object.hasOwn(payload, 'volume')) { entered(); await waiting } return update(id, payload) }
+  const volume = client.music.setVolume(GUILD, 40); const volumeResult = Promise.allSettled([volume]); await waitForBoundary(ready)
+  const pending = Promise.allSettled([client.music.remove(GUILD, 1), client.music.move(GUILD, 1, 2), client.music.clearQueue(GUILD)])
+  const stopping = client.music.stop(GUILD); release(); await stopping; await volumeResult
+  assert.deepEqual((await pending).map(result => result.status), ['rejected', 'rejected', 'rejected'])
+  assert.equal(manager.players.has(GUILD), false)
+  assert.equal(client.music.getState(GUILD).queue.length, 0)
 })
 
 test('changing audio presets clears previous effects', async t => {
