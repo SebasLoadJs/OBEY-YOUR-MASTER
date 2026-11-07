@@ -123,6 +123,92 @@ test('invalid batch skips leave the playing song and queue untouched', async t =
   assert.equal(requests.length, 0)
 })
 
+test('jump discards only earlier pending tracks and plays its one-based target once', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third', 'fourth'].map(id => new Track(rawTrack(id, id))))
+  assert.equal(await client.music.jump(GUILD, 3), true)
+  assert.equal(player.current.title, 'third')
+  assert.deepEqual(player.queue.all.map(track => track.title), ['fourth'])
+  assert.deepEqual(requests.filter(row => row.payload.track?.encoded).map(row => row.payload.track.encoded), ['third'])
+})
+
+test('a rejected jump preserves the original pending order and track loop', async t => {
+  const { client, player, node } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true; player.setLoop('track')
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  node.rest.updatePlayer = async () => null
+  await assert.rejects(client.music.jump(GUILD, 3))
+  assert.deepEqual(player.queue.all.map(track => track.title), ['first', 'second', 'third'])
+  assert.equal(player.current.title, 'Current')
+  assert.equal(player.loop, 'track')
+})
+
+test('jump to the first pending track exits track loop and advances from pause', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true; player.paused = true; player.setLoop('track')
+  player.queue.add(['first', 'second'].map(id => new Track(rawTrack(id, id))))
+  await client.music.jump(GUILD, 1)
+  assert.equal(player.current.title, 'first')
+  assert.equal(player.paused, false)
+  assert.equal(player.loop, 'off')
+  assert.deepEqual(player.queue.all.map(track => track.title), ['second'])
+  assert.equal(requests.filter(({ payload }) => payload.track?.encoded).length, 1)
+})
+
+test('jump to the last pending track leaves an empty native queue', async t => {
+  const { client, player } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  await client.music.jump(GUILD, 3)
+  assert.equal(player.current.title, 'third')
+  assert.equal(player.queue.size, 0)
+})
+
+test('a pending jump cannot select a different recording after a queued move', async t => {
+  const { client, player, node, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => { if (Object.hasOwn(payload, 'volume')) { entered(); await waiting } return update(id, payload) }
+  const volume = client.music.setVolume(GUILD, 40)
+  await waitForBoundary(ready)
+  const move = client.music.move(GUILD, 1, 2)
+  const jumping = client.music.jump(GUILD, 2)
+  const rejected = assert.rejects(jumping, error => error.code === 'music_queue_changed')
+  release(); await volume; await move; await rejected
+  assert.equal(player.current.title, 'Current')
+  assert.deepEqual(player.queue.all.map(track => track.title), ['second', 'first', 'third'])
+  assert.equal(requests.some(({ payload }) => payload.track?.encoded), false)
+})
+
+test('jump revalidates authorization before it changes the native queue', async t => {
+  const { client, player, requests } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second'].map(id => new Track(rawTrack(id, id))))
+  await assert.rejects(client.music.jump(GUILD, 2, { authorize: async () => { throw Error('access_revoked') } }))
+  assert.deepEqual(player.queue.all.map(track => track.title), ['first', 'second'])
+  assert.equal(requests.some(({ payload }) => payload.track?.encoded), false)
+})
+
+test('Stop during jump prevents the old queue from being restored', async t => {
+  const { client, player, node, manager } = nativeClient(t)
+  player.current = new Track(rawTrack('current', 'Current')); player.playing = true
+  player.queue.add(['first', 'second', 'third'].map(id => new Track(rawTrack(id, id))))
+  let release, entered
+  const ready = new Promise(resolve => { entered = resolve }), waiting = new Promise(resolve => { release = resolve })
+  const update = node.rest.updatePlayer
+  node.rest.updatePlayer = async (id, payload) => { if (payload.track?.encoded) { entered(); await waiting; return null } return update(id, payload) }
+  const rejected = assert.rejects(client.music.jump(GUILD, 3))
+  await waitForBoundary(ready)
+  const stopping = client.music.stop(GUILD)
+  release(); await stopping; await rejected
+  assert.equal(manager.players.has(GUILD), false)
+  assert.equal(client.music.getState(GUILD).queue.length, 0)
+})
+
 test('a rejected batch skip preserves skipped candidates for a retry', async t => {
   const { client, player, node } = nativeClient(t)
   player.current = new Track(rawTrack('current', 'Current')); player.playing = true

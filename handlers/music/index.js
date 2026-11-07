@@ -304,7 +304,21 @@ module.exports = client => {
     clearQueue(id) { const player = required(id), count = player.queue.size, enabled = player.autoPlay; shuffleOrder.forget(player); player.setAutoPlay(false); player.setAutoPlay(enabled); player.queue.clear(); getState(id).shuffle = false; emitState(id); return count },
     removeDuplicates(id) { const player = required(id), count = player.queue.size; player.queue.removeDuplicates(); emitState(id); return count - player.queue.size },
     async remove(id, position) { const player = required(id); if (!Number.isInteger(position) || position < 1 || position > player.queue.size) throw Error('Posición inválida.'); const row = player.queue.remove(position - 1); emitState(id); return viewTrack(row) },
-    async jump(id, position) { const player = required(id); if (!Number.isInteger(position) || position < 1 || position > player.queue.size) throw Error('Posición inválida.'); const ok = await player.skip(position - 1); if (!ok) throw Error('No se pudo avanzar la reproducción.'); confirmed(id); return true },
+    async jump(id, position, { expected, authorize } = {}) {
+      const player = required(id), state = getState(id), epoch = state.stopRequestEpoch || 0
+      if (!Number.isSafeInteger(position) || position < 1 || position > player.queue.size) throw Object.assign(Error('Posición inválida.'), { code: 'music_jump_invalid' })
+      const marker = expected || { track: state.currentTrack, playbackId: state.playbackId || null, target: state.queue[position - 1] }
+      return actions.run(id, async () => {
+        assertCurrent(id, state, epoch)
+        if (authorize) await authorize()
+        assertCurrent(id, state, epoch)
+        if (active(id) !== player || state.currentTrack !== marker.track || (state.playbackId || null) !== marker.playbackId || state.queue[position - 1] !== marker.target) {
+          throw Object.assign(Error('La cola cambió. Vuelve a elegir la pista.'), { code: 'music_queue_changed' })
+        }
+        // The existing batch skip owns native transition, rollback and loop handling.
+        return this.skip(id, position, marker)
+      })
+    },
     async move(id, from, to) { const player = required(id); if (![from, to].every(n => Number.isInteger(n) && n >= 1 && n <= player.queue.size)) throw Error('Posición inválida.'); if (!player.queue.move(from - 1, to - 1)) throw Error('Posición inválida.'); emitState(id); return true },
     async seek(id, value) {
       const player = required(id), state = getState(id)
@@ -504,7 +518,7 @@ module.exports = client => {
 
   // Serialize application metadata with other guild requests. Audio commands
   // themselves still go through NyxLink's native command queue.
-  for (const name of ['joinChannel', 'pause', 'skip', 'previous', 'setVolume', 'seek', 'setFilter', 'setAudioParameter', 'jump', 'remove', 'move', 'shuffle', 'unshuffle']) {
+  for (const name of ['joinChannel', 'pause', 'skip', 'previous', 'setVolume', 'seek', 'setFilter', 'setAudioParameter', 'remove', 'move', 'shuffle', 'unshuffle']) {
     const operation = client.music[name]
     client.music[name] = function (id, ...args) {
       const state = getState(id), epoch = state.stopRequestEpoch || 0

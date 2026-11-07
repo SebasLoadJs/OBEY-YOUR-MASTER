@@ -8,6 +8,9 @@
     "commandError": "Ocurrió un error al ejecutar el comando."
   },
   "music": {
+    "jumpInvalid": "Ingresa una posición entera desde 1 hasta el final de la cola pendiente.",
+    "jumpChanged": "La cola cambió. Vuelve a elegir la pista.",
+    "jumped": "Saltado a **{title}** (posición {position} de la cola).",
     "priorityQueued": "**{title}** añadida al inicio de la cola.",
     "priorityDenied": "Ya no tienes permiso para realizar esta acción.",
     "priorityQueryRequired": "Ingresa el nombre o enlace de una canción.",

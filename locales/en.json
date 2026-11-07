@@ -8,6 +8,9 @@
     "commandError": "An error occurred while running the command."
   },
   "music": {
+    "jumpInvalid": "Enter a whole position from 1 to the end of the pending queue.",
+    "jumpChanged": "The queue changed. Select the song again.",
+    "jumped": "Jumped to **{title}** (queue position {position}).",
     "priorityQueued": "**{title}** added to the front of the queue.",
     "priorityDenied": "You no longer have permission to perform this action.",
     "priorityQueryRequired": "Enter a song name or link.",

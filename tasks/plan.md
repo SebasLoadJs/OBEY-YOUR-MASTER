@@ -1,3 +1,7 @@
+## 07/11/2026 · P1/G2: jump/skipto confirmado
+
+Se unificó el salto por posición con el salto por lote nativo: una sola transición a la pista seleccionada, descarte de anteriores y restauración ordenada ante rechazo. Selección vinculada a la grabación/cola, Stop, permisos actuales y paridad prefijo/slash. HTTP valida enteros completos y oculta errores privados de salto. Suite 172/172; 1052 hashes y metadatos de comandos conservados. [Contrato y límites](../docs/platform/SALTO-COLA-2026-11-07.md). G2/G3 siguen abiertos.
+
 ## 07/11/2026 · P1/G2: reproducción prioritaria compartida desplegada
 
 `playtop`/`playskip` por prefijo y `playtop` por slash comparten búsqueda previa a voz, cancelación por Stop y comprobaciones de acceso fresco dentro de la operación nativa. El rechazo del nodo retira la inserción sin alterar la cola anterior, incluidos duplicados y recodificación. Código `8ce4c08d`, imagen `f237fcbdc8c5`; suite 157/157 en host/imagen Node22.23.4 y 1050 hashes conciliados. Desplegado únicamente `obey_bot`, diez muestras saludables consecutivas, cero reinicios, HTTP público 200 y privado 401. Sin promover aceptación de G2/G3. [Contrato y pendientes](../docs/platform/PRIORIDAD-MUSICAL-2026-11-07.md).
