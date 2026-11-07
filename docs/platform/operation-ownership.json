@@ -934,7 +934,7 @@
     "slashCommands/Music/rewind.js": "f8eb3a3c9aa21c3762071e5e49aef227479857917e68d45d1c92a65a7f244f9f",
     "slashCommands/Music/search.js": "714b375699988ac7ea86733fd116716227ee2a775b117eee5a0585323cde292c",
     "slashCommands/Music/seek.js": "27974e776965ba744ccd3944e67a11701629eb0a555189c35ee615c5dcd0215e",
-    "slashCommands/Music/shuffle.js": "23d3d0b431712e7a7754cf16c702adc7d4a43999e0df910058cde3c87914aa67",
+    "slashCommands/Music/shuffle.js": "12644a43c371fce93c8964d63984dfc4cd92bc48e77728a84d3684769ae54306",
     "slashCommands/Music/skip.js": "aa18d635ae19df7e0bb65b2114eabc75f104d68640eeba6cbdede64282eb239c",
     "slashCommands/Music/stop.js": "6c9b332c161ceaf1f723c3b3a2e4b62591a6f7691b0148efd3f5e90efab3bdcd",
     "slashCommands/Music/volume.js": "18725c9ec128eb63ee60dfd9c7e7dc9a225a7182ae95c6e33212cb9368d39894",
