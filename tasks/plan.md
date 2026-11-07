@@ -1,6 +1,6 @@
-## 07/11/2026 · P1/G2: deduplicación nativa verificada
+## 07/11/2026 · P1/G2: deduplicación nativa desplegada
 
-`removedupes/dedup` espera el resultado de la operación serializada, revalida acceso y Stop, y conserva el criterio nativo `encoded`, la primera aparición y su solicitante. Un salto rechazado ya no puede restaurar duplicados después de la limpieza; unshuffle conserva la primera posición original de una instancia repetida. Suite 195/195, tipos/fronteras y 1055 hashes; metadatos del comando conservados. Imagen final y entrega operativa pendientes. [Contrato y límites](../docs/platform/DEDUPLICACION-MUSICAL-2026-11-07.md). G2/G3 siguen abiertos.
+`removedupes/dedup` espera el resultado de la operación serializada, revalida acceso y Stop, y conserva el criterio nativo `encoded`, la primera aparición y su solicitante. Un salto rechazado ya no puede restaurar duplicados después de la limpieza; unshuffle conserva la primera posición original de una instancia repetida. Código `1753b9a8`, imagen `c02442f4c226`; suite 195/195 en host/imagen Node22.23.4, tipos/fronteras y 1055 hashes; metadatos del comando conservados. Desplegado únicamente `obey_bot`: diez muestras saludables consecutivas, cero reinicios, respaldo nuevo con CRC y reversión preparada. [Contrato y límites](../docs/platform/DEDUPLICACION-MUSICAL-2026-11-07.md). G2/G3 siguen abiertos.
 
 ## 07/11/2026 · P1/G2: ediciones de cola serializadas desplegadas
 

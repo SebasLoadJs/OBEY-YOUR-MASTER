@@ -14,11 +14,17 @@ Al restaurar shuffle, una misma instancia nativa que aparecía varias veces cons
 
 ## Verificación
 
-Antes de corregir el motor fallaban cuatro de los cinco casos nuevos; antes de migrar el adaptador fallaban seis de sus once casos. La suite completa pasa **195/195** en host: ocho pruebas nuevas y ampliación de los casos comunes de confirmación, Stop y errores a `removedupes`.
+Antes de corregir el motor fallaban cuatro de los cinco casos nuevos; antes de migrar el adaptador fallaban seis de sus once casos. La suite completa pasa **195/195** en host y en la imagen final aislada Node22.23.4/UID1000/sin red: ocho pruebas nuevas y ampliación de los casos comunes de confirmación, Stop y errores a `removedupes`.
 
 Se cubren conservación de la primera pista/solicitante y de la reproducción actual, salto rechazado seguido de deduplicación, permisos revocados, Stop durante espera, instancia nativa repetida al restaurar shuffle, confirmación diferida, contador cero y políticas por nombre/alias. Player y Queue son los reales del SDK con transporte controlado; no acreditan escucha real en Discord.
 
-Pasan tipos, fronteras e integridad de **1055 hashes, 661 comandos y 95 rutas**. No cambian dependencias ni la aceptación funcional del inventario. Entrega de la imagen final y observación operativa pendientes en este corte.
+Pasan tipos, fronteras e integridad de **1055 hashes, 661 comandos y 95 rutas**. No cambian dependencias ni la aceptación funcional del inventario.
+
+## Entrega
+
+Código `1753b9a8`, imagen `release-dedup-20261107-1753b9a8`, ID `c02442f4c226`. Se recreó únicamente `obey_bot`, conservando runtime, dependencias, proveedores y frontend compilado. [Evidencia de entrega](evidence/dedup-release-20261107.json): 20 muestras de arranque, diez saludables consecutivas con HTTP200 y cero reinicios. Salud, portada y API musical responden 200; las acciones existentes `remove`, `move` y `clearqueue` sin sesión devuelven 401. El arranque confirma un nodo de audio disponible y no aparecen patrones de error fatal. Estas lecturas no prueban la ejecución real de dedup por Discord.
+
+Se creó un respaldo nuevo Mongo/configuración a las 18:18 UTC, de 59366830 bytes, con CRC y hashes de tres documentos verificados. Configuración previa y reversión a `release-queue-edit-20261107-6eb20298` conservadas en `/home/OBEY-YOUR-MASTER/.runtime/dedup-release-20261107/`; no fue necesario revertir. Sin cambios de dependencias, se reutilizó su auditoría anterior: 37 moderadas, cero altas/críticas. Commit y documentación permanecen en la rama local de revisión, sin push ni merge.
 
 ## Límites
 

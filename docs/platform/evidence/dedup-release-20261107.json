@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "revision": "1753b9a8102290d8793f1922b5159a3aacc35d20",
+  "image": "localhost/obey-your-master_bot:release-dedup-20261107-1753b9a8",
+  "imageId": "c02442f4c22699482a766c98a558d1b09e08e0a3bd92cd856610ce1a5ff63304",
+  "previousImage": "localhost/obey-your-master_bot:release-queue-edit-20261107-6eb20298",
+  "startedAt": "2026-11-07T18:22:36.740Z",
+  "completedAt": "2026-11-07T18:23:40.613Z",
+  "status": "deployed",
+  "validation": {
+    "node": "v22.23.4",
+    "uid": 1000,
+    "sourceHashes": 1055,
+    "commands": 661,
+    "routes": 95,
+    "tests": 195,
+    "passed": 195,
+    "network": "none",
+    "commandMetadata": "unchanged",
+    "configurationBackupFiles": 3,
+    "backup": "/home/backups/obey-releases/2026-11-07T18-18-12-002Z",
+    "backupCrc": "ok",
+    "backupBytes": 59366830,
+    "dependenciesUnchanged": true,
+    "auditReused": true,
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 37,
+      "high": 0,
+      "critical": 0,
+      "total": 37
+    }
+  },
+  "health": {
+    "samples": 20,
+    "consecutiveHealthy": 10,
+    "restarts": 0,
+    "last": {
+      "at": "2026-11-07T18:23:40.513Z",
+      "image": "localhost/obey-your-master_bot:release-dedup-20261107-1753b9a8",
+      "health": "healthy",
+      "running": true,
+      "restarts": 0,
+      "http": 200
+    }
+  },
+  "http": [
+    {
+      "name": "/health",
+      "status": 200
+    },
+    {
+      "name": "/",
+      "status": 200
+    },
+    {
+      "name": "/api/music/health",
+      "status": 200
+    },
+    {
+      "name": "remove_without_session",
+      "status": 401
+    },
+    {
+      "name": "move_without_session",
+      "status": 401
+    },
+    {
+      "name": "clearqueue_without_session",
+      "status": 401
+    }
+  ],
+  "startup": {
+    "fatalPatterns": 0,
+    "audioNodeReady": true
+  },
+  "backup": {
+    "path": "/home/backups/obey-releases/2026-11-07T18-18-12-002Z",
+    "reused": false,
+    "bytes": 59366830,
+    "crc": "ok",
+    "configurationFiles": 3
+  },
+  "rollback": {
+    "configuration": "/home/OBEY-YOUR-MASTER/.runtime/dedup-release-20261107/before.yml",
+    "image": "localhost/obey-your-master_bot:release-queue-edit-20261107-6eb20298",
+    "prepared": true,
+    "executed": false
+  },
+  "limits": [
+    "Deduplication verified with real NyxLink Player/Queue and controlled transport",
+    "Live HTTP requests verify public health and unauthenticated denial of existing queue actions; no deduplication HTTP action exists",
+    "No live Discord deduplication commands, audible playback or two-guild voice failover acceptance",
+    "Other G2 controls/adapters and G3 acceptance remain open"
+  ]
+}
