@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "revision": "e9f32791deb9234e7ee85c9ab3d25f744beeda67",
+  "image": "localhost/obey-your-master_bot:release-shuffle-ack-20261107-e9f32791",
+  "imageId": "5ab78a0da913f2031eebc1d30443506634ed1f1a20d857001c6fb944cd161e95",
+  "previousImage": "localhost/obey-your-master_bot:release-dedup-20261107-1753b9a8",
+  "startedAt": "2026-11-07T19:23:42.299Z",
+  "completedAt": "2026-11-07T19:24:44.940Z",
+  "status": "deployed",
+  "validation": {
+    "node": "v22.23.4",
+    "uid": 1000,
+    "sourceHashes": 1055,
+    "commands": 661,
+    "routes": 95,
+    "tests": 197,
+    "passed": 197,
+    "network": "none",
+    "commandMetadata": "unchanged",
+    "configurationBackupFiles": 3,
+    "backup": "/home/backups/obey-releases/2026-11-07T19-22-17-641Z",
+    "backupCrc": "ok",
+    "backupBytes": 59367603,
+    "dependenciesUnchanged": true,
+    "auditReused": true,
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 37,
+      "high": 0,
+      "critical": 0,
+      "total": 37
+    }
+  },
+  "health": {
+    "samples": 20,
+    "consecutiveHealthy": 10,
+    "restarts": 0,
+    "last": {
+      "at": "2026-11-07T19:24:44.845Z",
+      "image": "localhost/obey-your-master_bot:release-shuffle-ack-20261107-e9f32791",
+      "health": "healthy",
+      "running": true,
+      "restarts": 0,
+      "http": 200
+    }
+  },
+  "http": [
+    {
+      "name": "/health",
+      "status": 200
+    },
+    {
+      "name": "/",
+      "status": 200
+    },
+    {
+      "name": "/api/music/health",
+      "status": 200
+    },
+    {
+      "name": "remove_without_session",
+      "status": 401
+    },
+    {
+      "name": "move_without_session",
+      "status": 401
+    },
+    {
+      "name": "clearqueue_without_session",
+      "status": 401
+    }
+  ],
+  "startup": {
+    "fatalPatterns": 0,
+    "audioNodeReady": true
+  },
+  "backup": {
+    "path": "/home/backups/obey-releases/2026-11-07T19-22-17-641Z",
+    "reused": false,
+    "bytes": 59367603,
+    "crc": "ok",
+    "configurationFiles": 3
+  },
+  "rollback": {
+    "configuration": "/home/OBEY-YOUR-MASTER/.runtime/shuffle-ack-release-20261107/before.yml",
+    "image": "localhost/obey-your-master_bot:release-dedup-20261107-1753b9a8",
+    "prepared": true,
+    "executed": false
+  },
+  "limits": [
+    "Slash shuffle rejection and missing ACK verified in isolated command tests",
+    "Live HTTP verifies public health and unauthenticated denial of existing queue actions",
+    "No live Discord shuffle command or audible acceptance",
+    "G2 parity and G3 two-guild voice acceptance remain open"
+  ]
+}

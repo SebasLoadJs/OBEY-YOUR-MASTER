@@ -1,6 +1,6 @@
-## 07/11/2026 · P1/G2: confirmación de `/shuffle` verificada
+## 07/11/2026 · P1/G2: confirmación de `/shuffle` desplegada
 
-El slash ahora responde con error seguro si el nodo rechaza el cambio o no devuelve un estado booleano. Dos regresiones nuevas y suite 197/197; tipos, fronteras y 1055 hashes. [Contrato y límites](../docs/platform/CONFIRMACION-SHUFFLE-2026-11-07.md). Entrega operativa pendiente; G2/G3 continúan abiertos.
+El slash ahora responde con error seguro si el nodo rechaza el cambio o no devuelve un estado booleano. Código `e9f32791`, imagen `5ab78a0da913`; dos regresiones nuevas y suite 197/197 en host/imagen; tipos, fronteras y 1055 hashes. [Contrato y límites](../docs/platform/CONFIRMACION-SHUFFLE-2026-11-07.md). Solo `obey_bot` recreado: diez muestras saludables, cero reinicios y respaldo nuevo verificado. G2/G3 continúan abiertos.
 
 ## 07/11/2026 · P1/G2: deduplicación nativa desplegada
 
