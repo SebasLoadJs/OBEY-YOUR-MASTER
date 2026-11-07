@@ -157,7 +157,7 @@ module.exports = async client => {
       const providerCode = String(error?.response?.data?.error || '')
       const safeProviderCode = ['invalid_grant', 'invalid_client', 'invalid_scope', 'server_error', 'temporarily_unavailable'].includes(providerCode) ? providerCode : null
       const sessionCode = String(error?.code || '')
-      const safeSessionCode = ['session_revoked', 'session_changed', 'session_unavailable', 'not_authenticated', 'invalid_oauth_response'].includes(sessionCode) ? sessionCode : null
+      const safeSessionCode = ['session_revoked', 'session_changed', 'session_unavailable', 'not_authenticated', 'invalid_oauth_response', 'permissions_unavailable', 'ECONNABORTED', 'ETIMEDOUT', 'ECONNRESET', 'ENOTFOUND'].includes(sessionCode) ? sessionCode : null
       console.warn('[Dashboard OAuth] callback_failed', JSON.stringify({ phase: error?.oauthPhase || phase,
         status: Number.isSafeInteger(error?.response?.status) ? error.response.status : null,
         providerCode: safeProviderCode, sessionCode: safeSessionCode }))

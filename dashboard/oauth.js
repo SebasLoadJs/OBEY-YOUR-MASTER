@@ -9,15 +9,19 @@ function createDiscordOAuth(axios, { clientId, clientSecret, redirectUri }) {
   const get = (endpoint, token) => axios.get(`https://discord.com/api/${endpoint}`, {
     ...options, timeout: 5000, headers: { Authorization: `Bearer ${token}` }
   })
-  async function fetchGuilds(token) { return sanitizeGuilds((await phase('guilds', get('users/@me/guilds', token))).data) }
+  async function fetchGuilds(token) {
+    const response = await phase('guilds', get('users/@me/guilds', token))
+    try { return sanitizeGuilds(response.data) }
+    catch (error) { error.oauthPhase = 'guilds_validation'; throw error }
+  }
   async function resolve(parameters, previous) {
     const token = (await phase('token', post('token', parameters))).data
     if (typeof token?.access_token !== 'string' || !token.access_token || typeof token.refresh_token !== 'string' || !token.refresh_token ||
       !Number.isSafeInteger(token.expires_in) || token.expires_in <= 0 || token.expires_in > 30 * 86400 ||
-      String(token.token_type).toLowerCase() !== 'bearer') throw new Error('invalid_oauth_response')
+      String(token.token_type).toLowerCase() !== 'bearer') throw Object.assign(new Error('invalid_oauth_response'), { code: 'invalid_oauth_response', oauthPhase: 'token_validation' })
     const [profile, guilds] = await Promise.all([phase('profile', get('users/@me', token.access_token)), fetchGuilds(token.access_token)])
     const user = publicUser(profile.data)
-    if (!user.id || previous && user.id !== previous.id) throw Object.assign(new Error('not_authenticated'), { code: 'not_authenticated' })
+    if (!user.id || previous && user.id !== previous.id) throw Object.assign(new Error('not_authenticated'), { code: 'not_authenticated', oauthPhase: 'profile_validation' })
     return { ...user, guilds, access_token: token.access_token, refresh_token: token.refresh_token,
       expires_at: Date.now() + token.expires_in * 1000, logged_in_at: previous?.logged_in_at ?? Date.now(), guilds_fetched_at: Date.now() }
   }

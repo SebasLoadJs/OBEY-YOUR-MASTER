@@ -10,7 +10,7 @@
 
 ## Verificación
 
-- Suite Node: 206 casos; tipos y frontera de dependencias; build estático de Next.js; clasificación e inventario de fuentes.
+- Suite Node: 207 casos; tipos y frontera de dependencias; build estático de Next.js; clasificación e inventario de fuentes.
 - Navegador automatizado con API simulada: búsqueda, preview, añadir, 55 pistas paginadas, letras, favorito y ancho móvil de 375 px sin desbordamiento. Los 404 de Socket.IO ocurren en el proxy de `next dev`; el fallback HTTP mantiene el estado. La conexión de producción se comprueba después del despliegue.
 - No se enviaron mensajes ni se inició audio en THZ u OBEY durante este checkpoint.
 

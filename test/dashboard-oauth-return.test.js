@@ -25,3 +25,11 @@ test('OAuth errors identify the failing exchange stage without logging tokens', 
   const oauth = createDiscordOAuth({ post: async () => { throw providerError } }, { clientId: 'client', clientSecret: 'secret', redirectUri: 'https://example.com/auth/callback' })
   await assert.rejects(oauth.exchange('invalid'), error => error === providerError && error.oauthPhase === 'token')
 })
+
+test('OAuth identifies invalid guild data separately from token exchange', async () => {
+  const oauth = createDiscordOAuth({
+    post: async () => ({ data: { access_token: 'access', refresh_token: 'refresh', expires_in: 3600, token_type: 'Bearer' } }),
+    get: async url => ({ data: url.endsWith('/guilds') ? [{ id: 'invalid-id', permissions: '0' }] : { id: '123456789012345678', username: 'Tester' } }),
+  }, { clientId: 'client', clientSecret: 'secret', redirectUri: 'https://example.com/auth/callback' })
+  await assert.rejects(oauth.exchange('valid'), error => error.code === 'permissions_unavailable' && error.oauthPhase === 'guilds_validation')
+})
