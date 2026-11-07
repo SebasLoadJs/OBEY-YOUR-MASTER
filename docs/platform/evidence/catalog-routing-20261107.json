@@ -1,0 +1,94 @@
+{
+  "capturedAt": "2026-11-07T03:32:18.971Z",
+  "baseline": "393d43ec",
+  "node": "v22.23.2",
+  "nyxlink": "0.1.0-dev.2",
+  "scope": "Read-only public-node HTTP. No websocket, Discord login, voice, player or queue mutations.",
+  "nodes": [
+    {
+      "id": "millohost",
+      "status": "unavailable",
+      "reason": "search_failed"
+    },
+    {
+      "id": "nazha",
+      "status": "ready",
+      "backend": "lavalink",
+      "version": "4.2.2",
+      "sources": [
+        "youtube",
+        "applemusic",
+        "spotify",
+        "http"
+      ],
+      "catalogPlugins": [
+        "lavasearch-plugin"
+      ]
+    },
+    {
+      "id": "trinium-nodelink-1",
+      "status": "ready",
+      "backend": "nodelink",
+      "version": "3.8.0",
+      "sources": [
+        "http",
+        "youtube",
+        "spotify",
+        "applemusic"
+      ],
+      "catalogPlugins": []
+    },
+    {
+      "id": "trinium-nodelink-2",
+      "status": "unavailable",
+      "reason": "provider_unavailable"
+    }
+  ],
+  "queries": [
+    {
+      "query": "Discovery Daft Punk",
+      "kind": "albums",
+      "source": "spotify",
+      "durationMs": 1221,
+      "status": "ready",
+      "issues": {},
+      "count": 1,
+      "sample": [
+        {
+          "title": "Discovery",
+          "uri": "https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc"
+        }
+      ]
+    },
+    {
+      "query": "Adela",
+      "kind": "artists",
+      "source": "applemusic",
+      "durationMs": 615,
+      "status": "ready",
+      "issues": {},
+      "count": 10,
+      "sample": [
+        {
+          "title": "ADÉLA",
+          "uri": "https://music.apple.com/us/artist/1765924916"
+        }
+      ]
+    },
+    {
+      "query": "Hello Adele",
+      "kind": "tracks",
+      "source": "spotify",
+      "durationMs": 810,
+      "status": "ready",
+      "issues": {},
+      "count": 3,
+      "sample": [
+        {
+          "title": "Hello",
+          "uri": "https://open.spotify.com/track/62PaSfnXSMyLshYJrlTuL3"
+        }
+      ]
+    }
+  ]
+}

@@ -31,12 +31,22 @@ async function collect(client, nodes, options) {
     const supported = kind === 'tracks' ? Object.keys(SOURCES) : kind === 'playlists' ? [] : ['spotify', 'applemusic']
     const sources = options.source === 'auto' ? supported : supported.includes(options.source) ? [options.source] : []
     if (!sources.length) { result.statuses[kind] = 'unsupported'; result.issues[kind] = { source: options.source, reason: 'source_unsupported' }; return }
-    let successful = false, lastIssue = null
+    let successful = false, hadFailure = false, lastIssue = null
     for (const source of sources) {
-      if (Date.now() >= deadline) break
+      if (Date.now() >= deadline) { hadFailure = true; lastIssue = { source, reason: 'timeout' }; break }
+      const sourceNodes = nodes.filter(node => client.nodePool?.sourceState?.(node.name, source) !== 'unsupported')
+      const candidates = kind === 'tracks' ? sourceNodes : sourceNodes.filter(node => node.native?.isNodeLink || client.nodePool?.pluginState?.(node.name, 'lavasearch') !== 'unsupported')
+      if (!candidates.length) {
+        if (!hadFailure) lastIssue = { source, reason: sourceNodes.length ? 'plugin_unavailable' : 'source_unsupported' }
+        hadFailure ||= sourceNodes.length > 0
+        continue
+      }
+      const support = node => Number(client.nodePool?.sourceState?.(node.name, source) === 'supported') +
+        Number(kind !== 'tracks' && client.nodePool?.pluginState?.(node.name, 'lavasearch') === 'supported')
+      candidates.sort((a, b) => support(b) - support(a))
       let responded = false
       const round = new AbortController()
-      const attempts = nodes.slice(0, 2).map(async node => {
+      const attempts = candidates.slice(0, 2).map(async node => {
         const timeout = Math.max(1, Math.min(options.source === 'auto' ? 2000 : 3500, deadline - Date.now()))
         const signal = AbortSignal.any([round.signal, AbortSignal.timeout(timeout)])
         try {
@@ -44,15 +54,17 @@ async function collect(client, nodes, options) {
           if (kind === 'tracks') {
             const platform = source === 'ytmusic' ? 'youtubemusic' : source === 'youtube' ? 'youtube' : SOURCES[source]
             const response = await lookupWithTimeout(() => client.nyxlink.search({ query: options.query, source: platform, node: node.name, signal }), timeout, signal)
-            if (response?.loadType === 'error') throw Object.assign(Error('provider_unavailable'), { code: 'provider_unavailable' })
-            rows = (response?.tracks || []).map(viewTrack).filter(allowedMusicTrack)
+            if (response?.loadType === 'error') throw response.exception || response.data || Object.assign(Error('provider_unavailable'), { code: 'provider_unavailable' })
+            if (!['track', 'search', 'playlist', 'empty'].includes(response?.loadType) || !Array.isArray(response?.tracks)) throw Error('invalid_catalog_response')
+            rows = response.tracks.map(viewTrack).filter(allowedMusicTrack)
               .filter(track => !track.pluginInfo?.type || track.pluginInfo.type === 'track')
               .map(track => ({ ...track, _resolvedNode: node.name }))
           } else {
             const type = kind === 'artists' ? 'artist' : 'album'
             if (node.native?.isNodeLink) {
               const response = await lookupWithTimeout(() => node.rest.resolve(`${SOURCES[source]}:${type}:${options.query}`, { signal, timeoutMs: timeout }), timeout, signal)
-              if (response?.loadType === 'error') throw Object.assign(Error('provider_unavailable'), { code: 'provider_unavailable' })
+              if (response?.loadType === 'error') throw response.data || Object.assign(Error('provider_unavailable'), { code: 'provider_unavailable' })
+              if (!['track', 'search', 'playlist', 'artist', 'album', 'empty'].includes(response?.loadType) || response.loadType === 'search' && !Array.isArray(response.data)) throw Error('invalid_catalog_response')
               rows = tracksFromResolve(response)
               // NodeLink can return one artist/album entity with its own
               // metadata instead of a search-array. The root must pass the
@@ -62,11 +74,6 @@ async function collect(client, nodes, options) {
                 rows = [response.data, ...rows]
               }
             } else {
-              // Java Lavalink only supports this endpoint when LavaSearch is installed.
-              // Unknown capability remains probeable; explicitly absent plugins are not.
-              if (client.nodePool?.pluginState?.(node.name, 'lavasearch') === 'unsupported') {
-                throw Object.assign(Error('plugin_unavailable'), { code: 'plugin_unavailable' })
-              }
               if (!node.rest?.fetch) throw Error('metadata_unavailable')
               const response = await lookupWithTimeout(() => node.rest.fetch({ endpoint: '/loadsearch', options: { params: { query: `${SOURCES[source]}:${options.query}`, types: type }, signal } }), timeout, signal)
               if (!Array.isArray(response?.[kind])) throw Error('metadata_unavailable')
@@ -78,11 +85,12 @@ async function collect(client, nodes, options) {
             ? (item.info?.sourceName === source || source === 'ytmusic' && ['youtube', 'youtubemusic'].includes(item.info?.sourceName) || source === 'youtube' && item.info?.sourceName === 'ytdlp')
             : item.sourceName === source)
           if (kind === 'tracks') rows = rankMusicTracks(rows, options.query).slice(0, 50)
+          if (round.signal.aborted) throw Error('superseded_catalog_request')
           responded = true
           if (rows.length) return { rows }
         } catch (error) {
           // A catalog failure does not change the health of an audio node.
-          if (!responded) lastIssue = { source, reason: catalogFailure(error) }
+          if (!round.signal.aborted) { hadFailure = true; lastIssue = { source, reason: catalogFailure(error) } }
         }
         throw Error('no_catalog_result')
       })
@@ -102,8 +110,8 @@ async function collect(client, nodes, options) {
       if (!result[kind].length) continue
       result.statuses[kind] = 'ready'; result.sources[kind] = source; return
     }
-    result.statuses[kind] = successful ? 'empty' : 'unavailable'
-    if (!successful && lastIssue) result.issues[kind] = lastIssue
+    result.statuses[kind] = hadFailure ? 'unavailable' : successful ? 'empty' : 'unsupported'
+    if (result.statuses[kind] !== 'empty' && lastIssue) result.issues[kind] = lastIssue
   }))
   return result
 }
@@ -114,7 +122,8 @@ async function searchCatalogNodes(client, nodes, query, signal, context) {
   nodes = nodes.slice().sort((a, b) => score(b) - score(a))
   let state = catalogs.get(client)
   if (!state) { state = { entries: new Map(), active: 0 }; catalogs.set(client, state) }
-  const key = JSON.stringify([nodes.slice(0, 2).map(node => [node.name, node.sessionId, node.native?.backend?.kind]), options])
+  const key = JSON.stringify([nodes.map(node => [node.name, node.sessionId, node.native?.backend?.kind, Boolean(node.native?.isNodeLink),
+    client.nodePool?.pluginState?.(node.name, 'lavasearch'), Object.keys(SOURCES).map(source => client.nodePool?.sourceState?.(node.name, source))]), options])
   let entry = state.entries.get(key)
   if (entry && entry.expires <= Date.now()) { state.entries.delete(key); entry = null }
   if (!entry) {

@@ -1,3 +1,7 @@
+## 07/11/2026 · Continuación P1 sobre la revisión vigente
+
+Base `393d43ec`, rama local `review/music-provider-20261105`. Se reparó la selección de candidatos por fuente/LavaSearch antes del límite de dos nodos, el aislamiento de capacidades por sesión, instancia e inspección, la invalidación de caché al cambiar capacidades y la conservación de errores de cuota/autenticación ante resultados vacíos o fuentes no soportadas. Once regresiones nuevas; suite 136/136 en host y contenedor aislado Node22.23.4. Las consultas HTTP reales devolvieron Discovery (Spotify), diez artistas para Adela (Apple Music) y tres pistas para Hello Adele (Spotify). [Informe y límites](../docs/platform/CATALOGO-CAPACIDADES-2026-11-07.md). Sin despliegue de esta unidad; G1/G3 y la aceptación audible siguen abiertos.
+
 ## 05/11/2026 · Auditoría integral y plan de reparación (documentación)
 
 Se revisaron fallos reportados de pistas/álbumes/artistas/Spotify y las superficies principales BOT/WEB/API, con comparación de código abierto y documentación de bots cerrados. **NyxLink 0.1.0-dev.2 es el gestor actual; la aceptación musical P1 sigue abierta.** Seguir [diagnóstico musical](../docs/platform/AUDITORIA-MUSICA-CATALOGO-2026-11-05.md), [matriz por proyecto](../docs/platform/AUDITORIA-TRANSVERSAL-2026-11-05.md), [comparativa de bots](../docs/platform/COMPARATIVA-BOTS-2026-11-05.md) y [plan por gates](../docs/platform/PLAN-RENOVACION-2026-11-05.md). Los antiguos recordatorios de migrar a lavalink-client/Shoukaku quedaron superados y no son la instrucción vigente.
