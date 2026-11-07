@@ -6,6 +6,7 @@ const { allowedMusicTrack, assertMusicQuery } = require("../../../../handlers/mu
 const { rankMusicTracks, recordingArtist } = require("../../../../handlers/music/recordings")
 
 const { catalogFailure } = require("../../../../handlers/music/catalog-errors")
+const { catalogTelemetry } = require("../../../../handlers/music/catalog-telemetry")
 
 const catalogs = new WeakMap()
 const SOURCES = { spotify: 'spsearch', applemusic: 'amsearch', ytmusic: 'ytmsearch', youtube: 'ytsearch' }
@@ -23,20 +24,21 @@ function searchOptions(query, { kind = 'all', source = 'auto' } = {}) {
   }
   return { query, kind, source }
 }
-async function collect(client, nodes, options) {
+async function collect(client, nodes, options, operation) {
   const deadline = Date.now() + 6500
   const result = { loadType: 'search', tracks: [], albums: [], artists: [], playlists: [], statuses: {}, sources: {}, issues: {}, query: options.query, source: options.source, kind: options.kind, playlistName: null }
   const kinds = options.kind === 'all' ? KINDS : [options.kind]
   await Promise.all(kinds.map(async kind => {
     const supported = kind === 'tracks' ? Object.keys(SOURCES) : kind === 'playlists' ? [] : ['spotify', 'applemusic']
     const sources = options.source === 'auto' ? supported : supported.includes(options.source) ? [options.source] : []
-    if (!sources.length) { result.statuses[kind] = 'unsupported'; result.issues[kind] = { source: options.source, reason: 'source_unsupported' }; return }
+    if (!sources.length) { result.statuses[kind] = 'unsupported'; result.issues[kind] = { source: options.source, reason: 'source_unsupported' }; operation.skip(kind, options.source, 'source_unsupported'); return }
     let successful = false, hadFailure = false, lastIssue = null
     for (const source of sources) {
       if (Date.now() >= deadline) { hadFailure = true; lastIssue = { source, reason: 'timeout' }; break }
       const sourceNodes = nodes.filter(node => client.nodePool?.sourceState?.(node.name, source) !== 'unsupported')
       const candidates = kind === 'tracks' ? sourceNodes : sourceNodes.filter(node => node.native?.isNodeLink || client.nodePool?.pluginState?.(node.name, 'lavasearch') !== 'unsupported')
       if (!candidates.length) {
+        operation.skip(kind, source, sourceNodes.length ? 'plugin_unavailable' : 'source_unsupported')
         if (!hadFailure) lastIssue = { source, reason: sourceNodes.length ? 'plugin_unavailable' : 'source_unsupported' }
         hadFailure ||= sourceNodes.length > 0
         continue
@@ -47,6 +49,7 @@ async function collect(client, nodes, options) {
       let responded = false
       const round = new AbortController()
       const attempts = candidates.slice(0, 2).map(async node => {
+        const finish = operation.attempt(kind, source, node.native?.isNodeLink ? 'nodelink' : node.native?.backend?.kind)
         const timeout = Math.max(1, Math.min(options.source === 'auto' ? 2000 : 3500, deadline - Date.now()))
         const signal = AbortSignal.any([round.signal, AbortSignal.timeout(timeout)])
         try {
@@ -87,8 +90,10 @@ async function collect(client, nodes, options) {
           if (kind === 'tracks') rows = rankMusicTracks(rows, options.query).slice(0, 50)
           if (round.signal.aborted) throw Error('superseded_catalog_request')
           responded = true
+          finish(rows.length ? 'ready' : 'empty')
           if (rows.length) return { rows }
         } catch (error) {
+          finish(round.signal.aborted ? 'superseded' : catalogFailure(error))
           // A catalog failure does not change the health of an audio node.
           if (!round.signal.aborted) { hadFailure = true; lastIssue = { source, reason: catalogFailure(error) } }
         }
@@ -113,6 +118,7 @@ async function collect(client, nodes, options) {
     result.statuses[kind] = hadFailure ? 'unavailable' : successful ? 'empty' : 'unsupported'
     if (result.statuses[kind] !== 'empty' && lastIssue) result.issues[kind] = lastIssue
   }))
+  operation.complete(result.statuses)
   return result
 }
 async function searchCatalogNodes(client, nodes, query, signal, context) {
@@ -126,16 +132,18 @@ async function searchCatalogNodes(client, nodes, query, signal, context) {
     client.nodePool?.pluginState?.(node.name, 'lavasearch'), Object.keys(SOURCES).map(source => client.nodePool?.sourceState?.(node.name, source))]), options])
   let entry = state.entries.get(key)
   if (entry && entry.expires <= Date.now()) { state.entries.delete(key); entry = null }
+  const telemetry = catalogTelemetry(client)
   if (!entry) {
     if (state.active >= 4) throw Object.assign(Error('Hay varias búsquedas en curso.'), { code: 'music_search_busy' })
     if (state.entries.size >= 100) for (const [name, cached] of state.entries) if (cached.expires !== Infinity) { state.entries.delete(name); break }
-    state.active++; entry = { expires: Infinity }
-    entry.promise = collect(client, nodes, options).then(result => {
+    const operation = telemetry.start(context?.entryPoint)
+    state.active++; entry = { expires: Infinity, operationId: operation.operationId }
+    entry.promise = collect(client, nodes, options, operation).then(result => {
       entry.expires = Date.now() + (Object.values(result.statuses).includes('unavailable') ? 1000 : 20000)
       return result
     }, error => { state.entries.delete(key); throw error }).finally(() => state.active--)
     state.entries.set(key, entry)
-  }
+  } else telemetry.cache(entry.operationId, context?.entryPoint, entry.expires === Infinity)
   return lookupWithTimeout(() => entry.promise, 7000, signal)
 }
 module.exports = { searchCatalogNodes, searchOptions }

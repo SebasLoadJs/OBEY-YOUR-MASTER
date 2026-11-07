@@ -1,3 +1,7 @@
+## 07/11/2026 · Observabilidad de catálogo y preparación de entrega
+
+Se añadieron eventos JSON correlacionados por operación/solicitud y origen, resultados por intento, caché compartida e histogramas acotados p50/p95. Sin consultas, usuarios ni credenciales en logs. Suite 143/143; consultas HTTP reales con eventos y métricas conservadas. [Contrato, operación y límites](../docs/platform/CATALOGO-OBSERVABILIDAD-2026-11-07.md). La aceptación audible y de failover sigue pendiente.
+
 ## 07/11/2026 · Continuación P1 sobre la revisión vigente
 
 Base `393d43ec`, rama local `review/music-provider-20261105`. Se reparó la selección de candidatos por fuente/LavaSearch antes del límite de dos nodos, el aislamiento de capacidades por sesión, instancia e inspección, la invalidación de caché al cambiar capacidades y la conservación de errores de cuota/autenticación ante resultados vacíos o fuentes no soportadas. Once regresiones nuevas; suite 136/136 en host y contenedor aislado Node22.23.4. Las consultas HTTP reales devolvieron Discovery (Spotify), diez artistas para Adela (Apple Music) y tres pistas para Hello Adele (Spotify). [Informe y límites](../docs/platform/CATALOGO-CAPACIDADES-2026-11-07.md). Sin despliegue de esta unidad; G1/G3 y la aceptación audible siguen abiertos.

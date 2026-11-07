@@ -18,6 +18,7 @@ test('the HTTP catalog adapter preserves category, source, access checks and err
   let response = await request({ query: 'Discovery', kind: 'albums', source: 'applemusic' }), data = await response.json()
   assert.equal(response.status, 200); assert.equal(data.albums[0].title, 'Discovery')
   assert.equal(calls[0].context.kind, 'albums'); assert.equal(calls[0].context.source, 'applemusic')
+  assert.equal(calls[0].context.entryPoint, 'web')
   assert.equal(data.sources.albums, 'applemusic')
   access = false; response = await request({ query: 'Discovery' }); data = await response.json()
   assert.equal(data.error, 'no_permission'); assert.equal(calls.length, 1)

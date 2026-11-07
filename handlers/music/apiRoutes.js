@@ -48,7 +48,7 @@ module.exports = (app, client, {
     const q = req.query.q
     if (!q) return bad(res, 400, 'missing q')
     if (typeof q !== 'string' || q.length > 2000) return bad(res, 400, 'invalid_query')
-    const r = await music().search(q, 'WebAPI', { multiple: true })
+    const r = await music().search(q, 'WebAPI', { multiple: true, entryPoint: 'web_api' })
     ok(res, (r?.tracks || []).map(t => require('./utils').normalizePublicTrack(t)))
   }))
 

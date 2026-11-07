@@ -1,0 +1,596 @@
+{
+  "capturedAt": "2026-11-07T03:49:44.348Z",
+  "baseline": "fc5f8c63+catalog-telemetry",
+  "node": "v22.23.2",
+  "nyxlink": "0.1.0-dev.2",
+  "scope": "Read-only public-node HTTP. No websocket, Discord login, voice, player or queue mutations.",
+  "nodes": [
+    {
+      "id": "millohost",
+      "status": "unavailable",
+      "reason": "search_failed"
+    },
+    {
+      "id": "nazha",
+      "status": "ready",
+      "backend": "lavalink",
+      "version": "4.2.2",
+      "sources": [
+        "youtube",
+        "applemusic",
+        "spotify",
+        "http"
+      ],
+      "catalogPlugins": [
+        "lavasearch-plugin"
+      ]
+    },
+    {
+      "id": "trinium-nodelink-1",
+      "status": "ready",
+      "backend": "nodelink",
+      "version": "3.8.0",
+      "sources": [
+        "http",
+        "youtube",
+        "spotify",
+        "applemusic"
+      ],
+      "catalogPlugins": []
+    },
+    {
+      "id": "trinium-nodelink-2",
+      "status": "unavailable",
+      "reason": "provider_unavailable"
+    }
+  ],
+  "queries": [
+    {
+      "query": "Discovery Daft Punk",
+      "kind": "albums",
+      "source": "spotify",
+      "durationMs": 1060,
+      "status": "ready",
+      "issues": {},
+      "count": 1,
+      "sample": [
+        {
+          "title": "Discovery",
+          "uri": "https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc"
+        }
+      ]
+    },
+    {
+      "query": "Adela",
+      "kind": "artists",
+      "source": "applemusic",
+      "durationMs": 540,
+      "status": "ready",
+      "issues": {},
+      "count": 10,
+      "sample": [
+        {
+          "title": "ADÉLA",
+          "uri": "https://music.apple.com/us/artist/1765924916"
+        }
+      ]
+    },
+    {
+      "query": "Hello Adele",
+      "kind": "tracks",
+      "source": "spotify",
+      "durationMs": 762,
+      "status": "ready",
+      "issues": {},
+      "count": 3,
+      "sample": [
+        {
+          "title": "Hello",
+          "uri": "https://open.spotify.com/track/62PaSfnXSMyLshYJrlTuL3"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "uptimeMs": 2361,
+    "completed": 3,
+    "cacheHits": 0,
+    "sharedWaits": 0,
+    "attempts": [
+      {
+        "kind": "albums",
+        "source": "spotify",
+        "backend": "lavalink",
+        "count": 1,
+        "errors": 0,
+        "outcomes": {
+          "empty": 1
+        },
+        "buckets": [
+          {
+            "leMs": 10,
+            "count": 0
+          },
+          {
+            "leMs": 25,
+            "count": 0
+          },
+          {
+            "leMs": 50,
+            "count": 0
+          },
+          {
+            "leMs": 100,
+            "count": 0
+          },
+          {
+            "leMs": 250,
+            "count": 0
+          },
+          {
+            "leMs": 500,
+            "count": 1
+          },
+          {
+            "leMs": 1000,
+            "count": 1
+          },
+          {
+            "leMs": 2000,
+            "count": 1
+          },
+          {
+            "leMs": 3500,
+            "count": 1
+          },
+          {
+            "leMs": 6500,
+            "count": 1
+          },
+          {
+            "leMs": 8000,
+            "count": 1
+          },
+          {
+            "leMs": 10000,
+            "count": 1
+          },
+          {
+            "leMs": null,
+            "count": 1
+          }
+        ],
+        "p50UpperMs": 500,
+        "p95UpperMs": 500
+      },
+      {
+        "kind": "albums",
+        "source": "spotify",
+        "backend": "nodelink",
+        "count": 1,
+        "errors": 0,
+        "outcomes": {
+          "ready": 1
+        },
+        "buckets": [
+          {
+            "leMs": 10,
+            "count": 0
+          },
+          {
+            "leMs": 25,
+            "count": 0
+          },
+          {
+            "leMs": 50,
+            "count": 0
+          },
+          {
+            "leMs": 100,
+            "count": 0
+          },
+          {
+            "leMs": 250,
+            "count": 0
+          },
+          {
+            "leMs": 500,
+            "count": 0
+          },
+          {
+            "leMs": 1000,
+            "count": 0
+          },
+          {
+            "leMs": 2000,
+            "count": 1
+          },
+          {
+            "leMs": 3500,
+            "count": 1
+          },
+          {
+            "leMs": 6500,
+            "count": 1
+          },
+          {
+            "leMs": 8000,
+            "count": 1
+          },
+          {
+            "leMs": 10000,
+            "count": 1
+          },
+          {
+            "leMs": null,
+            "count": 1
+          }
+        ],
+        "p50UpperMs": 2000,
+        "p95UpperMs": 2000
+      },
+      {
+        "kind": "artists",
+        "source": "applemusic",
+        "backend": "lavalink",
+        "count": 1,
+        "errors": 0,
+        "outcomes": {
+          "empty": 1
+        },
+        "buckets": [
+          {
+            "leMs": 10,
+            "count": 0
+          },
+          {
+            "leMs": 25,
+            "count": 0
+          },
+          {
+            "leMs": 50,
+            "count": 0
+          },
+          {
+            "leMs": 100,
+            "count": 0
+          },
+          {
+            "leMs": 250,
+            "count": 1
+          },
+          {
+            "leMs": 500,
+            "count": 1
+          },
+          {
+            "leMs": 1000,
+            "count": 1
+          },
+          {
+            "leMs": 2000,
+            "count": 1
+          },
+          {
+            "leMs": 3500,
+            "count": 1
+          },
+          {
+            "leMs": 6500,
+            "count": 1
+          },
+          {
+            "leMs": 8000,
+            "count": 1
+          },
+          {
+            "leMs": 10000,
+            "count": 1
+          },
+          {
+            "leMs": null,
+            "count": 1
+          }
+        ],
+        "p50UpperMs": 250,
+        "p95UpperMs": 250
+      },
+      {
+        "kind": "artists",
+        "source": "applemusic",
+        "backend": "nodelink",
+        "count": 1,
+        "errors": 0,
+        "outcomes": {
+          "ready": 1
+        },
+        "buckets": [
+          {
+            "leMs": 10,
+            "count": 0
+          },
+          {
+            "leMs": 25,
+            "count": 0
+          },
+          {
+            "leMs": 50,
+            "count": 0
+          },
+          {
+            "leMs": 100,
+            "count": 0
+          },
+          {
+            "leMs": 250,
+            "count": 0
+          },
+          {
+            "leMs": 500,
+            "count": 0
+          },
+          {
+            "leMs": 1000,
+            "count": 1
+          },
+          {
+            "leMs": 2000,
+            "count": 1
+          },
+          {
+            "leMs": 3500,
+            "count": 1
+          },
+          {
+            "leMs": 6500,
+            "count": 1
+          },
+          {
+            "leMs": 8000,
+            "count": 1
+          },
+          {
+            "leMs": 10000,
+            "count": 1
+          },
+          {
+            "leMs": null,
+            "count": 1
+          }
+        ],
+        "p50UpperMs": 1000,
+        "p95UpperMs": 1000
+      },
+      {
+        "kind": "tracks",
+        "source": "spotify",
+        "backend": "lavalink",
+        "count": 1,
+        "errors": 0,
+        "outcomes": {
+          "ready": 1
+        },
+        "buckets": [
+          {
+            "leMs": 10,
+            "count": 0
+          },
+          {
+            "leMs": 25,
+            "count": 0
+          },
+          {
+            "leMs": 50,
+            "count": 0
+          },
+          {
+            "leMs": 100,
+            "count": 0
+          },
+          {
+            "leMs": 250,
+            "count": 0
+          },
+          {
+            "leMs": 500,
+            "count": 0
+          },
+          {
+            "leMs": 1000,
+            "count": 1
+          },
+          {
+            "leMs": 2000,
+            "count": 1
+          },
+          {
+            "leMs": 3500,
+            "count": 1
+          },
+          {
+            "leMs": 6500,
+            "count": 1
+          },
+          {
+            "leMs": 8000,
+            "count": 1
+          },
+          {
+            "leMs": 10000,
+            "count": 1
+          },
+          {
+            "leMs": null,
+            "count": 1
+          }
+        ],
+        "p50UpperMs": 1000,
+        "p95UpperMs": 1000
+      },
+      {
+        "kind": "tracks",
+        "source": "spotify",
+        "backend": "nodelink",
+        "count": 1,
+        "errors": 0,
+        "outcomes": {
+          "superseded": 1
+        },
+        "buckets": [
+          {
+            "leMs": 10,
+            "count": 0
+          },
+          {
+            "leMs": 25,
+            "count": 0
+          },
+          {
+            "leMs": 50,
+            "count": 0
+          },
+          {
+            "leMs": 100,
+            "count": 0
+          },
+          {
+            "leMs": 250,
+            "count": 0
+          },
+          {
+            "leMs": 500,
+            "count": 0
+          },
+          {
+            "leMs": 1000,
+            "count": 1
+          },
+          {
+            "leMs": 2000,
+            "count": 1
+          },
+          {
+            "leMs": 3500,
+            "count": 1
+          },
+          {
+            "leMs": 6500,
+            "count": 1
+          },
+          {
+            "leMs": 8000,
+            "count": 1
+          },
+          {
+            "leMs": 10000,
+            "count": 1
+          },
+          {
+            "leMs": null,
+            "count": 1
+          }
+        ],
+        "p50UpperMs": 1000,
+        "p95UpperMs": 1000
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "8e613677-ae08-41b0-b11c-3d5672df61e5",
+      "operationId": "8e613677-ae08-41b0-b11c-3d5672df61e5",
+      "entryPoint": "internal",
+      "kind": "albums",
+      "source": "spotify",
+      "backend": "lavalink",
+      "outcome": "empty",
+      "durationMs": 388
+    },
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "8e613677-ae08-41b0-b11c-3d5672df61e5",
+      "operationId": "8e613677-ae08-41b0-b11c-3d5672df61e5",
+      "entryPoint": "internal",
+      "kind": "albums",
+      "source": "spotify",
+      "backend": "nodelink",
+      "outcome": "ready",
+      "durationMs": 1054
+    },
+    {
+      "event": "music_catalog_complete",
+      "requestId": "8e613677-ae08-41b0-b11c-3d5672df61e5",
+      "operationId": "8e613677-ae08-41b0-b11c-3d5672df61e5",
+      "entryPoint": "internal",
+      "statuses": {
+        "albums": "ready"
+      },
+      "durationMs": 1058
+    },
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "0ac0986a-0a06-4f10-a5b3-5e3ca2193ac0",
+      "operationId": "0ac0986a-0a06-4f10-a5b3-5e3ca2193ac0",
+      "entryPoint": "internal",
+      "kind": "artists",
+      "source": "applemusic",
+      "backend": "lavalink",
+      "outcome": "empty",
+      "durationMs": 118
+    },
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "0ac0986a-0a06-4f10-a5b3-5e3ca2193ac0",
+      "operationId": "0ac0986a-0a06-4f10-a5b3-5e3ca2193ac0",
+      "entryPoint": "internal",
+      "kind": "artists",
+      "source": "applemusic",
+      "backend": "nodelink",
+      "outcome": "ready",
+      "durationMs": 537
+    },
+    {
+      "event": "music_catalog_complete",
+      "requestId": "0ac0986a-0a06-4f10-a5b3-5e3ca2193ac0",
+      "operationId": "0ac0986a-0a06-4f10-a5b3-5e3ca2193ac0",
+      "entryPoint": "internal",
+      "statuses": {
+        "artists": "ready"
+      },
+      "durationMs": 540
+    },
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "c0896ef9-8965-4184-b8f4-220424a8a8d8",
+      "operationId": "c0896ef9-8965-4184-b8f4-220424a8a8d8",
+      "entryPoint": "internal",
+      "kind": "tracks",
+      "source": "spotify",
+      "backend": "lavalink",
+      "outcome": "ready",
+      "durationMs": 759
+    },
+    {
+      "event": "music_catalog_complete",
+      "requestId": "c0896ef9-8965-4184-b8f4-220424a8a8d8",
+      "operationId": "c0896ef9-8965-4184-b8f4-220424a8a8d8",
+      "entryPoint": "internal",
+      "statuses": {
+        "tracks": "ready"
+      },
+      "durationMs": 761
+    },
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "c0896ef9-8965-4184-b8f4-220424a8a8d8",
+      "operationId": "c0896ef9-8965-4184-b8f4-220424a8a8d8",
+      "entryPoint": "internal",
+      "kind": "tracks",
+      "source": "spotify",
+      "backend": "nodelink",
+      "outcome": "superseded",
+      "durationMs": 761
+    }
+  ]
+}

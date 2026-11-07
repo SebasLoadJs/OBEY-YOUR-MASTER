@@ -98,6 +98,7 @@ module.exports = client => {
     getPlayer: active,
     getNode(id) { const node = nodeView(active(id)?.node); return node?.state === 1 ? node : client.nodePool ? client.nodePool.choose(id) : nodeView(manager.nodes.findNode()) },
     getNodes(id) { return client.nodePool?.view(id) },
+    getCatalogMetrics() { return require('./catalog-telemetry').catalogTelemetry(client).snapshot() },
     getLyricsOptions(id) { const state = getState(id), node = nodeView(active(id)?.node); return { node, encoded: state.currentTrack?.encoded,
       durationMs: state.currentTrack?.info?.length, albumName: state.currentTrack?.info?.albumName,
       lyricsPlugin: Boolean(node?.native?.isNodeLink || client.nodePool?.supportsPlugin(node?.name, 'lavalyrics')) } },

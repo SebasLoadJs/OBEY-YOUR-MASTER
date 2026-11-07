@@ -15,7 +15,7 @@ module.exports = ({ client, canManageGuild }) => async (req, res) => {
         return res.json({ ...profile, tracks: profile.tracks.map(t => normalizePublicTrack(t)) })
       }
       const { searchCatalog } = require("../../../bot/modulos/musica/servicios/catalogo")
-      const result = await searchCatalog(client, query, { guildId, limit: 50, kind, source })
+      const result = await searchCatalog(client, query, { guildId, limit: 50, kind, source, entryPoint: 'web' })
       const tracks = result.tracks.map(t => normalizePublicTrack(t))
       res.json({ results: tracks, tracks, albums: result.albums, artists: result.artists, preferredTab: result.preferredTab, statuses: result.statuses, sources: result.sources, issues: result.issues, source: result.source, kind: result.kind, query: result.query })
     } catch (e) {

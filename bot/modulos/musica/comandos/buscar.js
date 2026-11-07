@@ -20,7 +20,7 @@ async function openCatalogPicker({ client, query, results, actor, guild, channel
     return edit({ content: null, embeds: [embed], components: catRows(tab, items(), prefix, locale, pages[tab], { artistView: Boolean(profile), source }), allowedMentions: { parse: [] } })
   }
   const load = async () => {
-    const pending = searchCatalog(client, query, { guildId: guild.id, limit: 50, kind: tab, source, signal: controller.signal }).catch(error => ({ error }))
+    const pending = searchCatalog(client, query, { guildId: guild.id, limit: 50, kind: tab, source, signal: controller.signal, entryPoint: 'discord' }).catch(error => ({ error }))
     results[tab] = []; pages[tab] = 0
     results.statuses = { ...results.statuses, [tab]: 'loading' }
     await render()
@@ -116,7 +116,7 @@ async function openCatalogPicker({ client, query, results, actor, guild, channel
 async function searchCatalogPicker(options) {
   const { client, query, guild, edit, locale = 'es' } = options
   let results
-  try { results = await searchCatalog(client, query, { guildId: guild.id, limit: 50, kind: 'tracks', source: 'auto' }) }
+  try { results = await searchCatalog(client, query, { guildId: guild.id, limit: 50, kind: 'tracks', source: 'auto', entryPoint: 'discord' }) }
   catch (error) {
     return edit({ embeds: [err(t(locale, error.code === 'music_search_busy' ? 'music.searchBusy' : 'music.searchFailed'))], components: [] })
   }

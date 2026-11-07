@@ -2,14 +2,14 @@ const { resolveWithTimeout } = require('./resolve-timeout')
 const { tracksFromResolve } = require('./utils')
 const { assertMusicQuery, allowedMusicTrack } = require('./nodes-config')
 const { sameRecording } = require('./recordings')
-async function searchNodes(client, raw, requester, { guildId, signal, kind = 'tracks', source = 'auto' } = {}) {
+async function searchNodes(client, raw, requester, { guildId, signal, kind = 'tracks', source = 'auto', entryPoint = 'internal' } = {}) {
   const query = assertMusicQuery(raw)
   const nodes = client.nodePool?.candidates(guildId) || [client.music?.getNode?.(guildId)].filter(Boolean)
   if (!nodes.length) throw new Error('No hay conexiones de música disponibles.')
   const name = typeof requester === 'string' ? requester : requester?.username || requester?.tag || 'Unknown'
   const url = /^https?:\/\//i.test(query)
   if (!url) {
-    const result = await require("../../bot/modulos/musica/datos/catalogo").searchCatalogNodes(client, nodes, query, signal, { kind, source })
+    const result = await require("../../bot/modulos/musica/datos/catalogo").searchCatalogNodes(client, nodes, query, signal, { kind, source, entryPoint })
     return { ...result, tracks: result.tracks.map(track => ({ ...track, info: { ...track.info,
       requester: name, requesterId: typeof requester === 'object' ? requester.id : null } })) }
   }
