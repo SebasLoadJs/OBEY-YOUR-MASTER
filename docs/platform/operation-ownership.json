@@ -309,7 +309,7 @@
     "commands/Music/addsimilar.js": "924d7d4f6e0a4dbb01534488d989b0bdc4857b788746a86599265238aceb7e0b",
     "commands/Music/autoplay.js": "431a1664176c0447720d3c6e48da6ce915b3845db1463609867bf8e5fda5ed60",
     "commands/Music/clearqueue.js": "33874d14e7d29a442c79f705455a9a51a7b4f3912ebcc815d2f63988ed1b5cd2",
-    "commands/Music/forceskip.js": "cc397cb7ae88bc7aa3d606f07573b8dbcc6d7301058759d1d902b4e9972f266d",
+    "commands/Music/forceskip.js": "3dc1c0b2e76e9d0314e2a4cab0cf85101000353f468ef98ac9305d7bf7abf5a4",
     "commands/Music/forward.js": "cdd9c2ee644f1edb69ba4c160adc57e3f46572163ed61c9cc1d70ba235d5ec33",
     "commands/Music/grab.js": "a3d57dd5b6e8fc733355224e9e09359580aefbcbee8281977cc180b93d0d117b",
     "commands/Music/join.js": "23604e56270528f77912e39d97f288a2faa052d7d675b06d4c4f4a7cefaf61b8",
