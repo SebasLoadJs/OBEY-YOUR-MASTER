@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "revision": "8ce4c08d935d76c8e47190f60d4cac8bb8b3c3d2",
+  "image": "localhost/obey-your-master_bot:release-priority-20261107-8ce4c08d",
+  "imageId": "f237fcbdc8c5375c3df3d5d86b6fcdfd7fe69457ca3daa252dd432d3ca929644",
+  "previousImage": "localhost/obey-your-master_bot:release-catalog-20261107-30cc605e",
+  "startedAt": "2026-11-07T04:08:32.677Z",
+  "completedAt": "2026-11-07T04:09:36.905Z",
+  "status": "deployed",
+  "validation": {
+    "node": "v22.23.4",
+    "uid": 1000,
+    "network": "none",
+    "tests": 157,
+    "passed": 157,
+    "sourceHashes": 1050,
+    "commands": 661,
+    "routes": 95,
+    "commandMetadata": "unchanged",
+    "configurationBackupFiles": 3,
+    "backupCrc": "ok",
+    "backupReused": "2026-11-07T03-49-58-176Z",
+    "dependenciesUnchanged": true,
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 37,
+      "high": 0,
+      "critical": 0,
+      "total": 37
+    }
+  },
+  "health": {
+    "samples": 20,
+    "consecutiveHealthy": 10,
+    "restarts": 0,
+    "last": {
+      "at": "2026-11-07T04:09:36.829Z",
+      "image": "localhost/obey-your-master_bot:release-priority-20261107-8ce4c08d",
+      "health": "healthy",
+      "running": true,
+      "restarts": 0,
+      "http": 200
+    }
+  },
+  "http": [
+    {
+      "name": "/health",
+      "status": 200,
+      "durationMs": 75
+    },
+    {
+      "name": "/",
+      "status": 200,
+      "durationMs": 15
+    },
+    {
+      "name": "public_search",
+      "status": 200,
+      "durationMs": 1218,
+      "tracks": 1
+    },
+    {
+      "name": "private_search_without_session",
+      "status": 401
+    }
+  ],
+  "backup": {
+    "path": "/home/backups/obey-releases/2026-11-07T03-49-58-176Z",
+    "reused": true,
+    "crc": "ok",
+    "configurationFiles": 3
+  },
+  "rollback": {
+    "configuration": "/home/OBEY-YOUR-MASTER/.runtime/priority-release-20261107/before.yml",
+    "image": "localhost/obey-your-master_bot:release-catalog-20261107-30cc605e",
+    "prepared": true,
+    "executed": false
+  },
+  "limits": [
+    "Priority commands verified with actual NyxLink Player/Queue and controlled transport; no live Discord messages or voice tests",
+    "No audible playback or two-guild voice failover acceptance",
+    "Read-only HTTP checks verify service health and existing route boundaries, not priority playback audio"
+  ]
+}
