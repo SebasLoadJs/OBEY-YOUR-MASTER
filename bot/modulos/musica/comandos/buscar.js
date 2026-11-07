@@ -15,7 +15,7 @@ async function openCatalogPicker({ client, query, results, actor, guild, channel
   let closed = false, busy = false
   const items = () => (profile || results)[tab] || []
   const render = () => {
-    const embed = catEmbed(tab, items(), profile?.artist.title || query, locale, pages[tab], { status: results.statuses?.[tab], source: results.sources?.[tab] })
+    const embed = catEmbed(tab, items(), profile?.artist.title || query, locale, pages[tab], { status: results.statuses?.[tab], source: results.sources?.[tab], availability: profile?.availability })
     if (profile) embed.setAuthor({ name: profile.artist.title }).setTitle(t(locale, tab === 'tracks' ? 'music.artistTopTracks' : 'music.artistAlbums')).setThumbnail(profile.artist.artworkUrl || null)
     return edit({ content: null, embeds: [embed], components: catRows(tab, items(), prefix, locale, pages[tab], { artistView: Boolean(profile), source }), allowedMentions: { parse: [] } })
   }

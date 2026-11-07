@@ -106,6 +106,7 @@
     "artistTopTracks": "Top tracks",
     "artistAlbums": "Albums from these tracks",
     "artistUnavailable": "Could not load this artist. Choose another or try again.",
+    "artistTopMissing": "The provider cannot supply this artist's top tracks right now. Go back to results to choose another source.",
     "sourceAuto": "Automatic",
     "sourceLabel": "Source",
     "searchRetry": "Retry",

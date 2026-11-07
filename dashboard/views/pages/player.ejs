@@ -981,15 +981,8 @@ async function openArtist(item) {
     activeResultKind = 'all'; renderCatalog(container, profile, profile.artist)
     const header = document.createElement('section'); header.className = 'artist-profile'
     const title = document.createElement('h2'); title.tabIndex = -1; title.textContent = profile.artist.title
-    const source = document.createElement('p'); source.textContent = 'Top del catálogo · ' + (profile.artist.sourceName === 'spotify' ? 'Spotify' : 'Apple Music')
-    header.append(back, title, source)
-    if (profile.availability === 'top_tracks_unavailable') {
-      const notice = document.createElement('p')
-      notice.className = 'artist-status'
-      notice.textContent = 'El proveedor identificó al artista, pero no devolvió canciones populares.'
-      header.appendChild(notice)
-    }
-    container.prepend(header); title.focus()
+    const source = document.createElement('p'); source.textContent = (profile.availability === 'top_tracks_unavailable' ? 'Perfil del artista · ' : 'Top del catálogo · ') + (profile.artist.sourceName === 'spotify' ? 'Spotify' : 'Apple Music')
+    header.append(back, title, source); container.prepend(header); title.focus()
   } catch (error) {
     if (generation !== artistGeneration) return
     loading.setAttribute('role', 'alert')
@@ -1071,6 +1064,10 @@ function renderCatalog(container, catalog, artist = null) {
 
   const visible = resultItems(lastCatalog, activeResultKind)
   if (!visible.length) {
+    if (artist && catalog.availability === 'top_tracks_unavailable') {
+      container.innerHTML = '<div class="r-empty" role="status">El proveedor no ofrece canciones populares para este artista en este momento. Puedes volver a los resultados y elegir otra fuente.</div>'
+      return
+    }
     const status = activeResultKind === 'all' && Object.values(lastCatalog.statuses).includes('unavailable') ? 'unavailable' : lastCatalog.statuses[activeResultKind]
     const label = { tracks: 'canciones', albums: 'álbumes', artists: 'artistas', all: 'resultados' }[activeResultKind] || 'resultados'
     const issue = activeResultKind === 'all'

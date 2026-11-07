@@ -106,6 +106,7 @@
     "artistTopTracks": "Canciones populares",
     "artistAlbums": "Álbumes de estas canciones",
     "artistUnavailable": "No pude cargar este artista. Puedes elegir otro o volver a intentarlo.",
+    "artistTopMissing": "El proveedor no ofrece canciones populares para este artista en este momento. Puedes volver a los resultados y elegir otra fuente.",
     "sourceAuto": "Automática",
     "sourceLabel": "Fuente",
     "searchRetry": "Reintentar",

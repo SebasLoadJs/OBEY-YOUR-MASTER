@@ -1,0 +1,159 @@
+{
+  "capturedAt": "2026-11-07T02:34:10.380Z",
+  "transport": "Read-only public-node HTTP queries; no websocket session or Discord voice connection",
+  "sanitized": "Encoded tracks replaced by fixture-track; collections contain at most three sampled tracks. Only public metadata retained.",
+  "responses": [
+    {
+      "node": "trinium-nodelink-1",
+      "query": "spsearch:album:Discovery Daft Punk",
+      "response": {
+        "loadType": "search",
+        "data": [
+          {
+            "info": {
+              "title": "Discovery",
+              "author": "Daft Punk",
+              "uri": "https://open.spotify.com/album/2noRn2Aes5aoNVsU6iWThc",
+              "identifier": "2noRn2Aes5aoNVsU6iWThc",
+              "sourceName": "spotify",
+              "length": 0,
+              "artworkUrl": "https://i.scdn.co/image/ab67616d00001e021e81bff9807a9e629fce5ade",
+              "isStream": false,
+              "isSeekable": true
+            },
+            "pluginInfo": {
+              "type": "album"
+            },
+            "encoded": "fixture-track"
+          }
+        ]
+      }
+    },
+    {
+      "node": "trinium-nodelink-1",
+      "query": "https://open.spotify.com/artist/2qanRMyA5bNuTvz1dK45OP",
+      "response": {
+        "loadType": "playlist",
+        "data": {
+          "info": {
+            "name": "ADÉLA's Top Tracks"
+          },
+          "pluginInfo": {},
+          "tracks": [
+            {
+              "info": {
+                "title": "Nicole Kidman",
+                "author": "ADÉLA",
+                "uri": "https://open.spotify.com/track/70cHKK8bHAfJrOGVnfRG9J?explicit=true",
+                "identifier": "70cHKK8bHAfJrOGVnfRG9J",
+                "sourceName": "spotify",
+                "length": 181270,
+                "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ac9d5d5263e9f03802d6864c",
+                "isStream": false,
+                "isSeekable": true
+              },
+              "pluginInfo": {},
+              "encoded": "fixture-track"
+            },
+            {
+              "info": {
+                "title": "Ain't In LA",
+                "author": "ADÉLA",
+                "uri": "https://open.spotify.com/track/6U9VpmP3dEinuezxCJ2Zg9?explicit=true",
+                "identifier": "6U9VpmP3dEinuezxCJ2Zg9",
+                "sourceName": "spotify",
+                "length": 184927,
+                "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ac9d5d5263e9f03802d6864c",
+                "isStream": false,
+                "isSeekable": true
+              },
+              "pluginInfo": {},
+              "encoded": "fixture-track"
+            },
+            {
+              "info": {
+                "title": "KGB",
+                "author": "ADÉLA",
+                "uri": "https://open.spotify.com/track/3eXYltBvZSCOs6fM1La6ho?explicit=true",
+                "identifier": "3eXYltBvZSCOs6fM1La6ho",
+                "sourceName": "spotify",
+                "length": 158483,
+                "artworkUrl": "https://i.scdn.co/image/ab67616d00001e02ac9d5d5263e9f03802d6864c",
+                "isStream": false,
+                "isSeekable": true
+              },
+              "pluginInfo": {},
+              "encoded": "fixture-track"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "node": "trinium-nodelink-1",
+      "query": "https://music.apple.com/us/artist/_/262836961",
+      "response": {
+        "loadType": "artist",
+        "data": {
+          "info": {
+            "name": "Adele's Top Tracks"
+          },
+          "pluginInfo": {},
+          "tracks": [
+            {
+              "info": {
+                "title": "Someone Like You",
+                "author": "Adele",
+                "uri": "https://music.apple.com/us/album/someone-like-you/1544491232?i=1544491998&explicit=false",
+                "identifier": "1544491998",
+                "sourceName": "applemusic",
+                "length": 285240,
+                "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/ca/25/ebca2596-cd1e-b295-91a3-771c868d0a79/191404113868.png/4000x4000bb.jpg",
+                "isStream": false,
+                "isSeekable": true
+              },
+              "pluginInfo": {
+                "albumName": "21"
+              },
+              "encoded": "fixture-track"
+            },
+            {
+              "info": {
+                "title": "Set Fire to the Rain",
+                "author": "Adele",
+                "uri": "https://music.apple.com/us/album/set-fire-to-the-rain/1544491232?i=1544491988&explicit=false",
+                "identifier": "1544491988",
+                "sourceName": "applemusic",
+                "length": 242974,
+                "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/ca/25/ebca2596-cd1e-b295-91a3-771c868d0a79/191404113868.png/4000x4000bb.jpg",
+                "isStream": false,
+                "isSeekable": true
+              },
+              "pluginInfo": {
+                "albumName": "21"
+              },
+              "encoded": "fixture-track"
+            },
+            {
+              "info": {
+                "title": "Rolling in the Deep",
+                "author": "Adele",
+                "uri": "https://music.apple.com/us/album/rolling-in-the-deep/1544491232?i=1544491233&explicit=false",
+                "identifier": "1544491233",
+                "sourceName": "applemusic",
+                "length": 228093,
+                "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/ca/25/ebca2596-cd1e-b295-91a3-771c868d0a79/191404113868.png/4000x4000bb.jpg",
+                "isStream": false,
+                "isSeekable": true
+              },
+              "pluginInfo": {
+                "albumName": "21"
+              },
+              "encoded": "fixture-track"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -32,13 +32,16 @@ function catalogPage(items, page = 0) {
   return { page: current, pages, offset: current * 10, items: items.slice(current * 10, current * 10 + 10) }
 }
 
-function catEmbed(tabId, items, query, locale = 'es', page = 0, { status, source } = {}) {
+function catEmbed(tabId, items, query, locale = 'es', page = 0, { status, source, availability } = {}) {
   const tab = TABS.find(t => t.id === tabId) || TABS[0]
   if (!items.length) {
+    const emptyKey = tab.id === 'artists' ? 'music.noArtists' : tab.id === 'albums' ? 'music.noAlbums' : 'music.noTracks'
+    const statusKey = status === 'loading' ? 'music.searchLoading' : status === 'unavailable' ? 'music.searchUnavailable' : status === 'unsupported' ? 'music.searchUnsupported' : null
+    const descriptionKey = availability === 'top_tracks_unavailable' && tab.id === 'tracks' ? 'music.artistTopMissing' : statusKey || emptyKey
     return new EmbedBuilder().setColor(0x4f545c)
       .setAuthor(obeyMeta.asAuthor({ name: translate(locale, 'music.resultsFor', { query: query.slice(0, 50) }), iconURL: DISK }))
       .setTitle(obeyUi.limit(`${registry.markup(tab.asset)} ${translate(locale, `music.${tab.id}`)}`, 256))
-      .setDescription(obeyUi.limit(translate(locale, status === 'loading' ? 'music.searchLoading' : status === 'unavailable' ? 'music.searchUnavailable' : status === 'unsupported' ? 'music.searchUnsupported' : tab.id === 'artists' ? 'music.noArtists' : tab.id === 'albums' ? 'music.noAlbums' : 'music.noTracks'), 4096))
+      .setDescription(obeyUi.limit(translate(locale, descriptionKey), 4096))
       .setFooter(obeyMeta.asFooter({ text: translate(locale, 'music.emptyFooter') }))
   }
   const view = catalogPage(items, page)
