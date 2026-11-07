@@ -18,12 +18,14 @@ Prefijo y HTTP usan enteros completos seguros. La ruta HTTP espera al vaciado y 
 
 La extracción inicial de autorización compartida conservó las **172 pruebas** existentes y quedó separada en `6dcb9ebf`. Cuatro de los cinco primeros casos del motor fallaron antes de su corrección; conservar reproducción/autoplay al vaciar ya funcionaba. Los ocho casos iniciales de adaptadores/HTTP fallaron antes de actualizar sus consumidores.
 
-La suite completa pasa **187/187** en host: siete casos nuevos con Player/Queue reales y ocho de adaptadores/HTTP, algunos parametrizados por seis entradas y varios errores. Comprueba selección sustituida durante espera, vaciado posterior a un salto rechazado, revocación antes de mutar, ausencia de envíos de audio en ediciones normales, Stop, resultados faltantes, contador cero, enteros estrictos, políticas por ambos nombres y errores privados. Los arneses de ruta HTTP conservan las referencias de autenticación y permisos frescos; no sustituyen una prueba OAuth real.
+La suite completa pasa **187/187** en host y en la imagen aislada Node22.23.4/UID1000/sin red externa: siete casos nuevos con Player/Queue reales y ocho de adaptadores/HTTP, algunos parametrizados por seis entradas y varios errores. Comprueba selección sustituida durante espera, vaciado posterior a un salto rechazado, revocación antes de mutar, ausencia de envíos de audio en ediciones normales, Stop, resultados faltantes, contador cero, enteros estrictos, políticas por ambos nombres y errores privados. Los arneses de ruta HTTP conservan las referencias de autenticación y permisos frescos; no sustituyen una prueba OAuth real.
 
 Pasan tipos, fronteras e integridad de **1054 hashes, 661 comandos y 95 rutas**, sin promover la aceptación funcional del inventario. No se ejecutan comandos ni voz reales para verificar estos controles.
 
 ## Entrega y límites
 
-Se prepara la imagen a partir de la operativa, conservando runtime, dependencias, fuentes y frontend compilado. Configuración previa y reversión bajo `/home/OBEY-YOUR-MASTER/.runtime/queue-edit-release-20261107/`. No hay migración de datos.
+Código `6eb20298` (incluye la extracción `6dcb9ebf`), imagen `release-queue-edit-20261107-6eb20298`, ID `81d51dc607b9`. Se recreó únicamente `obey_bot` con una imagen derivada de la operativa, conservando runtime, dependencias, fuentes y frontend compilado. [Evidencia de entrega](evidence/queue-edit-release-20261107.json): veinte muestras de arranque, diez saludables consecutivas con HTTP200 y cero reinicios. Salud, portada y API musical 200; `remove`, `move` y `clearqueue` sin sesión devuelven 401.
+
+Configuración previa y reversión a `release-jump-20261107-cca27cb9` bajo `/home/OBEY-YOUR-MASTER/.runtime/queue-edit-release-20261107/`. Se reutilizó el respaldo Mongo/configuración del mismo día y se volvió a verificar su CRC. No hay migración de datos ni cambios de dependencias; se conserva la auditoría anterior (37 moderadas, cero altas/críticas). La reversión automática quedó preparada y no fue necesario ejecutarla.
 
 Esta unidad no cierra G2: siguen pendientes otros adaptadores y recorridos, incluida la revisión de deduplicación. La aceptación audible y de failover en dos guilds autorizadas de G3 sigue abierta.

@@ -1,6 +1,6 @@
-## 07/11/2026 · P1/G2: ediciones de cola serializadas
+## 07/11/2026 · P1/G2: ediciones de cola serializadas desplegadas
 
-Eliminar/mover capturan las pistas seleccionadas antes de esperar y rechazan posiciones sustituidas; vaciar espera los controles anteriores para impedir restauraciones tardías. Los seis adaptadores Discord y HTTP esperan el resultado, comparten acceso fresco y rechazan enteros incompletos/errores privados. `clearQueue` ahora es asíncrono; sus consumidores fueron actualizados. Suite 187/187; 1054 hashes y metadatos de seis comandos conservados. [Contrato y límites](../docs/platform/EDICION-COLA-2026-11-07.md). G2/G3 siguen abiertos.
+Eliminar/mover capturan las pistas seleccionadas antes de esperar y rechazan posiciones sustituidas; vaciar espera los controles anteriores para impedir restauraciones tardías. Los seis adaptadores Discord y HTTP esperan el resultado, comparten acceso fresco y rechazan enteros incompletos/errores privados. `clearQueue` ahora es asíncrono; sus consumidores fueron actualizados. Código `6eb20298`, imagen `81d51dc607b9`; suite 187/187 en host/imagen Node22.23.4, 1054 hashes y metadatos de seis comandos conservados. Desplegado únicamente `obey_bot`, diez muestras saludables consecutivas, cero reinicios y las tres acciones sin sesión 401. [Contrato y límites](../docs/platform/EDICION-COLA-2026-11-07.md). G2/G3 siguen abiertos.
 
 ## 07/11/2026 · P1/G2: jump/skipto desplegado
 

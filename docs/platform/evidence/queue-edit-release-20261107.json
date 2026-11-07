@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "revision": "6eb2029884bcdb242ca27be7c755fb7f65f458d2",
+  "image": "localhost/obey-your-master_bot:release-queue-edit-20261107-6eb20298",
+  "imageId": "81d51dc607b9ebcfc4783834889eefd95055bc16cf8c7cbc03f395d05f326659",
+  "previousImage": "localhost/obey-your-master_bot:release-jump-20261107-cca27cb9",
+  "startedAt": "2026-11-07T04:40:14.061Z",
+  "completedAt": "2026-11-07T04:41:18.424Z",
+  "status": "deployed",
+  "validation": {
+    "node": "v22.23.4",
+    "uid": 1000,
+    "network": "none",
+    "tests": 187,
+    "passed": 187,
+    "sourceHashes": 1054,
+    "commands": 661,
+    "routes": 95,
+    "commandMetadata": "unchanged",
+    "configurationBackupFiles": 3,
+    "backupCrc": "ok",
+    "backupReused": "2026-11-07T03-49-58-176Z",
+    "dependenciesUnchanged": true,
+    "auditReused": true,
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 37,
+      "high": 0,
+      "critical": 0,
+      "total": 37
+    }
+  },
+  "health": {
+    "samples": 20,
+    "consecutiveHealthy": 10,
+    "restarts": 0,
+    "last": {
+      "at": "2026-11-07T04:41:18.314Z",
+      "image": "localhost/obey-your-master_bot:release-queue-edit-20261107-6eb20298",
+      "health": "healthy",
+      "running": true,
+      "restarts": 0,
+      "http": 200
+    }
+  },
+  "http": [
+    {
+      "name": "/health",
+      "status": 200
+    },
+    {
+      "name": "/",
+      "status": 200
+    },
+    {
+      "name": "/api/music/health",
+      "status": 200
+    },
+    {
+      "name": "remove_without_session",
+      "status": 401
+    },
+    {
+      "name": "move_without_session",
+      "status": 401
+    },
+    {
+      "name": "clearqueue_without_session",
+      "status": 401
+    }
+  ],
+  "backup": {
+    "path": "/home/backups/obey-releases/2026-11-07T03-49-58-176Z",
+    "reused": true,
+    "crc": "ok",
+    "configurationFiles": 3
+  },
+  "rollback": {
+    "configuration": "/home/OBEY-YOUR-MASTER/.runtime/queue-edit-release-20261107/before.yml",
+    "image": "localhost/obey-your-master_bot:release-jump-20261107-cca27cb9",
+    "prepared": true,
+    "executed": false
+  },
+  "limits": [
+    "Queue edits verified with real NyxLink Player/Queue and controlled transport",
+    "HTTP logic verified in isolated route harness; live requests verify unauthenticated denial only",
+    "No live Discord queue commands, audible playback or two-guild voice failover acceptance",
+    "Other queue consumers including deduplication remain pending their own review"
+  ]
+}
