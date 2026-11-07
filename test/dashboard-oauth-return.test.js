@@ -33,3 +33,23 @@ test('OAuth identifies invalid guild data separately from token exchange', async
   }, { clientId: 'client', clientSecret: 'secret', redirectUri: 'https://example.com/auth/callback' })
   await assert.rejects(oauth.exchange('valid'), error => error.code === 'permissions_unavailable' && error.oauthPhase === 'guilds_validation')
 })
+
+test('OAuth accepts numerical or permissions_new bitmasks from Discord guild payload', async () => {
+  const oauth = createDiscordOAuth({
+    post: async () => ({ data: { access_token: 'access', refresh_token: 'refresh', expires_in: 3600, token_type: 'Bearer' } }),
+    get: async url => ({
+      data: url.endsWith('/guilds')
+        ? [
+            { id: '123456789012345678', name: 'Server One', permissions: 2147483647, permissions_new: '18014398509481983', owner: false },
+            { id: '123456789012345679', name: 'Server Two', permissions: 8, owner: true }
+          ]
+        : { id: '123456789012345678', username: 'Tester' }
+    }),
+  }, { clientId: 'client', clientSecret: 'secret', redirectUri: 'https://example.com/auth/callback' })
+  const result = await oauth.exchange('valid')
+  assert.equal(result.id, '123456789012345678')
+  assert.equal(result.guilds.length, 2)
+  assert.equal(result.guilds[0].permissions, '18014398509481983')
+  assert.equal(result.guilds[1].permissions, '8')
+  assert.equal(result.guilds[1].owner, true)
+})

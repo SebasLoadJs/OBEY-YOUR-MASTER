@@ -3,10 +3,10 @@ const { sanitizeGuilds } = require('./permissions')
 function createDiscordOAuth(axios, { clientId, clientSecret, redirectUri }) {
   const phase = (name, promise) => promise.catch(error => { error.oauthPhase = name; throw error })
   const options = { timeout: 10000, maxRedirects: 0, maxContentLength: 1024 * 1024 }
-  const post = (endpoint, parameters) => axios.post(`https://discord.com/api/oauth2/${endpoint}`, new URLSearchParams({
+  const post = (endpoint, parameters) => axios.post(`https://discord.com/api/v10/oauth2/${endpoint}`, new URLSearchParams({
     client_id: clientId, client_secret: clientSecret, ...parameters
   }), { ...options, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
-  const get = (endpoint, token) => axios.get(`https://discord.com/api/${endpoint}`, {
+  const get = (endpoint, token) => axios.get(`https://discord.com/api/v10/${endpoint}`, {
     ...options, timeout: 5000, headers: { Authorization: `Bearer ${token}` }
   })
   async function fetchGuilds(token) {

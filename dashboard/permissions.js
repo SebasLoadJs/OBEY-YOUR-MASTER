@@ -5,9 +5,15 @@ function sanitizeGuilds(guilds) {
   if (!Array.isArray(guilds) || guilds.length > 2000) fail('permissions_unavailable')
   const seen = new Set()
   return guilds.map(guild => {
-    const permissions = guild?.permissions ?? '0'
+    const rawPermissions = guild?.permissions_new ?? guild?.permissions ?? '0'
+    let permissions = null
+    if (typeof rawPermissions === 'string' && /^\d{1,24}$/.test(rawPermissions)) {
+      permissions = rawPermissions
+    } else if (typeof rawPermissions === 'number' && Number.isSafeInteger(rawPermissions) && rawPermissions >= 0) {
+      permissions = String(rawPermissions)
+    }
     if (typeof guild?.id !== 'string' || !/^\d{17,20}$/.test(guild.id) || seen.has(guild.id) ||
-      typeof permissions !== 'string' || !/^\d{1,24}$/.test(permissions) ||
+      !permissions ||
       guild.owner !== undefined && typeof guild.owner !== 'boolean') fail('permissions_unavailable')
     seen.add(guild.id)
     return { id: guild.id, name: String(guild.name || 'Servidor').slice(0, 100), owner: guild.owner === true, permissions,
