@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "revision": "30cc605edabb5de694100ff49c60536f7edbc9e3",
+  "image": "localhost/obey-your-master_bot:release-catalog-20261107-30cc605e",
+  "imageId": "f5e0f965accc5ed2d513bd54a7af36cff83781589c8051173b2d5b2e7058bd9f",
+  "previousImage": "localhost/obey-your-master_bot:release-private-review-20261107-393d43ec",
+  "startedAt": "2026-11-07T03:53:11.942Z",
+  "completedAt": "2026-11-07T03:54:16.689Z",
+  "status": "deployed",
+  "validation": {
+    "node": "v22.23.4",
+    "uid": 1000,
+    "network": "none",
+    "tests": 143,
+    "passed": 143,
+    "sourceHashes": 1048,
+    "commands": 661,
+    "routes": 95,
+    "configurationBackupFiles": 3,
+    "backupCrc": "ok",
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 37,
+      "high": 0,
+      "critical": 0,
+      "total": 37
+    }
+  },
+  "backup": {
+    "path": "/home/backups/obey-releases/2026-11-07T03-49-58-176Z",
+    "crc": "ok",
+    "configurationFiles": 3
+  },
+  "health": {
+    "samples": 20,
+    "consecutiveHealthy": 10,
+    "restarts": 0,
+    "last": {
+      "at": "2026-11-07T03:54:16.587Z",
+      "image": "localhost/obey-your-master_bot:release-catalog-20261107-30cc605e",
+      "health": "healthy",
+      "running": true,
+      "restarts": 0,
+      "http": 200
+    }
+  },
+  "http": [
+    {
+      "name": "public_search",
+      "status": 200,
+      "success": true,
+      "tracks": 3,
+      "durationMs": 1277
+    },
+    {
+      "name": "public_search_cached",
+      "status": 200,
+      "success": true,
+      "tracks": 3,
+      "durationMs": 11
+    },
+    {
+      "name": "unauthenticated_player_search",
+      "status": 401
+    }
+  ],
+  "telemetryEvents": [
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "8f4898c2-7517-4d18-9d3e-d85a0f44609a",
+      "operationId": "8f4898c2-7517-4d18-9d3e-d85a0f44609a",
+      "entryPoint": "web_api",
+      "kind": "tracks",
+      "source": "spotify",
+      "backend": "unknown",
+      "outcome": "ready",
+      "durationMs": 1194
+    },
+    {
+      "event": "music_catalog_complete",
+      "requestId": "8f4898c2-7517-4d18-9d3e-d85a0f44609a",
+      "operationId": "8f4898c2-7517-4d18-9d3e-d85a0f44609a",
+      "entryPoint": "web_api",
+      "statuses": {
+        "tracks": "ready"
+      },
+      "durationMs": 1199
+    },
+    {
+      "event": "music_catalog_attempt",
+      "requestId": "8f4898c2-7517-4d18-9d3e-d85a0f44609a",
+      "operationId": "8f4898c2-7517-4d18-9d3e-d85a0f44609a",
+      "entryPoint": "web_api",
+      "kind": "tracks",
+      "source": "spotify",
+      "backend": "nodelink",
+      "outcome": "superseded",
+      "durationMs": 1196
+    },
+    {
+      "event": "music_catalog_cache",
+      "requestId": "822847f0-cbcf-4bc8-a5a8-db5d66a2570c",
+      "operationId": "8f4898c2-7517-4d18-9d3e-d85a0f44609a",
+      "entryPoint": "web_api",
+      "mode": "hit"
+    }
+  ],
+  "limits": [
+    "No audible playback or voice failover acceptance",
+    "No authenticated two-guild E2E or visual browser review",
+    "Latency observations are individual samples; histogram percentiles are bucket upper bounds"
+  ],
+  "rollback": {
+    "configuration": "/home/OBEY-YOUR-MASTER/.runtime/catalog-release-20261107/before.yml",
+    "image": "localhost/obey-your-master_bot:release-private-review-20261107-393d43ec",
+    "prepared": true,
+    "executed": false
+  }
+}

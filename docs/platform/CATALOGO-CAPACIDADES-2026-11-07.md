@@ -27,6 +27,6 @@ Son muestras individuales, no percentiles ni garantías de disponibilidad. El sc
 
 ## Alcance pendiente
 
-Esta entrega no cierra G1/G3 ni P1 completo. Siguen pendientes la observabilidad por intento con correlación y percentiles, la aceptación audible y de failover en dos guilds autorizadas, y la migración del reproductor a React. No se desplegó ni reinició el servicio con este cambio.
+Esta entrega no cierra G1/G3 ni P1 completo. La unidad se entregó inicialmente sin desplegar; después se incorporaron la observabilidad por intento y los histogramas y se desplegó junto a `30cc605e`: [continuación y evidencia](CATALOGO-OBSERVABILIDAD-2026-11-07.md). Siguen pendientes la aceptación audible y de failover en dos guilds autorizadas y la migración del reproductor a React.
 
 Contrato contrastado con las fuentes primarias: [información de Lavalink](https://lavalink.dev/api/rest/#get-lavalink-info), [API de LavaSearch](https://github.com/topi314/LavaSearch#api) y el código instalado de NyxLink 0.1.0-dev.2.
