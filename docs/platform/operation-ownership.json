@@ -1062,7 +1062,8 @@
     "bot/modulos/musica/servicios/prioridad.js": "dd91214c534c4380ec45fb4e4f63e79f90a4411298761927d708a68a4798adfb",
     "bot/modulos/musica/comandos/prioridad.js": "2323c6fab373c38b7e3770bbdd9780ee0d39810f07a1e444bf6cee8e68f09790",
     "handlers/music/queue-position.js": "d5e8b79a5f58bdc6a80caaf231f312bfa3c4061e7405d5af02abd118bafbfa8e",
-    "bot/modulos/musica/comandos/saltar.js": "2fb9aaab30416cc125eaf9c23ba1cacf95e852f03041f8acf44d52a0a1868cc8"
+    "bot/modulos/musica/comandos/saltar.js": "b9504516a0969530acc196d5b8769d51bf0c4f1beccd56ff1c1afb01a6a849a9",
+    "handlers/music/control-access.js": "c38966e8a3ab19cbb15827f7001758fce13f1a318a08ac01b321b607e5ee7bf6"
   },
   "owners": {
     "commands/MiniGames/2024.js": {
