@@ -1,6 +1,144 @@
 'use strict'
 const { getPublicFeatures, loadConfig } = require('../../config')
 
+const CATEGORY_LABELS = {
+  music: 'Música',
+  moderation: 'Moderación',
+  admin: 'Admin',
+  config: 'Configuración',
+  economy: 'Economía',
+  rank: 'Niveles',
+  welcome: 'Bienvenida',
+  ticket: 'Tickets',
+  birthday: 'Cumpleaños',
+  giveaway: 'Sorteos',
+  playlist: 'Playlists',
+  favoritos: 'Favoritos',
+  favorites: 'Favoritos',
+  soundboard: 'Soundboard',
+  anime: 'Anime',
+  fun: 'Diversión',
+  info: 'Información',
+  invites: 'Invitaciones',
+  owner: 'Owner',
+  general: 'General',
+}
+
+const OPTION_TYPE_NUMBERS = {
+  User: 6,
+  Integer: 4,
+  String: 3,
+  StringAutocomplete: 3,
+  StringChoices: 3,
+  IntChoices: 4,
+  Channel: 7,
+  Role: 8,
+  Boolean: 5,
+  Number: 10,
+}
+
+function normalizeCategory(raw, rootName) {
+  const cleaned = String(raw || '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+    .trim()
+  const key = (cleaned && cleaned.toLowerCase() !== 'general' ? cleaned : rootName || cleaned || 'general').toLowerCase()
+  if (CATEGORY_LABELS[key]) return CATEGORY_LABELS[key]
+  if (!cleaned) return 'General'
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
+}
+
+function unwrapCommandOption(opt) {
+  if (!opt || typeof opt !== 'object') return null
+  if (typeof opt.name === 'string' && opt.name.trim()) {
+    return {
+      name: opt.name.trim(),
+      description: String(opt.description || ''),
+      type: Number.isFinite(opt.type) ? opt.type : 3,
+      required: Boolean(opt.required),
+    }
+  }
+  for (const [wrapperKey, payload] of Object.entries(opt)) {
+    if (payload && typeof payload === 'object' && typeof payload.name === 'string' && payload.name.trim()) {
+      return {
+        name: payload.name.trim().replace(/\s+/g, '_').toLowerCase(),
+        description: String(payload.description || ''),
+        type: OPTION_TYPE_NUMBERS[wrapperKey] || 3,
+        required: payload.required !== false && wrapperKey === 'StringAutocomplete' ? true : Boolean(payload.required),
+      }
+    }
+  }
+  return null
+}
+
+function collectCommands(client) {
+  const slash = client?.slashCommands
+  const all = client?.allCommands
+  const byFullKey = new Map()
+  if (slash && typeof slash.entries === 'function') {
+    for (const [key, cmd] of slash.entries()) {
+      byFullKey.set(String(key).toLowerCase(), cmd)
+    }
+  }
+
+  const entries = []
+  if (Array.isArray(all) && all.length > 0) {
+    for (const root of all) {
+      if (!root?.name) continue
+      const rootOpts = Array.isArray(root.options) ? root.options : []
+      const hasSubcommands = rootOpts.some(o => o && (o.type === 1 || o.type === 2))
+      if (!hasSubcommands) {
+        const meta = byFullKey.get(`normal${String(root.name).toLowerCase()}`) || byFullKey.get(String(root.name).toLowerCase())
+        entries.push({
+          name: root.name,
+          description: root.description || meta?.description || '',
+          category: normalizeCategory(meta?.category, root.name),
+          options: rootOpts.map(unwrapCommandOption).filter(Boolean),
+        })
+        continue
+      }
+
+      for (const opt of rootOpts) {
+        if (!opt?.name) continue
+        if (opt.type === 1) {
+          const leafKey = `${String(root.name).toLowerCase()}${String(opt.name).toLowerCase()}`
+          const meta = byFullKey.get(leafKey)
+          entries.push({
+            name: `${root.name} ${opt.name}`,
+            description: opt.description || meta?.description || '',
+            category: normalizeCategory(meta?.category, root.name),
+            options: Array.isArray(opt.options) ? opt.options.map(unwrapCommandOption).filter(Boolean) : [],
+          })
+        } else if (opt.type === 2 && Array.isArray(opt.options)) {
+          for (const sub of opt.options) {
+            if (!sub?.name) continue
+            const leafKey = `${String(root.name).toLowerCase()}${String(sub.name).toLowerCase()}`
+            const meta = byFullKey.get(leafKey)
+            entries.push({
+              name: `${root.name} ${opt.name} ${sub.name}`,
+              description: sub.description || meta?.description || '',
+              category: normalizeCategory(meta?.category, root.name),
+              options: Array.isArray(sub.options) ? sub.options.map(unwrapCommandOption).filter(Boolean) : [],
+            })
+          }
+        }
+      }
+    }
+  } else if (slash && typeof slash.values === 'function') {
+    for (const cmd of slash.values()) {
+      const data = cmd?.data?.toJSON ? cmd.data.toJSON() : cmd
+      if (!data?.name) continue
+      entries.push({
+        name: data.name,
+        description: data.description || '',
+        category: normalizeCategory(cmd.category, data.name),
+        options: Array.isArray(data.options) ? data.options.map(unwrapCommandOption).filter(Boolean) : [],
+      })
+    }
+  }
+
+  return entries
+}
+
 /**
  * Registers public API endpoints consumed by the web frontend and healthchecks.
  */
@@ -12,33 +150,37 @@ function registerPublicRoutes(app, client) {
   app.get('/api/public/health', (req, res) => {
     const guilds = client?.guilds?.cache?.size ?? 0
     const ready = Boolean(client?.isReady?.() ?? client?.readyAt)
+    const wsPing = Number(client?.ws?.ping)
+    const pingMs = Number.isFinite(wsPing) && wsPing >= 0 ? Math.round(wsPing) : null
+    const database = Boolean(client?._dbReady)
+    const audioNodes = client?.nodePool?.view?.('public')?.nodes || []
+    const slashRootsCount = Array.isArray(client?.allCommands) ? client.allCommands.length : 0
+    const publicCommands = collectCommands(client).filter(item => item.category !== 'Owner')
+    const commandsCount = Array.isArray(client?.allCommands) && client.allCommands.length > 0
+      ? publicCommands.length
+      : (client?.slashCommands?.size ?? 0)
+
     res.json({
       ok: true,
       ready,
       guilds,
       uptimeSeconds: Math.floor(process.uptime()),
+      botName: client?.user?.username || 'OBEY YOUR MASTER',
+      avatarUrl: typeof client?.user?.displayAvatarURL === 'function'
+        ? client.user.displayAvatarURL({ extension: 'png', size: 128, forceStatic: true })
+        : null,
+      pingMs,
+      database,
+      commandsCount,
+      slashRootsCount,
+      audioNodes,
     })
   })
 
   app.get('/api/public/commands', (req, res) => {
-    const entries = []
-    const slash = client?.slashCommands
-    if (slash && typeof slash.values === 'function') {
-      for (const cmd of slash.values()) {
-        const data = cmd?.data?.toJSON ? cmd.data.toJSON() : cmd
-        if (!data?.name) continue
-        entries.push({
-          name: data.name,
-          description: data.description || '',
-          category: cmd.category || 'general',
-          options: Array.isArray(data.options)
-            ? data.options.map(opt => ({ name: opt.name, description: opt.description || '', type: opt.type }))
-            : [],
-        })
-      }
-    }
+    const entries = collectCommands(client).filter(item => item.category !== 'Owner')
     res.json({ total: entries.length, commands: entries })
   })
 }
 
-module.exports = { registerPublicRoutes }
+module.exports = { registerPublicRoutes, collectCommands, unwrapCommandOption }

@@ -155,6 +155,13 @@ export function MusicPanel({
                     }}
                   />
                   {state.paused ? 'En pausa' : 'Sonando en vivo'}
+                  {!state.paused ? (
+                    <span className="obey-eq obey-eq-live" style={{ width: 22, height: 12, gap: 2 }} aria-hidden="true">
+                      <span style={{ height: '75%' }} />
+                      <span style={{ height: '100%' }} />
+                      <span style={{ height: '55%' }} />
+                    </span>
+                  ) : null}
                 </p>
                 <h3 style={{ fontSize: 20, margin: '4px 0' }}>{state.current?.title}</h3>
                 <p style={{ color: 'var(--muted)', marginBottom: 12 }}>{state.current?.author}</p>

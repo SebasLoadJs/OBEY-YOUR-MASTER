@@ -32,9 +32,9 @@ module.exports = (app, client, { requireAuth, fetchGuilds, directory = path.join
   app.use('/_next', express.static(path.join(directory, '_next'), { index: false, dotfiles: 'deny', immutable: true, maxAge: '1y' }),
     (_req, res) => res.status(404).end())
   app.get('/', (_req, res) => {
-    const landing = path.join(__dirname, '..', '..', 'frontend', 'public', 'index.html')
-    const fallback = path.join(directory, 'index.html')
-    return res.sendFile(fs.existsSync(landing) ? landing : fallback, { cacheControl: false })
+    const page = path.join(directory, 'index.html')
+    const fallback = path.join(__dirname, '..', '..', 'frontend', 'public', 'index.html')
+    return res.sendFile(fs.existsSync(page) ? page : fallback, { cacheControl: false })
   })
   app.get(['/commands', '/commands/'], (_req, res) => {
     const page = path.join(directory, 'commands', 'index.html')

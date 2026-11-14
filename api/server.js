@@ -280,6 +280,7 @@ module.exports = async client => {
       musicDefaultsRevision: musicDefaults.revision, prefix: prefix.values.prefix || client.config?.prefix || '!', prefixRevision: prefix.revision,
       djroles: djRoles.values.roles, djRolesRevision: djRoles.revision,
       language: language.language, languageRevision: language.revision,
+      musicChannel: client.musicsettings?.get?.(guild.id, 'channel') || null,
       welcomeMessage: welcome.message, welcomeChannel:welcome.channelId, welcomeRevision:welcome.revision }
     const allCh    = [...guild.channels.cache.values()]
     const logActor = guild.members.cache.get(req.session.user.id)
@@ -313,6 +314,8 @@ module.exports = async client => {
       return res.status(403).json({ error: 'No permission' })
 
     const b     = req.body
+    const wantsJson = Boolean(req.is('application/json') || req.get('accept')?.includes('application/json'))
+    const isEnabledFlag = v => v === 'on' || v === true
     if (b._intent === 'musicDefaults') return saveMusicDefaultForm(client, req, res, guild)
     if (['defaultVolume', 'autoplay', 'defaultEqualizer', 'defaulteq', 'musicDefaultsRevision', 'defaultvolume', 'defaultap'].some(key => Object.hasOwn(b, key)))
       return res.status(409).json({ error: 'music_defaults_moved', message: 'Abre Música y usa Guardar ajustes de inicio.' })
@@ -323,7 +326,8 @@ module.exports = async client => {
       if (Object.keys(b).some(key => !['_intent', 'prefix', 'prefixRevision', '_csrf'].includes(key)))
         return res.status(400).json({ error: 'invalid_setup' })
       try {
-        await createPrefixSettings(client).save(guild.id, { prefix: b.prefix }, b.prefixRevision)
+        const saved = await createPrefixSettings(client).save(guild.id, { prefix: b.prefix }, b.prefixRevision)
+        if (wantsJson) return res.json({ ok: true, prefix: saved.values.prefix, prefixRevision: saved.revision })
         return res.redirect(303, `/panel/?server=${guild.id}&view=configuration&prefixSaved=1`)
       } catch (error) {
         const codes = { invalid_setup: 400, setup_conflict: 409, setup_unavailable: 503, setup_storage: 503 }
@@ -338,8 +342,9 @@ module.exports = async client => {
           !availableLanguages(client).some(item => item.code === b.language))
         return res.status(400).json({ error: 'language_invalid' })
       try {
-        await createLanguageSettings(client.settings, () => Boolean(client._shuttingDown))
+        const saved = await createLanguageSettings(client.settings, () => Boolean(client._shuttingDown))
           .save(guild.id, b.language, b.languageRevision)
+        if (wantsJson) return res.json({ ok: true, language: saved.language, languageRevision: saved.revision })
         return res.redirect(303, `/panel/?server=${guild.id}&view=configuration&languageSaved=1`)
       } catch (error) {
         const codes = { language_invalid: 400, language_conflict: 409, language_unavailable: 503, language_storage: 503 }
@@ -355,27 +360,27 @@ module.exports = async client => {
 
     // General
     if (b.memberCount !== undefined) patch.memberCount = b.memberCount || null
-    patch.autoEmbed = b.autoEmbed === 'on'
-    patch.autoMeme  = b.autoMeme  === 'on'
+    patch.autoEmbed = isEnabledFlag(b.autoEmbed)
+    patch.autoMeme  = isEnabledFlag(b.autoMeme)
 
     // Moderation
     if (b.muteRole      !== undefined) patch.muteRole      = b.muteRole      || null
-    patch.antiSpam  = b.antiSpam  === 'on'
-    patch.antiLinks = b.antiLinks === 'on'
-    patch.antiCaps  = b.antiCaps  === 'on'
+    patch.antiSpam  = isEnabledFlag(b.antiSpam)
+    patch.antiLinks = isEnabledFlag(b.antiLinks)
+    patch.antiCaps  = isEnabledFlag(b.antiCaps)
 
     // Anti-discord (invite links filter)
-    patch.antiDiscord         = b.antiDiscord      === 'on'
+    patch.antiDiscord         = isEnabledFlag(b.antiDiscord)
     if (b.antiDiscordMute !== undefined)
       patch.antiDiscordMute   = Math.max(1, Math.min(10, parseInt(b.antiDiscordMute) || 2))
 
     // Anti-mention
-    patch.antiMention         = b.antiMention      === 'on'
+    patch.antiMention         = isEnabledFlag(b.antiMention)
     if (b.antiMentionLimit !== undefined)
       patch.antiMentionLimit  = Math.max(2, Math.min(20, parseInt(b.antiMentionLimit) || 5))
 
     // Anti-selfbot
-    patch.antiSelfbot = b.antiSelfbot === 'on'
+    patch.antiSelfbot = isEnabledFlag(b.antiSelfbot)
 
     // Welcome / leave
     const welcomePatch={}
@@ -444,6 +449,7 @@ module.exports = async client => {
     if (patch.birthdayChannel !== undefined) s.set(gid, patch.birthdayChannel, 'birthdayChannel')
 
     await client.settings.flush()
+    if (wantsJson) return res.json({ ok: true, saved: true })
     res.redirect(`/panel/?server=${guild.id}&view=configuration&saved=1`)
   })
 

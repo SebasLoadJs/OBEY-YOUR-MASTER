@@ -1,4 +1,11 @@
-/* Self-hosted typography shared by every dashboard view. */
+/* Self-hosted typography shared by every dashboard and public view. */
+@font-face {
+  font-family: 'Genta';
+  src: url('/fonts/Genta.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: 'DM Sans';
   src: url('/fonts/DMSans-Regular.ttf') format('truetype');
@@ -13,4 +20,8 @@
   font-style: normal;
   font-display: swap;
 }
-:root { --font-ui: 'DM Sans', system-ui, sans-serif; }
+:root {
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Genta', 'DM Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}

@@ -1,14 +1,21 @@
 'use client'
+
 import { useCallback, useEffect, useState } from 'react'
-import { Blocks, RefreshCw, Layers } from 'lucide-react'
+import { Blocks, BookmarkPlus, FolderTree, History, Layers, RefreshCw, Shield, Trash2 } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { toast } from 'sonner'
 import { request } from '../lib/api'
 import type { Guild } from '../lib/player-state'
 
+type BlueprintRole = { name?: string; color?: string }
+type BlueprintCategory = { name?: string }
+type BlueprintChannel = { name?: string; type?: string | number; category?: string | null }
+
 type BuilderState = {
   blueprint?: {
-    roles?: unknown[]
-    categories?: unknown[]
-    channels?: unknown[]
+    roles?: BlueprintRole[]
+    categories?: BlueprintCategory[]
+    channels?: BlueprintChannel[]
   }
   draft?: { id?: string; updatedAt?: string } | null
 }
@@ -17,91 +24,248 @@ type TemplateItem = {
   id: string
   name?: string
   description?: string
+  createdAt?: string
 }
 
-export function BuilderPanel({ guild }: { guild: Guild }) {
+type RestorePoint = {
+  id: string
+  createdAt?: string
+  summary?: string
+}
+
+export function BuilderPanel({ guild, csrfToken }: { guild: Guild; csrfToken: string }) {
   const [state, setState] = useState<BuilderState | null>(null)
   const [templates, setTemplates] = useState<TemplateItem[]>([])
+  const [restorePoints, setRestorePoints] = useState<RestorePoint[]>([])
+  const [templateName, setTemplateName] = useState('')
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
 
-  const load = useCallback(async () => {
-    setLoading(true); setError(null)
+  const load = useCallback(async (manual = false) => {
+    setLoading(true)
     try {
-      const [builderRes, tplRes] = await Promise.all([
+      const [builderRes, tplRes, rpRes] = await Promise.all([
         request<BuilderState>(`/api/builder/${guild.id}`),
         request<{ templates?: TemplateItem[] }>(`/api/builder/${guild.id}/templates`).catch(() => ({ templates: [] })),
+        request<{ points?: RestorePoint[] }>(`/api/builder/${guild.id}/restore-points`).catch(() => ({ points: [] })),
       ])
       setState(builderRes)
       setTemplates(Array.isArray(tplRes.templates) ? tplRes.templates : [])
+      setRestorePoints(Array.isArray(rpRes.points) ? rpRes.points : [])
+      if (manual) toast.success('Arquitectura de Builder sincronizada')
     } catch {
-      setError('No se pudo cargar el estado de Builder para este servidor.')
+      toast.error('No se pudo cargar el estado de Builder para este servidor.')
     } finally {
       setLoading(false)
     }
   }, [guild.id])
 
-  useEffect(() => { load() }, [load])
+  useEffect(() => {
+    load(false)
+  }, [load])
+
+  const captureTemplate = async () => {
+    if (!state?.blueprint || busy) return
+    const name = templateName.trim() || `${guild.name} Snapshot`
+    setBusy(true)
+    try {
+      const res = await request<{ template?: TemplateItem }>(`/api/builder/${guild.id}/templates`, {
+        method: 'POST',
+        csrfToken,
+        body: {
+          blueprint: state.blueprint,
+          name,
+          description: `Captura instantánea desde el panel de ${guild.name}`,
+        },
+      })
+      if (res.template) setTemplates(prev => [res.template!, ...prev])
+      setTemplateName('')
+      toast.success(`Plantilla "${name}" guardada sin recargar`)
+    } catch {
+      toast.error('No se pudo guardar la plantilla.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const removeTemplate = async (templateId: string) => {
+    if (busy) return
+    setBusy(true)
+    try {
+      await request(`/api/builder/${guild.id}/templates/${encodeURIComponent(templateId)}/delete`, {
+        method: 'POST',
+        csrfToken,
+        body: {},
+      })
+      setTemplates(prev => prev.filter(t => t.id !== templateId))
+      toast.success('Plantilla eliminada')
+    } catch {
+      toast.error('No se pudo eliminar la plantilla.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const bp = state?.blueprint
-  const rolesCount = Array.isArray(bp?.roles) ? bp.roles.length : 0
-  const categoriesCount = Array.isArray(bp?.categories) ? bp.categories.length : 0
-  const channelsCount = Array.isArray(bp?.channels) ? bp.channels.length : 0
+  const roles = Array.isArray(bp?.roles) ? bp.roles : []
+  const categories = Array.isArray(bp?.categories) ? bp.categories : []
+  const channels = Array.isArray(bp?.channels) ? bp.channels : []
 
   return (
-    <section className="panel-card" aria-labelledby="builder-title">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 16 }}>
+    <section className="panel-card" aria-labelledby="builder-title" style={{ display: 'grid', gap: 18 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h2 id="builder-title" style={{ margin: 0 }}>Builder del Servidor</h2>
-          <p style={{ margin: '4px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-            Estructura actual, borradores y plantillas de <strong>{guild.name}</strong>.
+          <h2 id="builder-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <Blocks size={18} style={{ color: 'var(--signal)' }} />
+            Server Builder & Plantillas
+          </h2>
+          <p style={{ margin: '4px 0 0', color: 'var(--muted)', fontSize: 13.5 }}>
+            Inspecciona la estructura actual de <strong>{guild.name}</strong> y guarda snapshots como plantillas reutilizables.
           </p>
         </div>
-        <button type="button" className="secondary" onClick={load} disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        <button type="button" className="secondary" onClick={() => load(true)} disabled={loading || busy} style={{ minHeight: 38, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <RefreshCw size={14} /> Actualizar
         </button>
       </div>
 
-      {error && <p role="alert" style={{ color: 'var(--danger, #f23f43)', fontSize: 14 }}>{error}</p>}
-
       {loading && !state ? (
-        <p style={{ color: 'var(--muted)' }}>Cargando estructura del servidor...</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
+          {[1, 2, 3].map(i => (
+            <div key={i} className="obey-skeleton" style={{ height: 92 }} />
+          ))}
+        </div>
       ) : (
-        <div style={{ display: 'grid', gap: 16 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
-            <div style={{ padding: 14, borderRadius: 12, background: 'var(--raised)', border: '1px solid var(--border)' }}>
-              <span style={{ fontSize: 12, color: 'var(--muted)' }}>Roles</span>
-              <strong style={{ display: 'block', fontSize: 22, marginTop: 4 }}>{rolesCount}</strong>
+        <div style={{ display: 'grid', gap: 18 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
+            <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <span style={{ fontSize: 12.5, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Shield size={13} style={{ color: 'var(--signal)' }} /> Roles
+              </span>
+              <strong style={{ display: 'block', fontSize: 24, marginTop: 4 }}>{roles.length}</strong>
             </div>
-            <div style={{ padding: 14, borderRadius: 12, background: 'var(--raised)', border: '1px solid var(--border)' }}>
-              <span style={{ fontSize: 12, color: 'var(--muted)' }}>Categorías</span>
-              <strong style={{ display: 'block', fontSize: 22, marginTop: 4 }}>{categoriesCount}</strong>
+            <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <span style={{ fontSize: 12.5, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Layers size={13} style={{ color: 'var(--action)' }} /> Categorías
+              </span>
+              <strong style={{ display: 'block', fontSize: 24, marginTop: 4 }}>{categories.length}</strong>
             </div>
-            <div style={{ padding: 14, borderRadius: 12, background: 'var(--raised)', border: '1px solid var(--border)' }}>
-              <span style={{ fontSize: 12, color: 'var(--muted)' }}>Canales</span>
-              <strong style={{ display: 'block', fontSize: 22, marginTop: 4 }}>{channelsCount}</strong>
+            <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <span style={{ fontSize: 12.5, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <FolderTree size={13} style={{ color: 'var(--success)' }} /> Canales
+              </span>
+              <strong style={{ display: 'block', fontSize: 24, marginTop: 4 }}>{channels.length}</strong>
             </div>
           </div>
 
-          <div style={{ padding: 16, borderRadius: 12, background: 'var(--raised)', border: '1px solid var(--border)' }}>
-            <h3 style={{ margin: '0 0 10px', fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              <Layers size={16} /> Plantillas guardadas ({templates.length})
-            </h3>
+          <div style={{ padding: 18, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 14 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              <h3 style={{ margin: 0, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <BookmarkPlus size={16} style={{ color: 'var(--accent)' }} />
+                Capturar estructura actual como plantilla
+              </h3>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <input
+                  className="obey-field-input"
+                  style={{ width: 230 }}
+                  placeholder="Nombre de la plantilla..."
+                  value={templateName}
+                  onChange={e => setTemplateName(e.target.value)}
+                />
+                <button type="button" className="primary" style={{ minHeight: 40 }} disabled={busy || !bp} onClick={captureTemplate}>
+                  {busy ? 'Guardando...' : 'Guardar plantilla'}
+                </button>
+              </div>
+            </div>
+
             {templates.length === 0 ? (
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
-                No hay plantillas guardadas todavía. Puedes crear o importar una desde `/builder` en Discord o vía API.
+              <p style={{ margin: 0, color: 'var(--muted)', fontSize: 13.5 }}>
+                Aún no tienes plantillas guardadas. Crea una arriba para conservar la estructura de este servidor.
               </p>
             ) : (
-              <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
                 {templates.map(tpl => (
-                  <li key={tpl.id} style={{ fontSize: 14 }}>
-                    <Blocks size={13} style={{ display: 'inline', marginRight: 6 }} />
-                    <strong>{tpl.name || tpl.id}</strong>
-                    {tpl.description ? ` — ${tpl.description}` : ''}
-                  </li>
+                  <motion.div
+                    key={tpl.id}
+                    whileHover={{ y: -2 }}
+                    style={{
+                      padding: 14,
+                      borderRadius: 12,
+                      background: 'var(--raised)',
+                      border: '1px solid var(--border)',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 10,
+                    }}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <strong style={{ fontSize: 14, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {tpl.name || tpl.id}
+                      </strong>
+                      {tpl.description ? <span style={{ fontSize: 12, color: 'var(--muted)' }}>{tpl.description}</span> : null}
+                    </div>
+                    <button
+                      type="button"
+                      className="secondary"
+                      title="Eliminar plantilla"
+                      style={{ minHeight: 34, padding: '4px 10px', color: 'var(--signal)', flex: 'none' }}
+                      disabled={busy}
+                      onClick={() => removeTemplate(tpl.id)}
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </motion.div>
                 ))}
-              </ul>
+              </div>
             )}
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+            <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 10 }}>
+              <h3 style={{ margin: 0, fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <FolderTree size={15} style={{ color: 'var(--action)' }} />
+                Vista previa de canales ({channels.length})
+              </h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, maxHeight: 170, overflowY: 'auto' }}>
+                {channels.slice(0, 36).map((ch, idx) => (
+                  <span
+                    key={`${ch.name || idx}-${idx}`}
+                    className="obey-mono"
+                    style={{
+                      fontSize: 11.5,
+                      padding: '3px 9px',
+                      borderRadius: 8,
+                      background: 'var(--raised)',
+                      border: '1px solid var(--border)',
+                      color: 'var(--muted)',
+                    }}
+                  >
+                    #{ch.name || 'canal'}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 10 }}>
+              <h3 style={{ margin: 0, fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <History size={15} style={{ color: 'var(--success)' }} />
+                Puntos de restauración ({restorePoints.length})
+              </h3>
+              {restorePoints.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>
+                  Se crean automáticamente antes de aplicar una plantilla sobre Discord.
+                </p>
+              ) : (
+                <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 6 }}>
+                  {restorePoints.slice(0, 5).map(rp => (
+                    <li key={rp.id} style={{ fontSize: 12.5, padding: '8px 10px', borderRadius: 8, background: 'var(--raised)' }}>
+                      <strong>{rp.summary || 'Copia previa a cambios'}</strong>
+                      {rp.createdAt ? <span style={{ display: 'block', color: 'var(--muted)', fontSize: 11 }}>{new Date(rp.createdAt).toLocaleString('es-ES')}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         </div>
       )}
