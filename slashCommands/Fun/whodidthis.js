@@ -1,3 +1,5 @@
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, AttachmentBuilder } = require('discord.js')
 const Canvas = require('@napi-rs/canvas')
 
@@ -45,7 +47,7 @@ module.exports = {
   run: async (client, interaction) => {
     if (!client.settings.get(interaction.guild.id, 'FUN'))
       return interaction.reply({
-        embeds: [new EmbedBuilder().setColor(0xED4245).setDescription('❌ El sistema de diversión no está activado.')],
+        embeds: [new EmbedBuilder().setColor(0xED4245).setDescription(obeyUi.limit(obeyUi.owned('❌ El sistema de diversión no está activado.'), 4096))],
         ephemeral: true,
       })
 
@@ -58,14 +60,14 @@ module.exports = {
       await interaction.editReply({
         embeds: [
           new EmbedBuilder().setColor(0x71717A)
-            .setAuthor({ name: user.username, iconURL: user.displayAvatarURL() })
+            .setAuthor(obeyMeta.asAuthor({ name: user.username, iconURL: user.displayAvatarURL() }))
             .setImage('attachment://whodidthis.png'),
         ],
         files: [new AttachmentBuilder(buffer, { name: 'whodidthis.png' })],
       })
     } catch {
       await interaction.editReply({
-        embeds: [new EmbedBuilder().setColor(0xED4245).setDescription('❌ Error al procesar la imagen.')],
+        embeds: [new EmbedBuilder().setColor(0xED4245).setDescription(obeyUi.limit(obeyUi.owned('❌ Error al procesar la imagen.'), 4096))],
       })
     }
   },

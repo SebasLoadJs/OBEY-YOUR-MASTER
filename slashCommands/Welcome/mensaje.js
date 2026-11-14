@@ -1,4 +1,5 @@
 const { EmbedBuilder } = require('discord.js')
+const { configSchema, configJsonSchema } = require('../../services/welcome/index.js')
 
 module.exports = {
   name: 'mensaje',
@@ -13,19 +14,20 @@ module.exports = {
     const err = d => new EmbedBuilder().setColor(0xED4245).setDescription(d)
 
     const msg = interaction.options.getString('mensaje')
-    if (msg.length > 500)
-      return interaction.reply({ embeds: [err('❌ El mensaje no puede superar 500 caracteres.')], ephemeral: true })
+    if (!configSchema.shape.message.safeParse(msg).success)
+      return interaction.reply({ embeds: [err(`❌ El mensaje no puede superar ${configJsonSchema.properties.message.maxLength} caracteres.`)], ephemeral: true })
 
     const gid = interaction.guild.id
-    client.settings.ensure(gid, { welcome: { channel: 'nochannel' } }, 'welcome')
-    client.settings.set(gid, msg, 'welcome.msg')
+    await interaction.deferReply({ ephemeral: true })
+    try {
+      await client.welcomeConfiguration.savePublished({guildId:gid,actorId:interaction.user.id},{patch:{message:msg}})
+    } catch {
+      return interaction.editReply({ embeds: [err('❌ No se pudo guardar el mensaje de bienvenida. Inténtalo de nuevo.')] })
+    }
 
-    const preview = msg
-      .replace('{user}', `${interaction.user}`)
-      .replace('{username}', interaction.user.username)
-      .replace('{guild}', interaction.guild.name)
+    const preview = require('../../services/welcome/message').renderWelcomeMessage(msg, interaction.user, interaction.guild)
 
-    await interaction.reply({
+    await interaction.editReply({
       embeds: [
         ok(`✅ Mensaje de bienvenida actualizado.\n\n**Vista previa:**\n${preview}`)
           .setFooter({ text: 'Variables: {user} {username} {guild}' })

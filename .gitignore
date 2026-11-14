@@ -1,5 +1,4 @@
 node_modules/
-package-lock.json
 .env
 .env.*
 !.env.example
@@ -8,5 +7,21 @@ package-lock.json
 *.db
 *.log
 *.bak
+.runtime/
 backups/
-invidious-companion/
+__pycache__/
+*.pyc
+
+# Local dependency link and operator-generated emoji IDs/checkpoints.
+node_modules
+assets/obey/application-emojis.json*
+# Original visual proposals are retained locally; approved runtime assets live in assets/obey.
+OBEY_Diseno_Completo_Codex/OBEY_Personaje_Seleccionado/assets/
+OBEY_Diseno_Completo_Codex/OBEY_Personaje_Seleccionado/design/
+OBEY_Diseno_Completo_Codex/OBEY_Personaje_Seleccionado/preview/
+
+# Next.js build artifacts; frontend source and lock remain tracked.
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noEmit": true,
+    "types": [],
+    "maxNodeModuleJsDepth": 0
+  },
+  "files": [
+    "services/welcome/index.js",
+    "services/welcome/contract.js",
+    "services/welcome/service.js",
+    "services/welcome/ui.js"
+  ]
+}

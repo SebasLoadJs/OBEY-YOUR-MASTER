@@ -1,8 +1,9 @@
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/botconfig/emojis.json`);
-const { duration } = require(`${process.cwd()}/handlers/functions`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
+const { duration } = require(`${process.cwd()}/bot/runtime/functions`);
 const moment = require("moment");
 module.exports = {
     name: "uptime",
@@ -39,7 +40,7 @@ module.exports = {
                                     : client.user.displayAvatarURL()
                                 : null
                         )
-                        .setFooter(client.getFooter(es))
+                        .setFooter(obeyMeta.asFooter(client.getFooter(es)))
 .setTitle(eval(client.la[ls]["cmds"]["info"]["uptime"]["variable1"]))
                         .setDescription(eval(client.la[ls]["cmds"]["info"]["uptime"]["variable2"]))
                         .addFields({ name: eval(client.la[ls]["cmds"]["info"]["uptime"]["variablex_3"]), value: eval(client.la[ls]["cmds"]["info"]["uptime"]["variable3"]) }),

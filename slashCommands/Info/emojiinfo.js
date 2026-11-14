@@ -1,9 +1,11 @@
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const Discord = require("discord.js");
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const moment = require("moment");
-const { GetUser, GetGlobalUser, handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const { GetUser, GetGlobalUser, handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "emojiinfo",
     description: "Ver información sobre un emoji",
@@ -51,7 +53,7 @@ module.exports = {
                     });
 
                 const authorFetch = await emoji?.fetchAuthor();
-                const checkOrCross = bool => (bool ? "✅" : "❌");
+                const checkOrCross = bool => (bool ? obeyUi.owned("✅") : obeyUi.owned("❌"));
                 const embed = new EmbedBuilder()
                     .setTitle(eval(client.la[ls]["cmds"]["info"]["emojiinfo"]["variable1"]))
                     .setColor(es.color)
@@ -83,7 +85,7 @@ module.exports = {
                             ].join("\n")
                         }
                     )
-                    .setFooter(client.getFooter(es));
+                    .setFooter(obeyMeta.asFooter(client.getFooter(es)));
                 interaction?.reply({ ephemeral: true, embeds: [embed] });
             } else if ((emoji1 = animatedEmoteRegex.exec(emojiStr))) {
                 let url2 = "https://cdn.discordapp.com/emojis/" + emoji1[1] + ".gif?v=1";
@@ -96,7 +98,7 @@ module.exports = {
                     });
 
                 const authorFetch = await emoji?.fetchAuthor();
-                const checkOrCross = bool => (bool ? "✅" : "❌");
+                const checkOrCross = bool => (bool ? obeyUi.owned("✅") : obeyUi.owned("❌"));
                 const embed = new EmbedBuilder()
                     .setTitle(eval(client.la[ls]["cmds"]["info"]["emojiinfo"]["variable2"]))
                     .setColor(es.color)
@@ -128,7 +130,7 @@ module.exports = {
                             ].join("\n")
                         }
                     )
-                    .setFooter(client.getFooter(es));
+                    .setFooter(obeyMeta.asFooter(client.getFooter(es)));
                 interaction?.reply({ ephemeral: true, embeds: [embed] });
             } else {
                 return interaction?.reply(handlemsg(client.la[ls].cmds.info.emojiinfo.error3));

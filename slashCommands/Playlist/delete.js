@@ -1,5 +1,8 @@
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const Playlist = require('../../database/schemas/PlaylistSchema')
+const { exactPlaylistName } = require('../../services/music/playlists')
+const { isLikedPlaylist, AUTOMATIC_MESSAGE } = require('../../services/music/playlists')
 
 module.exports = {
   name: 'delete',
@@ -9,23 +12,25 @@ module.exports = {
   ],
   run: async (client, interaction) => {
     const name = interaction.options.getString('nombre').trim()
+    if (isLikedPlaylist(name)) return interaction.reply({ ephemeral: true,
+      embeds: [new EmbedBuilder().setColor(0x5865F2).setDescription(AUTOMATIC_MESSAGE)] })
     await interaction.deferReply({ ephemeral: true })
 
     const playlist = await Playlist.findOneAndDelete({
       userId: interaction.user.id,
-      name:   { $regex: new RegExp(`^${name}$`, 'i') },
+      name: exactPlaylistName(name),
     }).catch(() => null)
 
     if (!playlist)
       return interaction.editReply({
         embeds: [new EmbedBuilder().setColor(0xED4245)
-          .setDescription(`❌ No tienes una playlist llamada **${name}**.`)],
+          .setDescription(obeyUi.limit(`${obeyUi.markup("icon.error")} No tienes una playlist llamada **${name}**.`, 4096))],
       })
 
     await interaction.editReply({
       embeds: [new EmbedBuilder().setColor(0x22C55E)
-        .setTitle('🗑️ Playlist eliminada')
-        .setDescription(`**${playlist.name}** eliminada correctamente (${playlist.tracks.length} canciones).`)],
+        .setTitle(obeyUi.limit(obeyUi.owned('🗑️ Playlist eliminada'), 256))
+        .setDescription(obeyUi.limit(`**${playlist.name}** eliminada correctamente (${playlist.tracks.length} canciones).`, 4096))],
     })
   },
 }

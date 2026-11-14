@@ -1,0 +1,2189 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "previous": "Previous",
+    "next": "Next",
+    "error": "The action could not be completed. Please try again.",
+    "close": "Close",
+    "commandError": "An error occurred while running the command."
+  },
+  "music": {
+    "queueDeduplicated": "Removed **{count}** duplicate pending tracks.",
+    "queueNoDuplicates": "There are no duplicate pending tracks to remove.",
+    "queueRemoved": "Removed **{title}** from the queue.",
+    "queueMoved": "Moved **{title}** from position {from} to {to}.",
+    "queueCleared": "Removed **{count}** pending tracks from the queue.",
+    "queueAlreadyEmpty": "The queue was already empty.",
+    "jumpInvalid": "Enter a whole position from 1 to the end of the pending queue.",
+    "jumpChanged": "The queue changed. Select the song again.",
+    "jumped": "Jumped to **{title}** (queue position {position}).",
+    "priorityQueued": "**{title}** added to the front of the queue.",
+    "priorityDenied": "You no longer have permission to perform this action.",
+    "priorityQueryRequired": "Enter a song name or link.",
+    "controlLoading": "Applying the control…",
+    "controlFailed": "I could not confirm the change. Check the current state before trying again.",
+    "controlCancelled": "The action was cancelled when the player stopped.",
+    "controlPaused": "Playback paused.",
+    "controlResumed": "Playback resumed.",
+    "controlSkipped": "Song skipped.",
+    "controlSkippedMany": "Skipped **{count}** songs.",
+    "controlSkipInvalid": "Enter a whole number between 1 and the total songs, including the current one.",
+    "controlStopped": "Playback stopped, queue cleared and bot disconnected.",
+    "controlStopPending": "Playback stopped. Saving the stopped state is still pending.",
+    "seekLoading": "Checking playback position…",
+    "seekInvalid": "Invalid time. Use seconds, mm:ss or hh:mm:ss.",
+    "seekSecondsInvalid": "Enter a positive whole number of seconds.",
+    "seekUnconfirmed": "The position change could not be confirmed. Please try again.",
+    "seekPosition": "Playback position changed to **{position}**.",
+    "lyricsLoading": "Looking up lyrics for this recording…",
+    "lyricsMissing": "No lyrics were found for this recording.",
+    "lyricsUnavailable": "The lyrics provider is unavailable. Please try again.",
+    "lyricsTrackChanged": "The track changed. Request its lyrics again.",
+    "lyricsStream": "This live stream has no synchronized lyrics.",
+    "tracks": "Tracks",
+    "albums": "Albums",
+    "chooseTrack": "Choose a song…",
+    "chooseAlbum": "Choose an album…",
+    "resultsFor": "Results for “{query}”",
+    "noTracks": "No tracks found for this search.",
+    "noAlbums": "No albums found for this search.",
+    "emptyFooter": "Change category or source · 2 min idle timeout",
+    "noResultsQuery": "No tracks or albums found for “{query}”.",
+    "resultsPage": "{count} results · page {page}/{pages} · choose a result · 2 min idle timeout",
+    "notYourSearch": "This search belongs to another person.",
+    "searchExpired": "This search has ended. Open a new search to continue.",
+    "searchBusy": "Your selection is being processed. Please wait.",
+    "searchCancelled": "Search cancelled.",
+    "joinVoiceSearch": "Join a voice channel before choosing a track.",
+    "searchDisabled": "Music is disabled in this server.",
+    "searchVoicePermissions": "I need permission to connect and speak in your voice channel.",
+    "searchFailed": "The selection could not be completed. Please search again.",
+    "resultsFooter": "{count} {category} · choose one · switch category below · 60 s",
+    "trackCount": "{count} tracks",
+    "artist": "Artist",
+    "requestedBy": "Requested by",
+    "duration": "Duration",
+    "live": "LIVE",
+    "albumAdded": "Album added",
+    "playlistAdded": "Playlist added",
+    "playlist": "Playlist",
+    "playingNow": "Now playing",
+    "addedToQueue": "Added to the queue",
+    "noCurrentTrack": "There is no music playing.",
+    "openLink": "Open link",
+    "savedFrom": "Saved from {server}",
+    "dmSent": "I sent you the song in a direct message.",
+    "dmBlocked": "I could not send the direct message. Check your direct message permissions.",
+    "pause": "Pause",
+    "resume": "Resume",
+    "shuffle": "Shuffle",
+    "previousTrack": "Previous",
+    "skip": "Skip",
+    "loop": "Repeat",
+    "loopTrack": "Repeat song",
+    "loopQueue": "Repeat queue",
+    "lyrics": "Lyrics",
+    "volumeDown": "Volume down",
+    "stop": "Stop",
+    "volumeUp": "Volume up",
+    "queue": "Queue",
+    "like": "Like",
+    "autoplay": "Autoplay",
+    "volume": "Volume",
+    "ends": "Ends",
+    "paused": "Paused",
+    "off": "Off",
+    "silenced": "Muted",
+    "voiceRequired": "Join a voice channel first.",
+    "defaultEqualizerUnconfirmed": "Default equalizer unconfirmed",
+    "voice": {
+      "invalid": "The voice connection request is invalid.",
+      "unavailable": "The music system is unavailable.",
+      "access": "Access to the server or channel could not be verified.",
+      "actor": "You must remain in the selected voice channel and retain access to it.",
+      "permissions": "I need permission to connect and speak in that channel.",
+      "disabled": "Music is disabled in this server.",
+      "control": "You no longer have the DJ or requester permissions required for this action.",
+      "busy": "The voice connection is already changing.",
+      "changed": "Playback or the voice channel changed. Open the command again.",
+      "nodes": "No music connections are available.",
+      "cancelled": "The connection was cancelled when playback was stopped.",
+      "failed": "The connection could not be confirmed. Check its current state before retrying."
+    },
+    "artists": "Artists",
+    "chooseArtist": "Choose an artist",
+    "openArtist": "View top tracks and albums",
+    "noArtists": "No artists found for this search.",
+    "backToArtists": "Back to artists",
+    "artistTopTracks": "Top tracks",
+    "artistAlbums": "Albums from these tracks",
+    "artistUnavailable": "Could not load this artist. Choose another or try again.",
+    "artistTopMissing": "The provider cannot supply this artist's top tracks right now. Go back to results to choose another source.",
+    "sourceAuto": "Automatic",
+    "sourceLabel": "Source",
+    "searchRetry": "Retry",
+    "searchLoading": "Searching the catalog…",
+    "searchUnavailable": "The source did not respond. Retry or choose another source.",
+    "searchUnsupported": "This category requires Spotify or Apple Music. Choose one of those sources."
+  },
+  "economy": {
+    "disabled": "The economy system is disabled.",
+    "bots": "Bots do not have an economy account.",
+    "invalidUser": "I could not find that user.",
+    "invalidAmount": "Use a positive whole amount or “all”.",
+    "insufficientWallet": "Insufficient wallet funds: {amount}.",
+    "insufficientBank": "Insufficient bank funds: {amount}.",
+    "selfPay": "You cannot transfer coins to yourself.",
+    "balance": "Balance",
+    "wallet": "Wallet",
+    "bank": "Bank",
+    "total": "Total",
+    "inventory": "Inventory",
+    "inventoryValue": "{count} items · value: {amount}",
+    "deposited": "Deposit completed",
+    "withdrawn": "Withdrawal completed",
+    "transfer": "Transfer completed",
+    "amount": "Amount",
+    "recipient": "Recipient",
+    "failed": "The operation could not be completed. Check its status before retrying."
+  },
+  "suggestions": {
+    "for": "For",
+    "against": "Against",
+    "who": "Who voted",
+    "count": "{count} votes",
+    "already": "You have already voted that way.",
+    "expired": "This suggestion no longer has valid voting data."
+  },
+  "tickets": {
+    "notTicket": "This channel has no registered ticket.",
+    "closed": "This ticket is already closed.",
+    "permission": "You do not have permission to perform this ticket action.",
+    "botPermission": "I need Manage Channels permission in this channel.",
+    "alreadyClaimed": "This ticket has already been assigned.",
+    "unknownMember": "I could not find that member in this server.",
+    "ownerProtected": "You cannot remove the ticket owner.",
+    "reconcile": "Permissions could not be restored after a failure. Staff must review this channel.",
+    "failed": "The action could not be completed. Check the ticket before retrying.",
+    "claimDone": "Ticket assigned to {user}.",
+    "closeDone": "Ticket closed by {user}. The channel and its history are preserved.",
+    "addDone": "{user} has access to the ticket.",
+    "removeDone": "Access was removed for {user}.",
+    "noReason": "No reason provided",
+    "closedTitle": "Ticket closed",
+    "closeLog": "Closed by {user}\nReason: {reason}",
+    "accept": "Accept",
+    "deny": "Decline",
+    "ask": "Ask a question",
+    "verify": "Verify step",
+    "verifyFailed": "Verification failed",
+    "close": "Close",
+    "delete": "Delete",
+    "transcript": "Transcript",
+    "users": "Users",
+    "roles": "Roles",
+    "claim": "Claim",
+    "unknownAction": "Unknown ticket action.",
+    "privilegedMember": "Channel permissions cannot remove an administrator’s access."
+  },
+  "moderation": {
+    "noReason": "No reason provided",
+    "permission": "You do not have permission for that action.",
+    "botPermission": "I do not have the required permission for that action.",
+    "protectedTarget": "That user is protected from this action.",
+    "missingMember": "That user is not in this server.",
+    "hierarchy": "Role hierarchy does not allow this action.",
+    "invalidDuration": "The selected duration is invalid.",
+    "actionFailed": "Discord could not apply the action. No change was confirmed.",
+    "recordFailed": "Discord confirmed the action, but the case record is unconfirmed. Check the history before repeating the action.",
+    "dmUnconfirmed": "The direct message notification is not confirmed.",
+    "banDone": "User banned",
+    "kickDone": "Member kicked",
+    "timeoutDone": "Timeout applied",
+    "banDm": "A ban was applied in {server}.",
+    "kickDm": "You were kicked from {server}.",
+    "timeoutDm": "A timeout was applied in {server}.",
+    "reason": "Reason",
+    "user": "User",
+    "case": "Case",
+    "invalidUserId": "Enter a valid numeric user ID.",
+    "notBanned": "That user is not banned in this server.",
+    "unbanLookupFailed": "I could not check the ban in Discord. No unban request was sent.",
+    "accessUnconfirmed": "I could not confirm current permissions. No action request was sent.",
+    "stopping": "The bot is restarting. Try again when it is available.",
+    "unbanDone": "User unbanned",
+    "unbanRecordFailed": "Discord confirmed the unban, but the history update is unconfirmed. Review the record; do not repeat the action just because of this warning.",
+    "invalidDeleteDays": "Message deletion days must be an integer from 0 to 7. They are not the ban duration.",
+    "targetLookupFailed": "I could not confirm the member state in Discord. No action request was sent.",
+    "statsUnconfirmed": "Discord confirmed the ban, but the counter update is unconfirmed.",
+    "logUnconfirmed": "Discord confirmed the ban, but delivery to the log channel is unconfirmed.",
+    "moderator": "Moderator",
+    "alreadyTimedOut": "That member already has an active timeout.",
+    "notTimedOut": "That member does not have an active timeout.",
+    "timeoutRemoved": "Timeout removed",
+    "timeoutRemovedDm": "Your timeout was removed in {server}.",
+    "duration": "Duration",
+    "memberStatsUnconfirmed": "Discord confirmed the action, but the counter update is unconfirmed.",
+    "memberLogUnconfirmed": "Discord confirmed the action, but delivery to the log channel is unconfirmed.",
+    "timeoutHistoryUnconfirmed": "Discord confirmed timeout removal, but the history update is unconfirmed. Check the record before repeating the action."
+  },
+  "modules": {
+    "music": {
+      "ready": {
+        "title": "Music · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Music · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Music · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Music · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Music · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Music · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "welcome": {
+      "ready": {
+        "title": "Welcome and farewell · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Welcome and farewell · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Welcome and farewell · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Welcome and farewell · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Welcome and farewell · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Welcome and farewell · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "verification": {
+      "ready": {
+        "title": "Verification · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Verification · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Verification · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Verification · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Verification · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Verification · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "roles": {
+      "ready": {
+        "title": "Roles · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Roles · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Roles · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Roles · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Roles · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Roles · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "tickets": {
+      "ready": {
+        "title": "Tickets · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Tickets · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Tickets · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Tickets · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Tickets · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Tickets · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "moderation": {
+      "ready": {
+        "title": "Moderation · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Moderation · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Moderation · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Moderation · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Moderation · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Moderation · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "automod": {
+      "ready": {
+        "title": "Automatic moderation · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Automatic moderation · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Automatic moderation · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Automatic moderation · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Automatic moderation · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Automatic moderation · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "security": {
+      "ready": {
+        "title": "Security · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Security · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Security · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Security · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Security · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Security · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "logs": {
+      "ready": {
+        "title": "Logs · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Logs · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Logs · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Logs · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Logs · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Logs · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "levels": {
+      "ready": {
+        "title": "Levels · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Levels · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Levels · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Levels · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Levels · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Levels · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "economy": {
+      "ready": {
+        "title": "Economy · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Economy · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Economy · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Economy · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Economy · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Economy · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "profiles": {
+      "ready": {
+        "title": "Profiles · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Profiles · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Profiles · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Profiles · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Profiles · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Profiles · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "voice": {
+      "ready": {
+        "title": "Voice channels · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Voice channels · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Voice channels · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Voice channels · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Voice channels · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Voice channels · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "events": {
+      "ready": {
+        "title": "Events · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Events · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Events · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Events · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Events · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Events · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "giveaways": {
+      "ready": {
+        "title": "Giveaways · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Giveaways · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Giveaways · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Giveaways · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Giveaways · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Giveaways · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "suggestions": {
+      "ready": {
+        "title": "Suggestions · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Suggestions · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Suggestions · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Suggestions · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Suggestions · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Suggestions · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "starboard": {
+      "ready": {
+        "title": "Starboard · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Starboard · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Starboard · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Starboard · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Starboard · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Starboard · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "reminders": {
+      "ready": {
+        "title": "Reminders · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Reminders · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Reminders · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Reminders · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Reminders · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Reminders · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "messages": {
+      "ready": {
+        "title": "Messages · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Messages · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Messages · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Messages · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Messages · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Messages · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "cards": {
+      "ready": {
+        "title": "Cards · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Cards · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Cards · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Cards · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Cards · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Cards · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "automation": {
+      "ready": {
+        "title": "Automations · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Automations · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Automations · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Automations · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Automations · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Automations · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "feeds": {
+      "ready": {
+        "title": "Feeds · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Feeds · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Feeds · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Feeds · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Feeds · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Feeds · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "analytics": {
+      "ready": {
+        "title": "Analytics · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Analytics · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Analytics · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Analytics · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Analytics · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Analytics · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "utilities": {
+      "ready": {
+        "title": "Utilities · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Utilities · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Utilities · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Utilities · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Utilities · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Utilities · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "fun": {
+      "ready": {
+        "title": "Fun · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Fun · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Fun · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Fun · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Fun · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Fun · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "architect": {
+      "ready": {
+        "title": "Server architect · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Server architect · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Server architect · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Server architect · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Server architect · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Server architect · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "decoration": {
+      "ready": {
+        "title": "Decoration · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Decoration · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Decoration · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Decoration · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Decoration · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Decoration · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "templates": {
+      "ready": {
+        "title": "Templates · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Templates · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Templates · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Templates · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Templates · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Templates · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "collections": {
+      "ready": {
+        "title": "Collections · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Collections · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Collections · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Collections · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Collections · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Collections · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "applications": {
+      "ready": {
+        "title": "Applications · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Applications · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Applications · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Applications · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Applications · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Applications · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "sticky": {
+      "ready": {
+        "title": "Sticky messages · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Sticky messages · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Sticky messages · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Sticky messages · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Sticky messages · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Sticky messages · View expired",
+        "description": "Open a new view to continue."
+      }
+    },
+    "migrations": {
+      "ready": {
+        "title": "Migrations · View available",
+        "description": "Choose an option to continue."
+      },
+      "loading": {
+        "title": "Migrations · Processing",
+        "description": "Wait for the operation to finish."
+      },
+      "empty": {
+        "title": "Migrations · No results",
+        "description": "There are no items to display in this view."
+      },
+      "success": {
+        "title": "Migrations · Operation completed",
+        "description": "The operation completed. Review the displayed result."
+      },
+      "error": {
+        "title": "Migrations · Could not complete",
+        "description": "Check permissions and configuration before trying again."
+      },
+      "expired": {
+        "title": "Migrations · View expired",
+        "description": "Open a new view to continue."
+      }
+    }
+  },
+  "project": {
+    "ping": {
+      "title": "OBEY latency",
+      "loading": "Measuring response…",
+      "acknowledgement": "Response acknowledgement",
+      "gateway": "Discord · Gateway",
+      "voice": "Music · Voice",
+      "node": "Music node in this server",
+      "noVoice": "No voice connection",
+      "unavailable": "Unavailable",
+      "explanation": "Voice measures the node to Discord; it is separate from bot response time."
+    },
+    "botInfo": {
+      "title": "{name} · Bot information",
+      "loading": "Loading bot information…",
+      "unavailable": "Unavailable",
+      "servers": "Servers",
+      "members": "Combined member count",
+      "cachedUsers": "Cached users",
+      "uptime": "Uptime",
+      "gatewayPing": "Discord gateway ping",
+      "voiceConnections": "Voice connections",
+      "process": "Process",
+      "resources": "CPU: {cpu} · RAM: {ram} · Heap: {heap}",
+      "music": "Music in this server",
+      "musicState": "Node: {node}\nVoice ping: {ping}",
+      "noVoice": "No voice connection",
+      "versions": "Versions"
+    },
+    "developerTitle": "{name} · Project",
+    "developerBody": "Team contact information is available through links configured by the project owner. Credits and licenses for reused code are preserved.",
+    "githubTitle": "{name} · Source",
+    "githubBody": "View the project repository when its owner has configured the link.",
+    "sponsorTitle": "{name} · Contributions",
+    "sponsorBody": "You can contribute by reporting bugs and suggesting improvements. This view does not enable payments or publish unconfigured sponsors.",
+    "supportTitle": "{name} · Support",
+    "supportBody": "For help, describe what happened, the command used and the expected result. Do not share tokens or passwords.",
+    "repository": "Repository",
+    "support": "Support",
+    "contact": "Contact",
+    "links": "Links",
+    "notConfigured": "The project owner has not configured a link for this view yet."
+  },
+  "welcome": {
+    "settings": {
+      "delivery": "Welcome channel and message",
+      "channel": "Welcome channel",
+      "channelHelp": "You can disable delivery to this channel. Direct messages and the second channel keep their settings.",
+      "message": "Welcome message",
+      "messageHelp": "Up to {limit} characters. Variables: {user}, {usertag}, {username}, {guild}, {server}, {count}."
+    },
+    "editor": {
+      "title": "Welcome",
+      "description": "Prepare the welcome message and review your changes before publishing.",
+      "refresh": "Refresh and compare",
+      "published": "Published",
+      "draft": "Draft",
+      "loading": "Loading configuration…",
+      "readingChannel": "Reading channel…",
+      "scopeNote": "This is the configuration the bot uses. Existing cards, direct messages and other settings are preserved.",
+      "previewButton": "Preview",
+      "saveButton": "Save draft",
+      "publishButton": "Publish draft",
+      "discardButton": "Discard local changes",
+      "changesTitle": "Changes to review",
+      "noChanges": "No pending changes.",
+      "previewTitle": "Preview with sample data",
+      "disabledDelivery": "Channel delivery disabled",
+      "disableOption": "Disable channel delivery",
+      "inaccessibleChannel": "Deleted or inaccessible channel",
+      "emptyValue": "(empty)",
+      "emptyMessage": "(Empty message)",
+      "publishedValue": "Published: {before}",
+      "draftValue": "Draft: {after}",
+      "localChanges": "You have unsaved local changes.",
+      "savedDraft": "Draft {revision} saved. It has not been published yet.",
+      "prepareDraft": "You can prepare a new draft.",
+      "existingConfiguration": "Existing server configuration.",
+      "lastPublication": "Last published: {date}",
+      "savedCurrentDraft": "Currently saved draft: {channel} · {message}",
+      "accessUnavailable": "Your access to this configuration is no longer available.",
+      "conflictDescription": "The configuration changed. Refresh and compare before saving; your local changes are preserved.",
+      "conflictStatus": "Revision conflict. Your changes were not published.",
+      "invalidConfiguration": "Check the channel and message. The message allows up to {limit} characters.",
+      "channelPermissions": "The channel does not have the required permissions. Your local changes are preserved.",
+      "unknownResult": "The result could not be confirmed. Refresh to check it before trying again.",
+      "reading": "Reading the current configuration…",
+      "reconciled": "Publication confirmed. The bot uses this configuration.",
+      "refreshedLocal": "Configuration refreshed. Compare your changes with the published configuration and saved draft.",
+      "draftRecovered": "Draft recovered. Review your changes before publishing.",
+      "publishedLoaded": "Published configuration loaded.",
+      "saving": "Saving draft…",
+      "draftSaved": "Draft saved. The active welcome configuration has not changed.",
+      "publishing": "Checking permissions and publishing the draft…",
+      "publishedSuccess": "Draft published. Web and Discord use this configuration.",
+      "preparingPreview": "Preparing preview…",
+      "previewSuccess": "Preview with sample data. No message was sent.",
+      "localDiscarded": "Local changes discarded. The saved draft and published configuration are preserved.",
+      "invalidMessage": "Check this message; it allows up to {limit} characters.",
+      "invalidChannel": "Choose a valid channel or disable delivery.",
+      "fieldErrorSummary": "Review the highlighted fields before continuing.",
+      "invalidSession": "The editing session changed. Keep your changes and reopen the page before saving.",
+      "reverify": "Verify access again",
+      "noChannels": "No text channels are available for this configuration."
+    }
+  },
+  "setup": {
+    "navigation": {
+      "title": "Server setup",
+      "description": "What would you like to configure? Choose an option to start.",
+      "categoryDescription": "Choose what to configure in {category}.",
+      "categories": "Browse by topic",
+      "chooseCategory": "Choose a category",
+      "chooseCommand": "What would you like to configure?",
+      "openDescription": "Open the configuration assistant",
+      "previous": "Previous",
+      "next": "Next",
+      "home": "Back to start",
+      "close": "Close",
+      "footer": "Only options available to you · Page {page}/{pages}",
+      "empty": "No setups are available in this context.",
+      "notYours": "This panel belongs to another session. Use /setup to open your own.",
+      "closed": "Configuration panel closed.",
+      "expired": "This panel has expired. Use /setup to open a new session.",
+      "unavailable": "I could not verify your access or open this setup. Use /setup to try again.",
+      "openingCommand": "Opening {command}. Continue in its assistant.",
+      "cooldown": "Wait a few seconds before opening this setup again.",
+      "groups": {
+        "welcome": "Welcome and farewell",
+        "logs": "Logs",
+        "security": "Moderation and protection",
+        "music": "Music and voice",
+        "support": "Tickets and applications",
+        "roles": "Roles and levels",
+        "feeds": "Platform feeds",
+        "general": "General settings",
+        "community": "Community and automation"
+      },
+      "categoryCount": "There are {count} setups in this category. Choose one from the menu below.",
+      "commands": {
+        "setupmusic": {
+          "title": "Music player",
+          "description": "Publish controls to request and play music."
+        },
+        "setup-welcome": {
+          "title": "Welcome new members",
+          "description": "Choose where and how to greet new members."
+        },
+        "setup-leave": {
+          "title": "Farewell messages",
+          "description": "Choose where to announce when someone leaves."
+        },
+        "setup-ticket": {
+          "title": "Support tickets",
+          "description": "Set up a button to contact your staff."
+        },
+        "setup-apply": {
+          "title": "Applications",
+          "description": "Set up questions and receive member applications."
+        },
+        "setup-language": {
+          "title": "Bot language",
+          "description": "Choose the language OBEY uses in this server."
+        },
+        "setup-embed": {
+          "title": "Message appearance",
+          "description": "Customize the colors and details of bot messages."
+        },
+        "setup-commands": {
+          "title": "Available commands",
+          "description": "Choose which command categories are available."
+        },
+        "setup-admin": {
+          "title": "Moderation permissions",
+          "description": "Set roles and options for moderation actions."
+        },
+        "setup-antinuke": {
+          "title": "Protect the server",
+          "description": "Protect against bulk changes to channels and roles."
+        },
+        "setup-anticaps": {
+          "title": "Limit capital letters",
+          "description": "Moderate messages with excessive capital letters."
+        },
+        "setup-antidiscord": {
+          "title": "Control Discord invites",
+          "description": "Choose how to handle invites to other servers."
+        },
+        "setup-antilink": {
+          "title": "Control links",
+          "description": "Configure allowed links and exceptions."
+        },
+        "setup-antimassmention": {
+          "title": "Mention protection",
+          "description": "Choose how to handle disallowed mentions."
+        },
+        "setup-antimasspings": {
+          "title": "Mention protection",
+          "description": "Choose how to handle disallowed mentions."
+        },
+        "setup-antimention": {
+          "title": "Mention protection",
+          "description": "Choose how to handle disallowed mentions."
+        },
+        "setup-antinewaccount": {
+          "title": "Filter new accounts",
+          "description": "Set the minimum account age for new members."
+        },
+        "setup-antipings": {
+          "title": "Mention protection",
+          "description": "Choose how to handle disallowed mentions."
+        },
+        "setup-antispam": {
+          "title": "Prevent spam",
+          "description": "Configure spam limits and exceptions."
+        },
+        "setup-autowarn": {
+          "title": "Warning thresholds",
+          "description": "Choose what happens when warnings accumulate."
+        },
+        "setup-warn": {
+          "title": "Warning settings",
+          "description": "Adjust how server warnings work."
+        },
+        "setup-blacklist": {
+          "title": "Blocked words",
+          "description": "Add words and configure filter exceptions."
+        },
+        "setup-ghost-ping-detector": {
+          "title": "Detect deleted pings",
+          "description": "Configure alerts for deleted mentions."
+        },
+        "setup-mute": {
+          "title": "Mute members",
+          "description": "Configure the mute role and related options."
+        },
+        "setup-validcode": {
+          "title": "Verify members with a code",
+          "description": "Set up code verification and the resulting role."
+        },
+        "setup-epicgamesverify": {
+          "title": "Epic Games verification",
+          "description": "Review settings; publishing requires an active provider."
+        },
+        "setup-admincmdlog": {
+          "title": "Staff action log",
+          "description": "Choose where to record staff actions."
+        },
+        "setup-auditlog": {
+          "title": "Activity log",
+          "description": "Choose where activity logs are sent."
+        },
+        "setup-logger": {
+          "title": "Activity log",
+          "description": "Choose where activity logs are sent."
+        },
+        "setup-reportlog": {
+          "title": "Receive reports",
+          "description": "Choose where reports are received."
+        },
+        "setup-boostlog": {
+          "title": "Boost log",
+          "description": "Choose where to log server boosts."
+        },
+        "setup-serverstats": {
+          "title": "Member counters",
+          "description": "Configure channels that display member counts."
+        },
+        "setup-boost": {
+          "title": "Thank server boosters",
+          "description": "Prepare a message to thank server boosters."
+        },
+        "setup-joinlist": {
+          "title": "Member join filters",
+          "description": "Define rules for accounts joining the server."
+        },
+        "setup-membercount": {
+          "title": "Member counters",
+          "description": "Configure channels that display member counts."
+        },
+        "setup-rank": {
+          "title": "Levels and experience",
+          "description": "Adjust experience, rewards and level settings."
+        },
+        "setup-reactionrole": {
+          "title": "Reaction roles",
+          "description": "Publish a message for members to choose their roles."
+        },
+        "setup-roster": {
+          "title": "Team rosters",
+          "description": "Configure member lists by team or role."
+        },
+        "setup-music": {
+          "title": "Music player",
+          "description": "Publish controls to request and play music."
+        },
+        "setup-radio": {
+          "title": "Radio stations",
+          "description": "Configure a panel to listen to radio stations."
+        },
+        "setup-jtc": {
+          "title": "Join to create voice rooms",
+          "description": "Set up a channel that creates a room when joined."
+        },
+        "setup-joinvc": {
+          "title": "Voice join messages and roles",
+          "description": "Assign roles or send notices when someone joins a voice channel."
+        },
+        "setup-menuticket": {
+          "title": "Ticket menu",
+          "description": "Group support types in a selection menu."
+        },
+        "setup-menuapply": {
+          "title": "Application menu",
+          "description": "Group available applications in a menu."
+        },
+        "setup-autosupport": {
+          "title": "Automatic help replies",
+          "description": "Set up a menu with answers to common questions."
+        },
+        "setup-suggestion": {
+          "title": "Suggestions",
+          "description": "Choose where to publish member suggestions."
+        },
+        "setup-aichat": {
+          "title": "AI chat",
+          "description": "Configure the AI chat channel and options."
+        },
+        "setup-autobackup": {
+          "title": "Backups",
+          "description": "Configure available automatic backups."
+        },
+        "setup-autodelete": {
+          "title": "Automatic message deletion",
+          "description": "Choose channels and automatic deletion rules."
+        },
+        "setup-autoembed": {
+          "title": "Automatic message embeds",
+          "description": "Choose where to turn messages into OBEY embeds."
+        },
+        "setup-automeme": {
+          "title": "Automatic memes",
+          "description": "Configure the channel and posting options."
+        },
+        "setup-counter": {
+          "title": "Counting game",
+          "description": "Set up a channel and rules for counting together."
+        },
+        "setup-customcommand": {
+          "title": "Custom commands",
+          "description": "Create and edit custom server commands."
+        },
+        "setup-dailyfact": {
+          "title": "Daily facts",
+          "description": "Choose where daily facts are posted."
+        },
+        "setup-keyword": {
+          "title": "Keyword replies",
+          "description": "Choose words that trigger bot replies."
+        },
+        "setup-youtube": {
+          "title": "YouTube notifications",
+          "description": "Choose channels to follow and where to announce videos."
+        },
+        "setup-twitch": {
+          "title": "Twitch notifications",
+          "description": "Choose users to follow and where to announce streams."
+        },
+        "setup-tiktok": {
+          "title": "TikTok notifications",
+          "description": "Configure creators and available notification messages."
+        },
+        "setup-twitter": {
+          "title": "X / Twitter notifications",
+          "description": "Configure accounts and the notification channel."
+        },
+        "setup-owner": {
+          "title": "Bot owners",
+          "description": "Review who can administer the entire bot."
+        },
+        "setup-advertise": {
+          "title": "Bot notices",
+          "description": "Adjust notices managed by the bot owner."
+        }
+      },
+      "quickTitle": "Common tasks",
+      "chooseQuick": "Choose what to configure",
+      "groupDescriptions": {
+        "welcome": "Greetings, farewells and booster messages.",
+        "logs": "Choose where to receive logs and reports.",
+        "security": "Configure filters, warnings and protection.",
+        "music": "Set up music, radio and voice rooms.",
+        "support": "Receive support requests and applications.",
+        "roles": "Set up roles, levels and member counters.",
+        "feeds": "Announce videos, streams and posts.",
+        "general": "Choose language, appearance and commands.",
+        "community": "Set up games and automatic replies."
+      },
+      "browse": "See all options",
+      "browseDescription": "Choose a topic to see its settings.",
+      "back": "Back"
+    },
+    "language": {
+      "title": "Server language",
+      "description": "Choose a language and press Save. The current language is shown here.",
+      "current": "Current language",
+      "pending": "Pending selection",
+      "unchanged": "No changes",
+      "unavailableLanguage": "Legacy language unavailable",
+      "choose": "Choose a language",
+      "save": "Save",
+      "reset": "Use English",
+      "close": "Close",
+      "unsaved": "Changes apply when you save.",
+      "saved": "Language saved.",
+      "conflict": "The language changed in another panel. Review the current value before saving again.",
+      "notYours": "This panel belongs to another session. Use setup-language to open your own.",
+      "closed": "Language panel closed.",
+      "expired": "This panel has expired. Open setup-language to check the current language.",
+      "unavailable": "I could not confirm access or saving. Reopen setup-language to check the current language."
+    },
+    "editor": {
+      "notYours": "This panel belongs to another session. Open your own setup.",
+      "closed": "Panel closed. Unsaved local selections were discarded.",
+      "expired": "This panel has expired. Reopen the /setup to check the saved settings.",
+      "unavailable": "I could not confirm access or saving. Reopen the setup to check the current settings.",
+      "staleForm": "The panel changed while you were editing. Open the form again to avoid losing changes.",
+      "accessDenied": "I could not verify your access to this configuration. Check that you have Administrator permission and access to this channel, then reopen /setup.",
+      "botPermissions": "I am missing channel permissions to show this panel. I need View Channel, Send Messages and Embed Links. Check the channel permissions, then reopen /setup.",
+      "storageUnavailable": "I could not read or save the configuration in the database. Reopen /setup to check its current state before saving again.",
+      "starting": "The bot is starting or shutting down. Wait a few seconds and reopen /setup."
+    },
+    "embed": {
+      "title": "Message appearance",
+      "description": "Edit the form or change the thumbnail. The preview uses your selection; changes apply when saved.",
+      "previewTitle": "Preview",
+      "previewDescription": "This previews your message color and footer.",
+      "color": "Color",
+      "footertext": "Footer text",
+      "footericon": "Footer image URL",
+      "thumbnail": "Thumbnail",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "edit": "Edit appearance",
+      "toggleThumbnail": "Toggle thumbnail",
+      "save": "Save",
+      "discard": "Discard",
+      "close": "Close",
+      "current": "Current settings",
+      "unsaved": "Preview · unsaved changes",
+      "saved": "Appearance saved.",
+      "conflict": "Settings changed in another panel. Review the preview before saving again.",
+      "invalid": "Check the “{field}” field. Nothing was saved."
+    },
+    "categories": {
+      "title": "Command categories",
+      "description": "Selected categories stay enabled. Review the state and press Save to apply changes.",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "none": "None",
+      "choose": "Select enabled categories",
+      "save": "Save",
+      "discard": "Discard",
+      "close": "Close",
+      "current": "Current state",
+      "unsaved": "Unsaved changes",
+      "saved": "Categories saved.",
+      "conflict": "Categories changed in another panel. Review your selection before saving again.",
+      "blocked": "This command category is disabled in this server. An administrator can change it with setup-commands."
+    },
+    "channels": {
+      "description": "Choose a channel, then save to apply the change.",
+      "names": {
+        "adminlog": "Administrative command log",
+        "logger": "Audit log",
+        "reportlog": "Reports channel",
+        "aichat": "AI chat",
+        "automeme": "Automatic memes",
+        "dailyfact": "Daily facts"
+      },
+      "current": "Current channel",
+      "pending": "Pending change",
+      "unchanged": "Unchanged",
+      "disabled": "Disabled",
+      "unavailableChannel": "Previous channel unavailable",
+      "currentStatus": "Saved configuration",
+      "unsaved": "Unsaved changes",
+      "choose": "Select a channel",
+      "disable": "Disable",
+      "save": "Save",
+      "discard": "Discard",
+      "close": "Close",
+      "saved": "Channel saved",
+      "conflict": "Changed in another panel. Review and save again.",
+      "permissions": "You must be able to view the channel; the bot needs View Channel, Send Messages and Embed Links."
+    },
+    "toggles": {
+      "validcode": {
+        "title": "Valid codes",
+        "description": "Enable or disable valid codes, then save to apply.",
+        "labels": {
+          "enabled": "Valid codes"
+        }
+      },
+      "autobackup": {
+        "title": "Automatic backups",
+        "description": "One server backup every two days. Only the owner can change this setting; the bot needs Administrator.",
+        "labels": {
+          "enabled": "Automatic backups"
+        }
+      },
+      "autowarn": {
+        "title": "Automatic warnings",
+        "description": "Select the protections that should add a warning on a violation, then save.",
+        "labels": {
+          "antispam": "Spam",
+          "antimention": "Mass mentions",
+          "antilinks": "Links",
+          "antidiscord": "Discord invites",
+          "anticaps": "Capital letters",
+          "blacklist": "Blocked words",
+          "ghost_ping_detector": "Deleted mentions",
+          "antiselfbot": "Selfbots"
+        }
+      }
+    },
+    "form": {
+      "description": "Choose a setting, review the change, then save to apply.",
+      "selected": "Change this setting or move to the next one.",
+      "current": "Currently",
+      "pending": "After saving",
+      "unchanged": "No change",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "empty": "Not configured",
+      "choose": "Jump to a setting",
+      "value": "Select the value",
+      "chooseResource": "Select a channel or role",
+      "addResources": "Add channels or roles",
+      "edit": "Write / edit",
+      "add": "Add",
+      "remove": "Remove",
+      "clear": "Clear this setting",
+      "save": "Save changes",
+      "discard": "Discard changes",
+      "close": "Close setup",
+      "savedStatus": "Saved configuration",
+      "unsaved": "Unsaved changes",
+      "saved": "Changes saved",
+      "conflict": "Changed in another panel. Review and save again.",
+      "inputHint": "Enter the new value",
+      "durationHint": "For example: 10m, 2h or 1d",
+      "listHint": "One entry per line; previous entries are kept",
+      "removeHint": "One exact entry or ID per line to remove",
+      "invalid": "Invalid value for {field}. Check the format and limits.",
+      "resource": "Check the values, channels and roles. The bot needs permissions and roles must be below its highest role.",
+      "previous": "Previous",
+      "next": "Next",
+      "preview": "See preview",
+      "previewFailed": "Preview could not be generated. Your changes are still pending.",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "saveFirst": "Save or discard your changes before publishing.",
+      "published": "Publication updated.",
+      "unpublished": "Publication removed or binding disabled.",
+      "publishFailed": "The full publication was not confirmed. Check the channel, permissions and emojis before retrying.",
+      "publicationUncertain": "Creation was not confirmed. Check Discord and select the message or channel that was created before publishing again.",
+      "providerUnavailable": "The provider or verifier for this feature is not active yet. No panel was published.",
+      "back": "Back to menu",
+      "saveBeforeBack": "You have unsaved changes. Save changes to apply them, or discard changes to go back without applying them.",
+      "notConfigured": "Not configured",
+      "step": "Setting {current} of {total}",
+      "changes": "Changes to apply",
+      "resourceStep": "Choose the channel, role or member from the selector below.",
+      "selectStep": "Choose the option you want from the selector below.",
+      "editStep": "Press Write / edit to enter the content.",
+      "saveSteps": "Use Previous and Next to browse settings. Changes only take effect when you press Save changes.",
+      "publishSteps": "Save the settings first. Then press “{action}” to perform the action described above.",
+      "chooseChannel": "Choose a server channel",
+      "chooseRole": "Choose a server role",
+      "removeResources": "Choose what to remove from the list",
+      "doneRemoving": "Done removing",
+      "basic": "Basic settings",
+      "advanced": "More options",
+      "addStep": "Press Add to write a new entry. Existing entries are kept.",
+      "removeResourceStep": "Choose the items to remove. The list only changes when you save.",
+      "chooseSection": "What would you like to set up?",
+      "availableSections": "Available options",
+      "inheritDefault": "Use default channel",
+      "inherited": "Uses the default channel"
+    },
+    "records": {
+      "description": "Select an entry to edit or create a new one. Save to apply; removals also remain pending.",
+      "count": "Entries",
+      "selected": "Selected entry",
+      "empty": "Empty",
+      "choose": "Select an entry",
+      "add": "Create",
+      "edit": "Edit",
+      "remove": "Remove",
+      "save": "Save",
+      "discard": "Discard",
+      "reload": "Discard and reload",
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "current": "Saved configuration",
+      "unsaved": "Unsaved changes",
+      "saved": "Changes saved",
+      "conflict": "Changed in another panel. Your draft is kept; discard and reload to avoid overwriting other entries.",
+      "invalid": "Check the format, duplicate names and channel or role permissions.",
+      "publish": "Publish / update",
+      "unpublish": "Unpublish",
+      "saveFirst": "Save or discard your changes before publishing.",
+      "published": "Publication updated.",
+      "unpublished": "Publication removed or binding disabled.",
+      "publishFailed": "The full publication was not confirmed. Check the channel, permissions and emojis before retrying.",
+      "publicationUncertain": "Creation was not confirmed. Check Discord and select the message or channel that was created before publishing again."
+    },
+    "prefix": {
+      "saved": "Prefix saved.",
+      "current": "Current prefix: {prefix}",
+      "invalid": "Use 1 to 5 characters, without whitespace or invisible characters.",
+      "conflict": "The prefix changed elsewhere. Check its current value before trying again.",
+      "unavailable": "The save could not be confirmed. Check the current prefix before trying again."
+    },
+    "summary": {
+      "title": "Configuration — {guild}",
+      "prefix": "🔤 Prefix",
+      "language": "🌐 Language",
+      "music": "🎵 Music",
+      "musicEnabled": "✅ Enabled",
+      "musicDisabled": "❌ Disabled",
+      "musicDefault": "✅ Enabled (default)",
+      "logs": "📋 Log channel",
+      "logsRouting": "🗂️ Logs by category",
+      "logsGeneral": "default",
+      "logsLegacyAdmin": "legacy adminlog",
+      "logsDisabled": "disabled",
+      "logsNotConfigured": "not configured",
+      "log_server": "Server",
+      "log_members": "Members",
+      "log_moderation": "Moderation",
+      "log_messages": "Messages",
+      "log_voice": "Voice",
+      "welcome": "👋 Welcome",
+      "notConfigured": "*(not configured)*",
+      "autoroles": "🎭 Join roles",
+      "adminRoles": "👑 Admin roles",
+      "none": "*(none)*",
+      "footer": "Use /config to view options and change settings",
+      "unavailable": "I could not read the saved configuration. Try again in a few seconds."
+    },
+    "musicCategory": {
+      "title": "🎵 Music commands",
+      "enabled": "✅ **Enabled**",
+      "disabled": "❌ **Disabled**",
+      "defaultEnabled": "✅ **Enabled** (default)",
+      "onSaved": "✅ Music commands **enabled**. Users can use the music commands.",
+      "offSaved": "❌ Music **disabled**. Music commands are blocked.",
+      "current": "Current state",
+      "changedBy": "Changed by {user}",
+      "invalid": "Choose a valid action.",
+      "conflict": "The category configuration changed elsewhere. Check the current state before trying again.",
+      "unavailable": "I could not confirm the save. Check the current state before trying again."
+    },
+    "roleConfiguration": {
+      "adminTitle": "Administration roles",
+      "autoroleTitle": "Join roles",
+      "saved": "Role configuration saved.",
+      "empty": "No roles configured.",
+      "count": "{count} roles configured; showing up to 20.",
+      "invalid": "Choose a valid action and a role when required.",
+      "conflict": "The configuration changed. Check the current list before trying again.",
+      "resource": "That role does not meet the setup requirements. Check its server, hierarchy and permissions.",
+      "unavailable": "The save could not be confirmed. Check the current list before trying again."
+    }
+  },
+  "logs": {
+    "observed": "Event observed by OBEY.",
+    "restricted": "Details were omitted: this destination could not be confirmed to preserve the source channel visibility.",
+    "partial": "Partial data",
+    "unknownActor": "Unconfirmed; no person is attributed.",
+    "unavailable": "Unavailable",
+    "emptyMessage": "Empty message",
+    "contentOmitted": "Content omitted. Only metadata is sent; message text is not archived.",
+    "categories": {
+      "server": "Server",
+      "members": "Members",
+      "moderation": "Moderation",
+      "messages": "Messages",
+      "voice": "Voice"
+    },
+    "events": {
+      "channelCreated": "Channel created",
+      "channelDeleted": "Channel deleted",
+      "channelRenamed": "Channel name updated",
+      "channelTypeChanged": "Channel type updated",
+      "channelTopicChanged": "Channel topic updated",
+      "pinsChanged": "Pinned messages updated",
+      "emojiCreated": "Emoji added",
+      "emojiDeleted": "Emoji removed",
+      "emojiRenamed": "Emoji name updated",
+      "roleCreated": "Role created",
+      "roleDeleted": "Role deleted",
+      "roleRenamed": "Role name updated",
+      "roleColorChanged": "Role color updated",
+      "rolePermissionsChanged": "Role permissions updated",
+      "memberJoined": "Member joined",
+      "botAdded": "Bot added",
+      "memberLeft": "Member no longer in the server",
+      "memberRolesChanged": "Member roles updated",
+      "memberNicknameChanged": "Nickname updated",
+      "banned": "Member banned",
+      "unbanned": "Member unbanned",
+      "timeoutChanged": "Timeout updated",
+      "kicked": "Member kicked",
+      "warningIssued": "Warning recorded",
+      "roleMuted": "Role mute applied",
+      "roleUnmuted": "Role mute removed",
+      "messageDeleted": "Message deleted",
+      "messageEdited": "Message edited",
+      "attachmentsChanged": "Message attachments updated",
+      "messagesDeleted": "Messages bulk deleted",
+      "voiceJoined": "Voice channel joined",
+      "voiceLeft": "Voice channel left",
+      "voiceMoved": "Voice channel changed",
+      "guildRenamed": "Server name updated",
+      "guildSettingsChanged": "Server settings updated",
+      "webhooksChanged": "Channel webhooks updated",
+      "inviteCreated": "Invite created",
+      "inviteDeleted": "Invite deleted",
+      "channelSlowmodeChanged": "Channel slowmode updated",
+      "channelNsfwChanged": "Channel NSFW status updated",
+      "channelCategoryChanged": "Channel category updated",
+      "channelPermissionsChanged": "Channel permissions updated",
+      "threadCreated": "Thread created",
+      "threadDeleted": "Thread deleted",
+      "threadUpdated": "Thread updated",
+      "stickerCreated": "Sticker added",
+      "stickerDeleted": "Sticker removed",
+      "stickerUpdated": "Sticker updated",
+      "memberBoosted": "Member boosted the server",
+      "memberUnboosted": "Member stopped boosting the server",
+      "voiceServerMuted": "Server muted in voice",
+      "voiceServerUnmuted": "Server unmuted in voice",
+      "voiceServerDeafened": "Server deafened in voice",
+      "voiceServerUndeafened": "Server undeafened in voice",
+      "guildAssetsChanged": "Server icon or banner updated",
+      "guildOwnerChanged": "Server owner changed",
+      "scheduledEventCreated": "Scheduled event created",
+      "scheduledEventUpdated": "Scheduled event updated",
+      "scheduledEventDeleted": "Scheduled event deleted",
+      "autoModAction": "AutoMod automatic action"
+    },
+    "fields": {
+      "channel": "Channel",
+      "user": "User",
+      "id": "ID",
+      "before": "Before",
+      "after": "After",
+      "rolesAdded": "Roles added",
+      "rolesRemoved": "Roles removed",
+      "type": "Type",
+      "owner": "Owner",
+      "count": "Count",
+      "reason": "Reason",
+      "case": "Case",
+      "accountCreated": "Account created",
+      "from": "From",
+      "to": "To",
+      "actor": "Responsible actor",
+      "contentBefore": "Previous content",
+      "contentAfter": "New content",
+      "content": "Content",
+      "attachments": "Attachments",
+      "details": "Details",
+      "color": "Color",
+      "permissions": "Permissions",
+      "emoji": "Emoji",
+      "messageAuthor": "Message author",
+      "previousTimeoutEnd": "Previous end",
+      "timeoutEnd": "Timeout end",
+      "auditEntry": "Discord audit entry",
+      "messageCreated": "Message sent"
+    },
+    "openChannel": "Open channel",
+    "viewContext": "View context",
+    "viewMessage": "View message",
+    "contentUnavailable": "Content unavailable: OBEY did not capture this message.",
+    "unknownUser": "User unavailable",
+    "timeoutRemoved": "Timeout removed",
+    "noTimeout": "No timeout",
+    "diagnostics": {
+      "title": "Log diagnostics",
+      "description": "Checks the current selection without saving it or posting to the channel. Valid permissions do not confirm an actual delivery.",
+      "disabled": "Disabled",
+      "unset": "No default channel; this category is not delivered.",
+      "missing": "Destination missing or unavailable.",
+      "denied": "You cannot access this destination.",
+      "botPermissions": "The bot needs View Channel, Send Messages and Embed Links.",
+      "ready": "Send permissions available; delivery not tested.",
+      "coverage": "Coverage and privacy",
+      "auditReady": "Audit coverage enabled: bans, kicks and timeouts use their own audit entry.",
+      "auditLimited": "Limited audit coverage: View Audit Log and the moderation intent are required. Some actors and kicks may be unavailable.",
+      "membersReady": "Members: intent enabled.",
+      "membersLimited": "Members: required intent missing.",
+      "messagesReady": "Messages: intent enabled; content depends on capture and permissions.",
+      "messagesLimited": "Messages: required intent missing.",
+      "voiceReady": "Voice: intent enabled.",
+      "voiceLimited": "Voice: required intent missing.",
+      "contentOptIn": "Text requested: only captured text is forwarded when its audience is preserved. It is not archived.",
+      "contentOff": "Message text disabled.",
+      "contentLimited": "Text requested, but Message Content intent is missing. Never-captured text cannot be recovered.",
+      "invalid": "The saved destination is invalid; review the selection.",
+      "auditAudience": "Moderation details will be omitted: restrict the channel to roles or members with View Audit Log.",
+      "legacyAdminlog": "Destination inherited from adminlog. Details still follow the audience policy."
+    },
+    "auditRestricted": "Moderation details omitted: the destination must be restricted to staff with audit log access."
+  },
+  "moderationBanList": {
+    "title": "Bans in {server}",
+    "empty": "There are no bans in this server.",
+    "reason": "Reason",
+    "noReason": "No reason recorded",
+    "page": "Page {page}/{pages} · {total} bans",
+    "sent": "I sent the ban list in a private message.",
+    "accessDenied": "I could not confirm your current permission to view bans.",
+    "botPermission": "I need Ban Members permission to read the ban list.",
+    "invalidPage": "Provide a valid page number.",
+    "unavailable": "I could not confirm the ban list. No details were published.",
+    "deliveryUnconfirmed": "Private delivery is unconfirmed. Enable DMs from the bot; I will not post reasons in this channel."
+  },
+  "moderationHistory": {
+    "title": "Moderation history",
+    "noCaseNumber": "No case number",
+    "empty": "No visible records for this query.",
+    "availability": "Availability",
+    "legacyNotice": "Older entries may be unavailable; this history can be incomplete.",
+    "page": "Page {page}/{pages} · {total} visible records",
+    "sent": "I sent the history in a private message.",
+    "accessDenied": "I could not confirm your current permissions to view this history.",
+    "invalidTarget": "Provide a valid user mention or ID; a name must identify exactly one person.",
+    "invalidPage": "Provide a valid page or index for the visible records.",
+    "unavailable": "I could not confirm the history right now. No details were published.",
+    "deliveryUnconfirmed": "Private delivery is unconfirmed. Enable DMs from the bot and query again; I will not publish history in this channel.",
+    "removed": "Warning(s) removed. The change has been saved.",
+    "changed": "The history changed or differs from the saved data. Read it again before removing warnings.",
+    "inactive": "This warning was already inactive. No change was made.",
+    "recorded": "Warning saved as case",
+    "received": "You received a warning in",
+    "partial": "Part of the history was removed, but I could not confirm the rest. Read it again before retrying.",
+    "writeUnconfirmed": "I could not confirm whether the warning was saved. Check case history before trying again."
+  },
+  "moderationChannelLock": {
+    "locked": "Locked sending in {channel} for {count} target(s).",
+    "unlocked": "Unlocked sending in {channel} for {count} target(s).",
+    "unchanged": "The permissions in {channel} were already in that state.",
+    "accessDenied": "I could not confirm your current permission to edit this channel.",
+    "botPermission": "I need Manage Roles and message/reaction permissions to edit this channel.",
+    "invalidChannel": "Choose a valid text channel in this server.",
+    "invalidTarget": "I could not confirm that role or member; their permissions were not changed.",
+    "tooManyTargets": "Provide at most ten roles or members.",
+    "partial": "Updated {count} target(s), but could not finish the rest. Check the current permissions.",
+    "unavailable": "I could not confirm the permission change. Check the channel state before retrying."
+  },
+  "moderationSlowmode": {
+    "invalidSeconds": "Enter a whole number of seconds from 0 to 21600. Use 0 to turn slowmode off.",
+    "invalidChannel": "This channel does not support slowmode.",
+    "accessDenied": "I could not confirm your current permission to change slowmode.",
+    "botPermission": "I need Manage Channels in the selected channel.",
+    "unavailable": "I could not confirm the change. Check the current slowmode before retrying.",
+    "unconfirmed": "Discord did not confirm the new value. Check the current slowmode before retrying.",
+    "unchanged": "Slowmode in {channel} was already {seconds} seconds.",
+    "enabled": "Slowmode set to {seconds} seconds in {channel}.",
+    "disabled": "Slowmode disabled in {channel}."
+  },
+  "moderationThreadSettings": {
+    "archivethread": "Thread {thread} archived.",
+    "unarchivethread": "Thread {thread} reopened.",
+    "lockthread": "Thread {thread} locked: only members who manage threads can reopen it.",
+    "unlockthread": "Thread {thread} unlocked: reopening is allowed.",
+    "setautoarchiveduration": "Auto archive duration for {thread} set to {minutes} minutes.",
+    "unchanged": "Thread {thread} was already in that state.",
+    "invalidDuration": "Enter 60, 1440, 4320 or 10080 minutes.",
+    "invalidThread": "Choose a valid thread in this server.",
+    "archivedThread": "Reopen the thread before changing its lock or auto archive duration.",
+    "accessDenied": "I could not confirm your current permission to change this thread.",
+    "botPermission": "I need Manage Threads in this thread.",
+    "unavailable": "I could not confirm the change. Check the thread state before retrying.",
+    "unconfirmed": "Discord did not confirm the new state. Check the thread before retrying."
+  },
+  "moderationThreadActions": {
+    "joined": "The bot joined {thread}.",
+    "left": "The bot left {thread}.",
+    "deleted": "Thread {thread} deleted.",
+    "bulk": "Threads joined: {joined}. Failed: {failed}. Remaining: {remaining}. Run the command again if any remain.",
+    "none": "The bot is already in every available active thread.",
+    "invalidThread": "Choose a valid thread in this server.",
+    "archivedThread": "The thread is archived. Reopen it before joining or leaving.",
+    "accessDenied": "I could not confirm your current access to this thread.",
+    "botPermission": "The bot lacks the required permissions in this thread.",
+    "unavailable": "I could not confirm the action. Check the thread state before retrying.",
+    "unconfirmed": "Discord did not confirm the action. Check the thread state before retrying."
+  },
+  "moderationPurge": {
+    "deleted": "Discord confirmed deletion of {count} recent messages. Scanned {scanned}.",
+    "partial": "Discord confirmed {count} deletions from {scanned} scanned messages, but the operation stopped. Check the channel before retrying.",
+    "none": "No matching recent messages found among {scanned} scanned.",
+    "invalidAmount": "Enter a valid whole number: 1 to 5,000 for text or 1 to 99 for /purge.",
+    "invalidFilter": "Choose bots or mention a valid user in this server.",
+    "accessDenied": "I could not confirm your current permission to delete messages in this channel.",
+    "botPermission": "I need View Channel, Read Message History and Manage Messages here.",
+    "busy": "A cleanup is already running in this channel. Wait for it to finish.",
+    "unavailable": "I could not confirm the cleanup. Check the channel before retrying."
+  },
+  "moderationDeletion": {
+    "invalidTarget": "Choose a valid channel or role in this server.",
+    "unavailable": "I could not confirm deletion. Check the resource before retrying.",
+    "unconfirmed": "Discord did not confirm deletion. Check the resource before retrying.",
+    "accessDenied": "I could not confirm your current permission to delete this resource.",
+    "botPermission": "The bot lacks the permission required to delete this resource.",
+    "threadTarget": "Use deletethread to delete a thread.",
+    "protectedRole": "The everyone role and integration-managed roles cannot be deleted.",
+    "hierarchy": "The role must be below both the bot and your highest role; the server owner may bypass their own hierarchy.",
+    "deleted": "Discord confirmed deletion of resource ID {id}.",
+    "preview": "Delete role ID {id}? This action cannot be undone.",
+    "confirm": "Delete role",
+    "cancel": "Cancel",
+    "cancelled": "Deletion cancelled.",
+    "expired": "Confirmation expired. Open the command again.",
+    "ownerOnly": "Only the person who opened this confirmation can use it."
+  },
+  "botChannels": {
+    "added": "Channel added. Configured channels: {count}.",
+    "removed": "Channel removed. Configured channels: {count}.",
+    "unchanged": "The list was already in that state. Configured channels: {count}.",
+    "allChannels": "The list is empty: commands are allowed in all channels subject to their permissions.",
+    "invalid": "Mention a valid text channel in this server or enter its ID.",
+    "conflict": "The list changed while saving. Check the current state and try again.",
+    "unavailable": "I could not confirm the save. Check the list before retrying.",
+    "more": "And {count} more channels."
+  },
+  "djRoles": {
+    "added": "DJ role added. Configured roles: {count}.",
+    "removed": "DJ role removed. Configured roles: {count}.",
+    "unchanged": "The list was already in that state. Configured roles: {count}.",
+    "empty": "No DJ role is required; other control permissions still apply.",
+    "invalid": "Mention a valid role in this server or enter its ID.",
+    "conflict": "DJ roles changed while saving. Check the current state before retrying.",
+    "unavailable": "I could not confirm the DJ role save. Check the settings before retrying."
+  },
+  "musicDefaults": {
+    "volumeSaved": "Default volume saved: {volume}. It will apply on a new music connection.",
+    "autoplayOn": "Default autoplay enabled. It will apply on a new music connection.",
+    "autoplayOff": "Default autoplay disabled. It will apply on a new music connection.",
+    "volumeInvalid": "Use defaultvolume with a whole number from 1 to 150.",
+    "autoplayInvalid": "Use defaultautoplay without arguments to toggle the default setting.",
+    "conflict": "Music settings changed. Review the current configuration before trying again.",
+    "unavailable": "Saving could not be confirmed. Reopen settings to check the current state.",
+    "equalizerSaved": "Default equalizer saved: {preset}. It will apply on a new music connection.",
+    "equalizerInvalid": "Use defaultequalizer [off|pop|bassboost|metal|treblebass]. Without arguments it toggles Pop/off."
+  },
+  "legacyReset": {
+    "preview": "Reset basic configuration\n\nThe prefix will be {prefix}. DJ roles and command-channel lists will be cleared, along with the six legacy music-panel references. Welcome, tickets, logs and current-player settings are preserved.\n\nConfirm within 30 seconds.",
+    "saved": "Reset saved: prefix {prefix}, empty DJ and command-channel lists, and cleared legacy-panel references. Use /setup to configure systems.",
+    "confirm": "Reset",
+    "cancel": "Cancel",
+    "cancelled": "Reset cancelled. No changes were submitted.",
+    "expired": "Confirmation expired. No changes were submitted.",
+    "conflict": "Configuration changed while you were confirming. Open reset again to review the current state.",
+    "ownerOnly": "Only the current server owner can reset this configuration.",
+    "notYours": "Only the person who opened this confirmation can use its buttons.",
+    "unavailable": "The reset could not be confirmed. Reopen settings to check the current state.",
+    "usage": "Use reset without arguments and review the confirmation."
+  },
+  "globalReset": {
+    "choose": "What should be reset in this server?\n\nConfiguration only: general preferences, welcome, tickets, logs, JTC setups, roster, commands and XP settings.\nConfiguration and data: also includes statistics, profiles and XP explicitly linked to this server.\n\nPremium, personal libraries, economy, sanctions and advanced music configuration are preserved. Choosing an option does not save changes.",
+    "configuration": "Configuration only",
+    "data": "Configuration and data",
+    "cancel": "Cancel",
+    "confirm": "Confirm reset",
+    "back": "Change option",
+    "reading": "Reading the current state to prepare confirmation…",
+    "saving": "Reset in progress. Waiting for database confirmation…",
+    "previewConfiguration": "Reset configuration only\n\nThe listed general preferences and setups will be reset. Statistics, profiles, member XP and legacy warnings are preserved.\n\nPremium, personal libraries, economy, sanctions and advanced music configuration remain. Discord channels and messages remain in place. Select Confirm reset to save.",
+    "previewData": "Reset configuration and data linked to this server\n\nThe listed settings, statistics, local profiles, member XP and legacy warnings will be reset. Only records unambiguously linked to this server are included; shared personal records and legacy records without a reliable link are preserved.\n\nPremium, libraries, economy, canonical moderation history and advanced music configuration remain. Discord channels and messages remain in place.",
+    "savedConfiguration": "Configuration reset confirmed. Local server data was preserved. Use /setup to configure systems.",
+    "savedData": "Configuration and linked server data reset confirmed. Shared data and the systems listed in the preview were preserved.",
+    "cancelled": "Reset cancelled. No changes were submitted.",
+    "expired": "Selection or confirmation expired. No changes were submitted.",
+    "ownerOnly": "Only an authorized bot owner can open and confirm this reset.",
+    "notYours": "Only the person who opened this panel can choose and confirm.",
+    "conflict": "Data changed after the preview. Open resetsettings again and review the current state.",
+    "tooLarge": "This reset exceeds its data limit and requires a separate review. Deletion was not started.",
+    "unconfirmed": "The commit result could not be confirmed. Check the current state before repeating the reset.",
+    "unavailable": "The reset or access could not be confirmed. Check the current state before trying again.",
+    "usage": "Use resetsettings without arguments and choose one of its two options.",
+    "stale": "This confirmation belongs to an earlier choice. Review the current preview."
+  },
+  "globalPrefix": {
+    "current": "Current global prefix: {prefix}. Each server keeps its own prefix.",
+    "invalid": "Use one prefix of 1 to 5 characters, without whitespace or control characters.",
+    "saved": "Global prefix saved: {prefix}. Each server keeps its own prefix.",
+    "ownerOnly": "Only bot owners can view or change the global prefix.",
+    "conflict": "The global prefix changed while saving. Check its current value before trying again.",
+    "unavailable": "The global prefix save could not be confirmed. Check its current value before trying again."
+  },
+  "botProfile": {
+    "checking": "Checking the profile change…",
+    "savedName": "Bot username updated: {name}.",
+    "savedAvatar": "Bot avatar updated.",
+    "invalidName": "Use a name of 2 to 32 characters without control or invisible characters, mentions, or names reserved by Discord.",
+    "invalidAvatar": "Attach one PNG, JPEG or GIF up to 4 MiB, or use an HTTPS link from cdn.discordapp.com or media.discordapp.net. Use either an attachment or a link.",
+    "busy": "A profile change is already in progress. Check its result before trying again.",
+    "timeout": "The wait expired before the change was sent to Discord.",
+    "rateLimited": "Discord has limited profile changes. Wait and check the profile before trying again.",
+    "denied": "Only current bot owners with access to this channel can change its profile.",
+    "unavailable": "Access could not be verified or the bot is shutting down. The change could not be started.",
+    "unconfirmed": "The change could not be confirmed. Check the current profile before trying again."
+  },
+  "ownerOps": {
+    "usage": "Use the command without arguments.",
+    "checking": "Checking the operation…",
+    "denied": "Only current bot owners with access to this channel can use this operation.",
+    "unavailable": "Access could not be verified or the operation could not be completed. Check the bot status again.",
+    "identityTitle": "Bot identity",
+    "identity": "Available identity information.",
+    "bot": "Bot",
+    "application": "Application",
+    "applicationUnavailable": "Current application information could not be retrieved.",
+    "versions": "Package and library versions",
+    "stopDisabled": "Permanent shutdown is managed from the bot deployment. This command remains disabled.",
+    "reloadDisabled": "Hot reloading is disabled. Use restartbot to request a controlled restart when available.",
+    "restartUnavailable": "Restart through Discord is unavailable or another request is in progress. Check the deployment status.",
+    "restartPreview": "Request a bot restart?\n\nThe bot will disconnect and playback will be interrupted. The deployment system will attempt to start it again. Confirm within 30 seconds.",
+    "confirm": "Confirm restart",
+    "cancel": "Cancel",
+    "notYours": "This confirmation belongs to someone else.",
+    "cancelled": "Restart cancelled. Shutdown was not requested.",
+    "expired": "Confirmation expired. Shutdown was not requested.",
+    "requesting": "Confirmation received. Requesting controlled shutdown; check that the bot reconnects afterwards."
+  },
+  "ownerLeave": {
+    "usage": "Usage: leaveserver <server ID>. Supply exactly one complete ID.",
+    "denied": "Only a current bot owner can request this departure. Also check your channel access.",
+    "targetUnavailable": "I could not verify that the bot belongs to that server. No departure was requested.",
+    "conflict": "The server changed after the preview. Open the command again to review the target.",
+    "expired": "The confirmation expired. No departure was requested.",
+    "busy": "A departure is already pending for that server. Check its status before trying again.",
+    "timeout": "Verification timed out. No departure request was admitted.",
+    "unconfirmed": "I could not confirm the departure. The request may have reached Discord; check whether the bot is still in the server before trying again.",
+    "unavailable": "I could not complete verification or deliver the prior notice. No departure was requested.",
+    "preview": "Leave **{name}** (`{id}`)?\nThe bot will stop responding there and music will be interrupted. You will need to invite it again to bring it back. The usual automatic card asset cleanup still runs when leaving.\nConfirm within the next 30 seconds.",
+    "confirm": "Leave server",
+    "cancel": "Cancel",
+    "notYours": "This confirmation belongs to the person who opened the command.",
+    "cancelled": "Departure cancelled.",
+    "requesting": "Confirmation received. I will request departure from the selected server. If this is that server, I may be unable to send the result here.",
+    "confirmed": "Discord confirmed the departure request for the selected server."
+  },
+  "commandReload": {
+    "singleUsage": "Usage: cmdreload <command name>. Hot reload is retired; this command explains how to update or restart.",
+    "allUsage": "Usage: reloadallcmds, without arguments. Hot reload is retired.",
+    "retired": "Command hot reload is retired. No commands or aliases were changed.\nTo apply code changes, build and deploy the new image. To restart the current image, use restartbot and confirm the restart there. This command does not do so automatically.",
+    "denied": "Only a current bot owner can consult this operation. Also check your channel access.",
+    "unavailable": "I could not verify current access. No commands or aliases were changed. Try again when the bot is available."
+  },
+  "ownerConsole": {
+    "retired": "The JavaScript console over Discord is retired. No received code was executed or displayed.\nUse the bot’s concrete commands for each operation. For identity and versions, use botfilename. Code changes go through the project maintenance and deployment workflow.",
+    "denied": "Only a current bot owner can consult this operation. Also check your channel access.",
+    "unavailable": "I could not verify access or read the current language. No received content was executed. Try again when the bot is available."
+  },
+  "slashPublication": {
+    "usage": "Usage: deployslash [server ID | global]. No argument prepares the global scope; confirmation is always required.",
+    "denied": "Only a current bot owner can publish commands. Also check your channel access.",
+    "target": "I could not verify the selected server and bot membership. The scope was not changed to global.",
+    "conflict": "The catalog, target or remote registry changed after the preview. Open the command again to review.",
+    "expired": "Confirmation expired. No publication was admitted.",
+    "busy": "A synchronization or publication is already pending. Check its result before trying again.",
+    "timeout": "Verification timed out before a publication was admitted.",
+    "unconfirmed": "I could not confirm the publication result. The request may have reached Discord; inspect the current registry before trying again.",
+    "catalog": "The loaded catalog is empty, restricted or invalid. Nothing was published.",
+    "remote": "I could not validate the Discord registry for this scope. It was not treated as empty.",
+    "unavailable": "I could not complete verification or deliver the notice. No publication was admitted.",
+    "global": "GLOBAL · all servers of the application",
+    "preview": "Publish to **{target}**\n{roots} root records · {invocations} invocations\nAdded: {added} · Changed: {changed} · Removed: {removed}\nThis replaces the entire registry in this scope. Global scope affects all servers. An already matching registry is not published again. Confirm within 30 seconds.",
+    "confirm": "Confirm publication",
+    "cancel": "Cancel",
+    "notYours": "This confirmation belongs to the person who opened the command.",
+    "cancelled": "Publication cancelled.",
+    "requesting": "Confirmation received. I am revalidating the scope and registry before requesting publication.",
+    "unchanged": "The Discord registry already matches the loaded catalog. It was not published again.",
+    "confirmed": "Discord confirmed a registry matching the submitted catalog. Client propagation may take time."
+  },
+  "ownerServers": {
+    "usage": "Use this command without arguments.",
+    "denied": "This command requires a current bot owner with access to this channel.",
+    "unavailable": "I could not verify access or deliver the private query. No details were posted in this channel.",
+    "sent": "I sent the query in a direct message.",
+    "title": "Bot servers · private query",
+    "empty": "No servers are available.",
+    "page": "Page {page}/{pages} · {total} servers",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "backupRestore": {
+    "usage": "Usage: loadbackup <source server ID> <position from1 to5>. This server is the destination.",
+    "denied": "You must still own both servers and the bot needs Administrator in both. I could not confirm those permissions or channel access.",
+    "conflict": "The selected backup changed. Restoration did not start. Open a new preview.",
+    "expired": "Confirmation expired. Restoration did not start.",
+    "busy": "This server has a pending or uncertain restoration. Review its status before continuing.",
+    "unconfirmed": "I could not confirm the result. The server may have been partly restored. Do not repeat the operation; review its state and recovery.",
+    "unavailable": "I could not prepare or verify the restoration. No change is confirmed.",
+    "invalidBackup": "The backup is unavailable or its format does not match its source server.",
+    "delivery": "I could not deliver the advance notice. Restoration did not start.",
+    "confirm": "Restore this server",
+    "cancel": "Cancel",
+    "notYours": "Only the person who requested this restoration may confirm it.",
+    "cancelled": "Restoration cancelled. No change started.",
+    "preparing": "Checking the backup and permissions before restoration…",
+    "requesting": "Preparing to restore backup `{backup}` into `{target}`. The result will be sent here.",
+    "returned": "The library returned a result for `{target}`. Check channels, roles and data; this response does not verify complete restoration.",
+    "preview": "⚠️ The current structure of **{name}** (`{target}`) will be cleared before restoration. This may delete channels, roles and messages.\nSource: `{source}` · position {slot}\nBackup: `{backup}` · created <t:{created}:f>\nThere is no automatic rollback. Confirm only if this is the destination and backup you intend to use."
+  }
+}

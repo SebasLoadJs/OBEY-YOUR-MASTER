@@ -1,19 +1,23 @@
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const { commandCategoryEnabled } = require('../../bot/runtime/policy')
+const { t, localeFor } = require('../../services/i18n')
 /**
  * @INFO
  * Loading all needed File Information Parameters
  */
-const config = require(`${process.cwd()}/botconfig/config.json`); //loading config file with token and prefix, and settings
-const ee = require(`${process.cwd()}/botconfig/embed.json`); //Loading all embed settings like color footertext and icon ...
+const config = require(`${process.cwd()}/config/config.json`); //loading config file with token and prefix, and settings
+const ee = require(`${process.cwd()}/config/embed.json`); //Loading all embed settings like color footertext and icon ...
 const Discord = require("discord.js"); //this is the official discord.js wrapper for the Discord Api, which we use!
 const { EmbedBuilder,
     PermissionFlagsBits
 } = require("discord.js"); //this is the official discord.js wrapper for the Discord Api, which we use!
 const { escapeRegex, delay, simple_databasing, databasing, handlemsg, check_if_dj } = require(
-    `${process.cwd()}/handlers/functions`
+    `${process.cwd()}/bot/runtime/functions`
 ); //Loading all needed functions
 //here the event starts
 module.exports = async (client, message) => {
-    console.log(`[EVENT-FIRE] messageCreate triggered — author: ${message?.author?.tag} | guild: ${message?.guild?.name} | content: "${message?.content?.substring(0, 80)}"`);
+    if (!client._dbReady) return;
     try {
         //if the message is not in a guild (aka in dms), return aka ignore the inputs
         if (!message.guild || message.guild.available === false || !message.channel || message.webhookId) return;
@@ -33,7 +37,7 @@ module.exports = async (client, message) => {
         if (message.author.bot) return;
         // Canal de peticiones de música (Setup v2): cualquier mensaje = reproducir
         try {
-            const _setup = require('../../handlers/music/setup');
+            const _setup = require('../../services/music/setup');
             if (_setup.isSetupChannel(message.guild.id, message.channel.id)) return _setup.handleSetupMessage(client, message);
         } catch {}
         //if not in the database for some reason use the default prefix
@@ -55,14 +59,8 @@ module.exports = async (client, message) => {
         if (botchannel.toString() !== "") {
             //if its not in a BotChannel, and user not an ADMINISTRATOR
             if (!botchannel.includes(message.channel.id) && !message.member.permissions.has(Discord.PermissionFlagsBits.Administrator)) {
-                for (const channelId of botchannel) {
-                    let channel = message.guild.channels.cache.get(channelId);
-                    if (!channel) {
-                        client.settings.remove(message.guild.id, channelId, `botchannel`);
-                    }
-                }
                 try {
-                    message.react("833101993668771842").catch(() => {});
+                    message.react(obeyUi.reaction("833101993668771842")).catch(() => {});
                 } catch {}
                 not_allowed = true;
                 return message
@@ -70,10 +68,10 @@ module.exports = async (client, message) => {
                         embeds: [
                             new Discord.EmbedBuilder()
                                 .setColor(es.wrongcolor)
-                                .setFooter(client.getFooter(es))
-                                .setTitle(client.la[ls].common.botchat.title)
+                                .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                .setTitle(obeyUi.limit(client.la[ls].common.botchat.title, 256))
                                 .setDescription(
-                                    `${client.la[ls].common.botchat.description}\n> ${botchannel.map(c => `<#${c}>`).join(", ")}`
+                                    obeyUi.limit(`${client.la[ls].common.botchat.description}\n> ${botchannel.map(c => `<#${c}>`).join(", ")}`, 4096)
                                 ),
                         ],
                     })
@@ -99,7 +97,7 @@ module.exports = async (client, message) => {
                         embeds: [
                             new Discord.EmbedBuilder()
                                 .setColor(es.color)
-                                .setTitle(handlemsg(client.la[ls].common.ping, { prefix: prefix })),
+                                .setTitle(obeyUi.limit(handlemsg(client.la[ls].common.ping, { prefix: prefix }), 256)),
                         ],
                     })
                     .catch(() => {});
@@ -131,8 +129,8 @@ module.exports = async (client, message) => {
                                             : client.user.displayAvatarURL()
                                         : null
                                 )
-                                .setFooter(client.getFooter(es))
-                                .setDescription(cmd.output),
+                                .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                .setDescription(obeyUi.limit(cmd.output, 4096)),
                         ],
                     });
                 }
@@ -141,10 +139,13 @@ module.exports = async (client, message) => {
         }
         //if the command is now valid
         if (command && !customcmd) {
+            if (!commandCategoryEnabled(guild_settings, command.category)) {
+                return message.reply({ content: t(localeFor(client, message.guild.id), 'setup.categories.blocked'), allowedMentions: { parse: [] } });
+            }
             var musicData = client.musicsettings.get(message.guild.id);
             if (musicData.channel && musicData.channel == message.channel.id) {
                 return message
-                    .reply("<:no:833101993668771842> **¡Por favor usa un comando en otro lugar!**")
+                    .reply(obeyUi.owned("<:no:833101993668771842> **¡Por favor usa un comando en otro lugar!**"))
                     .then(msg => {
                         setTimeout(() => {
                             try {
@@ -161,10 +162,10 @@ module.exports = async (client, message) => {
                             embeds: [
                                 new Discord.EmbedBuilder()
                                     .setColor(es.wrongcolor)
-                                    .setFooter(client.getFooter(es))
-                                    .setTitle(handlemsg(client.la[ls].common.unknowncmd.title, { prefix: prefix }))
+                                    .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                    .setTitle(obeyUi.limit(handlemsg(client.la[ls].common.unknowncmd.title, { prefix: prefix }), 256))
                                     .setDescription(
-                                        handlemsg(client.la[ls].common.unknowncmd.description, { prefix: prefix })
+                                        obeyUi.limit(handlemsg(client.la[ls].common.unknowncmd.description, { prefix: prefix }), 4096)
                                     ),
                             ],
                         })
@@ -202,10 +203,10 @@ module.exports = async (client, message) => {
                                     new Discord.EmbedBuilder()
                                         .setColor(es.wrongcolor)
                                         .setTitle(
-                                            handlemsg(client.la[ls].common.cooldown, {
+                                            obeyUi.limit(handlemsg(client.la[ls].common.cooldown, {
                                                 time: timeLeft.toFixed(1),
                                                 commandname: command.name,
-                                            })
+                                            }), 256)
                                         ),
                                 ],
                             })
@@ -225,17 +226,17 @@ module.exports = async (client, message) => {
                     if (!message.member.permissions.has(resolvedPerms)) {
                         not_allowed = true;
                         try {
-                            message.react("833101993668771842").catch(() => {});
+                            message.react(obeyUi.reaction("833101993668771842")).catch(() => {});
                         } catch {}
                         message
                             .reply({
                                 embeds: [
                                     new Discord.EmbedBuilder()
                                         .setColor(es.wrongcolor)
-                                        .setFooter(client.getFooter(es))
-                                        .setTitle(client.la[ls].common.permissions.title)
+                                        .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                        .setTitle(obeyUi.limit(client.la[ls].common.permissions.title, 256))
                                         .setDescription(
-                                            `${client.la[ls].common.permissions.description}\n> \`${command.memberpermissions.join("`, ``")}\``
+                                            obeyUi.limit(`${client.la[ls].common.permissions.description}\n> \`${command.memberpermissions.join("`, ``")}\``, 4096)
                                         ),
                                 ],
                             })
@@ -256,10 +257,12 @@ module.exports = async (client, message) => {
                 ///////////////////////////////
                 ///////////////////////////////
 
-                const player = client.shoukaku?.players?.get(message.guild.id) ?? null;
+                const player = client.music?.getPlayer?.(message.guild.id) ?? null;
                 const mstate = player ? (client.music?.getState(message.guild.id) ?? null) : null;
 
-                if (player?.node && !player.node.connected) player.node.connect();
+
+                const musicDenial = require('../../services/music/permissions').commandDenial(client, message.member, command.name, mstate?.currentTrack);
+                if (musicDenial) return message.reply({ content: musicDenial, allowedMentions: { parse: [] } });
 
                 if (command.parameters) {
                     if (command.parameters.type == "music") {
@@ -269,22 +272,17 @@ module.exports = async (client, message) => {
                         if (!channel) {
                             not_allowed = true;
                             return message.reply({
-                                embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(client.getFooter(es)).setTitle(client.la[ls].common.join_vc)],
+                                embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(obeyMeta.asFooter(client.getFooter(es))).setTitle(obeyUi.limit(client.la[ls].common.join_vc, 256))],
                             }).catch(() => {});
-                        }
-
-                        if (!player && mechannel) {
-                            await message.guild.members.me.voice.disconnect().catch(() => {});
-                            await delay(350);
                         }
 
                         if (mstate?.currentTrack && command.parameters.check_dj) {
                             const djResult = check_if_dj(client, message.member, mstate.currentTrack?.info || mstate.currentTrack);
                             if (djResult) {
                                 return message.reply({
-                                    embeds: [new EmbedBuilder().setColor(ee.wrongcolor).setFooter(client.getFooter(es))
-                                        .setTitle(`<:no:833101993668771842> **¡No eres DJ ni el solicitante de la canción!**`)
-                                        .setDescription(`**ROLES DE DJ:**\n${djResult}`)],
+                                    embeds: [new EmbedBuilder().setColor(ee.wrongcolor).setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                        .setTitle(obeyUi.limit(`${obeyUi.markup("icon.error")} **¡No eres DJ ni el solicitante de la canción!**`, 256))
+                                        .setDescription(obeyUi.limit(`**ROLES DE DJ:**\n${djResult}`, 4096))],
                                 }).catch(() => {});
                             }
                         }
@@ -293,14 +291,13 @@ module.exports = async (client, message) => {
                             if (!player || !mstate?.currentTrack) {
                                 not_allowed = true;
                                 return message.reply({
-                                    embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(client.getFooter(es)).setTitle(client.la[ls].common.nothing_playing)],
+                                    embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(obeyMeta.asFooter(client.getFooter(es))).setTitle(obeyUi.limit(client.la[ls].common.nothing_playing, 256))],
                                 }).catch(() => {});
                             }
                             if (!mechannel) {
-                                try { await client.shoukaku?.leaveVoiceChannel(message.guild.id); await delay(350); } catch {}
                                 not_allowed = true;
                                 return message.reply({
-                                    embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(client.getFooter(es)).setTitle(client.la[ls].common.not_connected)],
+                                    embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(obeyMeta.asFooter(client.getFooter(es))).setTitle(obeyUi.limit(client.la[ls].common.not_connected, 256))],
                                 }).catch(() => {});
                             }
                         }
@@ -309,7 +306,7 @@ module.exports = async (client, message) => {
                             if (!mstate?.history?.length) {
                                 not_allowed = true;
                                 return message.reply({
-                                    embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(client.getFooter(es)).setTitle(client.la[ls].common.nothing_playing)],
+                                    embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(obeyMeta.asFooter(client.getFooter(es))).setTitle(obeyUi.limit(client.la[ls].common.nothing_playing, 256))],
                                 }).catch(() => {});
                             }
                         }
@@ -317,8 +314,8 @@ module.exports = async (client, message) => {
                         const vcId = mstate?.voiceChannelId || mechannel?.id;
                         if (vcId && channel.id !== vcId && !command.parameters.notsamechannel) {
                             return message.reply({
-                                embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(client.getFooter(es))
-                                    .setTitle(client.la[ls].common.wrong_vc).setDescription(`Canal: <#${vcId}>`)],
+                                embeds: [new EmbedBuilder().setColor(es.wrongcolor).setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                    .setTitle(obeyUi.limit(client.la[ls].common.wrong_vc, 256)).setDescription(obeyUi.limit(`Canal: <#${vcId}>`, 4096))],
                             }).catch(() => {});
                         }
                     }
@@ -334,7 +331,7 @@ module.exports = async (client, message) => {
                     databasing(client, message.guild.id, message.author.id);
                 }
                 //Execute the Command
-                command.run(client, message, args, message.member, args.join(" "), prefix, player);
+                await command.run(client, message, args, message.member, args.join(" "), prefix, player);
             } catch (e) {
                 console.log(e.stack ? String(e.stack).grey : String(e).grey);
                 return message
@@ -342,10 +339,10 @@ module.exports = async (client, message) => {
                         embeds: [
                             new Discord.EmbedBuilder()
                                 .setColor(es.wrongcolor)
-                                .setFooter(client.getFooter(es))
-                                .setTitle(client.la[ls].common.somethingwentwrong)
+                                .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                .setTitle(obeyUi.limit(client.la[ls].common.somethingwentwrong, 256))
                                 .setDescription(
-                                    `\`\`\`${e.message ? e.message : e.stack ? String(e.stack).grey.substring(0, 2000) : String(e).grey.substring(0, 2000)}\`\`\``
+                                    obeyUi.limit(`\`\`\`${e.message ? e.message : e.stack ? String(e.stack).grey.substring(0, 2000) : String(e).grey.substring(0, 2000)}\`\`\``, 4096)
                                 ),
                         ],
                     })
@@ -365,9 +362,9 @@ module.exports = async (client, message) => {
                         embeds: [
                             new Discord.EmbedBuilder()
                                 .setColor(es.wrongcolor)
-                                .setFooter(client.getFooter(es))
-                                .setTitle(handlemsg(client.la[ls].common.unknowncmd.title, { prefix: prefix }))
-                                .setDescription(handlemsg(client.la[ls].common.unknowncmd.description, { prefix: prefix })),
+                                .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                .setTitle(obeyUi.limit(handlemsg(client.la[ls].common.unknowncmd.title, { prefix: prefix }), 256))
+                                .setDescription(obeyUi.limit(handlemsg(client.la[ls].common.unknowncmd.description, { prefix: prefix }), 4096)),
                         ],
                     })
                     .then(async msg => {
@@ -388,8 +385,8 @@ module.exports = async (client, message) => {
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#ED4245")
-                        .setTitle("❌ Ocurrió un error")
-                        .setDescription(`\`\`\`${e.message ? e.message : String(e).grey.substring(0, 2000)}\`\`\``),
+                        .setTitle(obeyUi.limit(obeyUi.owned("❌ Ocurrió un error"), 256))
+                        .setDescription(obeyUi.limit(`\`\`\`${e.message ? e.message : String(e).grey.substring(0, 2000)}\`\`\``, 4096)),
                 ],
             })
             .catch(() => {});

@@ -1,5 +1,7 @@
+const { localeFor } = require('../../services/i18n')
+const views = require('../../services/economy/messages')
 const { EmbedBuilder } = require('discord.js')
-const { ensure_economy_user, nFormatter } = require('../../handlers/functions')
+const { ensure_economy_user, nFormatter } = require('../../bot/runtime/functions')
 
 module.exports = {
   name: 'depositar',
@@ -9,33 +11,18 @@ module.exports = {
   ],
 
   run: async (client, interaction) => {
-    if (!client.settings.get(interaction.guild.id, 'ECONOMY'))
-      return interaction.reply({ embeds: [new EmbedBuilder().setColor(0xED4245).setDescription('❌ El sistema de economía no está activado.')], ephemeral: true })
-
-    const uid = interaction.user.id
-    const gid = interaction.guild.id
-    ensure_economy_user(client, gid, uid)
-
-    const bal   = client.economy.get(`${gid}-${uid}`, 'balance') ?? 0
-    const input = interaction.options.getString('cantidad').toLowerCase()
-    const amount = input === 'todo' || input === 'all' ? bal : parseInt(input)
-
-    if (isNaN(amount) || amount < 1)
-      return interaction.reply({ embeds: [new EmbedBuilder().setColor(0xED4245).setDescription('❌ Cantidad inválida.')], ephemeral: true })
-    if (bal < amount)
-      return interaction.reply({ embeds: [new EmbedBuilder().setColor(0xED4245).setDescription(`❌ No tienes suficiente. Cartera: **${nFormatter(bal)}** 🪙`)], ephemeral: true })
-
-    client.economy.math(`${gid}-${uid}`, '-', amount, 'balance')
-    client.economy.math(`${gid}-${uid}`, '+', amount, 'bank')
-
-    await interaction.reply({
-      embeds: [new EmbedBuilder().setColor(0x3B82F6)
-        .setTitle('🏦 Depósito realizado')
-        .addFields(
-          { name: '💰 Depositado', value: `**${nFormatter(amount)}** 🪙`,                                      inline: true },
-          { name: '👛 Cartera',    value: `**${nFormatter(client.economy.get(`${gid}-${uid}`, 'balance'))}** 🪙`, inline: true },
-          { name: '🏦 Banco',      value: `**${nFormatter(client.economy.get(`${gid}-${uid}`, 'bank'))}** 🪙`,   inline: true },
-        )],
-    })
+    const gid=interaction.guild.id, locale=localeFor(client,gid)
+    const fail=(key,vars)=>interaction.reply({embeds:[views.error(locale,key,vars)],ephemeral:true,allowedMentions:{parse:[]}})
+    if(!client.settings.get(gid,'ECONOMY'))return fail('disabled')
+    const uid=interaction.user.id, key=`${gid}-${uid}`
+    ensure_economy_user(client,gid,uid)
+    const available=client.economy.get(key,'balance')??0
+    const amount=views.parseAmount(interaction.options.getString('cantidad'),available)
+    if(amount===null)return fail('invalidAmount')
+    if(available<amount)return fail('insufficientWallet',{amount:nFormatter(available)})
+    // This preserves the legacy two-write store; it is not a cross-process transaction.
+    client.economy.math(key,'-',amount,'balance')
+    client.economy.math(key,'+',amount,'bank')
+    return interaction.reply({embeds:[views.transaction(locale,'deposited',amount,client.economy.get(key),nFormatter)],allowedMentions:{parse:[]}})
   },
 }

@@ -1,7 +1,8 @@
+const { feedMessage } = require('../services/config/feed')
 // ************* IMPORT MODULES *************  //
 const CronJob = require("cron").CronJob;
 // ************ IMPORT FILE DATA ************* //
-const { databasing, delay, getLatestVideos, channelInfo } = require("../handlers/functions");
+const { databasing, delay, getLatestVideos, channelInfo } = require("../bot/runtime/functions");
 
 module.exports = client => {
     client.Jobyoutube = new CronJob(
@@ -79,8 +80,7 @@ module.exports = client => {
 
                         channel
                             .send({
-                                content: client.youtube_log
-                                    .get(youtuber, "message")
+                                content: feedMessage(client.social_log, guildid, "youtube", youtuber, client.youtube_log.get(youtuber, "message"))
                                     .replace(/{videoURL}/gi, video.link)
                                     .replace(/{videoAuthorName}/gi, video.author)
                                     .replace(/{videoTitle}/gi, video.title)

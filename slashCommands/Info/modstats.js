@@ -1,8 +1,9 @@
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/botconfig/emojis.json`);
-const { getRandomInt, GetGlobalUser, GetUser, handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
+const { getRandomInt, GetGlobalUser, GetUser, handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "modstats",
     description: "Muestra las estadísticas de admin de un Mod/Admin, cuántos comandos ha ejecutado, etc.",
@@ -55,7 +56,7 @@ module.exports = {
                                     : client.user.displayAvatarURL()
                                 : null
                         )
-                        .setFooter(client.getFooter(es))
+                        .setFooter(obeyMeta.asFooter(client.getFooter(es)))
 .addFields({ name: eval(client.la[ls]["cmds"]["info"]["modstats"]["variablex_1"]), value: eval(client.la[ls]["cmds"]["info"]["modstats"]["variable1"]), inline: true })
                         .addFields({ name: eval(client.la[ls]["cmds"]["info"]["modstats"]["variablex_2"]), value: eval(client.la[ls]["cmds"]["info"]["modstats"]["variable2"]), inline: true })
                         .addFields({ name: eval(client.la[ls]["cmds"]["info"]["modstats"]["variablex_3"]), value: eval(client.la[ls]["cmds"]["info"]["modstats"]["variable3"]), inline: true })
@@ -80,10 +81,10 @@ module.exports = {
                         .addFields({ name: eval(client.la[ls]["cmds"]["info"]["modstats"]["variablex_17"]), value: eval(client.la[ls]["cmds"]["info"]["modstats"]["variable17"]), inline: true })
                         .addFields({ name: eval(client.la[ls]["cmds"]["info"]["modstats"]["variablex_18"]), value: eval(client.la[ls]["cmds"]["info"]["modstats"]["variable18"]), inline: true })
                         .addFields({ name: "\u200b", value: client.la[ls].cmds.info.modstats.desc })
-                        .setAuthor({
+                        .setAuthor(obeyMeta.asAuthor({
                             name: `${client.la[ls].cmds.info.modstats.about} ${user.username}`,
                             iconURL: user.displayAvatarURL({ size: 512 })
-                        }),
+                        })),
                 ],
             });
         } catch (e) {

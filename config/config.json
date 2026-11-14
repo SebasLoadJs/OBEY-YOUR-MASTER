@@ -1,0 +1,27 @@
+{
+  "prefix": "!",
+  "ownerIDS": [
+    "1087034447825735741"
+  ],
+  "ownerid": "1087034447825735741",
+  "status": {
+    "text": "OBEY YOUR MASTER | !help",
+    "text2": "discord.gg/obey",
+    "type": "LISTENING",
+    "url": "https://twitch.tv/milratodiscordbot"
+  },
+  "settings": {
+    "leaveOnEmpty_Channel": {
+      "enabled": true,
+      "time_delay": 30000
+    },
+    "LeaveOnEmpty_Queue": {
+      "enabled": true,
+      "time_delay": 30000
+    },
+    "selfDeaf": true
+  },
+  "lyricssettings": {
+    "lyrics_finder": true
+  }
+}

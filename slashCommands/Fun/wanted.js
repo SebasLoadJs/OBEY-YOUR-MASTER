@@ -1,10 +1,11 @@
+const obeyMeta = require("../../services/presentation/metadata")
 const Discord = require("discord.js");
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const config = require(`${process.cwd()}/config/config.json`);
 const canvacord = require("canvacord");
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const request = require("request");
-const emoji = require(`${process.cwd()}/botconfig/emojis.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 module.exports = {
     name: "wanted",
     aliases: [""],
@@ -21,10 +22,10 @@ module.exports = {
                 embeds: [
                     new EmbedBuilder()
                         .setColor(es.wrongcolor)
-                        .setFooter(client.getFooter(es))
+                        .setFooter(obeyMeta.asFooter(client.getFooter(es)))
 .setTitle(client.la[ls].common.disabled.title)
                         .setDescription(
-                            require(`${process.cwd()}/handlers/functions`).handlemsg(
+                            require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                                 client.la[ls].common.disabled.description,
                                 { prefix: prefix }
                             )
@@ -43,15 +44,15 @@ module.exports = {
         //get the memer image
         client.memer.wanted(avatar).then(image => {
             //make an attachment
-            var attachment = new AttachmentBuilder(image, "wanted.png");
+            var attachment = new AttachmentBuilder(image, { name: "wanted.png" });
             //send new Message
             interaction
                 ?.editReply({
                     embeds: [
                         new EmbedBuilder()
                             .setColor(es.color)
-                            .setFooter(client.getFooter(es))
-.setAuthor({ name: `Meme para: ${user.username}`, iconURL: avatar })
+                            .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+.setAuthor(obeyMeta.asAuthor({ name: `Meme para: ${user.username}`, iconURL: avatar }))
                             .setImage("attachment://wanted.png"),
                     ],
                     files: [attachment],

@@ -1,9 +1,10 @@
+const { validDiscordId } = require('../services/config/feed')
 const request = require("request"),
     Discord = require("discord.js"),
     CronJob = require("cron").CronJob,
     config = require(`../social_log/streamconfig.json`),
     fs = require("fs");
-const { databasing, delay } = require("../handlers/functions");
+const { databasing, delay } = require("../bot/runtime/functions");
 const moment = require(`moment`);
 module.exports = async client => {
     //function that will run the checks
@@ -72,7 +73,7 @@ module.exports = async client => {
                 ` [TWITCH] | ${moment().format("ddd DD-MM-YYYY HH:mm:ss.SSSS")} | ${guild.name} ::  NO TWITCH DATA (TW-CHANNELS)`
                     .magenta
             );
-        if (!tempData.channelId || tempData.channelId == undefined || tempData.channelId.length != 18)
+        if (!validDiscordId(tempData.channelId))
             return console.log(`NO TWITCH DATA (DCCHANNEL)`.magenta);
         tempData.channels.map(async function (chan, i) {
             if (!chan.ChannelName)

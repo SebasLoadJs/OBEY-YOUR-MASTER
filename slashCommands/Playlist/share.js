@@ -1,5 +1,8 @@
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const Playlist = require('../../database/schemas/PlaylistSchema')
+const { exactPlaylistName } = require('../../services/music/playlists')
+const { isLikedPlaylist, AUTOMATIC_MESSAGE } = require('../../services/music/playlists')
 
 module.exports = {
   name: 'share',
@@ -21,10 +24,12 @@ module.exports = {
   run: async (client, interaction) => {
     const name       = interaction.options.getString('nombre').trim()
     const visibility = interaction.options.getString('visibilidad')
+    if (isLikedPlaylist(name)) return interaction.reply({ ephemeral: true,
+      embeds: [new EmbedBuilder().setColor(0x5865F2).setDescription(AUTOMATIC_MESSAGE)] })
     await interaction.deferReply({ ephemeral: true })
 
     const playlist = await Playlist.findOneAndUpdate(
-      { userId: interaction.user.id, name: { $regex: new RegExp(`^${name}$`, 'i') } },
+      { userId: interaction.user.id, name: exactPlaylistName(name) },
       { isPublic: visibility === 'public' },
       { new: true },
     ).catch(() => null)
@@ -32,18 +37,18 @@ module.exports = {
     if (!playlist)
       return interaction.editReply({
         embeds: [new EmbedBuilder().setColor(0xED4245)
-          .setDescription(`❌ No tienes una playlist llamada **${name}**.`)],
+          .setDescription(obeyUi.limit(`${obeyUi.markup("icon.error")} No tienes una playlist llamada **${name}**.`, 4096))],
       })
 
-    const label = playlist.isPublic ? '🌐 Pública' : '🔒 Privada'
+    const label = playlist.isPublic ? obeyUi.owned('🌐 Pública') : obeyUi.owned('🔒 Privada')
     const desc  = playlist.isPublic
       ? `Cualquiera puede verla con \`/playlist show nombre: ${playlist.name} usuario: @${interaction.user.username}\`.`
       : 'Solo tú puedes verla.'
 
     await interaction.editReply({
       embeds: [new EmbedBuilder().setColor(0x5865F2)
-        .setTitle(`✅ Playlist actualizada — ${label}`)
-        .setDescription(`**${playlist.name}** ahora es **${label.slice(3)}**.\n${desc}`)],
+        .setTitle(obeyUi.limit(`${obeyUi.markup("icon.success")} Playlist actualizada — ${label}`, 256))
+        .setDescription(obeyUi.limit(`**${playlist.name}** ahora es **${label.slice(3)}**.\n${desc}`, 4096))],
     })
   },
 }

@@ -1,5 +1,16 @@
 node_modules
 .git
 .env
+.env.*
+.runtime/
+assets/obey/application-emojis.json*
 *.log
 databases/
+
+images
+docs/audit
+__pycache__
+
+**/node_modules
+frontend/.next
+frontend/out

@@ -1,5 +1,6 @@
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { toggleLike, buildLikeEmbed } = require('../../handlers/music/likes')
+const { toggleLike, buildLikeEmbed } = require('../../services/music/likes')
 
 module.exports = {
   name: 'like',
@@ -10,11 +11,11 @@ module.exports = {
     await interaction.deferReply()
     const state = client.music?.getState(interaction.guild.id)
     if (!state?.currentTrack) {
-      return interaction.editReply({ embeds: [new EmbedBuilder().setColor(0x4f545c).setDescription('❌ No hay música reproduciéndose ahora mismo.')] })
+      return interaction.editReply({ embeds: [new EmbedBuilder().setColor(0x4f545c).setDescription(obeyUi.limit(obeyUi.owned('❌ No hay música reproduciéndose ahora mismo.'), 4096))] })
     }
     const res = await toggleLike(interaction.user.id, state.currentTrack)
     if (!res) {
-      return interaction.editReply({ embeds: [new EmbedBuilder().setColor(0xED4245).setDescription('❌ Ocurrió un error al procesar tu favorito.')] })
+      return interaction.editReply({ embeds: [new EmbedBuilder().setColor(0xED4245).setDescription(obeyUi.limit(obeyUi.owned('❌ Ocurrió un error al procesar tu favorito.'), 4096))] })
     }
     return interaction.editReply({ embeds: [buildLikeEmbed(res)] })
   },

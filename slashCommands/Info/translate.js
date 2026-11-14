@@ -1,9 +1,10 @@
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/botconfig/emojis.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const translate = require("translatte");
-const { handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const { handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "translate",
     description: "Te da un enlace de invitación para este Bot",
@@ -45,8 +46,8 @@ module.exports = {
                 .then(res => {
                     let embed = new EmbedBuilder()
                         .setColor(es.color)
-                        .setAuthor({ name: handlemsg(client.la[ls].cmds.info.translate.to, { to: args[1] }), iconURL: 'https://imgur.com/0DQuCgg.png' })
-                        .setFooter({ text: handlemsg(client.la[ls].cmds.info.translate.from, { from: args[0] }), iconURL: member.user.displayAvatarURL() })
+                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.translate.to, { to: args[1] }), iconURL: 'https://imgur.com/0DQuCgg.png' }))
+                        .setFooter(obeyMeta.asFooter({ text: handlemsg(client.la[ls].cmds.info.translate.from, { from: args[0] }), iconURL: member.user.displayAvatarURL() }))
                         .setDescription(eval(client.la[ls]["cmds"]["info"]["translate"]["variable1"]));
                     interaction?.reply({ ephemeral: true, embeds: [embed] });
                 })

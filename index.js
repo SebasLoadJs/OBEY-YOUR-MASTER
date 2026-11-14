@@ -1,86 +1,37 @@
 require('dotenv').config()
+require('./services/config/global').initializeGlobalConfiguration()
 require('colors')
-const { Client, GatewayIntentBits, Partials, Collection } = require('discord.js')
-const { Agent } = require('undici')
-
-// Polyfill: splitMessage fue removido en discord.js v14
-;(function patchDiscordJs() {
-  const djs = require('discord.js')
-  function splitMessage(text, { maxLength = 2000, char = '\n', prepend = '', append = '' } = {}) {
-    if (text.length <= maxLength) return [text]
-    const split = text.split(char)
-    const msgs = []
-    let cur = prepend
-    for (const chunk of split) {
-      if ((cur + chunk + append).length > maxLength && cur !== prepend) {
-        msgs.push(cur + append)
-        cur = prepend
-      }
-      cur += (cur !== prepend ? char : '') + chunk
-    }
-    if (cur) msgs.push(cur)
-    return msgs.filter(Boolean)
-  }
-  djs.splitMessage = splitMessage
-  djs.Util = { ...(djs.Util || {}), splitMessage }
-})()
 const fs = require('fs')
-const { Shoukaku, Connectors } = require('shoukaku')
 const mongoose = require('mongoose')
 
-const config = require('./botconfig/config.json')
-const emojis = require('./botconfig/emojis.json')
+const { config, getPublicFeatures } = require('./config')
+const emojis = require('./services/assets/legacy')
+const { createDiscordClient } = require('./bot/client')
+const { createShutdown } = require('./bot/shutdown')
 
 // ─── Client ───────────────────────────────────────────────────────────────────
 
-const client = new Client({
-  intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMembers,
-    GatewayIntentBits.GuildModeration,
-    GatewayIntentBits.GuildEmojisAndStickers,
-    GatewayIntentBits.GuildIntegrations,
-    GatewayIntentBits.GuildWebhooks,
-    GatewayIntentBits.GuildInvites,
-    GatewayIntentBits.GuildVoiceStates,
-    GatewayIntentBits.GuildPresences,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.GuildMessageReactions,
-    GatewayIntentBits.DirectMessages,
-    GatewayIntentBits.DirectMessageReactions,
-    GatewayIntentBits.MessageContent,
-  ],
-  partials: [
-    Partials.Message,
-    Partials.Channel,
-    Partials.Reaction,
-    Partials.GuildMember,
-    Partials.User,
-  ],
-  allowedMentions: { parse: ['roles', 'users'], repliedUser: false },
-  failIfNotExists: false,
-  rest: {
-    timeout: 60_000,
-    retries: 5,
-    agent: new Agent({ pipelining: 0 }),
-  },
-})
-// 27+ handlers registran eventos — aumentar límite para evitar el warning
-client.setMaxListeners(50)
+const client = createDiscordClient()
 
-// ─── Collections ──────────────────────────────────────────────────────────────
+// ─── Config ───────────────────────────────────────────────────────────────────
 
-client.commands      = new Collection()
-client.slashCommands = new Collection()
-client.aliases       = new Collection()
 client.config        = config
+client.features      = getPublicFeatures()
 client.emojis_       = emojis
+
+// ─── Services ─────────────────────────────────────────────────────────────────
+
+require('./services/loader').initServices(client)
 
 // ─── Languages ────────────────────────────────────────────────────────────────
 
+const { prepareLegacyCatalog } = require('./services/i18n/legacy')
+const legacyEnglish = require('./languages/en.json')
+client.presentation = require('./services/presentation/modules')
+client.emojiAssets = require('./services/assets/system')
 client.la = {}
 for (const lang of fs.readdirSync('./languages').filter(f => f.endsWith('.json'))) {
-  client.la[lang.replace('.json', '')] = require('./languages/' + lang)
+  client.la[lang.replace('.json', '')] = prepareLegacyCatalog(legacyEnglish, require('./languages/' + lang))
 }
 Object.freeze(client.la)
 
@@ -96,92 +47,64 @@ mongoose.connect(MONGO_URL).then(() => {
   process.exit(1)
 })
 
-// ─── Shoukaku (reemplaza erela.js) ────────────────────────────────────────────
+// ─── NyxLink (audio y nodos Lavalink / NodeLink) ─────────────────────────────
 
-const configuredNodes = config.clientsettings?.nodes || []
-const envLavalinkHost = process.env.LAVALINK_HOST
-const lavalinkNodes = (envLavalinkHost ? [{
-  identifier: process.env.LAVALINK_IDENTIFIER || 'Main Lavalink',
-  host: envLavalinkHost,
-  port: Number(process.env.LAVALINK_PORT || 2333),
-  password: process.env.LAVALINK_PASSWORD,
-  secure: String(process.env.LAVALINK_SECURE || 'false').toLowerCase() === 'true',
-}] : configuredNodes).map(n => ({
-  name: n.identifier || n.host || 'Main',
-  url: (n.host || '127.0.0.1') + ':' + (n.port || 2333),
-  auth: n.password || process.env.LAVALINK_PASSWORD || 'youshallnotpass',
-  secure: typeof n.secure === 'string' ? n.secure.toLowerCase() === 'true' : Boolean(n.secure),
-}))
+require('./services/music/nodes/runtime').initializeNodes(client, config)
 
-if (lavalinkNodes.length) {
-  client.shoukaku = new Shoukaku(new Connectors.DiscordJS(client), lavalinkNodes, {
-    resume: true, resumeTimeout: 60,
-    reconnectTries: 1, reconnectInterval: 1,
-    moveOnDisconnect: true,
-  })
+// ─── Core Bot & Database ──────────────────────────────────────────────────────
 
-  // Track pending re-add timers per node name
-  const _reconnectTimers = new Map()
-
-  function scheduleNodeReconnect(name) {
-    if (_reconnectTimers.has(name)) return
-    const timer = setTimeout(() => {
-      _reconnectTimers.delete(name)
-      const node = client.shoukaku.nodes.get(name)
-      if (node?.state === 1) return
-      if (node) client.shoukaku.nodes.delete(name)
-      const cfg = lavalinkNodes.find(n => n.name === name)
-      if (!cfg) return
-      try {
-        client.shoukaku.addNode(cfg)
-      } catch (error) {
-        console.warn(('[Lavalink] Fallo al re-agregar nodo "' + name + '": ' + (error?.message || error)).red)
-        scheduleNodeReconnect(name)
-      }
-    }, 5_000)
-    _reconnectTimers.set(name, timer)
+for (const [label, load] of [
+  ['commands', () => require('./bot/commands')(client)],
+  ['database', () => require('./database/load')(client)],
+  ['events', () => require('./bot/events')(client)],
+  ['slash', () => require('./bot/slash')(client)],
+  ['music', () => require('./services/music/index')(client)],
+  ['assets', () => require('./services/assets/lifecycle').registerAssetLifecycle(client)],
+  ['cards', () => require('./services/cards/runtime')(client)],
+  ['jobs', () => require('./services/jobs/register')(client)],
+  ['architect', () => require('./services/architect/register')(client)],
+  ['logger', () => require('./services/logs/register')(client)],
+  ['configuration', () => require('./services/config/index')(client)],
+  ['owner-notifications', () => require('./bot/owner/notifications')(client)],
+  ['utilities', () => {
+    client.helpService = require('./bot/runtime/help').helpService(client)
+    client.modules ||= require('./bot/runtime/features').createModuleRegistry()
+    client.modules.register({
+      id: 'utilities', version: '1.0.0', defaults: { helpVisibility: 'available', ephemeralDefault: true },
+      permissions: { read: 'current-guild-member', configure: 'ManageGuild' },
+      commands: { prefix: ['help'], slash: ['info.help'] }, interactions: ['hm_select', 'hm_home', 'hm_prev', 'hm_next', 'hm_categories_prev', 'hm_categories_next'],
+      events: { consumed: ['interactionCreate', 'messageCreate'], emitted: [] }, jobs: [],
+      api: ['GET /help/:guildId', 'GET /api/help/:guildId', 'GET /api/help/:guildId/channels'], realtime: { emitted: [], consumed: [] }, dependencies: ['discord.js'],
+      capabilities: { contextualHelp: 'available', guildPreferences: 'pending', commandToggles: 'pending' },
+    }, client.helpService)
+  }],
+]) {
+  try {
+    Promise.resolve(load()).catch(error => console.error(`[Boot] ${label}: ${error.message}`))
+  } catch (e) {
+    console.warn(`[Boot] ${label}: ${e.message}`)
   }
-
-  client.shoukaku.on('ready', name => {
-    console.log(('[Lavalink] Nodo "' + name + '" conectado').green)
-    // Cancel any pending re-add timer — already back online
-    if (_reconnectTimers.has(name)) {
-      clearTimeout(_reconnectTimers.get(name))
-      _reconnectTimers.delete(name)
-    }
-    const node = client.shoukaku.nodes.get(name)
-    if (node) {
-      console.log(('[Lavalink] Nodo "' + name + '" conectado').green)
-    }
-  })
-
-  client.shoukaku.on('error', (name, e) => {
-    console.error(('[Lavalink] Error en "' + name + '": ' + (e?.message || e)).red)
-    scheduleNodeReconnect(name)
-  })
-
-  client.shoukaku.on('disconnect', name => {
-    console.warn(('[Lavalink] "' + name + '" desconectado — reconectando en 5s...').yellow)
-    scheduleNodeReconnect(name)
-  })
 }
 
-// ─── Handlers ─────────────────────────────────────────────────────────────────
+// ─── Features ─────────────────────────────────────────────────────────────────
 
-const coreHandlers = [
-  'clientvariables','command','loaddb','events','slashCommands','musichandler',
-  'logger','anti_nuke','antidiscord','antilinks','anticaps','antispam',
+const features = [
+  'anti_nuke','antidiscord','antilinks','anticaps','antispam',
   'blacklist','keyword','antimention','autobackup','apply','ticket',
   'ticketevent','roster','joinvc','boostlog','welcome','leave',
   'ghost_ping_detector','antiselfbot','jointocreate','reactionrole',
   'ranking','timedmessages','membercount','autoembed','suggest',
-  'validcode','dailyfact','autonsfw','aichat','mute','automeme','counter',
+  'validcode','dailyfact','aichat','mute','automeme','counter',
   'extraevents','giveaway','invitetracking','birthdayScheduler',
 ]
 
-for (const name of coreHandlers) {
-  try { require('./handlers/' + name)(client) }
-  catch (e) { console.warn('[Handler] ' + name + ': ' + e.message) }
+for (const name of features) {
+  try {
+    const initialize = require('./bot/features/' + name)
+    const initialized = require('./bot/runtime/features').registerFeature(client, name, initialize)
+    Promise.resolve(initialized).catch(error => console.error('[Feature] ' + name + ': ' + error.message))
+  }
+  catch (e) { console.warn('[Feature] ' + name + ': ' + e.message) }
 }
 
 for (const name of ['livelog','youtube']) {
@@ -193,9 +116,18 @@ for (const name of ['livelog','youtube']) {
 const token = process.env.token || process.env.BOT_TOKEN || config.token
 if (!token) { console.error('[Bot] BOT_TOKEN no configurado'.red); process.exit(1) }
 
-client.login(token).then(() => {
-  client.once('dbReady', () => {
-    require('./dashboard/index')(client).catch(e => console.warn('[Dashboard] Error:', e.message))
-  })
+client.once('dbReady', () => {
+  require('./api/server')(client).catch(error => console.warn('[API/Web] Error:', error.message))
+
 })
+client.login(token).catch(error => { console.error('[Bot] Login failed:', error.message); process.exitCode = 1 })
+const shutdown = createShutdown({
+  client,
+  mongoose,
+  stopSetupOperations: c => require('./bot/setup/operations').stopSetupOperations(c),
+})
+client.botRestart = require('./bot/runtime/restart').createBotRestart(client, shutdown)
+process.once('SIGTERM', () => shutdown(0))
+process.once('SIGINT', () => shutdown(0))
+
 module.exports = client

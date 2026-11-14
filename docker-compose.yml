@@ -1,40 +1,98 @@
 services:
-  lavalink:
-    profiles: ["managed-lavalink"]
-    image: ghcr.io/lavalink-devs/lavalink:4.2.2-alpine
-    container_name: obey_lavalink
-    restart: unless-stopped
+  obey-image-generator:
+    build: ./images
+    image: localhost/obey-images:release
+    container_name: obey-image-generator
+    restart: always
     network_mode: "host"
-    env_file: .env
-    environment:
-      - _JAVA_OPTIONS=-Xms256M -Xmx768M -Djava.net.preferIPv6Addresses=true -Djava.net.preferIPv4Stack=false
-    volumes:
-      - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
-      - ./lavalink/plugins:/opt/Lavalink/plugins:ro
-    mem_limit: 900m
-    memswap_limit: 1100m
+    mem_limit: 600m
     healthcheck:
-      test: ["CMD-SHELL", "wget -q --header=\"Authorization: $${LAVALINK_PASSWORD}\" -O /dev/null http://127.0.0.1:2333/version || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:3203/health', timeout=3)\""]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 40s
+      start_period: 20s
+
+  # Opcional: Lavalink local desactivado por defecto (el bot usa nodos públicos de .runtime/nodes/nodes.json).
+  # Para activarlo por defecto: descomenta este servicio (y "- obey-audio-lavalink" en depends_on).
+  # obey-audio-lavalink:
+  #   build: ./lavalink
+  #   image: localhost/obey-lavalink-direct:4.2.2
+  #   container_name: obey-audio-lavalink
+  #   restart: always
+  #   network_mode: "host"
+  #   env_file: .env
+  #   environment:
+  #     - _JAVA_OPTIONS=-Xms256M -Xmx768M -Djava.net.preferIPv4Stack=true
+  #   volumes:
+  #     - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
+  #     - ./lavalink/plugins:/opt/Lavalink/plugins:ro
+  #   mem_limit: 900m
+  #   memswap_limit: 1100m
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "wget -q --header=\"Authorization: $${LAVALINK_PASSWORD}\" -O /dev/null http://127.0.0.1:2333/version || exit 1"]
+  #     interval: 30s
+  #     timeout: 5s
+  #     retries: 3
+  #     start_period: 40s
+  #   logging:
+  #     driver: "json-file"
+  #     options:
+  #       max-size: "20m"
+  #       max-file: "5"
+
+  obey-redis-jobs:
+    profiles: ["jobs"]
+    image: docker.io/library/redis:7-alpine
+    container_name: obey-redis-jobs
+    restart: always
+    network_mode: "host"
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./.runtime/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - obey_redis_data:/data
+    mem_limit: 512m
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$(sed -n 's/^requirepass //p' /usr/local/etc/redis/redis.conf) redis-cli -h 127.0.0.1 -p 6380 ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     logging:
       driver: "json-file"
       options:
-        max-size: "20m"
-        max-file: "5"
+        max-size: "10m"
+        max-file: "3"
 
-  bot:
+  obey-bot:
     build: .
-    container_name: obey_bot
-    restart: unless-stopped
+    image: localhost/obey-your-master_bot:latest
+    container_name: obey-bot
+    restart: always
+    stop_grace_period: 30s
+    depends_on:
+      - obey-image-generator
+      # - obey-audio-lavalink
     env_file: .env
     network_mode: "host"
+    environment:
+      LAVALINK_PRIVATE_ENABLED: ${LAVALINK_PRIVATE_ENABLED:-auto}
+      LAVALINK_HOST: ${LAVALINK_HOST:-127.0.0.1}
+      LAVALINK_PORT: ${LAVALINK_PORT:-2333}
+      LAVALINK_DEFAULT_NODE: ${LAVALINK_DEFAULT_NODE:-auto}
+      LAVALINK_NODES_FILE: /app/runtime-nodes/nodes.json
+      OBEY_EMOJI_MAP_FILE: /app/runtime-emojis/application-emojis.json
+      OBEY_GLOBAL_CONFIG_DIR: /app/runtime-configuration
+      OBEY_OWNER_RESTART_ENABLED: "true"
+    volumes:
+      - ./.runtime/nodes:/app/runtime-nodes:ro
+      - ./.runtime/emojis:/app/runtime-emojis:ro
+      - ./.runtime/global-configuration:/app/runtime-configuration:rw
     mem_limit: 1200m
     memswap_limit: 1400m
     healthcheck:
-      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3002/', r => process.exit(r.statusCode < 500 ? 0 : 1)).on('error', () => process.exit(1))\""]
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3002/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -44,3 +102,7 @@ services:
       options:
         max-size: "20m"
         max-file: "5"
+
+volumes:
+  obey_redis_data:
+    name: obey_redis_data

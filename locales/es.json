@@ -1,0 +1,2189 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "error": "No se pudo completar la acción. Inténtalo de nuevo.",
+    "close": "Cerrar",
+    "commandError": "Ocurrió un error al ejecutar el comando."
+  },
+  "music": {
+    "queueDeduplicated": "Eliminadas **{count}** pistas pendientes duplicadas.",
+    "queueNoDuplicates": "No hay pistas pendientes duplicadas para eliminar.",
+    "queueRemoved": "Eliminado **{title}** de la cola.",
+    "queueMoved": "**{title}** movida de la posición {from} a la {to}.",
+    "queueCleared": "Eliminadas **{count}** pistas pendientes de la cola.",
+    "queueAlreadyEmpty": "La cola ya estaba vacía.",
+    "jumpInvalid": "Ingresa una posición entera desde 1 hasta el final de la cola pendiente.",
+    "jumpChanged": "La cola cambió. Vuelve a elegir la pista.",
+    "jumped": "Saltado a **{title}** (posición {position} de la cola).",
+    "priorityQueued": "**{title}** añadida al inicio de la cola.",
+    "priorityDenied": "Ya no tienes permiso para realizar esta acción.",
+    "priorityQueryRequired": "Ingresa el nombre o enlace de una canción.",
+    "controlLoading": "Aplicando el control…",
+    "controlFailed": "No pude confirmar el cambio. Consulta el estado actual antes de repetirlo.",
+    "controlCancelled": "La acción se canceló al detener el reproductor.",
+    "controlPaused": "Reproducción pausada.",
+    "controlResumed": "Reproducción reanudada.",
+    "controlSkipped": "Canción saltada.",
+    "controlSkippedMany": "Se han saltado **{count}** canciones.",
+    "controlSkipInvalid": "Indica una cantidad entera entre 1 y el total de canciones, incluida la actual.",
+    "controlStopped": "Reproducción detenida, cola vaciada y bot desconectado.",
+    "controlStopPending": "Reproducción detenida. El guardado de la detención sigue pendiente.",
+    "seekLoading": "Comprobando la posición…",
+    "seekInvalid": "Tiempo inválido. Usa segundos, mm:ss o hh:mm:ss.",
+    "seekSecondsInvalid": "Indica una cantidad entera positiva de segundos.",
+    "seekUnconfirmed": "No pude confirmar el cambio de posición. Vuelve a intentarlo.",
+    "seekPosition": "Posición cambiada a **{position}**.",
+    "lyricsLoading": "Buscando letras de la grabación…",
+    "lyricsMissing": "No encontré letras para esta grabación.",
+    "lyricsUnavailable": "El proveedor de letras no está disponible. Inténtalo de nuevo.",
+    "lyricsTrackChanged": "La canción cambió. Vuelve a solicitar sus letras.",
+    "lyricsStream": "Esta emisión en directo no tiene letras sincronizadas.",
+    "tracks": "Pistas",
+    "albums": "Álbumes",
+    "chooseTrack": "Elige una canción…",
+    "chooseAlbum": "Elige un álbum…",
+    "resultsFor": "Resultados para «{query}»",
+    "noTracks": "No hay pistas para esta búsqueda.",
+    "noAlbums": "No hay álbumes para esta búsqueda.",
+    "emptyFooter": "Cambia de categoría o fuente · 2 min sin actividad",
+    "noResultsQuery": "No encontré pistas o álbumes para «{query}».",
+    "resultsPage": "{count} resultados · página {page}/{pages} · elige un resultado · 2 min sin actividad",
+    "notYourSearch": "Esta búsqueda pertenece a otra persona.",
+    "searchExpired": "Esta búsqueda ha terminado. Abre una búsqueda nueva para continuar.",
+    "searchBusy": "Estoy procesando tu selección. Espera un momento.",
+    "searchCancelled": "Búsqueda cancelada.",
+    "joinVoiceSearch": "Únete a un canal de voz antes de elegir una pista.",
+    "searchDisabled": "La música está desactivada en este servidor.",
+    "searchVoicePermissions": "Necesito permisos para conectar y hablar en tu canal de voz.",
+    "searchFailed": "No pude completar la selección. Vuelve a buscar.",
+    "resultsFooter": "{count} {category} · elige uno · cambia de categoría abajo · 60 s",
+    "trackCount": "{count} pistas",
+    "artist": "Artista",
+    "requestedBy": "Pedido por",
+    "duration": "Duración",
+    "live": "EN DIRECTO",
+    "albumAdded": "Álbum añadido",
+    "playlistAdded": "Playlist añadida",
+    "playlist": "Lista de reproducción",
+    "playingNow": "Reproduciendo ahora",
+    "addedToQueue": "Añadido a la cola",
+    "noCurrentTrack": "No hay música reproduciéndose.",
+    "openLink": "Abrir enlace",
+    "savedFrom": "Guardado desde {server}",
+    "dmSent": "Te envié la canción por privado.",
+    "dmBlocked": "No pude enviarte el privado. Revisa los permisos de mensajes directos.",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "shuffle": "Aleatorio",
+    "previousTrack": "Anterior",
+    "skip": "Saltar",
+    "loop": "Repetir",
+    "loopTrack": "Repetir canción",
+    "loopQueue": "Repetir cola",
+    "lyrics": "Letras",
+    "volumeDown": "Bajar volumen",
+    "stop": "Detener",
+    "volumeUp": "Subir volumen",
+    "queue": "Cola",
+    "like": "Me gusta",
+    "autoplay": "Autoplay",
+    "volume": "Volumen",
+    "ends": "Termina",
+    "paused": "Pausado",
+    "off": "Desactivado",
+    "silenced": "Silenciado",
+    "voiceRequired": "Debes estar en un canal de voz.",
+    "defaultEqualizerUnconfirmed": "Ecualizador predeterminado sin confirmar",
+    "voice": {
+      "invalid": "La solicitud de conexión no es válida.",
+      "unavailable": "El sistema de música no está disponible.",
+      "access": "No se pudo comprobar el acceso al servidor o al canal.",
+      "actor": "Debes estar en el canal de voz elegido y conservar acceso a él.",
+      "permissions": "No tengo permisos para conectar y hablar en ese canal.",
+      "disabled": "La música está desactivada en este servidor.",
+      "control": "No conservas los permisos de DJ o solicitante necesarios para esta acción.",
+      "busy": "La conexión ya está cambiando.",
+      "changed": "La reproducción o el canal cambió. Vuelve a abrir el comando.",
+      "nodes": "No hay conexiones de música disponibles.",
+      "cancelled": "La conexión se canceló al detener el reproductor.",
+      "failed": "No se pudo confirmar la conexión. Consulta el estado actual antes de repetirla."
+    },
+    "artists": "Artistas",
+    "chooseArtist": "Elige un artista",
+    "openArtist": "Ver canciones populares y álbumes",
+    "noArtists": "No encontré artistas para esta búsqueda.",
+    "backToArtists": "Volver a artistas",
+    "artistTopTracks": "Canciones populares",
+    "artistAlbums": "Álbumes de estas canciones",
+    "artistUnavailable": "No pude cargar este artista. Puedes elegir otro o volver a intentarlo.",
+    "artistTopMissing": "El proveedor no ofrece canciones populares para este artista en este momento. Puedes volver a los resultados y elegir otra fuente.",
+    "sourceAuto": "Automática",
+    "sourceLabel": "Fuente",
+    "searchRetry": "Reintentar",
+    "searchLoading": "Buscando en el catálogo…",
+    "searchUnavailable": "La fuente no respondió. Puedes reintentar o elegir otra fuente.",
+    "searchUnsupported": "Esta categoría requiere Spotify o Apple Music. Elige una de esas fuentes."
+  },
+  "economy": {
+    "disabled": "El sistema de economía no está activado.",
+    "bots": "Los bots no tienen economía.",
+    "invalidUser": "No pude encontrar ese usuario.",
+    "invalidAmount": "Usa una cantidad entera positiva o «todo».",
+    "insufficientWallet": "No tienes suficiente en la cartera: {amount}.",
+    "insufficientBank": "No tienes suficiente en el banco: {amount}.",
+    "selfPay": "No puedes transferirte monedas a ti mismo.",
+    "balance": "Saldo",
+    "wallet": "Cartera",
+    "bank": "Banco",
+    "total": "Total",
+    "inventory": "Inventario",
+    "inventoryValue": "{count} objetos · valor: {amount}",
+    "deposited": "Depósito realizado",
+    "withdrawn": "Retiro realizado",
+    "transfer": "Transferencia realizada",
+    "amount": "Cantidad",
+    "recipient": "Destinatario",
+    "failed": "No se pudo completar la operación. Revisa el estado antes de repetirla."
+  },
+  "suggestions": {
+    "for": "A favor",
+    "against": "En contra",
+    "who": "Quién votó",
+    "count": "{count} votos",
+    "already": "Ya votaste en ese sentido.",
+    "expired": "Esta sugerencia ya no tiene datos válidos para votar."
+  },
+  "tickets": {
+    "notTicket": "Este canal no tiene un ticket registrado.",
+    "closed": "Este ticket ya está cerrado.",
+    "permission": "No tienes permiso para realizar esta acción en el ticket.",
+    "botPermission": "Necesito el permiso Gestionar canales en este canal.",
+    "alreadyClaimed": "Este ticket ya fue asignado a un responsable.",
+    "unknownMember": "No encontré ese miembro en el servidor.",
+    "ownerProtected": "No puedes quitar al dueño del ticket.",
+    "reconcile": "No pude restaurar los permisos tras un fallo. El staff debe revisar el canal.",
+    "failed": "La acción no pudo completarse. Revisa el ticket antes de repetirla.",
+    "claimDone": "Ticket asignado a {user}.",
+    "closeDone": "Ticket cerrado por {user}. El canal y su historial se conservan.",
+    "addDone": "{user} tiene acceso al ticket.",
+    "removeDone": "Se retiró el acceso de {user}.",
+    "noReason": "Sin motivo indicado",
+    "closedTitle": "Ticket cerrado",
+    "closeLog": "Cerrado por {user}\nMotivo: {reason}",
+    "accept": "Aceptar",
+    "deny": "Rechazar",
+    "ask": "Consultar",
+    "verify": "Verificar paso",
+    "verifyFailed": "Verificación fallida",
+    "close": "Cerrar",
+    "delete": "Eliminar",
+    "transcript": "Transcripción",
+    "users": "Usuarios",
+    "roles": "Roles",
+    "claim": "Asignarme",
+    "unknownAction": "Acción de ticket desconocida.",
+    "privilegedMember": "No puedo retirar el acceso de un administrador mediante permisos del canal."
+  },
+  "moderation": {
+    "noReason": "Sin motivo indicado",
+    "permission": "No tienes permiso para esa acción.",
+    "botPermission": "No tengo el permiso necesario para esa acción.",
+    "protectedTarget": "Ese usuario está protegido para esta acción.",
+    "missingMember": "Ese usuario no está en el servidor.",
+    "hierarchy": "La jerarquía de roles no permite esta acción.",
+    "invalidDuration": "La duración seleccionada no es válida.",
+    "actionFailed": "Discord no pudo aplicar la acción. No se confirmó ningún cambio.",
+    "recordFailed": "Discord confirmó la acción, pero el registro del caso no está confirmado. Revisa el historial antes de repetir la acción.",
+    "dmUnconfirmed": "La notificación privada no está confirmada.",
+    "banDone": "Usuario bloqueado",
+    "kickDone": "Miembro expulsado",
+    "timeoutDone": "Suspensión temporal aplicada",
+    "banDm": "Se aplicó un bloqueo en {server}.",
+    "kickDm": "Se aplicó una expulsión de {server}.",
+    "timeoutDm": "Se aplicó una suspensión temporal en {server}.",
+    "reason": "Motivo",
+    "user": "Usuario",
+    "case": "Caso",
+    "invalidUserId": "Indica un ID de usuario numérico válido.",
+    "notBanned": "Ese usuario no está baneado en este servidor.",
+    "unbanLookupFailed": "No pude comprobar el bloqueo en Discord. No se ha enviado el desbaneo.",
+    "accessUnconfirmed": "No pude confirmar los permisos actuales. No se ha enviado la acción.",
+    "stopping": "El bot se está reiniciando. Vuelve a intentarlo cuando esté disponible.",
+    "unbanDone": "Usuario desbaneado",
+    "unbanRecordFailed": "Discord confirmó el desbaneo, pero la actualización del historial no está confirmada. Revisa el registro; no repitas la acción solo por este aviso.",
+    "invalidDeleteDays": "Los días de mensajes que se borran deben ser un entero entre 0 y 7. No indican la duración del ban.",
+    "targetLookupFailed": "No pude confirmar el estado del miembro en Discord. No se ha enviado la acción.",
+    "statsUnconfirmed": "Discord confirmó el ban, pero la actualización del contador no está confirmada.",
+    "logUnconfirmed": "Discord confirmó el ban, pero el envío al canal de registros no está confirmado.",
+    "moderator": "Moderador",
+    "alreadyTimedOut": "Ese miembro ya tiene un timeout activo.",
+    "notTimedOut": "Ese miembro no tiene un timeout activo.",
+    "timeoutRemoved": "Timeout retirado",
+    "timeoutRemovedDm": "Se retiró tu timeout en {server}.",
+    "duration": "Duración",
+    "memberStatsUnconfirmed": "Discord confirmó la acción, pero la actualización del contador no está confirmada.",
+    "memberLogUnconfirmed": "Discord confirmó la acción, pero el envío al canal de registros no está confirmado.",
+    "timeoutHistoryUnconfirmed": "Discord confirmó la retirada del timeout, pero el historial no está confirmado. Revisa el registro antes de repetir la acción."
+  },
+  "modules": {
+    "music": {
+      "ready": {
+        "title": "Música · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Música · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Música · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Música · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Música · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Música · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "welcome": {
+      "ready": {
+        "title": "Bienvenida y despedida · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Bienvenida y despedida · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Bienvenida y despedida · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Bienvenida y despedida · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Bienvenida y despedida · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Bienvenida y despedida · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "verification": {
+      "ready": {
+        "title": "Verificación · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Verificación · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Verificación · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Verificación · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Verificación · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Verificación · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "roles": {
+      "ready": {
+        "title": "Roles · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Roles · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Roles · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Roles · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Roles · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Roles · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "tickets": {
+      "ready": {
+        "title": "Tickets · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Tickets · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Tickets · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Tickets · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Tickets · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Tickets · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "moderation": {
+      "ready": {
+        "title": "Moderación · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Moderación · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Moderación · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Moderación · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Moderación · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Moderación · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "automod": {
+      "ready": {
+        "title": "Moderación automática · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Moderación automática · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Moderación automática · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Moderación automática · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Moderación automática · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Moderación automática · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "security": {
+      "ready": {
+        "title": "Seguridad · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Seguridad · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Seguridad · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Seguridad · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Seguridad · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Seguridad · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "logs": {
+      "ready": {
+        "title": "Registros · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Registros · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Registros · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Registros · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Registros · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Registros · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "levels": {
+      "ready": {
+        "title": "Niveles · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Niveles · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Niveles · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Niveles · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Niveles · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Niveles · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "economy": {
+      "ready": {
+        "title": "Economía · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Economía · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Economía · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Economía · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Economía · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Economía · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "profiles": {
+      "ready": {
+        "title": "Perfiles · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Perfiles · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Perfiles · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Perfiles · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Perfiles · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Perfiles · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "voice": {
+      "ready": {
+        "title": "Canales de voz · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Canales de voz · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Canales de voz · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Canales de voz · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Canales de voz · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Canales de voz · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "events": {
+      "ready": {
+        "title": "Eventos · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Eventos · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Eventos · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Eventos · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Eventos · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Eventos · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "giveaways": {
+      "ready": {
+        "title": "Sorteos · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Sorteos · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Sorteos · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Sorteos · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Sorteos · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Sorteos · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "suggestions": {
+      "ready": {
+        "title": "Sugerencias · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Sugerencias · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Sugerencias · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Sugerencias · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Sugerencias · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Sugerencias · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "starboard": {
+      "ready": {
+        "title": "Destacados · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Destacados · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Destacados · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Destacados · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Destacados · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Destacados · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "reminders": {
+      "ready": {
+        "title": "Recordatorios · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Recordatorios · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Recordatorios · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Recordatorios · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Recordatorios · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Recordatorios · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "messages": {
+      "ready": {
+        "title": "Mensajes · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Mensajes · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Mensajes · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Mensajes · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Mensajes · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Mensajes · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "cards": {
+      "ready": {
+        "title": "Tarjetas · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Tarjetas · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Tarjetas · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Tarjetas · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Tarjetas · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Tarjetas · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "automation": {
+      "ready": {
+        "title": "Automatizaciones · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Automatizaciones · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Automatizaciones · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Automatizaciones · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Automatizaciones · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Automatizaciones · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "feeds": {
+      "ready": {
+        "title": "Publicaciones · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Publicaciones · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Publicaciones · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Publicaciones · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Publicaciones · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Publicaciones · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "analytics": {
+      "ready": {
+        "title": "Estadísticas · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Estadísticas · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Estadísticas · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Estadísticas · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Estadísticas · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Estadísticas · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "utilities": {
+      "ready": {
+        "title": "Utilidades · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Utilidades · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Utilidades · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Utilidades · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Utilidades · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Utilidades · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "fun": {
+      "ready": {
+        "title": "Entretenimiento · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Entretenimiento · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Entretenimiento · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Entretenimiento · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Entretenimiento · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Entretenimiento · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "architect": {
+      "ready": {
+        "title": "Constructor del servidor · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Constructor del servidor · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Constructor del servidor · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Constructor del servidor · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Constructor del servidor · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Constructor del servidor · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "decoration": {
+      "ready": {
+        "title": "Decoración · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Decoración · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Decoración · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Decoración · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Decoración · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Decoración · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "templates": {
+      "ready": {
+        "title": "Plantillas · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Plantillas · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Plantillas · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Plantillas · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Plantillas · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Plantillas · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "collections": {
+      "ready": {
+        "title": "Colecciones · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Colecciones · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Colecciones · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Colecciones · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Colecciones · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Colecciones · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "applications": {
+      "ready": {
+        "title": "Postulaciones · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Postulaciones · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Postulaciones · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Postulaciones · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Postulaciones · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Postulaciones · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "sticky": {
+      "ready": {
+        "title": "Mensajes fijados · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Mensajes fijados · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Mensajes fijados · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Mensajes fijados · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Mensajes fijados · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Mensajes fijados · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    },
+    "migrations": {
+      "ready": {
+        "title": "Migraciones · Vista disponible",
+        "description": "Selecciona una opción para continuar."
+      },
+      "loading": {
+        "title": "Migraciones · Procesando",
+        "description": "Espera mientras termina la operación."
+      },
+      "empty": {
+        "title": "Migraciones · Sin resultados",
+        "description": "No hay elementos para mostrar en esta vista."
+      },
+      "success": {
+        "title": "Migraciones · Operación completada",
+        "description": "La operación se completó. Revisa el resultado mostrado."
+      },
+      "error": {
+        "title": "Migraciones · No se pudo completar",
+        "description": "Revisa los permisos y la configuración antes de intentarlo de nuevo."
+      },
+      "expired": {
+        "title": "Migraciones · Vista vencida",
+        "description": "Abre una nueva vista para continuar."
+      }
+    }
+  },
+  "project": {
+    "ping": {
+      "title": "Latencia de OBEY",
+      "loading": "Midiendo la respuesta…",
+      "acknowledgement": "Confirmación de respuesta",
+      "gateway": "Discord · Gateway",
+      "voice": "Música · Voz",
+      "node": "Nodo de música en este servidor",
+      "noVoice": "Sin conexión de voz",
+      "unavailable": "No disponible",
+      "explanation": "La voz mide el nodo hacia Discord; no es el tiempo de respuesta del bot."
+    },
+    "botInfo": {
+      "title": "{name} · Información del bot",
+      "loading": "Cargando información del bot…",
+      "unavailable": "No disponible",
+      "servers": "Servidores",
+      "members": "Miembros sumados",
+      "cachedUsers": "Usuarios en caché",
+      "uptime": "Tiempo activo",
+      "gatewayPing": "Ping de Discord",
+      "voiceConnections": "Conexiones de voz",
+      "process": "Proceso",
+      "resources": "CPU: {cpu} · RAM: {ram} · Heap: {heap}",
+      "music": "Música en este servidor",
+      "musicState": "Nodo: {node}\nPing de voz: {ping}",
+      "noVoice": "Sin conexión de voz",
+      "versions": "Versiones"
+    },
+    "developerTitle": "{name} · Proyecto",
+    "developerBody": "La información de contacto del equipo se publica mediante los enlaces configurados por el responsable del proyecto. Se conservan los créditos y licencias del código utilizado.",
+    "githubTitle": "{name} · Código",
+    "githubBody": "Consulta el repositorio del proyecto cuando su responsable haya configurado el enlace.",
+    "sponsorTitle": "{name} · Colaboración",
+    "sponsorBody": "Podés colaborar reportando fallos y proponiendo mejoras. Esta vista no habilita pagos ni publica patrocinadores sin configurar.",
+    "supportTitle": "{name} · Soporte",
+    "supportBody": "Para solicitar ayuda, describe lo ocurrido, el comando utilizado y el resultado esperado. No compartas tokens ni contraseñas.",
+    "repository": "Repositorio",
+    "support": "Soporte",
+    "contact": "Contacto",
+    "links": "Enlaces",
+    "notConfigured": "El responsable todavía no configuró un enlace para esta vista."
+  },
+  "welcome": {
+    "settings": {
+      "delivery": "Canal y mensaje de entrada",
+      "channel": "Canal de bienvenida",
+      "channelHelp": "Puedes desactivar el envío a este canal. Los mensajes privados y el segundo canal conservan su configuración.",
+      "message": "Mensaje de entrada",
+      "messageHelp": "Hasta {limit} caracteres. Variables: {user}, {usertag}, {username}, {guild}, {server}, {count}."
+    },
+    "editor": {
+      "title": "Bienvenida",
+      "description": "Prepara el mensaje de entrada y revisa los cambios antes de publicarlos.",
+      "refresh": "Actualizar y comparar",
+      "published": "Publicado",
+      "draft": "Borrador",
+      "loading": "Cargando configuración…",
+      "readingChannel": "Leyendo canal…",
+      "scopeNote": "Esta es la configuración que utiliza el bot. Las opciones de tarjetas, mensajes privados y otros ajustes existentes se conservan.",
+      "previewButton": "Vista previa",
+      "saveButton": "Guardar borrador",
+      "publishButton": "Publicar borrador",
+      "discardButton": "Descartar cambios locales",
+      "changesTitle": "Cambios para revisar",
+      "noChanges": "No hay cambios pendientes.",
+      "previewTitle": "Vista previa con datos ficticios",
+      "disabledDelivery": "Envío a canal desactivado",
+      "disableOption": "Desactivar envío a canal",
+      "inaccessibleChannel": "Canal eliminado o inaccesible",
+      "emptyValue": "(vacío)",
+      "emptyMessage": "(Mensaje vacío)",
+      "publishedValue": "Publicado: {before}",
+      "draftValue": "Borrador: {after}",
+      "localChanges": "Hay cambios locales sin guardar.",
+      "savedDraft": "Borrador {revision} guardado. Todavía no está publicado.",
+      "prepareDraft": "Puedes preparar un nuevo borrador.",
+      "existingConfiguration": "Configuración existente del servidor.",
+      "lastPublication": "Última publicación: {date}",
+      "savedCurrentDraft": "Borrador guardado actualmente: {channel} · {message}",
+      "accessUnavailable": "Tu acceso a esta configuración ya no está disponible.",
+      "conflictDescription": "La configuración cambió. Actualiza y compara antes de guardar; tus cambios locales se conservan.",
+      "conflictStatus": "Conflicto de revisión. No se publicaron tus cambios.",
+      "invalidConfiguration": "Revisa el canal y el mensaje. El mensaje admite hasta {limit} caracteres.",
+      "channelPermissions": "El canal no tiene los permisos necesarios. Tus cambios locales se conservan.",
+      "unknownResult": "No se pudo confirmar el resultado. Actualiza para comprobarlo antes de repetir.",
+      "reading": "Leyendo la configuración actual…",
+      "reconciled": "Publicación confirmada. El bot utiliza esta configuración.",
+      "refreshedLocal": "Configuración actualizada. Revisa tus cambios frente a lo publicado y al borrador guardado.",
+      "draftRecovered": "Borrador recuperado. Revisa los cambios antes de publicarlo.",
+      "publishedLoaded": "Configuración publicada cargada.",
+      "saving": "Guardando borrador…",
+      "draftSaved": "Borrador guardado. La bienvenida activa conserva su configuración.",
+      "publishing": "Comprobando permisos y publicando borrador…",
+      "publishedSuccess": "Borrador publicado. Web y Discord utilizan esta configuración.",
+      "preparingPreview": "Preparando vista previa…",
+      "previewSuccess": "Vista previa con datos ficticios. No se envió ningún mensaje.",
+      "localDiscarded": "Cambios locales descartados. El borrador guardado y la publicación se conservan.",
+      "invalidMessage": "Revisa este mensaje; admite hasta {limit} caracteres.",
+      "invalidChannel": "Selecciona un canal válido o desactiva el envío.",
+      "fieldErrorSummary": "Revisa los campos indicados antes de continuar.",
+      "invalidSession": "La sesión de edición cambió. Conserva tus cambios y vuelve a abrir la página antes de guardar.",
+      "reverify": "Volver a verificar",
+      "noChannels": "No hay canales de texto disponibles para esta configuración."
+    }
+  },
+  "setup": {
+    "navigation": {
+      "title": "Configurar servidor",
+      "description": "¿Qué quieres configurar? Elige una opción para empezar.",
+      "categoryDescription": "Elige qué quieres configurar en {category}.",
+      "categories": "Explorar por tema",
+      "chooseCategory": "Elige una categoría",
+      "chooseCommand": "¿Qué quieres configurar?",
+      "openDescription": "Abrir el asistente de configuración",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "home": "Volver al inicio",
+      "close": "Cerrar",
+      "footer": "Solo opciones disponibles para ti · Página {page}/{pages}",
+      "empty": "No hay configuraciones disponibles en este contexto.",
+      "notYours": "Este panel pertenece a otra sesión. Abre tu propio panel con /setup.",
+      "closed": "Panel de configuración cerrado.",
+      "expired": "El panel ha caducado. Usa /setup para abrir una sesión nueva.",
+      "unavailable": "No pude comprobar tu acceso o abrir esta configuración. Usa /setup para intentarlo de nuevo.",
+      "openingCommand": "Abriendo {command}. Continúa en su asistente.",
+      "cooldown": "Espera unos segundos antes de abrir otra vez esta configuración.",
+      "groups": {
+        "welcome": "Bienvenida y despedidas",
+        "logs": "Registros",
+        "security": "Moderación y protección",
+        "music": "Música y voz",
+        "support": "Tickets y solicitudes",
+        "roles": "Roles y niveles",
+        "feeds": "Publicaciones de plataformas",
+        "general": "Ajustes generales",
+        "community": "Comunidad y automatizaciones"
+      },
+      "categoryCount": "Hay {count} configuraciones en esta categoría. Elige una en el menú inferior.",
+      "commands": {
+        "setupmusic": {
+          "title": "Reproductor de música",
+          "description": "Publica los controles para pedir y escuchar música."
+        },
+        "setup-welcome": {
+          "title": "Dar la bienvenida",
+          "description": "Elige dónde saludar y qué mensaje enviar al entrar."
+        },
+        "setup-leave": {
+          "title": "Despedir a miembros",
+          "description": "Elige dónde avisar cuando alguien salga del servidor."
+        },
+        "setup-ticket": {
+          "title": "Recibir tickets de ayuda",
+          "description": "Prepara un botón para abrir conversaciones con el personal."
+        },
+        "setup-apply": {
+          "title": "Recibir solicitudes",
+          "description": "Prepara preguntas y recibe solicitudes de los miembros."
+        },
+        "setup-language": {
+          "title": "Idioma del bot",
+          "description": "Elige el idioma que usará OBEY en este servidor."
+        },
+        "setup-embed": {
+          "title": "Aspecto de los mensajes",
+          "description": "Personaliza colores e información de los mensajes del bot."
+        },
+        "setup-commands": {
+          "title": "Comandos disponibles",
+          "description": "Decide qué categorías de comandos pueden usarse."
+        },
+        "setup-admin": {
+          "title": "Permisos de moderación",
+          "description": "Define roles y opciones para las acciones de moderación."
+        },
+        "setup-antinuke": {
+          "title": "Proteger el servidor",
+          "description": "Configura protección ante cambios masivos de canales y roles."
+        },
+        "setup-anticaps": {
+          "title": "Limitar mayúsculas",
+          "description": "Decide cuándo moderar mensajes con demasiadas mayúsculas."
+        },
+        "setup-antidiscord": {
+          "title": "Controlar invitaciones",
+          "description": "Configura cómo tratar las invitaciones a otros servidores."
+        },
+        "setup-antilink": {
+          "title": "Controlar enlaces",
+          "description": "Configura los enlaces permitidos y sus excepciones."
+        },
+        "setup-antimassmention": {
+          "title": "Proteger de menciones",
+          "description": "Elige cómo actuar ante menciones no permitidas."
+        },
+        "setup-antimasspings": {
+          "title": "Proteger de menciones",
+          "description": "Elige cómo actuar ante menciones no permitidas."
+        },
+        "setup-antimention": {
+          "title": "Proteger de menciones",
+          "description": "Elige cómo actuar ante menciones no permitidas."
+        },
+        "setup-antinewaccount": {
+          "title": "Filtrar cuentas recientes",
+          "description": "Establece la antigüedad mínima de las cuentas que entran."
+        },
+        "setup-antipings": {
+          "title": "Proteger de menciones",
+          "description": "Elige cómo actuar ante menciones no permitidas."
+        },
+        "setup-antispam": {
+          "title": "Evitar mensajes repetidos",
+          "description": "Configura límites y excepciones para el spam."
+        },
+        "setup-autowarn": {
+          "title": "Sanciones por advertencias",
+          "description": "Decide qué ocurre al acumular advertencias."
+        },
+        "setup-warn": {
+          "title": "Opciones de advertencias",
+          "description": "Ajusta cómo funcionan las advertencias del servidor."
+        },
+        "setup-blacklist": {
+          "title": "Palabras bloqueadas",
+          "description": "Añade palabras y revisa las excepciones del filtro."
+        },
+        "setup-ghost-ping-detector": {
+          "title": "Detectar menciones borradas",
+          "description": "Revisa las menciones eliminadas y sus avisos."
+        },
+        "setup-mute": {
+          "title": "Silenciar miembros",
+          "description": "Configura el rol y las opciones de silencio."
+        },
+        "setup-validcode": {
+          "title": "Verificar miembros con código",
+          "description": "Prepara la verificación por código y el rol resultante."
+        },
+        "setup-epicgamesverify": {
+          "title": "Verificación de Epic Games",
+          "description": "Revisa los ajustes; requiere un proveedor activo para publicar."
+        },
+        "setup-admincmdlog": {
+          "title": "Registro de acciones del personal",
+          "description": "Elige dónde guardar las acciones de administración."
+        },
+        "setup-auditlog": {
+          "title": "Registro de actividad",
+          "description": "Elige dónde recibir los registros de actividad."
+        },
+        "setup-logger": {
+          "title": "Registro de actividad",
+          "description": "Elige dónde recibir los registros de actividad."
+        },
+        "setup-reportlog": {
+          "title": "Recibir reportes",
+          "description": "Elige el canal donde llegarán los reportes."
+        },
+        "setup-boostlog": {
+          "title": "Registro de mejoras",
+          "description": "Elige dónde registrar las mejoras del servidor."
+        },
+        "setup-serverstats": {
+          "title": "Contadores de miembros",
+          "description": "Configura canales que muestran el número de miembros."
+        },
+        "setup-boost": {
+          "title": "Agradecer mejoras",
+          "description": "Prepara el mensaje para agradecer una mejora del servidor."
+        },
+        "setup-joinlist": {
+          "title": "Filtros al entrar al servidor",
+          "description": "Define reglas para las cuentas que entran al servidor."
+        },
+        "setup-membercount": {
+          "title": "Contadores de miembros",
+          "description": "Configura canales que muestran el número de miembros."
+        },
+        "setup-rank": {
+          "title": "Niveles y experiencia",
+          "description": "Ajusta experiencia, recompensas y opciones de niveles."
+        },
+        "setup-reactionrole": {
+          "title": "Elegir roles con reacciones",
+          "description": "Publica un mensaje para que los miembros elijan sus roles."
+        },
+        "setup-roster": {
+          "title": "Listas de equipos",
+          "description": "Configura las listas de miembros por equipo o rol."
+        },
+        "setup-music": {
+          "title": "Reproductor de música",
+          "description": "Publica los controles para pedir y escuchar música."
+        },
+        "setup-radio": {
+          "title": "Emisoras de radio",
+          "description": "Configura el panel para escuchar emisoras."
+        },
+        "setup-jtc": {
+          "title": "Crear salas de voz al entrar",
+          "description": "Prepara un canal que crea una sala al entrar."
+        },
+        "setup-joinvc": {
+          "title": "Mensajes y roles al entrar a voz",
+          "description": "Asigna roles o envía avisos cuando alguien entra a un canal de voz."
+        },
+        "setup-menuticket": {
+          "title": "Menú de tickets",
+          "description": "Agrupa los tipos de ayuda en un menú de selección."
+        },
+        "setup-menuapply": {
+          "title": "Menú de solicitudes",
+          "description": "Agrupa las solicitudes disponibles en un menú."
+        },
+        "setup-autosupport": {
+          "title": "Respuestas de ayuda automáticas",
+          "description": "Prepara un menú con respuestas a las consultas habituales."
+        },
+        "setup-suggestion": {
+          "title": "Recibir sugerencias",
+          "description": "Elige dónde publicar las propuestas de los miembros."
+        },
+        "setup-aichat": {
+          "title": "Chat con IA",
+          "description": "Configura el canal y las opciones del chat con IA."
+        },
+        "setup-autobackup": {
+          "title": "Copias de seguridad",
+          "description": "Configura las copias automáticas disponibles."
+        },
+        "setup-autodelete": {
+          "title": "Eliminar mensajes automáticamente",
+          "description": "Elige los canales y reglas de borrado automático."
+        },
+        "setup-autoembed": {
+          "title": "Convertir mensajes en tarjetas",
+          "description": "Elige dónde convertir mensajes al formato de OBEY."
+        },
+        "setup-automeme": {
+          "title": "Publicar memes",
+          "description": "Configura el canal y las opciones de publicación."
+        },
+        "setup-counter": {
+          "title": "Juego de contar",
+          "description": "Prepara el canal y las reglas para contar juntos."
+        },
+        "setup-customcommand": {
+          "title": "Respuestas con comandos propios",
+          "description": "Crea y edita los comandos personalizados del servidor."
+        },
+        "setup-dailyfact": {
+          "title": "Publicar datos curiosos",
+          "description": "Configura dónde publicar los datos curiosos."
+        },
+        "setup-keyword": {
+          "title": "Respuestas por palabras",
+          "description": "Elige las palabras que activarán respuestas del bot."
+        },
+        "setup-youtube": {
+          "title": "Avisos de YouTube",
+          "description": "Elige qué canales seguir y dónde anunciar vídeos."
+        },
+        "setup-twitch": {
+          "title": "Avisos de Twitch",
+          "description": "Elige qué usuarios seguir y dónde anunciar directos."
+        },
+        "setup-tiktok": {
+          "title": "Avisos de TikTok",
+          "description": "Configura creadores y mensajes de aviso disponibles."
+        },
+        "setup-twitter": {
+          "title": "Avisos de X / Twitter",
+          "description": "Configura las cuentas y el canal de avisos."
+        },
+        "setup-owner": {
+          "title": "Propietarios del bot",
+          "description": "Revisa quién puede administrar el bot completo."
+        },
+        "setup-advertise": {
+          "title": "Avisos del bot",
+          "description": "Ajusta los avisos administrados por el propietario."
+        }
+      },
+      "quickTitle": "Empieza por lo habitual",
+      "chooseQuick": "Elige qué quieres configurar",
+      "groupDescriptions": {
+        "welcome": "Saluda, despide y agradece las mejoras.",
+        "logs": "Decide dónde recibir registros y reportes.",
+        "security": "Configura filtros, advertencias y protección.",
+        "music": "Prepara música, radio y salas de voz.",
+        "support": "Recibe consultas y solicitudes de miembros.",
+        "roles": "Configura roles, niveles y contadores.",
+        "feeds": "Anuncia vídeos, directos y publicaciones.",
+        "general": "Elige idioma, aspecto y comandos.",
+        "community": "Configura juegos y respuestas automáticas."
+      },
+      "browse": "Ver todas las opciones",
+      "browseDescription": "Elige un tema para ver sus opciones de configuración.",
+      "back": "Volver"
+    },
+    "language": {
+      "title": "Idioma del servidor",
+      "description": "Elige el idioma y pulsa Guardar. Puedes ver el idioma actual sin recorrer más menús.",
+      "current": "Idioma actual",
+      "pending": "Selección pendiente",
+      "unchanged": "Sin cambios",
+      "unavailableLanguage": "Idioma heredado no disponible",
+      "choose": "Elige un idioma",
+      "save": "Guardar",
+      "reset": "Usar inglés",
+      "close": "Cerrar",
+      "unsaved": "Los cambios se aplican al guardar.",
+      "saved": "Idioma guardado.",
+      "conflict": "El idioma cambió desde otro panel. Revisa el valor actual antes de guardar de nuevo.",
+      "notYours": "Este panel pertenece a otra sesión. Abre el tuyo con setup-language.",
+      "closed": "Panel de idioma cerrado.",
+      "expired": "El panel ha caducado. Abre setup-language para consultar el idioma actual.",
+      "unavailable": "No pude confirmar el acceso o el guardado. Vuelve a abrir setup-language para consultar el idioma actual."
+    },
+    "editor": {
+      "notYours": "Este panel pertenece a otra sesión. Abre tu propio setup.",
+      "closed": "Panel cerrado. La selección local sin guardar se ha descartado.",
+      "expired": "El panel ha caducado. Abre el /setup de nuevo para consultar lo guardado.",
+      "unavailable": "No pude confirmar el acceso o el guardado. Abre el setup de nuevo para consultar el estado actual.",
+      "staleForm": "El panel cambió mientras editabas. Abre el formulario de nuevo para no perder cambios.",
+      "accessDenied": "No pude verificar tu acceso a esta configuración. Comprueba que tienes permiso de Administrador y acceso a este canal; después abre /setup de nuevo.",
+      "botPermissions": "Me faltan permisos en este canal para mostrar el panel. Necesito Ver canal, Enviar mensajes e Insertar enlaces. Revisa los permisos del canal y vuelve a abrir /setup.",
+      "storageUnavailable": "No pude leer o guardar la configuración en la base de datos. Vuelve a abrir /setup para comprobar el estado antes de repetir el guardado.",
+      "starting": "El bot está iniciando o cerrando. Espera unos segundos y vuelve a abrir /setup."
+    },
+    "embed": {
+      "title": "Apariencia de los mensajes",
+      "description": "Edita el formulario o cambia la miniatura. La vista previa usa tu selección; se aplica al guardar.",
+      "previewTitle": "Vista previa",
+      "previewDescription": "Así se verá el color y el pie de tus mensajes.",
+      "color": "Color",
+      "footertext": "Texto del pie",
+      "footericon": "URL de imagen del pie",
+      "thumbnail": "Miniatura",
+      "enabled": "Activada",
+      "disabled": "Desactivada",
+      "edit": "Editar apariencia",
+      "toggleThumbnail": "Cambiar miniatura",
+      "save": "Guardar",
+      "discard": "Descartar",
+      "close": "Cerrar",
+      "current": "Configuración actual",
+      "unsaved": "Vista previa · cambios sin guardar",
+      "saved": "Apariencia guardada.",
+      "conflict": "La configuración cambió en otro panel. Revisa la vista previa antes de guardar de nuevo.",
+      "invalid": "Revisa el campo «{field}». No se guardó ningún cambio."
+    },
+    "categories": {
+      "title": "Categorías de comandos",
+      "description": "Las categorías seleccionadas quedan activadas. Revisa el estado y pulsa Guardar para aplicar los cambios.",
+      "enabled": "Activadas",
+      "disabled": "Desactivadas",
+      "none": "Ninguna",
+      "choose": "Selecciona las categorías activadas",
+      "save": "Guardar",
+      "discard": "Descartar",
+      "close": "Cerrar",
+      "current": "Estado actual",
+      "unsaved": "Cambios sin guardar",
+      "saved": "Categorías guardadas.",
+      "conflict": "Las categorías cambiaron en otro panel. Revisa tu selección antes de guardar de nuevo.",
+      "blocked": "Esta categoría de comandos está desactivada en este servidor. Un administrador puede cambiarla con setup-commands."
+    },
+    "channels": {
+      "description": "Elige un canal y guarda para aplicar el cambio.",
+      "names": {
+        "adminlog": "Registro de comandos administrativos",
+        "logger": "Registro de auditoría",
+        "reportlog": "Canal de reportes",
+        "aichat": "Chat con IA",
+        "automeme": "Memes automáticos",
+        "dailyfact": "Datos diarios"
+      },
+      "current": "Canal actual",
+      "pending": "Cambio pendiente",
+      "unchanged": "Sin cambios",
+      "disabled": "Desactivado",
+      "unavailableChannel": "Canal anterior no disponible",
+      "currentStatus": "Configuración guardada",
+      "unsaved": "Cambios pendientes de guardar",
+      "choose": "Selecciona un canal",
+      "disable": "Desactivar",
+      "save": "Guardar",
+      "discard": "Descartar",
+      "close": "Cerrar",
+      "saved": "Canal guardado",
+      "conflict": "Cambió desde otro panel. Revisa y guarda de nuevo.",
+      "permissions": "Necesitas ver el canal y el bot debe poder verlo, enviar mensajes e insertar enlaces."
+    },
+    "toggles": {
+      "validcode": {
+        "title": "Códigos válidos",
+        "description": "Activa o desactiva los códigos válidos y guarda para aplicar.",
+        "labels": {
+          "enabled": "Códigos válidos"
+        }
+      },
+      "autobackup": {
+        "title": "Copias automáticas",
+        "description": "Una copia del servidor cada dos días. Solo el propietario puede cambiar esta opción; el bot necesita Administrador.",
+        "labels": {
+          "enabled": "Copias automáticas"
+        }
+      },
+      "autowarn": {
+        "title": "Avisos automáticos",
+        "description": "Selecciona las protecciones que deben añadir un aviso al detectar una infracción. Guarda para aplicar.",
+        "labels": {
+          "antispam": "Spam",
+          "antimention": "Menciones masivas",
+          "antilinks": "Enlaces",
+          "antidiscord": "Invitaciones de Discord",
+          "anticaps": "Mayúsculas",
+          "blacklist": "Palabras bloqueadas",
+          "ghost_ping_detector": "Menciones eliminadas",
+          "antiselfbot": "Selfbots"
+        }
+      }
+    },
+    "form": {
+      "description": "Elige un ajuste, revisa el cambio y guarda para aplicarlo.",
+      "selected": "Puedes cambiar este ajuste o pasar al siguiente.",
+      "current": "Ahora",
+      "pending": "Quedará así al guardar",
+      "unchanged": "Igual que ahora",
+      "enabled": "Activado",
+      "disabled": "Desactivado",
+      "empty": "Sin configurar",
+      "choose": "Ir directamente a un ajuste",
+      "value": "Selecciona el valor",
+      "chooseResource": "Selecciona un canal o rol",
+      "addResources": "Añade canales o roles",
+      "edit": "Escribir / editar",
+      "add": "Añadir",
+      "remove": "Quitar",
+      "clear": "Dejar sin configurar",
+      "save": "Guardar cambios",
+      "discard": "Descartar cambios",
+      "close": "Cerrar panel",
+      "savedStatus": "Configuración guardada",
+      "unsaved": "Cambios pendientes de guardar",
+      "saved": "Cambios guardados",
+      "conflict": "Cambió desde otro panel. Revisa y guarda de nuevo.",
+      "inputHint": "Introduce el nuevo valor",
+      "durationHint": "Por ejemplo: 10m, 2h o 1d",
+      "listHint": "Una entrada por línea; se conservan las anteriores",
+      "removeHint": "Una entrada o ID exacto por línea para quitar",
+      "invalid": "Valor no válido para {field}. Revisa el formato y los límites.",
+      "resource": "Revisa los valores, los canales y los roles. El bot necesita permisos y los roles deben estar por debajo del suyo.",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "preview": "Ver ejemplo",
+      "previewFailed": "No se pudo generar la vista previa. Tus cambios siguen pendientes.",
+      "publish": "Publicar",
+      "unpublish": "Retirar",
+      "saveFirst": "Guarda o descarta tus cambios antes de publicar.",
+      "published": "Publicación actualizada.",
+      "unpublished": "Publicación retirada o vínculo desactivado.",
+      "publishFailed": "No se confirmó toda la publicación. Revisa el canal, los permisos y los emojis antes de volver a intentarlo.",
+      "publicationUncertain": "No se confirmó la creación. Revisa Discord y selecciona el mensaje o canal que se creó antes de publicar otra vez.",
+      "providerUnavailable": "El proveedor o verificador de esta función todavía no está activo. No se ha publicado ningún panel.",
+      "back": "Volver al menú",
+      "saveBeforeBack": "Tienes cambios sin guardar. Pulsa Guardar cambios para aplicarlos o Descartar cambios para volver sin aplicarlos.",
+      "notConfigured": "Sin configurar",
+      "step": "Ajuste {current} de {total}",
+      "changes": "Se aplicará al guardar",
+      "resourceStep": "Elige el canal, rol o miembro en el selector de abajo.",
+      "selectStep": "Elige la opción que quieres en el selector de abajo.",
+      "editStep": "Pulsa Escribir / editar para introducir el contenido.",
+      "saveSteps": "Puedes recorrer los ajustes con Anterior y Siguiente. Los cambios solo se aplican al pulsar Guardar cambios.",
+      "publishSteps": "Primero guarda los ajustes. Después pulsa «{action}» para realizar la acción descrita arriba.",
+      "chooseChannel": "Elige un canal del servidor",
+      "chooseRole": "Elige un rol del servidor",
+      "removeResources": "Elige qué quieres quitar de la lista",
+      "doneRemoving": "Terminar de quitar",
+      "basic": "Solo lo básico",
+      "advanced": "Más opciones",
+      "addStep": "Pulsa Añadir para escribir una entrada nueva. Las anteriores se conservan.",
+      "removeResourceStep": "Elige en el selector los elementos que quieres quitar. La lista solo cambiará al guardar.",
+      "chooseSection": "¿Qué quieres preparar?",
+      "availableSections": "Opciones disponibles",
+      "inheritDefault": "Usar canal general",
+      "inherited": "Usa el canal general"
+    },
+    "records": {
+      "description": "Selecciona una entrada para editarla o crea una nueva. Guarda para aplicar; quitar también queda pendiente.",
+      "count": "Entradas",
+      "selected": "Entrada seleccionada",
+      "empty": "Vacío",
+      "choose": "Selecciona una entrada",
+      "add": "Crear",
+      "edit": "Editar",
+      "remove": "Quitar",
+      "save": "Guardar",
+      "discard": "Descartar",
+      "reload": "Descartar y recargar",
+      "close": "Cerrar",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "current": "Configuración guardada",
+      "unsaved": "Cambios pendientes de guardar",
+      "saved": "Cambios guardados",
+      "conflict": "Cambió desde otro panel. Se conserva tu borrador; descarta y recarga para evitar sobrescribir otras entradas.",
+      "invalid": "Revisa el formato, los nombres duplicados y los permisos de canales o roles.",
+      "publish": "Publicar / actualizar",
+      "unpublish": "Retirar",
+      "saveFirst": "Guarda o descarta tus cambios antes de publicar.",
+      "published": "Publicación actualizada.",
+      "unpublished": "Publicación retirada o vínculo desactivado.",
+      "publishFailed": "No se confirmó toda la publicación. Revisa el canal, los permisos y los emojis antes de volver a intentarlo.",
+      "publicationUncertain": "No se confirmó la creación. Revisa Discord y selecciona el mensaje o canal que se creó antes de publicar otra vez."
+    },
+    "prefix": {
+      "saved": "Prefijo guardado.",
+      "current": "Prefijo actual: {prefix}",
+      "invalid": "Usa de 1 a 5 caracteres, sin espacios ni caracteres invisibles.",
+      "conflict": "El prefijo cambió desde otra entrada. Consulta el valor actual antes de intentarlo de nuevo.",
+      "unavailable": "No pude confirmar el guardado. Consulta el prefijo actual antes de volver a intentarlo."
+    },
+    "summary": {
+      "title": "Configuración — {guild}",
+      "prefix": "🔤 Prefijo",
+      "language": "🌐 Idioma",
+      "music": "🎵 Música",
+      "musicEnabled": "✅ Activada",
+      "musicDisabled": "❌ Desactivada",
+      "musicDefault": "✅ Activada (predeterminada)",
+      "logs": "📋 Canal de logs",
+      "logsRouting": "🗂️ Logs por categoría",
+      "logsGeneral": "general",
+      "logsLegacyAdmin": "adminlog anterior",
+      "logsDisabled": "desactivado",
+      "logsNotConfigured": "no configurado",
+      "log_server": "Servidor",
+      "log_members": "Miembros",
+      "log_moderation": "Moderación",
+      "log_messages": "Mensajes",
+      "log_voice": "Voz",
+      "welcome": "👋 Bienvenida",
+      "notConfigured": "*(no configurado)*",
+      "autoroles": "🎭 Autoroles",
+      "adminRoles": "👑 Roles admin",
+      "none": "*(ninguno)*",
+      "footer": "Usa /config para consultar las opciones y cambiar ajustes",
+      "unavailable": "No pude leer la configuración guardada. Vuelve a intentarlo en unos segundos."
+    },
+    "musicCategory": {
+      "title": "🎵 Comandos de música",
+      "enabled": "✅ **Activada**",
+      "disabled": "❌ **Desactivada**",
+      "defaultEnabled": "✅ **Activada** (predeterminada)",
+      "onSaved": "✅ Comandos de música **activados**. Los usuarios pueden utilizar los comandos musicales.",
+      "offSaved": "❌ Música **desactivada**. Los comandos de música están bloqueados.",
+      "current": "Estado actual",
+      "changedBy": "Cambiado por {user}",
+      "invalid": "Elige una acción válida.",
+      "conflict": "La configuración de categorías cambió desde otra entrada. Consulta el estado actual antes de intentarlo de nuevo.",
+      "unavailable": "No pude confirmar el guardado. Consulta el estado actual antes de volver a intentarlo."
+    },
+    "roleConfiguration": {
+      "adminTitle": "Roles de administración",
+      "autoroleTitle": "Roles de entrada",
+      "saved": "Configuración de roles guardada.",
+      "empty": "No hay roles configurados.",
+      "count": "{count} roles configurados; se muestran hasta 20.",
+      "invalid": "Elige una acción válida y un rol cuando sea necesario.",
+      "conflict": "La configuración cambió. Consulta la lista actual antes de intentarlo de nuevo.",
+      "resource": "Ese rol no cumple los requisitos del setup: comprueba su servidor, jerarquía y permisos.",
+      "unavailable": "No pude confirmar el guardado. Consulta la lista actual antes de volver a intentarlo."
+    }
+  },
+  "logs": {
+    "observed": "Evento observado por OBEY.",
+    "restricted": "Se han omitido los detalles: no se pudo confirmar que este destino conserve la visibilidad del canal de origen.",
+    "partial": "Datos parciales",
+    "unknownActor": "Sin confirmar; no se atribuye a una persona.",
+    "unavailable": "Sin datos",
+    "emptyMessage": "Mensaje vacío",
+    "contentOmitted": "Contenido omitido. Solo se envían metadatos; no se archiva el texto.",
+    "categories": {
+      "server": "Servidor",
+      "members": "Miembros",
+      "moderation": "Moderación",
+      "messages": "Mensajes",
+      "voice": "Voz"
+    },
+    "events": {
+      "channelCreated": "Canal creado",
+      "channelDeleted": "Canal eliminado",
+      "channelRenamed": "Nombre del canal actualizado",
+      "channelTypeChanged": "Tipo de canal actualizado",
+      "channelTopicChanged": "Descripción del canal actualizada",
+      "pinsChanged": "Mensajes fijados actualizados",
+      "emojiCreated": "Emoji añadido",
+      "emojiDeleted": "Emoji eliminado",
+      "emojiRenamed": "Nombre de emoji actualizado",
+      "roleCreated": "Rol creado",
+      "roleDeleted": "Rol eliminado",
+      "roleRenamed": "Nombre del rol actualizado",
+      "roleColorChanged": "Color del rol actualizado",
+      "rolePermissionsChanged": "Permisos del rol actualizados",
+      "memberJoined": "Miembro incorporado",
+      "botAdded": "Bot incorporado",
+      "memberLeft": "Un miembro ya no está en el servidor",
+      "memberRolesChanged": "Roles de un miembro actualizados",
+      "memberNicknameChanged": "Apodo actualizado",
+      "banned": "Miembro vetado",
+      "unbanned": "Veto retirado",
+      "timeoutChanged": "Aislamiento actualizado",
+      "kicked": "Miembro expulsado",
+      "warningIssued": "Advertencia registrada",
+      "roleMuted": "Silencio por rol aplicado",
+      "roleUnmuted": "Silencio por rol retirado",
+      "messageDeleted": "Mensaje eliminado",
+      "messageEdited": "Mensaje editado",
+      "attachmentsChanged": "Adjuntos de mensaje actualizados",
+      "messagesDeleted": "Mensajes eliminados en grupo",
+      "voiceJoined": "Entrada a un canal de voz",
+      "voiceLeft": "Salida de un canal de voz",
+      "voiceMoved": "Cambio de canal de voz",
+      "guildRenamed": "Nombre del servidor actualizado",
+      "guildSettingsChanged": "Ajustes del servidor actualizados",
+      "webhooksChanged": "Webhooks del canal actualizados",
+      "inviteCreated": "Invitación creada",
+      "inviteDeleted": "Invitación eliminada",
+      "channelSlowmodeChanged": "Modo lento del canal actualizado",
+      "channelNsfwChanged": "Estado NSFW del canal actualizado",
+      "channelCategoryChanged": "Categoría del canal actualizada",
+      "channelPermissionsChanged": "Permisos del canal actualizados",
+      "threadCreated": "Hilo creado",
+      "threadDeleted": "Hilo eliminado",
+      "threadUpdated": "Hilo actualizado",
+      "stickerCreated": "Sticker añadido",
+      "stickerDeleted": "Sticker eliminado",
+      "stickerUpdated": "Sticker actualizado",
+      "memberBoosted": "Miembro mejoró el servidor (Boost)",
+      "memberUnboosted": "Miembro dejó de mejorar el servidor",
+      "voiceServerMuted": "Silenciado por servidor en voz",
+      "voiceServerUnmuted": "Desilenciado por servidor en voz",
+      "voiceServerDeafened": "Ensordecido por servidor en voz",
+      "voiceServerUndeafened": "Desensordecido por servidor en voz",
+      "guildAssetsChanged": "Icono o banner del servidor actualizado",
+      "guildOwnerChanged": "Propietario del servidor cambiado",
+      "scheduledEventCreated": "Evento programado creado",
+      "scheduledEventUpdated": "Evento programado actualizado",
+      "scheduledEventDeleted": "Evento programado eliminado",
+      "autoModAction": "Acción automática de AutoMod"
+    },
+    "fields": {
+      "channel": "Canal",
+      "user": "Usuario",
+      "id": "ID",
+      "before": "Antes",
+      "after": "Después",
+      "rolesAdded": "Roles añadidos",
+      "rolesRemoved": "Roles retirados",
+      "type": "Tipo",
+      "owner": "Propietario",
+      "count": "Cantidad",
+      "reason": "Motivo",
+      "case": "Caso",
+      "accountCreated": "Cuenta creada",
+      "from": "Origen",
+      "to": "Destino",
+      "actor": "Responsable",
+      "contentBefore": "Contenido anterior",
+      "contentAfter": "Contenido nuevo",
+      "content": "Contenido",
+      "attachments": "Adjuntos",
+      "details": "Detalles",
+      "color": "Color",
+      "permissions": "Permisos",
+      "emoji": "Emoji",
+      "messageAuthor": "Autor del mensaje",
+      "previousTimeoutEnd": "Fin anterior",
+      "timeoutEnd": "Fin del aislamiento",
+      "auditEntry": "Auditoría de Discord",
+      "messageCreated": "Mensaje enviado"
+    },
+    "openChannel": "Abrir canal",
+    "viewContext": "Ver contexto",
+    "viewMessage": "Ver mensaje",
+    "contentUnavailable": "Contenido no disponible: OBEY no capturó este mensaje.",
+    "unknownUser": "Usuario no disponible",
+    "timeoutRemoved": "Aislamiento retirado",
+    "noTimeout": "Sin aislamiento",
+    "diagnostics": {
+      "title": "Diagnóstico de registros",
+      "description": "Comprueba la selección actual sin guardarla ni enviar mensajes al canal. Un permiso correcto no confirma una entrega real.",
+      "disabled": "Desactivado",
+      "unset": "Sin canal general; esta categoría no se envía.",
+      "missing": "El destino no existe o no está disponible.",
+      "denied": "No tienes acceso al destino.",
+      "botPermissions": "Falta al bot ver el canal, enviar mensajes o insertar enlaces.",
+      "ready": "Permisos de envío disponibles; entrega sin probar.",
+      "coverage": "Cobertura y privacidad",
+      "auditReady": "Auditoría habilitada: vetos, expulsiones y aislamientos usan su propia entrada.",
+      "auditLimited": "Auditoría limitada: hace falta Ver registro de auditoría y el intent de moderación. Algunos responsables y expulsiones pueden no estar disponibles.",
+      "membersReady": "Miembros: intent habilitado.",
+      "membersLimited": "Miembros: falta el intent requerido.",
+      "messagesReady": "Mensajes: intent habilitado; el contenido depende de captura y permisos.",
+      "messagesLimited": "Mensajes: falta el intent requerido.",
+      "voiceReady": "Voz: intent habilitado.",
+      "voiceLimited": "Voz: falta el intent requerido.",
+      "contentOptIn": "Texto solicitado: solo se reenvía lo capturado si se conserva la audiencia. No se archiva.",
+      "contentOff": "Texto de mensajes desactivado.",
+      "contentLimited": "Texto solicitado, pero falta el intent de contenido. No se puede recuperar texto nunca capturado.",
+      "invalid": "El destino guardado no es válido; revisa la selección.",
+      "auditAudience": "Los detalles de moderación se omitirán: restringe el canal a roles o miembros con Ver registro de auditoría.",
+      "legacyAdminlog": "Destino heredado de adminlog. Los detalles siguen sujetos a la política de audiencia."
+    },
+    "auditRestricted": "Detalles de moderación omitidos: el destino debe estar restringido a personal con acceso al registro de auditoría."
+  },
+  "moderationBanList": {
+    "title": "Vetos de {server}",
+    "empty": "No hay vetos en este servidor.",
+    "reason": "Motivo",
+    "noReason": "Sin motivo registrado",
+    "page": "Página {page}/{pages} · {total} vetos",
+    "sent": "Te envié la lista de vetos por mensaje privado.",
+    "accessDenied": "No pude confirmar tus permisos actuales para consultar los vetos.",
+    "botPermission": "Necesito el permiso Vetar miembros para consultar los vetos.",
+    "invalidPage": "Indica un número de página válido.",
+    "unavailable": "No pude confirmar la lista de vetos. No se han publicado detalles.",
+    "deliveryUnconfirmed": "No pude confirmar la entrega privada. Activa los mensajes privados del bot; no publicaré los motivos en este canal."
+  },
+  "moderationHistory": {
+    "title": "Historial de moderación",
+    "noCaseNumber": "Sin número de caso",
+    "empty": "No hay registros visibles para esta consulta.",
+    "availability": "Disponibilidad",
+    "legacyNotice": "Las entradas antiguas pueden no estar disponibles; este historial puede estar incompleto.",
+    "page": "Página {page}/{pages} · {total} registros visibles",
+    "sent": "Te envié el historial por mensaje privado.",
+    "accessDenied": "No pude confirmar tus permisos actuales para consultar este historial.",
+    "invalidTarget": "Indica una mención o un ID de usuario válido; un nombre debe identificar a una sola persona.",
+    "invalidPage": "Indica una página o un índice válido para los registros visibles.",
+    "unavailable": "No pude confirmar el historial en este momento. No se han publicado detalles.",
+    "deliveryUnconfirmed": "La entrega privada no está confirmada. Activa los mensajes privados del bot y vuelve a consultar; no publicaré el historial en este canal.",
+    "removed": "Advertencia(s) eliminada(s). El cambio se ha guardado.",
+    "changed": "El historial cambió o no coincide con los datos guardados. Consúltalo de nuevo antes de eliminar.",
+    "inactive": "Esta advertencia ya estaba desactivada. No se ha cambiado.",
+    "recorded": "Advertencia registrada como caso",
+    "received": "Recibiste una advertencia en",
+    "partial": "Se retiró parte del historial, pero no pude confirmar el resto. Vuelve a consultar antes de repetir.",
+    "writeUnconfirmed": "No pude confirmar si se guardó la advertencia. Consulta el historial antes de repetirla."
+  },
+  "moderationChannelLock": {
+    "locked": "Bloqueé el envío en {channel} para {count} destino(s).",
+    "unlocked": "Desbloqueé el envío en {channel} para {count} destino(s).",
+    "unchanged": "Los permisos de {channel} ya estaban en ese estado.",
+    "accessDenied": "No pude confirmar tus permisos actuales para cambiar los permisos del canal.",
+    "botPermission": "Necesito Gestionar roles y los permisos de mensajes y reacciones para editar este canal.",
+    "invalidChannel": "Elige un canal de texto válido de este servidor.",
+    "invalidTarget": "No pude confirmar el rol o miembro indicado; no cambié sus permisos.",
+    "tooManyTargets": "Indica como máximo diez roles o miembros.",
+    "partial": "Se cambiaron {count} destino(s), pero no pude completar los demás. Revisa los permisos actuales.",
+    "unavailable": "No pude confirmar el cambio de permisos. Revisa el estado del canal antes de reintentar."
+  },
+  "moderationSlowmode": {
+    "invalidSeconds": "Indica un número entero de segundos entre 0 y 21600. Usa 0 para desactivar el modo lento.",
+    "invalidChannel": "Este canal no admite modo lento.",
+    "accessDenied": "No pude confirmar tus permisos actuales para cambiar el modo lento.",
+    "botPermission": "Necesito Gestionar canales en el canal elegido.",
+    "unavailable": "No pude confirmar el cambio. Consulta el modo lento actual antes de reintentar.",
+    "unconfirmed": "Discord no confirmó el nuevo valor. Consulta el modo lento actual antes de reintentar.",
+    "unchanged": "El modo lento de {channel} ya estaba en {seconds} segundos.",
+    "enabled": "Modo lento de {seconds} segundos activado en {channel}.",
+    "disabled": "Modo lento desactivado en {channel}."
+  },
+  "moderationThreadSettings": {
+    "archivethread": "Hilo {thread} archivado.",
+    "unarchivethread": "Hilo {thread} reabierto.",
+    "lockthread": "Hilo {thread} bloqueado: solo quienes gestionan hilos podrán reabrirlo.",
+    "unlockthread": "Hilo {thread} desbloqueado: se permite su reapertura.",
+    "setautoarchiveduration": "Autoarchivo de {thread} establecido en {minutes} minutos.",
+    "unchanged": "El hilo {thread} ya tenía ese estado.",
+    "invalidDuration": "Indica 60, 1440, 4320 o 10080 minutos.",
+    "invalidThread": "Indica un hilo válido de este servidor.",
+    "archivedThread": "Reabre el hilo antes de cambiar su bloqueo o duración de autoarchivo.",
+    "accessDenied": "No pude confirmar tus permisos actuales para cambiar el hilo.",
+    "botPermission": "Necesito Gestionar hilos en ese hilo.",
+    "unavailable": "No pude confirmar el cambio. Revisa el estado del hilo antes de reintentar.",
+    "unconfirmed": "Discord no confirmó el nuevo estado. Revisa el hilo antes de reintentar."
+  },
+  "moderationThreadActions": {
+    "joined": "El bot se unió a {thread}.",
+    "left": "El bot salió de {thread}.",
+    "deleted": "Hilo {thread} eliminado.",
+    "bulk": "Hilos unidos: {joined}. Fallidos: {failed}. Pendientes: {remaining}. Ejecuta el comando de nuevo si quedan pendientes.",
+    "none": "El bot ya está en todos los hilos activos disponibles.",
+    "invalidThread": "Indica un hilo válido de este servidor.",
+    "archivedThread": "El hilo está archivado. Reábrelo antes de unir o sacar al bot.",
+    "accessDenied": "No pude confirmar tus permisos actuales para este hilo.",
+    "botPermission": "El bot no tiene los permisos necesarios en este hilo.",
+    "unavailable": "No pude confirmar la acción. Comprueba el estado del hilo antes de reintentar.",
+    "unconfirmed": "Discord no confirmó la acción. Comprueba el estado del hilo antes de reintentar."
+  },
+  "moderationPurge": {
+    "deleted": "Discord confirmó la eliminación de {count} mensajes recientes. Se revisaron {scanned}.",
+    "partial": "Discord confirmó {count} eliminaciones de {scanned} mensajes revisados, pero la operación se interrumpió. Comprueba el canal antes de reintentar.",
+    "none": "No encontré mensajes recientes que coincidan entre los {scanned} revisados.",
+    "invalidAmount": "Indica una cantidad entera válida: de 1 a 5.000 en texto o de 1 a 99 en /purge.",
+    "invalidFilter": "Indica bots o menciona a un usuario válido de este servidor.",
+    "accessDenied": "No pude confirmar tus permisos actuales para borrar mensajes en este canal.",
+    "botPermission": "Necesito Ver canal, Leer historial y Gestionar mensajes aquí.",
+    "busy": "Ya hay una limpieza en curso en este canal. Espera a que termine.",
+    "unavailable": "No pude confirmar la limpieza. Comprueba el canal antes de reintentar."
+  },
+  "moderationDeletion": {
+    "invalidTarget": "Indica un canal o rol válido de este servidor.",
+    "unavailable": "No pude confirmar el borrado. Comprueba el recurso antes de reintentar.",
+    "unconfirmed": "Discord no confirmó el borrado. Comprueba el recurso antes de reintentar.",
+    "accessDenied": "No pude confirmar tus permisos actuales para borrar este recurso.",
+    "botPermission": "El bot no tiene el permiso necesario para borrar este recurso.",
+    "threadTarget": "Para borrar un hilo usa deletethread.",
+    "protectedRole": "No se puede borrar @everyone ni un rol administrado por una integración.",
+    "hierarchy": "El rol debe estar por debajo del rol más alto del bot y del tuyo; el dueño del servidor puede omitir su propia jerarquía.",
+    "deleted": "Discord confirmó el borrado del recurso con ID {id}.",
+    "preview": "¿Eliminar el rol con ID {id}? Esta acción no se puede deshacer.",
+    "confirm": "Eliminar rol",
+    "cancel": "Cancelar",
+    "cancelled": "Borrado cancelado.",
+    "expired": "La confirmación caducó. Abre el comando de nuevo.",
+    "ownerOnly": "Solo quien abrió esta confirmación puede usarla."
+  },
+  "botChannels": {
+    "added": "Canal añadido. Canales configurados: {count}.",
+    "removed": "Canal retirado. Canales configurados: {count}.",
+    "unchanged": "La lista ya tenía ese estado. Canales configurados: {count}.",
+    "allChannels": "La lista está vacía: los comandos se permiten en todos los canales según sus permisos.",
+    "invalid": "Menciona un canal de texto válido de este servidor o indica su ID.",
+    "conflict": "La lista cambió mientras guardabas. Consulta el estado actual y vuelve a intentarlo.",
+    "unavailable": "No pude confirmar el guardado. Comprueba la lista antes de reintentar.",
+    "more": "Y {count} canales más."
+  },
+  "djRoles": {
+    "added": "Rol DJ añadido. Roles configurados: {count}.",
+    "removed": "Rol DJ retirado. Roles configurados: {count}.",
+    "unchanged": "La lista ya tenía ese estado. Roles configurados: {count}.",
+    "empty": "No se exige rol DJ; siguen vigentes los demás permisos de cada control.",
+    "invalid": "Menciona un rol válido de este servidor o indica su ID.",
+    "conflict": "Los roles DJ cambiaron mientras guardabas. Consulta el estado actual antes de reintentar.",
+    "unavailable": "No pude confirmar el guardado de los roles DJ. Consulta la configuración antes de reintentar."
+  },
+  "musicDefaults": {
+    "volumeSaved": "Volumen predeterminado guardado: {volume}. Se aplicará al iniciar una nueva conexión de música.",
+    "autoplayOn": "Autoplay predeterminado activado. Se aplicará al iniciar una nueva conexión de música.",
+    "autoplayOff": "Autoplay predeterminado desactivado. Se aplicará al iniciar una nueva conexión de música.",
+    "volumeInvalid": "Usa defaultvolume con un número entero entre 1 y 150.",
+    "autoplayInvalid": "Usa defaultautoplay sin argumentos para alternar el ajuste predeterminado.",
+    "conflict": "Los ajustes de música cambiaron. Consulta la configuración actual antes de intentarlo de nuevo.",
+    "unavailable": "No pude confirmar el guardado. Vuelve a abrir la configuración para consultar el estado actual.",
+    "equalizerSaved": "Ecualizador predeterminado guardado: {preset}. Se aplicará al iniciar una nueva conexión de música.",
+    "equalizerInvalid": "Usa defaultequalizer [off|pop|bassboost|metal|treblebass]. Sin argumentos alterna Pop/desactivado."
+  },
+  "legacyReset": {
+    "preview": "Restablecer configuración básica\n\nEl prefijo será {prefix}. Se vaciarán las listas de roles DJ y canales de comandos, y se limpiarán las seis referencias del panel musical antiguo. Bienvenida, tickets, registros y ajustes del reproductor actual se conservan.\n\nConfirma en los próximos 30 segundos.",
+    "saved": "Restablecimiento guardado: prefijo {prefix}, listas DJ y de canales de comandos vacías y referencias del panel antiguo limpiadas. Usa /setup para configurar los sistemas.",
+    "confirm": "Restablecer",
+    "cancel": "Cancelar",
+    "cancelled": "Restablecimiento cancelado. No se enviaron cambios.",
+    "expired": "La confirmación venció. No se enviaron cambios.",
+    "conflict": "La configuración cambió mientras confirmabas. Abre reset de nuevo para revisar el estado actual.",
+    "ownerOnly": "Solo el propietario actual del servidor puede restablecer esta configuración.",
+    "notYours": "Solo quien abrió esta confirmación puede usar sus botones.",
+    "unavailable": "No pude confirmar el restablecimiento. Vuelve a abrir la configuración para consultar el estado actual.",
+    "usage": "Usa reset sin argumentos y revisa la confirmación."
+  },
+  "globalReset": {
+    "choose": "¿Qué quieres restablecer en este servidor?\n\nSolo configuración: preferencias generales, bienvenida, tickets, registros, canales de voz temporales, listas de miembros, comandos y ajustes de XP.\nConfiguración y datos: añade estadísticas, perfiles y XP con vínculo confirmado al servidor.\n\nSe conservan premium, bibliotecas personales, economía, sanciones y configuración musical avanzada. Elegir una opción todavía no guarda cambios.",
+    "configuration": "Solo configuración",
+    "data": "Configuración y datos",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar restablecimiento",
+    "back": "Cambiar opción",
+    "reading": "Leyendo el estado actual para preparar la confirmación…",
+    "saving": "Restablecimiento en curso. Esperando la confirmación de la base de datos…",
+    "previewConfiguration": "Restablecer solo configuración\n\nSe restablecerán las preferencias generales y los asistentes indicados. Se conservarán estadísticas, perfiles, XP de miembros y avisos antiguos.\n\nPremium, bibliotecas personales, economía, sanciones y configuración musical avanzada se conservan. Los canales y mensajes de Discord siguen existiendo. Pulsa Confirmar restablecimiento para guardar.",
+    "previewData": "Restablecer configuración y datos vinculados al servidor\n\nAdemás de los ajustes, se borrarán estadísticas, perfiles locales, XP de miembros y avisos antiguos de este servidor. Solo se incluyen registros con una asociación inequívoca: los datos personales compartidos o antiguos sin vínculo fiable se conservan.\n\nSe conservan premium, bibliotecas, economía, historial canónico de moderación y configuración musical avanzada. Los canales y mensajes de Discord siguen existiendo.",
+    "savedConfiguration": "Restablecimiento de configuración confirmado. Los datos locales del servidor se conservaron. Usa /setup para configurar los sistemas.",
+    "savedData": "Restablecimiento de configuración y datos vinculados confirmado. Se conservaron los datos compartidos y los sistemas indicados en la vista previa.",
+    "cancelled": "Restablecimiento cancelado. No se enviaron cambios.",
+    "expired": "La selección o confirmación venció. No se enviaron cambios.",
+    "ownerOnly": "Solo un propietario autorizado del bot puede abrir y confirmar este restablecimiento.",
+    "notYours": "Solo quien abrió este panel puede elegir y confirmar.",
+    "conflict": "Los datos cambiaron desde la vista previa. Abre resetsettings otra vez y revisa el estado actual.",
+    "tooLarge": "El conjunto supera el límite de este restablecimiento. Requiere una revisión específica; no se inició el borrado.",
+    "unconfirmed": "El resultado del commit no pudo confirmarse. Consulta el estado actual antes de repetir el restablecimiento.",
+    "unavailable": "No pude confirmar el restablecimiento o el acceso. Consulta el estado actual antes de volver a intentarlo.",
+    "usage": "Usa resetsettings sin argumentos y elige una de sus dos opciones.",
+    "stale": "Esta confirmación corresponde a una selección anterior. Revisa la vista actual."
+  },
+  "globalPrefix": {
+    "current": "Prefijo global actual: {prefix}. Cada servidor conserva su prefijo propio.",
+    "invalid": "Usa un único prefijo de 1 a 5 caracteres, sin espacios ni caracteres de control.",
+    "saved": "Prefijo global guardado: {prefix}. Los prefijos propios de cada servidor se conservan.",
+    "ownerOnly": "Solo los propietarios del bot pueden consultar o cambiar el prefijo global.",
+    "conflict": "El prefijo global cambió durante el guardado. Consulta su valor actual antes de volver a intentarlo.",
+    "unavailable": "No pude confirmar el guardado del prefijo global. Consulta su valor actual antes de volver a intentarlo."
+  },
+  "botProfile": {
+    "checking": "Comprobando el cambio de perfil…",
+    "savedName": "Nombre del bot actualizado: {name}.",
+    "savedAvatar": "Avatar del bot actualizado.",
+    "invalidName": "Usa un nombre de 2 a 32 caracteres, sin controles, caracteres invisibles, menciones ni nombres reservados por Discord.",
+    "invalidAvatar": "Adjunta un solo PNG, JPEG o GIF de hasta 4 MiB, o usa un enlace HTTPS de cdn.discordapp.com o media.discordapp.net. No combines adjuntos y enlaces.",
+    "busy": "Ya hay un cambio de perfil en curso. Comprueba su resultado antes de volver a intentarlo.",
+    "timeout": "Se agotó la espera antes de enviar el cambio a Discord.",
+    "rateLimited": "Discord ha limitado los cambios de perfil. Espera y comprueba el perfil antes de volver a intentarlo.",
+    "denied": "Solo los propietarios actuales del bot con acceso a este canal pueden cambiar su perfil.",
+    "unavailable": "No pude verificar el acceso o el bot se está cerrando. El cambio no se pudo iniciar.",
+    "unconfirmed": "No pude confirmar el cambio. Comprueba el perfil actual antes de volver a intentarlo."
+  },
+  "ownerOps": {
+    "usage": "Usa el comando sin argumentos.",
+    "checking": "Comprobando la operación…",
+    "denied": "Solo los propietarios actuales del bot con acceso a este canal pueden usar esta operación.",
+    "unavailable": "No pude verificar el acceso o completar la operación. Vuelve a comprobar el estado del bot.",
+    "identityTitle": "Identidad del bot",
+    "identity": "Datos de identidad disponibles.",
+    "bot": "Bot",
+    "application": "Aplicación",
+    "applicationUnavailable": "No se pudieron obtener los datos actuales de la aplicación.",
+    "versions": "Versiones del paquete y librerías",
+    "stopDisabled": "La parada permanente se administra desde el despliegue del bot. Este comando permanece desactivado.",
+    "reloadDisabled": "La recarga en caliente está desactivada. Usa restartbot para solicitar un reinicio controlado cuando esté disponible.",
+    "restartUnavailable": "El reinicio por Discord no está disponible o ya hay una solicitud en curso. Comprueba el estado desde el despliegue.",
+    "restartPreview": "¿Solicitar un reinicio del bot?\n\nEl bot se desconectará y la reproducción se interrumpirá. El sistema de despliegue intentará iniciarlo otra vez. Confirma en los próximos 30 segundos.",
+    "confirm": "Confirmar reinicio",
+    "cancel": "Cancelar",
+    "notYours": "Esta confirmación pertenece a otra persona.",
+    "cancelled": "Reinicio cancelado. No se ha solicitado el cierre.",
+    "expired": "La confirmación venció. No se ha solicitado el cierre.",
+    "requesting": "Confirmación recibida. Solicito el cierre controlado; comprueba después que el bot vuelva a conectarse."
+  },
+  "ownerLeave": {
+    "usage": "Uso: leaveserver <ID del servidor>. Indica un único ID completo.",
+    "denied": "Solo el dueño actual del bot puede solicitar esta salida. Comprueba también tu acceso al canal.",
+    "targetUnavailable": "No pude confirmar que el bot pertenezca al servidor indicado. No solicité la salida.",
+    "conflict": "El servidor cambió desde la vista previa. Abre el comando de nuevo para revisar el destino.",
+    "expired": "La confirmación venció. No solicité la salida.",
+    "busy": "Ya hay una salida en curso para ese servidor. Comprueba su estado antes de volver a intentarlo.",
+    "timeout": "La comprobación agotó su espera. No se admitió la solicitud de salida.",
+    "unconfirmed": "No pude confirmar la salida. La petición pudo llegar a Discord; comprueba si el bot sigue en el servidor antes de volver a intentarlo.",
+    "unavailable": "No pude completar la comprobación o entregar el aviso previo. No solicité la salida.",
+    "preview": "¿Salir de **{name}** (`{id}`)?\nEl bot dejará de responder allí y la música se interrumpirá. Para recuperarlo tendrás que invitarlo de nuevo. Se conserva la limpieza automática de materiales de tarjetas al salir.\nConfirma en los próximos 30 segundos.",
+    "confirm": "Salir del servidor",
+    "cancel": "Cancelar",
+    "notYours": "Esta confirmación pertenece a quien abrió el comando.",
+    "cancelled": "Salida cancelada.",
+    "requesting": "Confirmación recibida. Voy a solicitar la salida del servidor indicado. Si es este servidor, puede que no pueda enviar el resultado aquí.",
+    "confirmed": "Discord confirmó la petición de salida del servidor indicado."
+  },
+  "commandReload": {
+    "singleUsage": "Uso: cmdreload <nombre del comando>. La recarga en caliente está retirada; consulta aquí cómo actualizar o reiniciar.",
+    "allUsage": "Uso: reloadallcmds, sin argumentos. La recarga en caliente está retirada.",
+    "retired": "La recarga de comandos en caliente está retirada. No se modificó ningún comando ni alias.\nPara aplicar cambios de código, construye y despliega la imagen nueva. Para reiniciar la imagen actual, usa restartbot y confirma allí el reinicio. Este comando no lo ejecuta automáticamente.",
+    "denied": "Solo el dueño actual del bot puede consultar esta operación. Comprueba también tu acceso al canal.",
+    "unavailable": "No pude confirmar el acceso actual. No se modificó ningún comando ni alias. Vuelve a intentarlo cuando el bot esté disponible."
+  },
+  "ownerConsole": {
+    "retired": "La consola de JavaScript por Discord está retirada. No se ejecutó ni mostró código recibido.\nUsa los comandos concretos del bot para cada operación. Para consultar identidad y versiones, usa botfilename. Los cambios de código se realizan mediante el flujo de mantenimiento y despliegue del proyecto.",
+    "denied": "Solo el dueño actual del bot puede consultar esta operación. Comprueba también tu acceso al canal.",
+    "unavailable": "No pude confirmar el acceso o leer el idioma actual. No se ejecutó contenido recibido. Vuelve a intentarlo cuando el bot esté disponible."
+  },
+  "slashPublication": {
+    "usage": "Uso: deployslash [ID del servidor | global]. Sin argumento se prepara el alcance global; siempre requiere confirmación.",
+    "denied": "Solo el dueño actual del bot puede publicar comandos. Comprueba también tu acceso al canal.",
+    "target": "No pude confirmar el servidor indicado y la pertenencia del bot. No se cambió al alcance global.",
+    "conflict": "El catálogo, el destino o el registro remoto cambió desde la vista previa. Abre el comando de nuevo para revisar.",
+    "expired": "La confirmación venció. No se admitió una publicación.",
+    "busy": "Ya hay una sincronización o publicación en curso. Comprueba su resultado antes de volver a intentarlo.",
+    "timeout": "La comprobación agotó su espera antes de admitir una publicación.",
+    "unconfirmed": "No pude confirmar el resultado de publicación. La petición pudo llegar a Discord; consulta el registro actual antes de volver a intentarlo.",
+    "catalog": "El catálogo cargado está vacío, restringido o no es válido. No se publicó.",
+    "remote": "No pude validar el registro de Discord para este alcance. No se interpretó como un registro vacío.",
+    "unavailable": "No pude completar la comprobación o entregar el aviso. No se admitió una publicación.",
+    "global": "GLOBAL · todos los servidores de la aplicación",
+    "preview": "Publicar en **{target}**\n{roots} registros raíz · {invocations} invocaciones\nAltas: {added} · Cambios: {changed} · Bajas: {removed}\nSe reemplaza el registro completo de este alcance. El alcance global afecta a todos los servidores. Si ya coincide, no se vuelve a publicar. Confirma en 30 segundos.",
+    "confirm": "Confirmar publicación",
+    "cancel": "Cancelar",
+    "notYours": "Esta confirmación pertenece a quien abrió el comando.",
+    "cancelled": "Publicación cancelada.",
+    "requesting": "Confirmación recibida. Estoy revalidando el alcance y el registro antes de solicitar la publicación.",
+    "unchanged": "El registro de Discord ya coincide con el catálogo cargado. No se volvió a publicar.",
+    "confirmed": "Discord confirmó un registro que coincide con el catálogo enviado. Su propagación a los clientes puede tardar."
+  },
+  "ownerServers": {
+    "usage": "Usa este comando sin argumentos.",
+    "denied": "Este comando requiere ser propietario actual del bot y conservar acceso al canal.",
+    "unavailable": "No pude verificar el acceso o entregar la consulta por mensaje privado. No se publicaron detalles en este canal.",
+    "sent": "Te envié la consulta por mensaje privado.",
+    "title": "Servidores del bot · consulta privada",
+    "empty": "No hay servidores disponibles.",
+    "page": "Página {page}/{pages} · {total} servidores",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "backupRestore": {
+    "usage": "Uso: loadbackup <ID del servidor de origen> <posición del 1 al 5>. El destino es este servidor.",
+    "denied": "Debes seguir siendo propietario de ambos servidores y el bot necesita Administrator en ambos. No pude confirmar esos permisos o el acceso al canal.",
+    "conflict": "La copia seleccionada cambió. No se inició la restauración. Abre una nueva vista previa.",
+    "expired": "La confirmación venció. No se inició la restauración.",
+    "busy": "Ya hay una restauración pendiente o con resultado incierto en este servidor. Revisa su estado antes de continuar.",
+    "unconfirmed": "No pude confirmar el resultado. El servidor puede haber quedado restaurado parcialmente. No repitas la operación: revisa su estado y la recuperación.",
+    "unavailable": "No pude preparar o verificar la restauración. No se confirma ningún cambio.",
+    "invalidBackup": "La copia no está disponible o no tiene un formato compatible con su servidor de origen.",
+    "delivery": "No pude entregar el aviso previo. No se inició la restauración.",
+    "confirm": "Restaurar este servidor",
+    "cancel": "Cancelar",
+    "notYours": "Solo quien solicitó esta restauración puede confirmarla.",
+    "cancelled": "Restauración cancelada. No se inició ningún cambio.",
+    "preparing": "Comprobando la copia y los permisos antes de restaurar…",
+    "requesting": "Preparando la restauración de la copia `{backup}` en `{target}`. Recibirás el resultado aquí.",
+    "returned": "La biblioteca devolvió un resultado para `{target}`. Comprueba canales, roles y datos; esta respuesta no verifica la restauración completa.",
+    "preview": "⚠️ Se borrará la estructura actual de **{name}** (`{target}`) antes de restaurar. Puede eliminar canales, roles y mensajes.\nOrigen: `{source}` · posición {slot}\nCopia: `{backup}` · creada <t:{created}:f>\nNo hay reversión automática. Confirma solo si este es el destino y la copia que quieres usar."
+  }
+}

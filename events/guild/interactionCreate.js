@@ -1,13 +1,18 @@
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const { commandCategoryEnabled } = require('../../bot/runtime/policy')
+const { t, localeFor } = require('../../services/i18n')
 //Import Modules
-const config = require(`${process.cwd()}/botconfig/config.json`);
-const ee = require(`${process.cwd()}/botconfig/embed.json`);
-const settings = require(`../../botconfig/settings.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+const ee = require(`${process.cwd()}/config/embed.json`);
+const settings = require(`../../config/settings.json`);
 const { onCoolDown, escapeRegex, delay, simple_databasing, databasing, handlemsg, check_if_dj } = require(
-    `${process.cwd()}/handlers/functions`
+    `${process.cwd()}/bot/runtime/functions`
 );
 const Discord = require("discord.js");
+const { executeSlashCommand } = require('../../bot/runtime/execution');
 module.exports = async (client, interaction) => {
-    console.log(`[EVENT-FIRE] interactionCreate triggered — type: ${interaction?.type} | user: ${interaction?.user?.tag} | guild: ${interaction?.guild?.name}`);
+    if (!client._dbReady) return;
     // Autocomplete handler
     if (interaction?.isAutocomplete()) {
         const CategoryName = interaction?.commandName
@@ -15,6 +20,10 @@ module.exports = async (client, interaction) => {
         let cmd = false
         if (subCmd && client.slashCommands.has(CategoryName + subCmd)) cmd = client.slashCommands.get(CategoryName + subCmd)
         else if (client.slashCommands.has('normal' + CategoryName)) cmd = client.slashCommands.get('normal' + CategoryName)
+        if (cmd && !commandCategoryEnabled(client.settings.get(interaction.guildId) || {}, cmd.category || CategoryName)) {
+            await interaction.respond([]).catch(() => {})
+            return
+        }
         if (cmd?.autocomplete) {
             try { await cmd.autocomplete(client, interaction) } catch {}
         }
@@ -37,7 +46,7 @@ module.exports = async (client, interaction) => {
     const { guild } = member;
     if (!guild) {
         return interaction
-            ?.reply({ content: "❌ ¡Las interacciones solo funcionan dentro de servidores!", ephemeral: true })
+            ?.reply({ content: obeyUi.owned("❌ ¡Las interacciones solo funcionan dentro de servidores!"), ephemeral: true })
             .catch(() => {});
     }
     const CategoryName = interaction?.commandName;
@@ -57,7 +66,10 @@ module.exports = async (client, interaction) => {
         command = client.slashCommands.get("normal" + CategoryName);
     }
     if (command) {
-        if (!command.category?.toLowerCase().includes("nsfw") && botchannel.toString() !== "") {
+        if (!commandCategoryEnabled(guild_settings, command.category || CategoryName)) {
+            return interaction.reply({ content: t(localeFor(client, guild.id), 'setup.categories.blocked'), ephemeral: true, allowedMentions: { parse: [] } });
+        }
+        if (botchannel.toString() !== "") {
             if (!botchannel.includes(channelId) && !member.permissions.has(Discord.PermissionFlagsBits.Administrator)) {
                 for (const channelId of botchannel) {
                     let channel = guild.channels.cache.get(channelId);
@@ -71,10 +83,10 @@ module.exports = async (client, interaction) => {
                     embeds: [
                         new Discord.EmbedBuilder()
                             .setColor(es.wrongcolor)
-                            .setFooter(client.getFooter(es))
-                            .setTitle(client.la[ls].common.botchat.title)
+                            .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                            .setTitle(obeyUi.limit(client.la[ls].common.botchat.title, 256))
                             .setDescription(
-                                `${client.la[ls].common.botchat.description}\n> ${botchannel.map(c => `<#${c}>`).join(", ")}`
+                                obeyUi.limit(`${client.la[ls].common.botchat.description}\n> ${botchannel.map(c => `<#${c}>`).join(", ")}`, 4096)
                             ),
                     ],
                 });
@@ -98,10 +110,10 @@ module.exports = async (client, interaction) => {
                     ephemeral: true,
                     embeds: [
                         new Discord.EmbedBuilder().setColor(es.wrongcolor).setTitle(
-                            handlemsg(client.la[ls].common.cooldown, {
+                            obeyUi.limit(handlemsg(client.la[ls].common.cooldown, {
                                 time: timeLeft.toFixed(1),
                                 commandname: command.name,
-                            })
+                            }), 256)
                         ),
                     ],
                 }); //send an information message
@@ -124,20 +136,22 @@ module.exports = async (client, interaction) => {
                     embeds: [
                         new Discord.EmbedBuilder()
                             .setColor(es.wrongcolor)
-                            .setFooter(client.getFooter(es))
-                            .setTitle(client.la[ls].common.permissions.title)
+                            .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                            .setTitle(obeyUi.limit(client.la[ls].common.permissions.title, 256))
                             .setDescription(
-                                `${client.la[ls].common.permissions.description}\n> \`${command.memberpermissions.join("`, ``")}\``
+                                obeyUi.limit(`${client.la[ls].common.permissions.description}\n> \`${command.memberpermissions.join("`, ``")}\``, 4096)
                             ),
                     ],
                 });
             }
         }
 
-        const player = client.shoukaku?.players?.get(guild.id) ?? null;
+        const player = client.music?.getPlayer?.(guild.id) ?? null;
         const mstate = client.music?.getState(guild.id) ?? null;
 
-        if (player?.node && !player.node.connected) player.node.connect();
+
+        const musicDenial = require('../../services/music/permissions').commandDenial(client, member, command.name, mstate?.currentTrack);
+        if (musicDenial) return interaction.reply({ content: musicDenial, ephemeral: true });
 
         if (command.parameters) {
             if (command.parameters.type == "music") {
@@ -152,15 +166,10 @@ module.exports = async (client, interaction) => {
                         embeds: [
                             new Discord.EmbedBuilder()
                                 .setColor(es.wrongcolor)
-                                .setFooter(client.getFooter(es))
-                                .setTitle(client.la[ls].common.join_vc),
+                                .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                .setTitle(obeyUi.limit(client.la[ls].common.join_vc, 256)),
                         ],
                     });
-                }
-                //If there is no player, then kick the bot out of the channel, if connected to
-                if (!player && mechannel) {
-                    await guild.members.me.voice.disconnect().catch(e => {});
-                    await delay(350);
                 }
                 if (mstate?.currentTrack && command.parameters.check_dj) {
                     if (check_if_dj(client, interaction?.member, mstate.currentTrack?.info || mstate.currentTrack)) {
@@ -168,9 +177,9 @@ module.exports = async (client, interaction) => {
                             embeds: [
                                 new Discord.EmbedBuilder()
                                     .setColor(ee.wrongcolor)
-                                    .setFooter({ text: `${ee.footertext}`, iconURL: `${ee.footericon}` })
-                                    .setTitle(` <:no:833101993668771842> **¡No eres DJ ni el solicitante de la canción!**`)
-                                    .setDescription(` **ROLES DE DJ:**\n${check_if_dj(client, interaction?.member, mstate.currentTrack?.info || mstate.currentTrack)}`),
+                                    .setFooter(obeyMeta.asFooter({ text: `${ee.footertext}`, iconURL: `${ee.footericon}` }))
+                                    .setTitle(obeyUi.limit(` ${obeyUi.markup("icon.error")} **¡No eres DJ ni el solicitante de la canción!**`, 256))
+                                    .setDescription(obeyUi.limit(` **ROLES DE DJ:**\n${check_if_dj(client, interaction?.member, mstate.currentTrack?.info || mstate.currentTrack)}`, 4096)),
                             ],
                             ephemeral: true,
                         });
@@ -185,21 +194,20 @@ module.exports = async (client, interaction) => {
                             embeds: [
                                 new Discord.EmbedBuilder()
                                     .setColor(es.wrongcolor)
-                                    .setFooter(client.getFooter(es))
-                                    .setTitle(client.la[ls].common.nothing_playing),
+                                    .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                    .setTitle(obeyUi.limit(client.la[ls].common.nothing_playing, 256)),
                             ],
                         });
                     }
                     if (!mechannel) {
-                        try { await client.shoukaku?.leaveVoiceChannel(guild.id); await delay(350); } catch {}
                         not_allowed = true;
                         return interaction?.reply({
                             ephemeral: true,
                             embeds: [
                                 new Discord.EmbedBuilder()
                                     .setColor(es.wrongcolor)
-                                    .setFooter(client.getFooter(es))
-                                    .setTitle(client.la[ls].common.not_connected),
+                                    .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                    .setTitle(obeyUi.limit(client.la[ls].common.not_connected, 256)),
                             ],
                         });
                     }
@@ -213,13 +221,13 @@ module.exports = async (client, interaction) => {
                             embeds: [
                                 new Discord.EmbedBuilder()
                                     .setColor(es.wrongcolor)
-                                    .setFooter(client.getFooter(es))
-                                    .setTitle(client.la[ls].common.nothing_playing),
+                                    .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                    .setTitle(obeyUi.limit(client.la[ls].common.nothing_playing, 256)),
                             ],
                         });
                     }
                 }
-                // check same voice channel using Shoukaku state
+                // check same voice channel using NyxLink state
                 const botVcId = mstate?.voiceChannelId || mechannel?.id
                 if (botVcId && channel.id !== botVcId && !command.parameters.notsamechannel) {
                     return interaction?.reply({
@@ -227,9 +235,9 @@ module.exports = async (client, interaction) => {
                         embeds: [
                             new Discord.EmbedBuilder()
                                 .setColor(es.wrongcolor)
-                                .setFooter(client.getFooter(es))
-                                .setTitle(client.la[ls].common.wrong_vc)
-                                .setDescription(`Canal: <#${botVcId}>`),
+                                .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+                                .setTitle(obeyUi.limit(client.la[ls].common.wrong_vc, 256))
+                                .setDescription(obeyUi.limit(`Canal: <#${botVcId}>`, 4096)),
                         ],
                     });
                 }
@@ -259,6 +267,8 @@ module.exports = async (client, interaction) => {
             guildId: interaction?.guildId,
         };
         //Execute the Command
-        command.run(client, interaction, interaction?.member.user, es, ls, prefix, player, message);
+        await executeSlashCommand(interaction, () =>
+            command.run(client, interaction, interaction?.member.user, es, ls, prefix, player, message)
+        );
     }
 };

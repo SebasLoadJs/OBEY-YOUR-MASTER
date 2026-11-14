@@ -1,8 +1,10 @@
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/botconfig/emojis.json`);
-const { duration, nFormatter, handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
+const { duration, nFormatter, handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 const moment = require("moment");
 const fs = require("fs");
 module.exports = {
@@ -30,12 +32,12 @@ module.exports = {
                 embeds: [
                     new EmbedBuilder()
                         .setColor(es.color)
-                        .setFooter(client.getFooter("It could take up to 30 Seconds ...", client.user.displayAvatarURL()))
-                        .setAuthor({
+                        .setFooter(obeyMeta.asFooter(client.getFooter("It could take up to 30 Seconds ...", client.user.displayAvatarURL())))
+                        .setAuthor(obeyMeta.asAuthor({
                             name: handlemsg(client.la[ls].cmds.info.commandcount.tempmsg),
-                            iconURL: "https://cdn.discordapp.com/emojis/756773010123522058.gif",
+                            iconURL: obeyUi.image("motion.cargando"),
                             url: "https://github.com/melodiabl"
-                        }),
+                        })),
                 ],
                 ephemeral: true,
             });
@@ -78,7 +80,7 @@ module.exports = {
                                     : client.user.displayAvatarURL()
                                 : null
                         )
-                        .setFooter(client.getFooter(es))
+                        .setFooter(obeyMeta.asFooter(client.getFooter(es)))
 .setTitle(handlemsg(client.la[ls].cmds.info.commandcount.title, { cmdcount: client.commands.size }))
                         .setDescription(
                             handlemsg(client.la[ls].cmds.info.commandcount.description, {
@@ -96,7 +98,7 @@ module.exports = {
                 embeds: [
                     new EmbedBuilder()
                         .setColor(es.wrongcolor)
-                        .setFooter(client.getFooter(es))
+                        .setFooter(obeyMeta.asFooter(client.getFooter(es)))
 .setTitle(client.la[ls].common.erroroccur)
                         .setDescription(eval(client.la[ls]["cmds"]["info"]["color"]["variable2"])),
                 ],

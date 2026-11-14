@@ -11,9 +11,23 @@ const schema = new Schema({
   enabled247:     { type: Boolean, default: false },
   channel247Id:   { type: String, default: null },
   text247Id:      { type: String, default: null },
+  radioSource:    { type: String, default: '' },
+  radioVolume:    { type: Number, default: 50 },
+  radioTrackId:   { type: String, default: '' },
   // Setup (canal de peticiones de música)
   setupChannelId: { type: String, default: null },
   setupTextId:    { type: String, default: null },
+  setupTargetId:  { type: String, default: '' },
+  setupPublicationNonce: { type: String, default: '' },
+  setupCreationNonce: { type: String, default: '' },
+  setupChannelName: { type: String, default: 'musica' },
+  setupReceiptOverride: { type: String, default: '' },
+  setupDeleteConfirmation: { type: String, default: '' },
+  setupLegacyConfirmation: { type: String, default: '' },
+  // Panel de letras: recuperar el mensaje existente tras reiniciar.
+  lyricsLiveEnabled: { type: Boolean, default: false },
+  lyricsLiveMessageId: { type: String, default: null },
+  lyricsLiveChannelId: { type: String, default: null },
   // Estado de voz
   voiceStatus:    { type: Boolean, default: true },
 }, { timestamps: true })

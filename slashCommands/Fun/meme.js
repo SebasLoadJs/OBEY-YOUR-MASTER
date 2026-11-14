@@ -1,11 +1,13 @@
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const fetch = require("node-fetch");
 const Discord = require("discord.js");
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const config = require(`${process.cwd()}/config/config.json`);
 const canvacord = require("canvacord");
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const request = require("request");
-const emoji = require(`${process.cwd()}/botconfig/emojis.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const subreddits = ["memes", "DeepFriedMemes", "bonehurtingjuice", "surrealmemes", "dankmemes", "meirl", "me_irl", "funny"];
 const path = require("path");
 module.exports = {
@@ -20,13 +22,13 @@ module.exports = {
                 embeds: [
                     new EmbedBuilder()
                         .setColor(es.wrongcolor)
-                        .setFooter(client.getFooter(es))
-.setTitle(client.la[ls].common.disabled.title)
+                        .setFooter(obeyMeta.asFooter(client.getFooter(es)))
+.setTitle(obeyUi.limit(client.la[ls].common.disabled.title, 256))
                         .setDescription(
-                            require(`${process.cwd()}/handlers/functions`).handlemsg(
+                            obeyUi.limit(require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                                 client.la[ls].common.disabled.description,
                                 { prefix: prefix }
-                            )
+                            ), 4096)
                         ),
                 ],
                 ephemeral: true,
@@ -38,7 +40,7 @@ module.exports = {
         const selected = data[Math.floor(Math.random() * data.length)];
         if (!selected || !selected.hash)
             return interaction?.reply({
-                content: `❌ **Could not find a new Meme...**\n> *Try again please!*`,
+                content: `${obeyUi.markup("icon.error")} **Could not find a new Meme...**\n> *Try again please!*`,
                 ephemeral: true,
             });
         return interaction?.reply({
