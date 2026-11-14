@@ -3,15 +3,18 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Activity, Disc3, LayoutDashboard, ShieldCheck, Terminal, Vote } from 'lucide-react'
 
-type HealthData = { status: string; bot: { guilds: number; users: number; pingMs: number | null; uptimeSeconds: number } }
+type HealthData = { ok: boolean; ready: boolean; guilds: number; uptimeSeconds: number }
+type StatsData = { guilds?: number; users?: number; activePlayers?: number }
 type FeaturesData = { topgg?: { enabled: boolean; voteUrl: string | null } }
 
 export default function HomePage() {
   const [health, setHealth] = useState<HealthData | null>(null)
+  const [stats, setStats] = useState<StatsData | null>(null)
   const [features, setFeatures] = useState<FeaturesData | null>(null)
 
   useEffect(() => {
     fetch('/api/public/health').then(r => r.ok ? r.json() : null).then(d => d && setHealth(d)).catch(() => {})
+    fetch('/api/stats').then(r => r.ok ? r.json() : null).then(d => d && setStats(d)).catch(() => {})
     fetch('/api/public/features').then(r => r.ok ? r.json() : null).then(d => d && setFeatures(d)).catch(() => {})
   }, [])
 
@@ -43,7 +46,7 @@ export default function HomePage() {
       <main style={{ maxWidth: 1120, margin: '0 auto', padding: '48px 24px 80px' }}>
         <section style={{ padding: '40px 32px', borderRadius: 20, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 20 }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, width: 'fit-content', padding: '6px 12px', borderRadius: 999, background: 'var(--raised)', border: '1px solid var(--border)', fontSize: 13, color: 'var(--accent)' }}>
-            <Activity size={14} /> {health?.status === 'ok' ? 'Sistema operativo' : 'Panel Web & Bot Discord'}
+            <Activity size={14} /> {health?.ok && health?.ready ? 'Sistema operativo' : 'Panel Web & Bot Discord'}
           </span>
           <h1 style={{ margin: 0, fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.1 }}>Control total de tu servidor Discord en un solo lugar</h1>
           <p style={{ margin: 0, maxWidth: 680, color: 'var(--muted)', fontSize: 17, lineHeight: 1.6 }}>
@@ -57,11 +60,11 @@ export default function HomePage() {
               <Terminal size={17} /> Explorar Comandos
             </Link>
           </div>
-          {health && (
+          {(health || stats) && (
             <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', paddingTop: 12, borderTop: '1px solid var(--border)', fontSize: 14, color: 'var(--muted)' }}>
-              <span><strong style={{ color: 'var(--text)' }}>{health.bot.guilds}</strong> servidores</span>
-              <span><strong style={{ color: 'var(--text)' }}>{health.bot.users.toLocaleString('es-ES')}</strong> usuarios</span>
-              <span>Latencia: <strong style={{ color: 'var(--text)' }}>{health.bot.pingMs ?? '—'} ms</strong></span>
+              <span><strong style={{ color: 'var(--text)' }}>{stats?.guilds ?? health?.guilds ?? '—'}</strong> servidores</span>
+              <span><strong style={{ color: 'var(--text)' }}>{typeof stats?.users === 'number' ? stats.users.toLocaleString('es-ES') : '—'}</strong> usuarios</span>
+              <span>Reproductores activos: <strong style={{ color: 'var(--text)' }}>{stats?.activePlayers ?? 0}</strong></span>
             </div>
           )}
         </section>
