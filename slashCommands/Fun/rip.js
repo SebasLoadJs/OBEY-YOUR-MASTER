@@ -1,4 +1,4 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, AttachmentBuilder } = require('discord.js')
 const Canvas = require('@napi-rs/canvas')
 

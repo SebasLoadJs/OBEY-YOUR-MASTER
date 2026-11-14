@@ -1,8 +1,8 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
-const { localeFor } = require('../../handlers/i18n')
-const { registry } = require('../../handlers/assets/registry')
-const { t } = require('../../handlers/i18n')
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const { localeFor } = require('../../services/i18n')
+const { registry } = require('../../services/assets/registry')
+const { t } = require('../../services/i18n')
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js')
 
 function fmtMs(ms) {

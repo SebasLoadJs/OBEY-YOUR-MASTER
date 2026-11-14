@@ -1,4 +1,4 @@
-const { runBotChannelCommand } = require('../../handlers/bot-channel-command')
+const { runBotChannelCommand } = require('../../bot/runtime/channel')
 module.exports = {
   name: 'removebotchat', aliases: ['removebotchat'], category: 'Settings',
   description: 'Retira un canal de la lista de comandos permitidos', usage: 'removebotchat #canal',

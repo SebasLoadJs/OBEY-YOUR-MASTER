@@ -80,7 +80,7 @@ test('jump rejects current permission loss and a disabled music module', async (
 })
 
 function httpAction() {
-  const file = require.resolve('../dashboard/index.js'), source = fs.readFileSync(file, 'utf8')
+  const file = require.resolve('../api/server.js'), source = fs.readFileSync(file, 'utf8')
   const start = source.indexOf("  app.post('/api/player/:guildId/action'")
   const end = source.indexOf("  app.get('/api/player/:guildId/top-tracks'", start)
   assert.ok(start >= 0 && end > start)

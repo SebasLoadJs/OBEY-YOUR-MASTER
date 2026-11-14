@@ -1,4 +1,4 @@
-const { openEmbedSetup } = require('../../handlers/setup-embed')
+const { openEmbedSetup } = require('../../bot/setup/embed')
 
 module.exports = {
   name: "setup-embed",

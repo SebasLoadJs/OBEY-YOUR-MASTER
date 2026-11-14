@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const test = require('node:test')
 const fs = require('node:fs')
 const path = require('node:path')
-const { joinlistReason } = require('../handlers/welcome-joinlist')
+const { joinlistReason } = require('../bot/runtime/welcome')
 
 test('joinlist messages interpolate values as ordinary text, never executable expressions', () => {
   const malicious = '${process.exit(99)}`\n @everyone'
@@ -21,7 +21,7 @@ test('joinlist reason is bounded and handles missing rule or guild names', () =>
 })
 
 test('joinlist member enforcement has no direct eval of rule reasons', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../handlers/welcome.js'), 'utf8')
+  const source = fs.readFileSync(path.join(__dirname, '../bot/features/welcome.js'), 'utf8')
   assert.doesNotMatch(source, /eval\(reason\)/)
   assert.match(source, /joinlistReason\(/)
 })

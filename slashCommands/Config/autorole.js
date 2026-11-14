@@ -1,4 +1,4 @@
-const { configureRoles } = require('../../handlers/configuration-roles')
+const { configureRoles } = require('../../services/config/roles')
 module.exports = {
   name: 'autorole',
   description: 'Añadir o quitar un rol que se da automáticamente al entrar',

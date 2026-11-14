@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const { getArtist } = require('../handlers/music/artists')
-const { searchCatalogNodes } = require('../bot/modulos/musica/datos/catalogo')
+const { getArtist } = require('../services/music/artists')
+const { searchCatalogNodes } = require('../services/music/catalog/search')
 
 const artistUri = 'https://open.spotify.com/artist/1111111111111111111111'
 const artistInfo = { name: 'Adela' }
@@ -114,14 +114,13 @@ test('captured NodeLink album search keeps its real album identity', async () =>
 })
 
 test('captured Spotify and Apple Music tops work through the real NodeLink view', async () => {
-  const { nodeView } = require('../handlers/music/node-view')
   for (const fixture of require('./fixtures/music/providers.json').responses.filter(x => /^https:/.test(x.query))) {
     const uri = fixture.query.replace('/artist/_/', '/artist/')
     const native = { identifier: 'captured', isNodeLink: true, rest: { loadTracks: async query => {
       assert.equal(query, fixture.query)
       return structuredClone(fixture.response)
     } } }
-    const profile = await getArtist({ nodePool: { candidates: () => [nodeView(native)] } }, uri)
+    const profile = await getArtist({ nodePool: { candidates: () => [native] } }, uri)
     assert.equal(profile.artist.uri, uri)
     assert.equal(profile.tracks.length, 3)
     assert.equal(profile.availability, undefined)
@@ -130,14 +129,14 @@ test('captured Spotify and Apple Music tops work through the real NodeLink view'
 })
 
 test('Discord explains missing tops on a verified artist instead of reporting no search results', async () => {
-  const { EventEmitter } = require('node:events'), { nodeView } = require('../handlers/music/node-view')
-  const { openCatalogPicker } = require('../bot/modulos/musica/comandos/buscar')
+  const { EventEmitter } = require('node:events')
+  const { openCatalogPicker } = require('../services/music/commands/search')
   const fixture = require('./fixtures/music/providers.json').responses.find(x => x.query.startsWith('https://open.spotify.com/artist/'))
   for (const locale of ['es', 'en']) {
     const response = structuredClone(fixture.response); response.data.tracks = []
     const collector = new EventEmitter(), renders = []
     const native = { identifier: 'partial', isNodeLink: true, rest: { loadTracks: async () => response } }
-    const client = { nodePool: { candidates: () => [nodeView(native)] } }
+    const client = { nodePool: { candidates: () => [native] } }
     await openCatalogPicker({ client, query: 'Adela', locale, guild: { id: 'guild' }, actor: { id: 'actor' }, results: { tracks: [], albums: [], artists: [{ title: 'ADÉLA', type: 'artist', uri: fixture.query }] }, edit: async payload => { renders.push(payload); return { createMessageComponentCollector: () => collector } } })
     await collector.listeners('collect')[0]({ customId: 'srch_pick', values: ['0'], user: { id: 'actor' }, deferUpdate: async () => {}, followUp: async () => {} })
     const embed = renders.at(-1).embeds[0].toJSON()
@@ -145,18 +144,4 @@ test('Discord explains missing tops on a verified artist instead of reporting no
     assert.match(embed.description, locale === 'es' ? /proveedor.*canciones populares/i : /provider.*top tracks/i)
     assert.doesNotMatch(embed.description, /No hay pistas|No tracks found/i)
   }
-})
-
-test('web artist view explains a partial profile while keeping it distinct from an empty search', () => {
-  const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm')
-  const source = fs.readFileSync(path.join(__dirname, '../dashboard/views/pages/player.ejs'), 'utf8')
-  const code = source.match(/function renderCatalog\(container, catalog, artist = null\) \{[\s\S]*?\n\}/)[0]
-  const document = { getElementById: () => ({ style: {} }), querySelectorAll: () => [] }
-  const render = vm.runInNewContext('let lastCatalog, activeResultKind = "all";\n' + code + '\nrenderCatalog', { document, resultItems: () => [] })
-  const container = { innerHTML: '', appendChild: () => {} }
-  render(container, { tracks: [], albums: [], artists: [], availability: 'top_tracks_unavailable' }, { title: 'ADÉLA' })
-  assert.match(container.innerHTML, /proveedor.*canciones populares/i)
-  assert.doesNotMatch(container.innerHTML, /Sin resultados para esta búsqueda/)
-  render(container, { tracks: [], albums: [], artists: [] })
-  assert.match(container.innerHTML, /Sin resultados para esta búsqueda/)
 })

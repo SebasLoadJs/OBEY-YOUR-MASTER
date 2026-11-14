@@ -1,4 +1,4 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const Birthday = require(`${process.cwd()}/database/schemas/BirthdaySchema`)
 module.exports = {

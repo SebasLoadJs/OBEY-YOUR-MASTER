@@ -1,14 +1,14 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const Discord = require("discord.js");
 const { EmbedBuilder, PermissionFlagsBits,
     ButtonStyle
 } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const config = require(`${process.cwd()}/config/config.json`);
 const ms = require("ms");
-const { databasing } = require(`${process.cwd()}/handlers/functions`);
+const { databasing } = require(`${process.cwd()}/bot/runtime/functions`);
 const backup = require("discord-backup");
-const { allEmojis } = require("../../botconfig/emojiFunctions");
+const { allEmojis } = require("../../config/emojiFunctions");
 module.exports = {
     name: "createbackup",
     aliases: ["create-backup", "cbackup", "backup"],

@@ -1,4 +1,4 @@
-const { runBotInfo } = require('../../handlers/project/bot-info')
+const { runBotInfo } = require('../../services/project/about')
 module.exports = {
   name: 'botinfo', aliases: ['info', 'about', 'stats', 'infobot'], category: 'Info',
   description: 'Muestra información y estado del bot', usage: 'botinfo', type: 'bot',

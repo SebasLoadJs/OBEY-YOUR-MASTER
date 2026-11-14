@@ -1,4 +1,4 @@
-const { openVoiceRules } = require('../../handlers/setup-voice-rules')
+const { openVoiceRules } = require('../../bot/setup/voice')
 
 module.exports = {
   name: "setup-joinvc",

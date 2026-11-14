@@ -1,6 +1,6 @@
-const { runLyrics } = require('../../handlers/music/lyrics-command')
+const { runLyrics } = require('../../services/music/lyrics/command')
 const { EmbedBuilder } = require('discord.js')
-const { localeFor, t } = require('../../handlers/i18n')
+const { localeFor, t } = require('../../services/i18n')
 module.exports = {
   name: 'lyrics',
   category: 'Music',

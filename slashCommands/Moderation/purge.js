@@ -1,4 +1,4 @@
-const { runSlashPurge } = require('../../src/modules/moderation/discord/purge-commands')
+const { runSlashPurge } = require('../../services/moderation/discord/purge')
 
 module.exports = {
   name: 'purge', description: 'Eliminar mensajes recientes del canal actual',

@@ -1,4 +1,4 @@
-const { openJtcSetup } = require('../../handlers/setup-voice-resources')
+const { openJtcSetup } = require('../../bot/setup/voice')
 module.exports = {
   name: "setup-jtc",
   category: "Setup",

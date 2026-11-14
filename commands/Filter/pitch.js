@@ -5,5 +5,5 @@ module.exports = {
   description: 'Cambia el pitch (usa /filter)',
   usage: 'pitch',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('pitch'),
+  run: require('../../services/music/compat')('pitch'),
 }

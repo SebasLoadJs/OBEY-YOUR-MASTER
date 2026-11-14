@@ -1,4 +1,4 @@
-const { runOwnerServers } = require('../../handlers/owner-server-list')
+const { runOwnerServers } = require('../../bot/owner/servers')
 module.exports = {
   name: 'servers', aliases: ['serversin', 'guilds', 'guildsin'], category: 'Info',
   description: 'Consulta privada de los servidores del bot para sus propietarios actuales',

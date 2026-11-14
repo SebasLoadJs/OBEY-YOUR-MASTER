@@ -1,4 +1,4 @@
-const { openSetup } = require('../../handlers/setup-navigation')
+const { openSetup } = require('../../bot/setup/navigation')
 
 module.exports = {
   name: 'setup',

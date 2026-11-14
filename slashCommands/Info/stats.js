@@ -1,9 +1,9 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
-const { getRandomInt, handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
+const { getRandomInt, handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "stats",
     description: "Muestra estadísticas de música, como la cantidad de comandos y canciones reproducidas, etc.",

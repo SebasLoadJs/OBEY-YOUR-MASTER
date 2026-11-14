@@ -1,4 +1,4 @@
-const { fx, E } = require("../../bot/modulos/musica/vistas/respuestas")
+const { fx, E } = require("../../services/music/replies")
 module.exports = {
   name: 'stoploop', category: 'Music',
   aliases: ['noloop', 'norepeat'],

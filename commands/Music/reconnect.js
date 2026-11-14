@@ -1,4 +1,4 @@
-const { fx, err, E, voiceErrorText } = require("../../bot/modulos/musica/vistas/respuestas")
+const { fx, err, E, voiceErrorText } = require("../../services/music/replies")
 module.exports = {
   name: 'reconnect', category: 'Music',
   aliases: ['rc'],

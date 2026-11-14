@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "showOnWeb": false,
+  "showInBot": false,
+  "voteUrl": "",
+  "postStats": false,
+  "webhook": {
+    "enabled": false,
+    "path": "/api/webhooks/topgg"
+  },
+  "rewards": {
+    "enabled": false,
+    "coins": 250,
+    "roleId": null
+  }
+}

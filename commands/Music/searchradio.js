@@ -5,5 +5,5 @@ module.exports = {
   description: 'Busca radios',
   usage: 'searchradio',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('searchradio'),
+  run: require('../../services/music/compat')('searchradio'),
 }

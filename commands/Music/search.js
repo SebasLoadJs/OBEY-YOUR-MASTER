@@ -1,10 +1,10 @@
-const { searchCatalogPicker } = require("../../bot/modulos/musica/comandos/buscar")
-const obeyUi = require("../../handlers/assets/system")
-const { localeFor } = require('../../handlers/i18n')
+const { searchCatalogPicker } = require("../../services/music/commands/search")
+const obeyUi = require("../../services/assets/system")
+const { localeFor } = require('../../services/i18n')
 // Búsqueda estilo Soundy: pestañas 🎵 Pistas / 💿 Álbumes (clasificadas) + menú para elegir.
 const { EmbedBuilder, PermissionFlagsBits } = require('discord.js')
-const { config } = require('../../handlers/music/config')
-const { E, err } = require("../../bot/modulos/musica/vistas/catalogo")
+const { config } = require('../../services/music/config')
+const { E, err } = require("../../services/music/catalog/views")
 
 module.exports = {
   name: 'search',

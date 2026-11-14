@@ -1,7 +1,7 @@
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-const ee = require(`${process.cwd()}/botconfig/embed.json`);
-const settings = require("../botconfig/settings.json");
+const config = require(`${process.cwd()}/config/config.json`);
+const ee = require(`${process.cwd()}/config/embed.json`);
+const settings = require("../config/settings.json");
 const fetch = require("node-fetch");
 module.exports = {
     name: "chat", //the command name for the Slash Command

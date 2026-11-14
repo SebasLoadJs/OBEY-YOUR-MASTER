@@ -1,4 +1,4 @@
-const { runSeek } = require('../../handlers/music/seek-command')
+const { runSeek } = require('../../services/music/commands/seek')
 module.exports = {
   name: 'forward', description: 'Avanza la cancion X segundos',
   parameters: { type: 'music', activeplayer: true, previoussong: false },

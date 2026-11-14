@@ -5,5 +5,5 @@ module.exports = {
   description: 'Reproduce un mix de música',
   usage: 'playmusicmix',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('playmusicmix'),
+  run: require('../../services/music/compat')('playmusicmix'),
 }

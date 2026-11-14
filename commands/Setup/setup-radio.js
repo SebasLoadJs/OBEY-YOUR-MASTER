@@ -1,4 +1,4 @@
-const { openRadioSetup } = require('../../handlers/setup-radio-resources')
+const { openRadioSetup } = require('../../bot/setup/radio')
 module.exports = {
   name: "setup-radio",
   category: "Setup",

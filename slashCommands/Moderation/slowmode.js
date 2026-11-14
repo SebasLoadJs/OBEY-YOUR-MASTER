@@ -1,4 +1,4 @@
-const { runSlashSlowmode } = require('../../src/modules/moderation/discord/slowmode-commands')
+const { runSlashSlowmode } = require('../../services/moderation/discord/slowmode')
 
 module.exports = {
   name: 'slowmode', description: 'Establecer el modo lento en un canal',

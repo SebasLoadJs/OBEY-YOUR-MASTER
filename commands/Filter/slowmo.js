@@ -4,5 +4,5 @@ module.exports = {
   description: 'Activa/desactiva Slowed',
   usage: 'slowmo',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/filter-command')('slowed'),
+  run: require('../../services/music/commands/filter')('slowed'),
 }

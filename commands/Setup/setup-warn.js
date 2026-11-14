@@ -1,4 +1,4 @@
-const { openRoleSettings } = require('../../handlers/setup-role-settings')
+const { openRoleSettings } = require('../../bot/setup/roles')
 
 module.exports = {
   name: "setup-warn",

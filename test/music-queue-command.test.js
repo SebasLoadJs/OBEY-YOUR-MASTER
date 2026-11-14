@@ -111,7 +111,7 @@ test('remove honors both canonical and slash policy names after fetching the mem
 })
 
 function routeFixture() {
-  const file = require.resolve('../dashboard/index.js'), source = fs.readFileSync(file, 'utf8')
+  const file = require.resolve('../api/server.js'), source = fs.readFileSync(file, 'utf8')
   const start = source.indexOf("  app.post('/api/player/:guildId/action'"), end = source.indexOf("  app.get('/api/player/:guildId/top-tracks'", start)
   assert.ok(start >= 0 && end > start)
   let handler, failure, finish
@@ -146,7 +146,7 @@ test('HTTP player controls do not expose private backend exceptions', async () =
 })
 
 test('HTTP add never returns a private provider exception', async () => {
-  const file = require.resolve('../dashboard/index.js'), source = fs.readFileSync(file, 'utf8')
+  const file = require.resolve('../api/server.js'), source = fs.readFileSync(file, 'utf8')
   const start = source.indexOf("  app.post('/api/player/:guildId/add'")
   const end = source.indexOf('  // ─── Socket.IO', start)
   assert.ok(start >= 0 && end > start)
@@ -163,7 +163,7 @@ test('HTTP add never returns a private provider exception', async () => {
 })
 
 test('HTTP queue pages preserve positions and deny access before reading tracks', () => {
-  const file = require.resolve('../dashboard/index.js'), source = fs.readFileSync(file, 'utf8')
+  const file = require.resolve('../api/server.js'), source = fs.readFileSync(file, 'utf8')
   const start = source.indexOf("  app.get('/api/player/:guildId/queue'")
   const end = source.indexOf("  app.post('/api/player/:guildId/action'", start)
   assert.ok(start >= 0 && end > start)

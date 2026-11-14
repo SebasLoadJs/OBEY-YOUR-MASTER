@@ -1,9 +1,9 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
-const { parseMilliseconds, duration, GetUser } = require(`${process.cwd()}/handlers/functions`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
+const { parseMilliseconds, duration, GetUser } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "owneraddmoney",
     category: "Settings",
@@ -23,7 +23,7 @@ module.exports = {
                         .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                         .setTitle(client.la[ls].common.disabled.title)
                         .setDescription(
-                            require(`${process.cwd()}/handlers/functions`).handlemsg(
+                            require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                                 client.la[ls].common.disabled.description,
                                 { prefix: prefix }
                             )

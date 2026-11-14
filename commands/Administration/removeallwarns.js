@@ -1,4 +1,4 @@
-const { runPrefixRemoval } = require('../../src/modules/moderation')
+const { runPrefixRemoval } = require('../../services/moderation')
 
 module.exports = {
     name: 'removeallwarns',

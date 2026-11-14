@@ -5,5 +5,5 @@ module.exports = {
   description: 'Cambia el rate (usa /filter)',
   usage: 'rate',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('rate'),
+  run: require('../../services/music/compat')('rate'),
 }

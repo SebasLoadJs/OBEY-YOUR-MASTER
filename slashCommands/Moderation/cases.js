@@ -1,4 +1,4 @@
-const { runSlashCases } = require('../../src/modules/moderation')
+const { runSlashCases } = require('../../services/moderation')
 module.exports = {
   name: 'cases',
   description: 'Ver el historial de moderación de un usuario',

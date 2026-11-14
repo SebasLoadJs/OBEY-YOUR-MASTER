@@ -5,5 +5,5 @@ module.exports = {
   description: 'Reproduce en SoundCloud',
   usage: 'playsc',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('playsc'),
+  run: require('../../services/music/compat')('playsc'),
 }

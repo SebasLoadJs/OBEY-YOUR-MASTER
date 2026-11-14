@@ -1,4 +1,4 @@
-const { openSupportMenus } = require('../../handlers/setup-support-menus')
+const { openSupportMenus } = require('../../bot/setup/menus')
 module.exports = {
   name: "setup-menuticket",
   category: "Setup",

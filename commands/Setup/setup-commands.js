@@ -1,4 +1,4 @@
-const { openCategorySetup } = require('../../handlers/setup-command-categories')
+const { openCategorySetup } = require('../../bot/setup/categories')
 
 module.exports = {
   name: "setup-commands",

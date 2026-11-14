@@ -1,5 +1,5 @@
-const { registry } = require('../../handlers/assets/registry')
-const { t, localeFor } = require('../../handlers/i18n')
+const { registry } = require('../../services/assets/registry')
+const { t, localeFor } = require('../../services/i18n')
 const { EmbedBuilder } = require('discord.js')
 module.exports = {
   name: 'volume', description: 'Ajusta el volumen (0-200)',

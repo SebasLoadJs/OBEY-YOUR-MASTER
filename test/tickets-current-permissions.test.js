@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
 const { PermissionFlagsBits } = require('discord.js')
-const { createTicketService } = require('../handlers/tickets/service')
+const { createTicketService } = require('../services/tickets/service')
 
 function fixture({ cachedStaff = true, freshStaff = true, botAllowed = true, actorIsOwner = false } = {}) {
   const guildId = '111111111111111111', channelId = '222222222222222222'

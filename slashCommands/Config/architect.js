@@ -1,7 +1,7 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js')
-const { diffBlueprint } = require('../../handlers/architect/diff')
+const { diffBlueprint } = require('../../services/architect/diff')
 module.exports = {
   name: 'architect', description: 'Analizar el servidor y consultar tu propuesta Architect', memberpermissions: ['ManageGuild'],
   options: [{ StringChoices: { name: 'accion', description: 'Consultar Architect o solicitar un análisis persistente', required: false,

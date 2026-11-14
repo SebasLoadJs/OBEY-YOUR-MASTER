@@ -1,10 +1,10 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
-const config = require(`${process.cwd()}/botconfig/config.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const config = require(`${process.cwd()}/config/config.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const { EmbedBuilder, PermissionFlagsBits } = require(`discord.js`);
-const { databasing } = require(`${process.cwd()}/handlers/functions`);
+const { databasing } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: `react`,
     category: "Administration",

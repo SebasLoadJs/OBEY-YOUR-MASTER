@@ -1,4 +1,4 @@
-const { runPrefixMemberAction } = require('../../handlers/moderation/action')
+const { runPrefixMemberAction } = require('../../services/moderation/action')
 
 module.exports = {
     name: 'timeout',

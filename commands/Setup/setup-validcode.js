@@ -1,4 +1,4 @@
-const { openToggleSetup } = require('../../handlers/setup-command-categories')
+const { openToggleSetup } = require('../../bot/setup/categories')
 
 module.exports = {
   name: "setup-validcode",

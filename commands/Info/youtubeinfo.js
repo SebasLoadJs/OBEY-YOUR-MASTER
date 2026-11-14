@@ -1,16 +1,16 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const Discord = require("discord.js");
 const { EmbedBuilder,
     ButtonStyle
 } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const moment = require("moment");
-const { databasing, delay, getLatestVideos, channelInfo } = require("../../handlers/functions");
+const { databasing, delay, getLatestVideos, channelInfo } = require("../../bot/runtime/functions");
 const { ButtonBuilder, ActionRowBuilder } = require("discord.js");
-const { handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const { handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "youtubeinfo",
     aliases: ["ytinfo", "youtubeuserinfo", "ytuserinfo", "ytuser", "youtubeuser"],

@@ -5,5 +5,5 @@ module.exports = {
   description: 'Añade canciones similares',
   usage: 'addsimilar',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('addsimilar'),
+  run: require('../../services/music/compat')('addsimilar'),
 }

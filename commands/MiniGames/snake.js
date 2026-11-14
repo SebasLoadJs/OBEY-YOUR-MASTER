@@ -1,6 +1,6 @@
-const { renderBoard } = require('../../handlers/games/board-image')
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const { renderBoard } = require('../../services/games/board')
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, ButtonBuilder, ActionRowBuilder,
     ButtonStyle
 } = require("discord.js");
@@ -15,8 +15,8 @@ function disableButtons(components) {
 }
 const WIDTH = 15;
 const HEIGHT = 10;
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 class SnakeGame {
     constructor(options = {}) {
         if (!options.message) throw new TypeError("NO_MESSAGE: Please provide a message arguement");
@@ -295,7 +295,7 @@ module.exports = {
                     .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                     .setTitle(obeyUi.limit(client.la[ls].common.disabled.title, 256))
                     .setDescription(
-                        obeyUi.limit(require(`${process.cwd()}/handlers/functions`).handlemsg(client.la[ls].common.disabled.description, {
+                        obeyUi.limit(require(`${process.cwd()}/bot/runtime/functions`).handlemsg(client.la[ls].common.disabled.description, {
                             prefix: prefix,
                         }), 4096)
                     )] }

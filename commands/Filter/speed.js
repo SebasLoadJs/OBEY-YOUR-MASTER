@@ -5,5 +5,5 @@ module.exports = {
   description: 'Cambia la velocidad (usa /filter)',
   usage: 'speed',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('speed'),
+  run: require('../../services/music/compat')('speed'),
 }

@@ -1,4 +1,4 @@
-const { runLyrics } = require('../../handlers/music/lyrics-command')
+const { runLyrics } = require('../../services/music/lyrics/command')
 module.exports = {
   name: 'lyrics',
   description: 'Muestra la letra de la canción actual o de una búsqueda',

@@ -1,6 +1,6 @@
 const { escapeMarkdown } = require('discord.js')
-const { createWarning, requireManualWarningAccess } = require('../../src/modules/moderation')
-const { t, localeFor } = require('../../handlers/i18n')
+const { createWarning, requireManualWarningAccess } = require('../../services/moderation')
+const { t, localeFor } = require('../../services/i18n')
 
 module.exports = {
   name: 'warn',

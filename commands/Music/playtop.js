@@ -1,4 +1,4 @@
-const { runPriority } = require("../../bot/modulos/musica/comandos/prioridad")
+const { runPriority } = require("../../services/music/commands/priority")
 module.exports = {
   name: "playtop",
   category: "Music",

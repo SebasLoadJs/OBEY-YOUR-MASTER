@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const { catalogFailure, publicCatalogReason } = require('../handlers/music/catalog-errors')
+const { catalogFailure, publicCatalogReason } = require('../services/music/catalog/errors')
 
 test('catalog failures distinguish provider authentication, quotas and timeouts', () => {
   assert.equal(catalogFailure({ response: { status: 401 }, message: 'credential=secret' }), 'provider_auth')
@@ -20,7 +20,7 @@ test('artist lookup failure keeps a public error code and never includes upstrea
   const express = require('express')
   const app = express()
   app.use(express.json(), (req, _res, next) => { req.session = { user: { id: 'actor' } }; next() })
-  app.post('/search/:guildId', require('../api/rutas/musica/http')({
+  app.post('/search/:guildId', require('../api/routes/music')({
     client: { music: { search: async () => null }, nodePool: { candidates: () => [] } },
     canManageGuild: () => true
   }))
@@ -38,7 +38,7 @@ test('artist lookup failure keeps a public error code and never includes upstrea
 })
 
 test('artist lookup reports rate limits without leaking a private provider exception', async () => {
-  const { getArtist } = require('../handlers/music/artists')
+  const { getArtist } = require('../services/music/artists')
   const client = { nodePool: { candidates: () => [{
     name: 'node', rest: { resolve: async () => {
       throw Object.assign(Error('private token=secret'), { status: 429 })

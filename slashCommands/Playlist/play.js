@@ -1,11 +1,11 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const Playlist = require('../../database/schemas/PlaylistSchema')
-const { exactPlaylistName } = require('../../handlers/music/playlist-name')
-const { toQueueTrack } = require("../../bot/modulos/musica/servicios/catalogo")
-const { isLikedPlaylist, getLikedPlaylist } = require('../../handlers/music/liked-playlist')
-const { allowedMusicTrack } = require('../../handlers/music/nodes-config')
+const { exactPlaylistName } = require('../../services/music/playlists')
+const { toQueueTrack } = require("../../services/music/catalog")
+const { isLikedPlaylist, getLikedPlaylist } = require('../../services/music/playlists')
+const { allowedMusicTrack } = require('../../services/music/nodes/config')
 
 module.exports = {
   name: 'play',

@@ -3,7 +3,7 @@
   "date": "2026-10-31",
   "scope": "Complete active workload classification, with fourteen retired entries separately traced. Not behavioral acceptance. Current owners and hashes resolve through operation-ownership.json.",
   "inputs": {
-    "inventoryCoreSha256": "d2fa04554600a81ec10807b1d2a42f7ca275f8c3336463e93f868be545a0b560",
+    "inventoryCoreSha256": "11ae57fb26fe5d640d24aed27b1f1b450e3a9cab682294bb2abc3e8fff3ab516",
     "sharedIntentsSha256": "fb37d5cd167e3aed493c3072026f2c996414fb839cedfa094a1afccc975d3a0a",
     "retiredContentSha256": "3fd37040c10b97e812c7d101ac70c9558669cd4ae036e643927350843a9dda30"
   },
@@ -421,764 +421,4983 @@
     }
   },
   "commands": [
-    {"id": "prefix:2048","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:247","capability": "music","reviewedIntents": ["music.always_on.configure"],"flags": []},
-    {"id": "prefix:3d","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:8ball","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-agress","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-baka","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-bite","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-blush","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-bonk","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-bored","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-bully","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-confused","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-cry","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-cuddle","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-dance","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-goodnight","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-happy","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-highfive","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-hug","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-kick","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-kiss","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-nervous","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-pat","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-poke","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-punch","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-sad","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-scream","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-slap","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-smile","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-stare","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-thinking","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-wallpaper","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-wave","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-wink","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-wow","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-yeet","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-yes","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:a-zerotwo","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:abandon","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:abdi","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:addbotchat","capability": "utilities","reviewedIntents": ["configuration.bot_channels"],"flags": []},
-    {"id": "prefix:adddj","capability": "roles","reviewedIntents": ["configuration.dj_roles"],"flags": []},
-    {"id": "prefix:addlevel","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:addmoney","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:addpoints","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:addprevious","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:addquote","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:addrandomall","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:addrole","capability": "roles","reviewedIntents": ["administration.memberRole.change"],"flags": []},
-    {"id": "prefix:addroletobots","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:addroletoeveryone","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:addroletohumans","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:addroletorole","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:addsimilar","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:afewmomentslater","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:affect","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:afk","capability": "profiles","reviewedIntents": [],"flags": []},
-    {"id": "prefix:afkmusic","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:airhorn","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:airpods","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:amazeme","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:america","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:amogus","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:araara","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:archivethread","capability": "moderation","reviewedIntents": ["administration.thread_settings"],"flags": []},
-    {"id": "prefix:armor","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:autoplay","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:avatar","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:balance","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ban","capability": "moderation","reviewedIntents": ["moderation.ban","moderation.log-routing"],"flags": []},
-    {"id": "prefix:bank","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:bans","capability": "moderation","reviewedIntents": ["moderation.bans.list"],"flags": []},
-    {"id": "prefix:bassboost","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:beautiful","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:bed","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:beg","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:bent","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:betrayal-io","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:bhau","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:blackmarket","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:blur","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:botfaq","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:botfilename","capability": "owner","reviewedIntents": ["operations.bot.identity.read"],"flags": []},
-    {"id": "prefix:botinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:bruh","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:buy","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:byemom","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:calc","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:calculator","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:changeavatar","capability": "owner","reviewedIntents": ["operations.bot.profile.update"],"flags": []},
-    {"id": "prefix:changemymind","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:changename","capability": "owner","reviewedIntents": ["operations.bot.profile.update"],"flags": []},
-    {"id": "prefix:changeprefix","capability": "owner","reviewedIntents": ["configuration.prefix.global.set"],"flags": []},
-    {"id": "prefix:changestatus","capability": "owner","reviewedIntents": ["operations.bot.status.configure"],"flags": []},
-    {"id": "prefix:channellock","capability": "moderation","reviewedIntents": ["administration.channel_lock"],"flags": []},
-    {"id": "prefix:channelunlock","capability": "moderation","reviewedIntents": ["administration.channel_lock"],"flags": []},
-    {"id": "prefix:chaoswords","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:chat","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:chess","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:china","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:chipmunk","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:circle","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:clear","capability": "moderation","reviewedIntents": ["moderation.message_purge"],"flags": []},
-    {"id": "prefix:clearbotmessages","capability": "moderation","reviewedIntents": ["moderation.message_purge"],"flags": []},
-    {"id": "prefix:cleareq","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:clearfilter","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:clearqueue","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:cmdreload","capability": "owner","reviewedIntents": ["operations.bot.commandReload.retired"],"flags": []},
-    {"id": "prefix:coinflip","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:coliru","capability": "developer-tools","reviewedIntents": [],"flags": ["external-compiler-boundary-review"]},
-    {"id": "prefix:color","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:commandcount","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:communism","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:compile","capability": "developer-tools","reviewedIntents": [],"flags": ["external-compiler-boundary-review"]},
-    {"id": "prefix:connect4","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:connectioninfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:copymessage","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:corporate","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:createbackup","capability": "recovery","reviewedIntents": [],"flags": []},
-    {"id": "prefix:crime","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:cry","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:customavatar","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:cuteuwu","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:dab","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:daily","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:darthvader","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:dattebayo","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:defaultautoplay","capability": "music","reviewedIntents": ["configuration.music_defaults"],"flags": []},
-    {"id": "prefix:defaultequalizer","capability": "music","reviewedIntents": ["configuration.music_defaults"],"flags": []},
-    {"id": "prefix:defaultvolume","capability": "music","reviewedIntents": ["configuration.music_defaults"],"flags": []},
-    {"id": "prefix:delete","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:deletechannel","capability": "moderation","reviewedIntents": ["administration.resource_delete"],"flags": []},
-    {"id": "prefix:deleterole","capability": "moderation","reviewedIntents": ["administration.resource_delete"],"flags": []},
-    {"id": "prefix:deletethread","capability": "moderation","reviewedIntents": ["administration.thread_delete"],"flags": []},
-    {"id": "prefix:deployslash","capability": "owner","reviewedIntents": ["operations.bot.slash.publish"],"flags": []},
-    {"id": "prefix:deposit","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:detailedeval","capability": "owner","reviewedIntents": ["operations.bot.console.retired"],"flags": []},
-    {"id": "prefix:detailwarn","capability": "moderation","reviewedIntents": ["moderation.warning.history"],"flags": []},
-    {"id": "prefix:developer","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:dice","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:disconnected","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:dm","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:door","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:drake","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:e","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ecohelp","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ecolb","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:editembed","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:editimgembed","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:egg","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:embed","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:embedbuilder","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:emergencymeeting","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:emojiinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:enlarge","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:epic","capability": "feeds","reviewedIntents": [],"flags": []},
-    {"id": "prefix:equalizer","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:esay","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:eval","capability": "owner","reviewedIntents": ["operations.bot.console.retired"],"flags": []},
-    {"id": "prefix:excuseme","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:facepalm","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fact","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:facts","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:failure","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fakenews","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fart","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fasttype","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fight","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:filtros","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fishington-io","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:flip","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:floor","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fnshop","capability": "feeds","reviewedIntents": [],"flags": []},
-    {"id": "prefix:fnstats","capability": "feeds","reviewedIntents": [],"flags": []},
-    {"id": "prefix:forceskip","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:forward","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:game-over","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:getinvitechannel","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "prefix:giggle","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:gimme-ohyeah","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:github","capability": "developer-tools","reviewedIntents": [],"flags": []},
-    {"id": "prefix:giveaway","capability": "giveaways","reviewedIntents": [],"flags": ["P0-C2:input-code-generation"]},
-    {"id": "prefix:globalwarnings","capability": "moderation","reviewedIntents": ["moderation.warning.history"],"flags": []},
-    {"id": "prefix:godwhy","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:grab","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:greyscale","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:guessthenumber","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:guessthepokemon","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:hangman","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:help","capability": "utilities","reviewedIntents": ["utilities.help.read"],"flags": []},
-    {"id": "prefix:honk","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:hourly","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:httpstatus","capability": "developer-tools","reviewedIntents": [],"flags": []},
-    {"id": "prefix:idban","capability": "moderation","reviewedIntents": ["moderation.ban","moderation.log-routing"],"flags": []},
-    {"id": "prefix:ilikecutg","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:illuminati","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:image","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:imgembed","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:instantclose","capability": "tickets","reviewedIntents": [],"flags": []},
-    {"id": "prefix:instantdelete","capability": "tickets","reviewedIntents": [],"flags": []},
-    {"id": "prefix:inventory","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:invert","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:invite","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:invites","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "prefix:invitesleaderboard","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ipad","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:iphone-notification","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:items","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:jail","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:john-cena","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:join","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:jointhread","capability": "moderation","reviewedIntents": ["administration.thread_membership"],"flags": []},
-    {"id": "prefix:jointhreads","capability": "moderation","reviewedIntents": ["administration.thread_membership"],"flags": []},
-    {"id": "prefix:joke","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:jokeoverhead","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:jump","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:keepdistance","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:kick","capability": "moderation","reviewedIntents": ["moderation.kick","moderation.log-routing"],"flags": []},
-    {"id": "prefix:kiss","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:latestquotes","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:laugh","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:leaderboard","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:leaveserver","capability": "owner","reviewedIntents": ["operations.bot.guild.leave"],"flags": []},
-    {"id": "prefix:leavethread","capability": "moderation","reviewedIntents": ["administration.thread_membership"],"flags": []},
-    {"id": "prefix:levelinghelp","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:lieswatter","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:like","capability": "library","reviewedIntents": ["music.likes.set"],"flags": []},
-    {"id": "prefix:likedsongs","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "prefix:listbackups","capability": "recovery","reviewedIntents": [],"flags": []},
-    {"id": "prefix:listbans","capability": "moderation","reviewedIntents": ["moderation.bans.list"],"flags": []},
-    {"id": "prefix:loadbackup","capability": "recovery","reviewedIntents": [],"flags": ["P0-C2:destructive-boundary-review"]},
-    {"id": "prefix:lockchannel","capability": "moderation","reviewedIntents": ["administration.channel_lock"],"flags": []},
-    {"id": "prefix:lockthread","capability": "moderation","reviewedIntents": ["administration.thread_settings"],"flags": []},
-    {"id": "prefix:loop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:loopqueue","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:loopsong","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:lyrics","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:magic","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:manageinvites","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "prefix:margayamc","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:membercount","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:meme","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:mirror","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:modstats","capability": "moderation","reviewedIntents": [],"flags": []},
-    {"id": "prefix:moin-meister","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:monthly","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:move","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:moveme","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:musictop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:mute","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.role-mute"],"flags": []},
-    {"id": "prefix:nani","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:neverhaveiever","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:nickname","capability": "moderation","reviewedIntents": [],"flags": []},
-    {"id": "prefix:nightcore","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:nodes","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:nogodno","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:note","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:notes","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:notstonks","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:nowplaying","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:npm","capability": "developer-tools","reviewedIntents": [],"flags": []},
-    {"id": "prefix:npmpkgsize","capability": "developer-tools","reviewedIntents": [],"flags": []},
-    {"id": "prefix:obama","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ohno","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:oioi","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:oioioi","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:onichan","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:owneraddmoney","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ownergithub","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ownerremovemoney","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:pause","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:pay","capability": "economy","reviewedIntents": ["economy.pay"],"flags": []},
-    {"id": "prefix:permamute","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.role-mute"],"flags": []},
-    {"id": "prefix:permissions","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:pew-pew","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:pi","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:piccolo","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ping","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:pitch","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:play","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playlist","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "prefix:playmsg","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playmusicmix","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playprevious","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playsc","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playskip","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playskipsc","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playsongoftheday","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:playtop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:pokemon","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:poker-night","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:poll","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "prefix:prefix","capability": "configuration","reviewedIntents": ["configuration.prefix.set"],"flags": []},
-    {"id": "prefix:profile","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:quack-quack","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:queue","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:queuestatus","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:quickclick","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:quotes","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:radio","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rainbow","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:randomcase","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:randomcolor","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rank","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rate","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:react","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:reactions","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:reconnect","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:registerall","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:reloadallcmds","capability": "owner","reviewedIntents": ["operations.bot.commandReload.retired"],"flags": []},
-    {"id": "prefix:reloadbot","capability": "owner","reviewedIntents": ["operations.bot.lifecycle.request"],"flags": []},
-    {"id": "prefix:remind","capability": "reminders","reviewedIntents": [],"flags": []},
-    {"id": "prefix:removeallwarns","capability": "moderation","reviewedIntents": ["moderation.warning.remove"],"flags": []},
-    {"id": "prefix:removebotchat","capability": "utilities","reviewedIntents": ["configuration.bot_channels"],"flags": []},
-    {"id": "prefix:removedj","capability": "roles","reviewedIntents": ["configuration.dj_roles"],"flags": []},
-    {"id": "prefix:removedupes","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:removelevel","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:removemoney","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:removepoints","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:removequote","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:removerole","capability": "roles","reviewedIntents": ["administration.memberRole.change"],"flags": []},
-    {"id": "prefix:removerolefrombots","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:removerolefromeveryone","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:removerolefromhumans","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:removerolefromrole","capability": "roles","reviewedIntents": ["administration.memberRole.bulkChange"],"flags": []},
-    {"id": "prefix:removetimeout","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.timeout.remove"],"flags": []},
-    {"id": "prefix:removetrack","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:removevoteskip","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:report","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "prefix:reset","capability": "configuration","reviewedIntents": ["configuration.legacy_reset"],"flags": []},
-    {"id": "prefix:resetranking","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:resetrankingall","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:resetsettings","capability": "owner","reviewedIntents": ["configuration.guild.reset"],"flags": []},
-    {"id": "prefix:restart","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:restartbot","capability": "owner","reviewedIntents": ["operations.bot.lifecycle.request"],"flags": []},
-    {"id": "prefix:resume","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:reverse","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rewind","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rickroll","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rip","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rob","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:roblox","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:rockpaperscissors","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:roleinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:samsung-notification","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:satan","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:savedqueue","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "prefix:savehumanity","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:say","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:search","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:searchplaylist","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:searchradio","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:searchsc","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:searchsimilar","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:seek","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:sell","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:sepia","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:serveravatar","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:serverbanner","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:serverinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:servers","capability": "owner","reviewedIntents": [],"flags": ["P0-C2:exact-owner-match"]},
-    {"id": "prefix:setautoarchiveduration","capability": "moderation","reviewedIntents": ["administration.thread_settings"],"flags": []},
-    {"id": "prefix:setlevel","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:setpoints","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:setup","capability": "configuration","reviewedIntents": ["configuration.setup.navigate"],"flags": []},
-    {"id": "prefix:setup-admin","capability": "configuration","reviewedIntents": ["configuration.admin_roles"],"flags": []},
-    {"id": "prefix:setup-admincmdlog","capability": "logs","reviewedIntents": ["configuration.setup.legacy","moderation.log-routing"],"flags": []},
-    {"id": "prefix:setup-advertise","capability": "owner","reviewedIntents": [],"flags": []},
-    {"id": "prefix:setup-aichat","capability": "configuration","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-anticaps","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antidiscord","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antilink","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antimassmention","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antimasspings","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antimention","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antinewaccount","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antinuke","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antipings","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-antispam","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-apply","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-auditlog","capability": "logs","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-autobackup","capability": "recovery","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-autodelete","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-autoembed","capability": "messages","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-automeme","capability": "feeds","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-autosupport","capability": "tickets","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-autowarn","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-blacklist","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-boost","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-boostlog","capability": "logs","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-commands","capability": "configuration","reviewedIntents": ["configuration.music_category"],"flags": []},
-    {"id": "prefix:setup-counter","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-customcommand","capability": "configuration","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-dailyfact","capability": "feeds","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-embed","capability": "messages","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-epicgamesverify","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-ghost-ping-detector","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-joinlist","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-joinvc","capability": "voice","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-jtc","capability": "voice","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-keyword","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-language","capability": "configuration","reviewedIntents": ["configuration.language.set"],"flags": []},
-    {"id": "prefix:setup-leave","capability": "welcome","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-logger","capability": "logs","reviewedIntents": ["logs.configuration","moderation.log-routing"],"flags": []},
-    {"id": "prefix:setup-membercount","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-menuapply","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-menuticket","capability": "tickets","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-music","capability": "music","reviewedIntents": ["music.request_setup"],"flags": []},
-    {"id": "prefix:setup-mute","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-owner","capability": "owner","reviewedIntents": [],"flags": []},
-    {"id": "prefix:setup-radio","capability": "music","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-rank","capability": "levels","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-reactionrole","capability": "roles","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-reportlog","capability": "logs","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-roster","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-serverstats","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-suggestion","capability": "community","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-ticket","capability": "tickets","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-tiktok","capability": "feeds","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-twitch","capability": "feeds","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-twitter","capability": "feeds","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-validcode","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-warn","capability": "security","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setup-welcome","capability": "welcome","reviewedIntents": ["welcome.autoroles.configure","welcome.configuration"],"flags": []},
-    {"id": "prefix:setup-youtube","capability": "configuration","reviewedIntents": ["configuration.setup.legacy"],"flags": []},
-    {"id": "prefix:setupmusic","capability": "music","reviewedIntents": ["music.request_setup"],"flags": []},
-    {"id": "prefix:sheesh","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:showblacklist","capability": "security","reviewedIntents": [],"flags": []},
-    {"id": "prefix:shuffle","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:shuffleguess","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:sike","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:silly-fart","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:skip","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:skype","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:slots","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:slowmo","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:slowmode","capability": "moderation","reviewedIntents": ["moderation.slowmode"],"flags": []},
-    {"id": "prefix:snake","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:snipe","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:speed","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:sponsor","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:stats","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:stonks","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:stop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:stopbot","capability": "owner","reviewedIntents": ["operations.bot.lifecycle.request"],"flags": []},
-    {"id": "prefix:stoploop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:storeinfo","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:stroke","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:suggest","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "prefix:suiii","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:superidol","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:support","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:sus","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:sync-invites","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "prefix:tempmute","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.role-mute"],"flags": []},
-    {"id": "prefix:test","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:ticket","capability": "tickets","reviewedIntents": [],"flags": []},
-    {"id": "prefix:tictactoe","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:tiktokinfo","capability": "feeds","reviewedIntents": [],"flags": []},
-    {"id": "prefix:timeout","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.timeout"],"flags": []},
-    {"id": "prefix:tiny","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:toggledisabled","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:toggledjonly","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:toggledm","capability": "profiles","reviewedIntents": [],"flags": ["personal-key-in-guild-store-review"]},
-    {"id": "prefix:toggleplaymessage","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:togglepruning","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:togglerequestonly","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:toggleunknowncommandinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:tornado","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:transfer","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:translate","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:trash","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:tremolo","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:trigger","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:tweet","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:twitterinfo","capability": "feeds","reviewedIntents": [],"flags": []},
-    {"id": "prefix:unarchivethread","capability": "moderation","reviewedIntents": ["administration.thread_settings"],"flags": []},
-    {"id": "prefix:unban","capability": "moderation","reviewedIntents": ["moderation.unban"],"flags": []},
-    {"id": "prefix:unlockchannel","capability": "moderation","reviewedIntents": ["administration.channel_lock"],"flags": []},
-    {"id": "prefix:unlockthread","capability": "moderation","reviewedIntents": ["administration.thread_settings"],"flags": []},
-    {"id": "prefix:unmute","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.role-mute"],"flags": []},
-    {"id": "prefix:uno","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:unshuffle","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:unwarn","capability": "moderation","reviewedIntents": ["moderation.warning.remove"],"flags": []},
-    {"id": "prefix:updatemessage","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "prefix:uptime","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:userbanner","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:userid","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:useridban","capability": "moderation","reviewedIntents": ["moderation.ban","moderation.log-routing"],"flags": []},
-    {"id": "prefix:userinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:usertag","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "prefix:uwu","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:vaporwave","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:vibrate","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:vibrato","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:voice","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:voiceleaderboard","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:voicerank","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "prefix:volume","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:voteskip","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "prefix:walking","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:wanted","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:warn","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.warn"],"flags": []},
-    {"id": "prefix:warnings","capability": "moderation","reviewedIntents": ["moderation.warning.history"],"flags": []},
-    {"id": "prefix:wasted","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:weather","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:weekly","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:wetfart","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:whodidthis","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:willyoupressthebutton","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:withdraw","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:work","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "prefix:wouldyourather","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:wow","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "prefix:youtubeinfo","capability": "feeds","reviewedIntents": [],"flags": []},
-    {"id": "prefix:youtubememe","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "prefix:youtubetogether","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:admin.embed","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "slash:admin.say","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "slash:anime.emote","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:birthday.check","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "slash:birthday.list","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "slash:birthday.remove","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "slash:birthday.set","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "slash:chat","capability": "community","reviewedIntents": [],"flags": []},
-    {"id": "slash:config.247","capability": "music","reviewedIntents": ["music.always_on.configure"],"flags": []},
-    {"id": "slash:config.adminrol","capability": "configuration","reviewedIntents": ["configuration.admin_roles"],"flags": []},
-    {"id": "slash:config.architect","capability": "architect","reviewedIntents": ["architect.current_structure.read"],"flags": []},
-    {"id": "slash:config.autorole","capability": "roles","reviewedIntents": ["welcome.autoroles.configure"],"flags": []},
-    {"id": "slash:config.idioma","capability": "configuration","reviewedIntents": ["configuration.language.set"],"flags": []},
-    {"id": "slash:config.logs","capability": "logs","reviewedIntents": ["logs.configuration","moderation.log-routing"],"flags": []},
-    {"id": "slash:config.musica","capability": "music","reviewedIntents": ["configuration.music_category"],"flags": []},
-    {"id": "slash:config.prefix","capability": "configuration","reviewedIntents": ["configuration.prefix.set"],"flags": []},
-    {"id": "slash:config.setupmusic","capability": "music","reviewedIntents": ["music.request_setup"],"flags": []},
-    {"id": "slash:config.ver","capability": "configuration","reviewedIntents": ["configuration.summary.read","moderation.log-routing"],"flags": []},
-    {"id": "slash:economy.balance","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "slash:economy.coinflip","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "slash:economy.daily","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "slash:economy.depositar","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "slash:economy.pay","capability": "economy","reviewedIntents": ["economy.pay"],"flags": []},
-    {"id": "slash:economy.retirar","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "slash:economy.rob","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "slash:economy.work","capability": "economy","reviewedIntents": [],"flags": []},
-    {"id": "slash:favoritos.like","capability": "library","reviewedIntents": ["music.likes.set"],"flags": []},
-    {"id": "slash:favoritos.lista","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.8ball","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.blur","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.facepalm","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.fact","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.greyscale","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.invert","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.joke","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.meme","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.note","capability": "messages","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.notstonks","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.ohno","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.rainbow","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.rip","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.roblox","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.sepia","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.stonks","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.stroke","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.trash","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.wanted","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.wasted","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.weather","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:fun.whodidthis","capability": "fun","reviewedIntents": [],"flags": []},
-    {"id": "slash:giveaway.end","capability": "giveaways","reviewedIntents": [],"flags": []},
-    {"id": "slash:giveaway.list","capability": "giveaways","reviewedIntents": [],"flags": []},
-    {"id": "slash:giveaway.pause","capability": "giveaways","reviewedIntents": [],"flags": []},
-    {"id": "slash:giveaway.reroll","capability": "giveaways","reviewedIntents": [],"flags": []},
-    {"id": "slash:giveaway.resume","capability": "giveaways","reviewedIntents": [],"flags": []},
-    {"id": "slash:giveaway.start","capability": "giveaways","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.avatar","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.botfaq","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.botinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.color","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.commandcount","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.customavatar","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.emojiinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.enlarge","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.help","capability": "utilities","reviewedIntents": ["utilities.help.read"],"flags": []},
-    {"id": "slash:info.invites","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.membercount","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.modstats","capability": "moderation","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.permissions","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.ping","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.roleinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.serveravatar","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.serverbanner","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.serverinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.stats","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.translate","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.uptime","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.userbanner","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.userid","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.userinfo","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:info.usertag","capability": "utilities","reviewedIntents": [],"flags": []},
-    {"id": "slash:invites.add","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "slash:invites.leaderboard","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "slash:invites.reset","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "slash:invites.show","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "slash:moderation.ban","capability": "moderation","reviewedIntents": ["moderation.ban"],"flags": []},
-    {"id": "slash:moderation.cases","capability": "moderation","reviewedIntents": ["moderation.warning.history"],"flags": []},
-    {"id": "slash:moderation.kick","capability": "moderation","reviewedIntents": ["moderation.kick","moderation.log-routing"],"flags": []},
-    {"id": "slash:moderation.purge","capability": "moderation","reviewedIntents": ["moderation.message_purge"],"flags": []},
-    {"id": "slash:moderation.slowmode","capability": "moderation","reviewedIntents": ["moderation.slowmode"],"flags": []},
-    {"id": "slash:moderation.timeout","capability": "moderation","reviewedIntents": ["moderation.timeout"],"flags": []},
-    {"id": "slash:moderation.unban","capability": "moderation","reviewedIntents": ["moderation.unban"],"flags": []},
-    {"id": "slash:moderation.unwarn","capability": "moderation","reviewedIntents": ["moderation.warning.remove"],"flags": []},
-    {"id": "slash:moderation.vdeafen","capability": "moderation","reviewedIntents": [],"flags": []},
-    {"id": "slash:moderation.vkick","capability": "moderation","reviewedIntents": [],"flags": []},
-    {"id": "slash:moderation.vmute","capability": "moderation","reviewedIntents": [],"flags": []},
-    {"id": "slash:moderation.warn","capability": "moderation","reviewedIntents": ["moderation.log-routing","moderation.warn"],"flags": []},
-    {"id": "slash:music.autoplay","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.clearqueue","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.filter","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.forward","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.history","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.jump","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.loop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.lyrics","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.move","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.nowplaying","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.pause","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.play","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.playmusicmix","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.playtop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.queue","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.remove","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.replay","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.resume","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.rewind","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.search","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.seek","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.shuffle","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.skip","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.stop","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:music.volume","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:nodes","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "slash:playlist.add","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "slash:playlist.create","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "slash:playlist.delete","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "slash:playlist.list","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "slash:playlist.play","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "slash:playlist.share","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "slash:playlist.show","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "slash:rank.leaderboard","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "slash:rank.rank","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "slash:rank.setlevel","capability": "levels","reviewedIntents": [],"flags": []},
-    {"id": "slash:setup","capability": "configuration","reviewedIntents": ["configuration.setup.navigate"],"flags": []},
-    {"id": "slash:soundboard.play","capability": "voice","reviewedIntents": [],"flags": []},
-    {"id": "slash:ticket.add","capability": "tickets","reviewedIntents": [],"flags": []},
-    {"id": "slash:ticket.claim","capability": "tickets","reviewedIntents": [],"flags": []},
-    {"id": "slash:ticket.close","capability": "tickets","reviewedIntents": [],"flags": []},
-    {"id": "slash:ticket.remove","capability": "tickets","reviewedIntents": [],"flags": []},
-    {"id": "slash:welcome.canal","capability": "welcome","reviewedIntents": ["welcome.configuration"],"flags": []},
-    {"id": "slash:welcome.mensaje","capability": "welcome","reviewedIntents": ["welcome.configuration"],"flags": []},
-    {"id": "slash:welcome.tarjeta","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "slash:welcome.test","capability": "welcome","reviewedIntents": [],"flags": []},
-    {"id": "slash:welcome.ver","capability": "welcome","reviewedIntents": [],"flags": []}
+    {
+      "id": "prefix:2048",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:247",
+      "capability": "music",
+      "reviewedIntents": [
+        "music.always_on.configure"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:3d",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:8ball",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-agress",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-baka",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-bite",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-blush",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-bonk",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-bored",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-bully",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-confused",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-cry",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-cuddle",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-dance",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-goodnight",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-happy",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-highfive",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-hug",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-kick",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-kiss",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-nervous",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-pat",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-poke",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-punch",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-sad",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-scream",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-slap",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-smile",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-stare",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-thinking",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-wallpaper",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-wave",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-wink",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-wow",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-yeet",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-yes",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:a-zerotwo",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:abandon",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:abdi",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:addbotchat",
+      "capability": "utilities",
+      "reviewedIntents": [
+        "configuration.bot_channels"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:adddj",
+      "capability": "roles",
+      "reviewedIntents": [
+        "configuration.dj_roles"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:addlevel",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:addmoney",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:addpoints",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:addprevious",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:addquote",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:addrandomall",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:addrole",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.change"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:addroletobots",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:addroletoeveryone",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:addroletohumans",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:addroletorole",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:addsimilar",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:afewmomentslater",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:affect",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:afk",
+      "capability": "profiles",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:afkmusic",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:airhorn",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:airpods",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:amazeme",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:america",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:amogus",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:araara",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:archivethread",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_settings"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:armor",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:autoplay",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:avatar",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:balance",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ban",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.ban",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:bank",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:bans",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.bans.list"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:bassboost",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:beautiful",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:bed",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:beg",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:bent",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:betrayal-io",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:bhau",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:blackmarket",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:blur",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:botfaq",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:botfilename",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.identity.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:botinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:bruh",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:buy",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:byemom",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:calc",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:calculator",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:changeavatar",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.profile.update"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:changemymind",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:changename",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.profile.update"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:changeprefix",
+      "capability": "owner",
+      "reviewedIntents": [
+        "configuration.prefix.global.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:changestatus",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.status.configure"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:channellock",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.channel_lock"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:channelunlock",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.channel_lock"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:chaoswords",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:chat",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:chess",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:china",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:chipmunk",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:circle",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:clear",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.message_purge"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:clearbotmessages",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.message_purge"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:cleareq",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:clearfilter",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:clearqueue",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:cmdreload",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.commandReload.retired"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:coinflip",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:coliru",
+      "capability": "developer-tools",
+      "reviewedIntents": [],
+      "flags": [
+        "external-compiler-boundary-review"
+      ]
+    },
+    {
+      "id": "prefix:color",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:commandcount",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:communism",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:compile",
+      "capability": "developer-tools",
+      "reviewedIntents": [],
+      "flags": [
+        "external-compiler-boundary-review"
+      ]
+    },
+    {
+      "id": "prefix:connect4",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:connectioninfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:copymessage",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:corporate",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:createbackup",
+      "capability": "recovery",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:crime",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:cry",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:customavatar",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:cuteuwu",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:dab",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:daily",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:darthvader",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:dattebayo",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:defaultautoplay",
+      "capability": "music",
+      "reviewedIntents": [
+        "configuration.music_defaults"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:defaultequalizer",
+      "capability": "music",
+      "reviewedIntents": [
+        "configuration.music_defaults"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:defaultvolume",
+      "capability": "music",
+      "reviewedIntents": [
+        "configuration.music_defaults"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:delete",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:deletechannel",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.resource_delete"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:deleterole",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.resource_delete"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:deletethread",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_delete"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:deployslash",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.slash.publish"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:deposit",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:detailedeval",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.console.retired"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:detailwarn",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.warning.history"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:developer",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:dice",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:disconnected",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:dm",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:door",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:drake",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:e",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ecohelp",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ecolb",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:editembed",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:editimgembed",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:egg",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:embed",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:embedbuilder",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:emergencymeeting",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:emojiinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:enlarge",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:epic",
+      "capability": "feeds",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:equalizer",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:esay",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:eval",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.console.retired"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:excuseme",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:facepalm",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fact",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:facts",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:failure",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fakenews",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fart",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fasttype",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fight",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:filtros",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fishington-io",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:flip",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:floor",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fnshop",
+      "capability": "feeds",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:fnstats",
+      "capability": "feeds",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:forceskip",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:forward",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:game-over",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:getinvitechannel",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:giggle",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:gimme-ohyeah",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:github",
+      "capability": "developer-tools",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:giveaway",
+      "capability": "giveaways",
+      "reviewedIntents": [],
+      "flags": [
+        "P0-C2:input-code-generation"
+      ]
+    },
+    {
+      "id": "prefix:globalwarnings",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.warning.history"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:godwhy",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:grab",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:greyscale",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:guessthenumber",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:guessthepokemon",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:hangman",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:help",
+      "capability": "utilities",
+      "reviewedIntents": [
+        "utilities.help.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:honk",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:hourly",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:httpstatus",
+      "capability": "developer-tools",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:idban",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.ban",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:ilikecutg",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:illuminati",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:image",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:imgembed",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:instantclose",
+      "capability": "tickets",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:instantdelete",
+      "capability": "tickets",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:inventory",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:invert",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:invite",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:invites",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:invitesleaderboard",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ipad",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:iphone-notification",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:items",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:jail",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:john-cena",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:join",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:jointhread",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_membership"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:jointhreads",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_membership"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:joke",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:jokeoverhead",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:jump",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:keepdistance",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:kick",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.kick",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:kiss",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:latestquotes",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:laugh",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:leaderboard",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:leaveserver",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.guild.leave"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:leavethread",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_membership"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:levelinghelp",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:lieswatter",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:like",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.likes.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:likedsongs",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:listbackups",
+      "capability": "recovery",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:listbans",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.bans.list"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:loadbackup",
+      "capability": "recovery",
+      "reviewedIntents": [],
+      "flags": [
+        "P0-C2:destructive-boundary-review"
+      ]
+    },
+    {
+      "id": "prefix:lockchannel",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.channel_lock"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:lockthread",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_settings"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:loop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:loopqueue",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:loopsong",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:lyrics",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:magic",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:manageinvites",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:margayamc",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:membercount",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:meme",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:mirror",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:modstats",
+      "capability": "moderation",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:moin-meister",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:monthly",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:move",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:moveme",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:musictop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:mute",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.role-mute"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:nani",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:neverhaveiever",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:nickname",
+      "capability": "moderation",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:nightcore",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:nodes",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:nogodno",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:note",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:notes",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:notstonks",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:nowplaying",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:npm",
+      "capability": "developer-tools",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:npmpkgsize",
+      "capability": "developer-tools",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:obama",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ohno",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:oioi",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:oioioi",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:onichan",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:owneraddmoney",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ownergithub",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ownerremovemoney",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:pause",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:pay",
+      "capability": "economy",
+      "reviewedIntents": [
+        "economy.pay"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:permamute",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.role-mute"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:permissions",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:pew-pew",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:pi",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:piccolo",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ping",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:pitch",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:play",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playlist",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:playmsg",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playmusicmix",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playprevious",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playsc",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playskip",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playskipsc",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playsongoftheday",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:playtop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:pokemon",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:poker-night",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:poll",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:prefix",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.prefix.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:profile",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:quack-quack",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:queue",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:queuestatus",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:quickclick",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:quotes",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:radio",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rainbow",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:randomcase",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:randomcolor",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rank",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rate",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:react",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:reactions",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:reconnect",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:registerall",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:reloadallcmds",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.commandReload.retired"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:reloadbot",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.lifecycle.request"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:remind",
+      "capability": "reminders",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:removeallwarns",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.warning.remove"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removebotchat",
+      "capability": "utilities",
+      "reviewedIntents": [
+        "configuration.bot_channels"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removedj",
+      "capability": "roles",
+      "reviewedIntents": [
+        "configuration.dj_roles"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removedupes",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:removelevel",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:removemoney",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:removepoints",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:removequote",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:removerole",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.change"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removerolefrombots",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removerolefromeveryone",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removerolefromhumans",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removerolefromrole",
+      "capability": "roles",
+      "reviewedIntents": [
+        "administration.memberRole.bulkChange"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removetimeout",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.timeout.remove"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:removetrack",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:removevoteskip",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:report",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:reset",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.legacy_reset"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:resetranking",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:resetrankingall",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:resetsettings",
+      "capability": "owner",
+      "reviewedIntents": [
+        "configuration.guild.reset"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:restart",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:restartbot",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.lifecycle.request"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:resume",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:reverse",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rewind",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rickroll",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rip",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rob",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:roblox",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:rockpaperscissors",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:roleinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:samsung-notification",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:satan",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:savedqueue",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:savehumanity",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:say",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:search",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:searchplaylist",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:searchradio",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:searchsc",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:searchsimilar",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:seek",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:sell",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:sepia",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:serveravatar",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:serverbanner",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:serverinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:servers",
+      "capability": "owner",
+      "reviewedIntents": [],
+      "flags": [
+        "P0-C2:exact-owner-match"
+      ]
+    },
+    {
+      "id": "prefix:setautoarchiveduration",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_settings"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setlevel",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:setpoints",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.setup.navigate"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-admin",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.admin_roles"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-admincmdlog",
+      "capability": "logs",
+      "reviewedIntents": [
+        "configuration.setup.legacy",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-advertise",
+      "capability": "owner",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-aichat",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-anticaps",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antidiscord",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antilink",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antimassmention",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antimasspings",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antimention",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antinewaccount",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antinuke",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antipings",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-antispam",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-apply",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-auditlog",
+      "capability": "logs",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-autobackup",
+      "capability": "recovery",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-autodelete",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-autoembed",
+      "capability": "messages",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-automeme",
+      "capability": "feeds",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-autosupport",
+      "capability": "tickets",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-autowarn",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-blacklist",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-boost",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-boostlog",
+      "capability": "logs",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-commands",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.music_category"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-counter",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-customcommand",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-dailyfact",
+      "capability": "feeds",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-embed",
+      "capability": "messages",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-epicgamesverify",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-ghost-ping-detector",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-joinlist",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-joinvc",
+      "capability": "voice",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-jtc",
+      "capability": "voice",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-keyword",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-language",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.language.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-leave",
+      "capability": "welcome",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-logger",
+      "capability": "logs",
+      "reviewedIntents": [
+        "logs.configuration",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-membercount",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-menuapply",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-menuticket",
+      "capability": "tickets",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-music",
+      "capability": "music",
+      "reviewedIntents": [
+        "music.request_setup"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-mute",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-owner",
+      "capability": "owner",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-radio",
+      "capability": "music",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-rank",
+      "capability": "levels",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-reactionrole",
+      "capability": "roles",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-reportlog",
+      "capability": "logs",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-roster",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-serverstats",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-suggestion",
+      "capability": "community",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-ticket",
+      "capability": "tickets",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-tiktok",
+      "capability": "feeds",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-twitch",
+      "capability": "feeds",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-twitter",
+      "capability": "feeds",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-validcode",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-warn",
+      "capability": "security",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-welcome",
+      "capability": "welcome",
+      "reviewedIntents": [
+        "welcome.autoroles.configure",
+        "welcome.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setup-youtube",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.setup.legacy"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:setupmusic",
+      "capability": "music",
+      "reviewedIntents": [
+        "music.request_setup"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:sheesh",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:showblacklist",
+      "capability": "security",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:shuffle",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:shuffleguess",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:sike",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:silly-fart",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:skip",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:skype",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:slots",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:slowmo",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:slowmode",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.slowmode"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:snake",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:snipe",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:speed",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:sponsor",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:stats",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:stonks",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:stop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:stopbot",
+      "capability": "owner",
+      "reviewedIntents": [
+        "operations.bot.lifecycle.request"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:stoploop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:storeinfo",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:stroke",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:suggest",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:suiii",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:superidol",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:support",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:sus",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:sync-invites",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:tempmute",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.role-mute"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:test",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:ticket",
+      "capability": "tickets",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:tictactoe",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:tiktokinfo",
+      "capability": "feeds",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:timeout",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.timeout"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:tiny",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:toggledisabled",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:toggledjonly",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:toggledm",
+      "capability": "profiles",
+      "reviewedIntents": [],
+      "flags": [
+        "personal-key-in-guild-store-review"
+      ]
+    },
+    {
+      "id": "prefix:toggleplaymessage",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:togglepruning",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:togglerequestonly",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:toggleunknowncommandinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:tornado",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:transfer",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:translate",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:trash",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:tremolo",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:trigger",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:tweet",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:twitterinfo",
+      "capability": "feeds",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:unarchivethread",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_settings"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:unban",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.unban"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:unlockchannel",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.channel_lock"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:unlockthread",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "administration.thread_settings"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:unmute",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.role-mute"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:uno",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:unshuffle",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:unwarn",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.warning.remove"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:updatemessage",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:uptime",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:userbanner",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:userid",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:useridban",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.ban",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:userinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:usertag",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:uwu",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:vaporwave",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:vibrate",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:vibrato",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:voice",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:voiceleaderboard",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:voicerank",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:volume",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:voteskip",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:walking",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:wanted",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:warn",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.warn"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:warnings",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.warning.history"
+      ],
+      "flags": []
+    },
+    {
+      "id": "prefix:wasted",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:weather",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:weekly",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:wetfart",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:whodidthis",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:willyoupressthebutton",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:withdraw",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:work",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:wouldyourather",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:wow",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:youtubeinfo",
+      "capability": "feeds",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:youtubememe",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "prefix:youtubetogether",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:admin.embed",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:admin.say",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:anime.emote",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:birthday.check",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:birthday.list",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:birthday.remove",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:birthday.set",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:chat",
+      "capability": "community",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:config.247",
+      "capability": "music",
+      "reviewedIntents": [
+        "music.always_on.configure"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.adminrol",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.admin_roles"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.architect",
+      "capability": "architect",
+      "reviewedIntents": [
+        "architect.current_structure.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.autorole",
+      "capability": "roles",
+      "reviewedIntents": [
+        "welcome.autoroles.configure"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.idioma",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.language.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.logs",
+      "capability": "logs",
+      "reviewedIntents": [
+        "logs.configuration",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.musica",
+      "capability": "music",
+      "reviewedIntents": [
+        "configuration.music_category"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.prefix",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.prefix.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.setupmusic",
+      "capability": "music",
+      "reviewedIntents": [
+        "music.request_setup"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:config.ver",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.summary.read",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.balance",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.coinflip",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.daily",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.depositar",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.pay",
+      "capability": "economy",
+      "reviewedIntents": [
+        "economy.pay"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.retirar",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.rob",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:economy.work",
+      "capability": "economy",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:favoritos.like",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.likes.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:favoritos.lista",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.8ball",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.blur",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.facepalm",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.fact",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.greyscale",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.invert",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.joke",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.meme",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.note",
+      "capability": "messages",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.notstonks",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.ohno",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.rainbow",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.rip",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.roblox",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.sepia",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.stonks",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.stroke",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.trash",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.wanted",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.wasted",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.weather",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:fun.whodidthis",
+      "capability": "fun",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:giveaway.end",
+      "capability": "giveaways",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:giveaway.list",
+      "capability": "giveaways",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:giveaway.pause",
+      "capability": "giveaways",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:giveaway.reroll",
+      "capability": "giveaways",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:giveaway.resume",
+      "capability": "giveaways",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:giveaway.start",
+      "capability": "giveaways",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.avatar",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.botfaq",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.botinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.color",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.commandcount",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.customavatar",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.emojiinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.enlarge",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.help",
+      "capability": "utilities",
+      "reviewedIntents": [
+        "utilities.help.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:info.invites",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.membercount",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.modstats",
+      "capability": "moderation",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.permissions",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.ping",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.roleinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.serveravatar",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.serverbanner",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.serverinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.stats",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.translate",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.uptime",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.userbanner",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.userid",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.userinfo",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:info.usertag",
+      "capability": "utilities",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:invites.add",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:invites.leaderboard",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:invites.reset",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:invites.show",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.ban",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.ban"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.cases",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.warning.history"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.kick",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.kick",
+        "moderation.log-routing"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.purge",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.message_purge"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.slowmode",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.slowmode"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.timeout",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.timeout"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.unban",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.unban"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.unwarn",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.warning.remove"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.vdeafen",
+      "capability": "moderation",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.vkick",
+      "capability": "moderation",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.vmute",
+      "capability": "moderation",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:moderation.warn",
+      "capability": "moderation",
+      "reviewedIntents": [
+        "moderation.log-routing",
+        "moderation.warn"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:music.autoplay",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.clearqueue",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.filter",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.forward",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.history",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.jump",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.loop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.lyrics",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.move",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.nowplaying",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.pause",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.play",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.playmusicmix",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.playtop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.queue",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.remove",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.replay",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.resume",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.rewind",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.search",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.seek",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.shuffle",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.skip",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.stop",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:music.volume",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:nodes",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:playlist.add",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:playlist.create",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:playlist.delete",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:playlist.list",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:playlist.play",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:playlist.share",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:playlist.show",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:rank.leaderboard",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:rank.rank",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:rank.setlevel",
+      "capability": "levels",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:setup",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.setup.navigate"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:soundboard.play",
+      "capability": "voice",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:ticket.add",
+      "capability": "tickets",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:ticket.claim",
+      "capability": "tickets",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:ticket.close",
+      "capability": "tickets",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:ticket.remove",
+      "capability": "tickets",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:welcome.canal",
+      "capability": "welcome",
+      "reviewedIntents": [
+        "welcome.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:welcome.mensaje",
+      "capability": "welcome",
+      "reviewedIntents": [
+        "welcome.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "slash:welcome.tarjeta",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:welcome.test",
+      "capability": "welcome",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "slash:welcome.ver",
+      "capability": "welcome",
+      "reviewedIntents": [],
+      "flags": []
+    }
   ],
   "routes": [
-    {"id": "GET /api/panel/context","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /app","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /app/","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /api/music/health","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/status/:guildId","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/lyrics/:guildId","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/search","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/top/tracks","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/top/users","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/top/guilds","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/library/:guildId","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/library/:guildId/playlists/:playlistId","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/liked","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/recommendations/:guildId","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/music/recent","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/music/like","capability": "library","reviewedIntents": ["music.likes.set"],"flags": []},
-    {"id": "POST /api/music/liked/play/:guildId","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/playlist/list","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "GET /api/playlist/view/:playlistId","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "POST /api/playlist/create","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "POST /api/playlist/add","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "POST /api/playlist/remove","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "POST /api/playlist/delete","capability": "library","reviewedIntents": ["music.playlists.manage"],"flags": []},
-    {"id": "GET /nodes/:guildId","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/player/:guildId/nodes","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/player/:guildId/nodes","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/nowplaying","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /architect/:guildId","capability": "architect","reviewedIntents": ["architect.current_structure.read"],"flags": []},
-    {"id": "GET /api/architect/:guildId","capability": "architect","reviewedIntents": ["architect.current_structure.read"],"flags": []},
-    {"id": "GET /api/architect/:guildId/templates","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/architect/:guildId/templates/:templateId","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/templates","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/templates/import","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/templates/:templateId/preview","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/templates/:templateId/delete","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/preview","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/generate","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/decorate","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/draft","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/applications","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/applications/confirm","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/architect/:guildId/restore-points","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/architect/:guildId/restore-points/:pointId","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/restore-points","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/architect/:guildId/jobs","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/jobs","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/architect/:guildId/jobs/:jobId","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/architect/:guildId/jobs/:jobId/cancel","capability": "architect","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/config/:guildId/welcome","capability": "welcome","reviewedIntents": ["welcome.configuration"],"flags": []},
-    {"id": "POST /api/config/:guildId/welcome","capability": "welcome","reviewedIntents": ["welcome.configuration"],"flags": []},
-    {"id": "GET /api/guilds/:guildId/modules/:moduleId/editor","capability": "configuration","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/guilds/:guildId/modules","capability": "configuration","reviewedIntents": [],"flags": []},
-    {"id": "GET /configuration/:guildId/:moduleId","capability": "configuration","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/guilds/:guildId/modules/:moduleId/config","capability": "configuration","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/guilds/:guildId/modules/:moduleId/channels","capability": "configuration","reviewedIntents": [],"flags": []},
-    {"id": "PUT /api/guilds/:guildId/modules/:moduleId/draft","capability": "configuration","reviewedIntents": ["welcome.configuration"],"flags": []},
-    {"id": "POST /api/guilds/:guildId/modules/:moduleId/preview","capability": "configuration","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/guilds/:guildId/modules/:moduleId/publish","capability": "configuration","reviewedIntents": ["welcome.configuration"],"flags": []},
-    {"id": "GET /help/:guildId","capability": "utilities","reviewedIntents": ["utilities.help.read"],"flags": []},
-    {"id": "GET /api/help/:guildId/channels","capability": "utilities","reviewedIntents": ["utilities.help.read"],"flags": []},
-    {"id": "GET /api/help/:guildId","capability": "utilities","reviewedIntents": ["utilities.help.read"],"flags": []},
-    {"id": "GET /cards/:guildId","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/cards/:guildId","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/cards/:guildId/assets/:assetId","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/cards/:guildId/assets","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "PUT /api/cards/:guildId/selection","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "DELETE /api/cards/:guildId/assets/:assetId","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/cards/:guildId/preview","capability": "cards","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/guilds/:guildId/logs/config","capability": "logs","reviewedIntents": ["logs.configuration"],"flags": []},
-    {"id": "PUT /api/guilds/:guildId/logs/config","capability": "logs","reviewedIntents": ["logs.configuration"],"flags": []},
-    {"id": "POST /dashboard/:guildId/logs","capability": "logs","reviewedIntents": ["logs.configuration"],"flags": []},
-    {"id": "GET /health","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /login","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /auth/callback","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "POST /logout","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /panel","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "POST /api/refresh-guilds","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /api/sse","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /api/stats","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /api/invites/:guildId","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "GET /dashboard","capability": "platform","reviewedIntents": ["platform.session.base"],"flags": []},
-    {"id": "GET /dashboard/:guildId","capability": "configuration","reviewedIntents": ["configuration.dj_roles","configuration.language.set","configuration.music_defaults"],"flags": []},
-    {"id": "POST /dashboard/:guildId","capability": "configuration","reviewedIntents": ["configuration.dj_roles","configuration.language.set","configuration.music_defaults","configuration.prefix.set"],"flags": []},
-    {"id": "GET /stats/:guildId","capability": "invites","reviewedIntents": [],"flags": []},
-    {"id": "GET /player/:guildId","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /music/:guildId","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /library/:guildId","capability": "library","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/player/:guildId","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/player/:guildId/action","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/player/:guildId/top-tracks","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "GET /api/player/:guildId/voice-channels","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/player/:guildId/preview","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/player/:guildId/search","capability": "music","reviewedIntents": [],"flags": []},
-    {"id": "POST /api/player/:guildId/add","capability": "music","reviewedIntents": [],"flags": []}
+    {
+      "id": "GET /api/panel/context",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /app",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /app/",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/health",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/status/:guildId",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/lyrics/:guildId",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/search",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/top/tracks",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/top/users",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/top/guilds",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/library/:guildId",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/library/:guildId/playlists/:playlistId",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/liked",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/recommendations/:guildId",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/music/recent",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/music/like",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.likes.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/music/liked/play/:guildId",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/playlist/list",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/playlist/view/:playlistId",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/playlist/create",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/playlist/add",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/playlist/remove",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/playlist/delete",
+      "capability": "library",
+      "reviewedIntents": [
+        "music.playlists.manage"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /nodes/:guildId",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/player/:guildId/nodes",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/player/:guildId/nodes",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/nowplaying",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /architect/:guildId",
+      "capability": "architect",
+      "reviewedIntents": [
+        "architect.current_structure.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/architect/:guildId",
+      "capability": "architect",
+      "reviewedIntents": [
+        "architect.current_structure.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/architect/:guildId/templates",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/architect/:guildId/templates/:templateId",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/templates",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/templates/import",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/templates/:templateId/preview",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/templates/:templateId/delete",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/preview",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/generate",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/decorate",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/draft",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/applications",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/applications/confirm",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/architect/:guildId/restore-points",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/architect/:guildId/restore-points/:pointId",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/restore-points",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/architect/:guildId/jobs",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/jobs",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/architect/:guildId/jobs/:jobId",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/architect/:guildId/jobs/:jobId/cancel",
+      "capability": "architect",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/config/:guildId/welcome",
+      "capability": "welcome",
+      "reviewedIntents": [
+        "welcome.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/config/:guildId/welcome",
+      "capability": "welcome",
+      "reviewedIntents": [
+        "welcome.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/guilds/:guildId/modules/:moduleId/editor",
+      "capability": "configuration",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/guilds/:guildId/modules",
+      "capability": "configuration",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /configuration/:guildId/:moduleId",
+      "capability": "configuration",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/guilds/:guildId/modules/:moduleId/config",
+      "capability": "configuration",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/guilds/:guildId/modules/:moduleId/channels",
+      "capability": "configuration",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "PUT /api/guilds/:guildId/modules/:moduleId/draft",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "welcome.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/guilds/:guildId/modules/:moduleId/preview",
+      "capability": "configuration",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/guilds/:guildId/modules/:moduleId/publish",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "welcome.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /help/:guildId",
+      "capability": "utilities",
+      "reviewedIntents": [
+        "utilities.help.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/help/:guildId/channels",
+      "capability": "utilities",
+      "reviewedIntents": [
+        "utilities.help.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/help/:guildId",
+      "capability": "utilities",
+      "reviewedIntents": [
+        "utilities.help.read"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /cards/:guildId",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/cards/:guildId",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/cards/:guildId/assets/:assetId",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/cards/:guildId/assets",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "PUT /api/cards/:guildId/selection",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "DELETE /api/cards/:guildId/assets/:assetId",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/cards/:guildId/preview",
+      "capability": "cards",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/guilds/:guildId/logs/config",
+      "capability": "logs",
+      "reviewedIntents": [
+        "logs.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "PUT /api/guilds/:guildId/logs/config",
+      "capability": "logs",
+      "reviewedIntents": [
+        "logs.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /dashboard/:guildId/logs",
+      "capability": "logs",
+      "reviewedIntents": [
+        "logs.configuration"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /health",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /login",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /auth/callback",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /logout",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /panel",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /api/refresh-guilds",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/sse",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/stats",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /api/invites/:guildId",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /dashboard",
+      "capability": "platform",
+      "reviewedIntents": [
+        "platform.session.base"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /dashboard/:guildId",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.dj_roles",
+        "configuration.language.set",
+        "configuration.music_defaults"
+      ],
+      "flags": []
+    },
+    {
+      "id": "POST /dashboard/:guildId",
+      "capability": "configuration",
+      "reviewedIntents": [
+        "configuration.dj_roles",
+        "configuration.language.set",
+        "configuration.music_defaults",
+        "configuration.prefix.set"
+      ],
+      "flags": []
+    },
+    {
+      "id": "GET /stats/:guildId",
+      "capability": "invites",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /player/:guildId",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /music/:guildId",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /library/:guildId",
+      "capability": "library",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/player/:guildId",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/player/:guildId/action",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/player/:guildId/top-tracks",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "GET /api/player/:guildId/voice-channels",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/player/:guildId/preview",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/player/:guildId/search",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    },
+    {
+      "id": "POST /api/player/:guildId/add",
+      "capability": "music",
+      "reviewedIntents": [],
+      "flags": []
+    }
   ],
   "coverage": {
     "classifiedCommands": 661,

@@ -1,0 +1,222 @@
+{
+  "width": 1772,
+  "height": 886,
+  "coordinateFormat": "[x,y,width,height]",
+  "avatar": {
+    "rect": [
+      78,
+      182,
+      256,
+      256
+    ],
+    "shape": "circle",
+    "foregroundOverlay": "obey_profile_avatar_overlay.png"
+  },
+  "username": {
+    "rect": [
+      422,
+      208,
+      330,
+      64
+    ],
+    "fontSize": 48,
+    "align": "left"
+  },
+  "handle": {
+    "rect": [
+      484,
+      272,
+      246,
+      40
+    ],
+    "fontSize": 25,
+    "align": "left"
+  },
+  "serverName": {
+    "rect": [
+      452,
+      316,
+      308,
+      40
+    ],
+    "fontSize": 25,
+    "align": "left"
+  },
+  "description": {
+    "rect": [
+      434,
+      382,
+      506,
+      54
+    ],
+    "fontSize": 29,
+    "align": "left"
+  },
+  "activity": {
+    "rect": [
+      130,
+      418,
+      156,
+      30
+    ],
+    "fontSize": 20,
+    "align": "center"
+  },
+  "accountCreatedAt": {
+    "rect": [
+      138,
+      522,
+      172,
+      44
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "joinedAt": {
+    "rect": [
+      454,
+      522,
+      150,
+      44
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "level": {
+    "rect": [
+      670,
+      514,
+      148,
+      48
+    ],
+    "fontSize": 35,
+    "align": "center"
+  },
+  "xp": {
+    "rect": [
+      850,
+      510,
+      284,
+      36
+    ],
+    "fontSize": 24,
+    "align": "center"
+  },
+  "xpProgress": {
+    "rect": [
+      852,
+      554,
+      282,
+      20
+    ],
+    "fontSize": 0,
+    "align": "center"
+  },
+  "ranking": {
+    "rect": [
+      1282,
+      506,
+      196,
+      60
+    ],
+    "fontSize": 29,
+    "align": "center"
+  },
+  "cash": {
+    "rect": [
+      122,
+      644,
+      180,
+      42
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "bank": {
+    "rect": [
+      428,
+      644,
+      166,
+      42
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "reputation": {
+    "rect": [
+      726,
+      644,
+      364,
+      42
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "songsPlayed": {
+    "rect": [
+      1230,
+      644,
+      202,
+      42
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "listeningTime": {
+    "rect": [
+      1556,
+      644,
+      178,
+      42
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "badges": {
+    "slots": [
+      [
+        644,
+        720,
+        88,
+        82
+      ],
+      [
+        774,
+        720,
+        88,
+        82
+      ],
+      [
+        904,
+        720,
+        88,
+        82
+      ],
+      [
+        1036,
+        720,
+        88,
+        82
+      ],
+      [
+        1166,
+        720,
+        88,
+        82
+      ],
+      [
+        1296,
+        720,
+        88,
+        82
+      ]
+    ],
+    "assetDirectory": "../../badges/static",
+    "maxVisible": 6
+  },
+  "notes": [
+    "No role field. All values including status, server, badges and XP are dynamic. Static Spanish labels remain embedded.",
+    "Badges are individual PNG files; display only earned badges. Unlock rules not defined.",
+    "Fit or ellipsize long values; preview independent of actual bot."
+  ]
+}

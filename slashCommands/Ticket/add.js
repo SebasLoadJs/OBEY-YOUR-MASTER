@@ -1,4 +1,4 @@
-const { runTicketAction } = require('../../handlers/tickets/presentation')
+const { runTicketAction } = require('../../services/tickets/presentation')
 const { PermissionFlagsBits, OverwriteType, EmbedBuilder } = require('discord.js')
 const Ticket = require('../../database/schemas/TicketSchema')
 module.exports = {

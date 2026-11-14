@@ -1,4 +1,4 @@
-const {runModeration}=require('../../handlers/moderation/action')
+const {runModeration}=require('../../services/moderation/action')
 const { EmbedBuilder, PermissionFlagsBits } = require('discord.js')
 const Moderation = require('../../database/schemas/ModerationSchema')
 

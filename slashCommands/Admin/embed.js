@@ -1,11 +1,11 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder,
     ChannelType
 } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-const ee = require(`${process.cwd()}/botconfig/embed.json`);
-const settings = require("../../botconfig/settings.json");
+const config = require(`${process.cwd()}/config/config.json`);
+const ee = require(`${process.cwd()}/config/embed.json`);
+const settings = require("../../config/settings.json");
 module.exports = {
     name: "embed", //the command name for the Slash Command
     description: "Envía un embed al chat", //the command description for Slash Command Overview

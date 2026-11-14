@@ -1,5 +1,5 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, ButtonBuilder, ActionRowBuilder, AttachmentBuilder,
     ButtonStyle
 } = require("discord.js");
@@ -321,7 +321,7 @@ module.exports = {
                     .setFooter(obeyMeta.asFooter(this.message.client.getFooter(es)))
                     .setTitle(obeyUi.limit(client.la[ls].common.disabled.title, 256))
                     .setDescription(
-                        obeyUi.limit(require(`${process.cwd()}/handlers/functions`).handlemsg(client.la[ls].common.disabled.description, {
+                        obeyUi.limit(require(`${process.cwd()}/bot/runtime/functions`).handlemsg(client.la[ls].common.disabled.description, {
                             prefix: prefix,
                         }), 4096)
                     )] }

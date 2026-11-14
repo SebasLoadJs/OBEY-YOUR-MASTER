@@ -1,4 +1,4 @@
-const { runPrefixHistory } = require('../../src/modules/moderation')
+const { runPrefixHistory } = require('../../services/moderation')
 
 module.exports = {
     name: 'globalwarnings',

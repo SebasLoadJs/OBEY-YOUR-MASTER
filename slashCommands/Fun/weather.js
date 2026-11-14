@@ -1,12 +1,12 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const weather = require("weather-js");
 const Discord = require("discord.js");
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const config = require(`${process.cwd()}/config/config.json`);
 const canvacord = require("canvacord");
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const request = require("request");
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const path = require("path");
 module.exports = {
     name: path.parse(__filename).name,
@@ -29,7 +29,7 @@ module.exports = {
                         .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                         .setTitle(client.la[ls].common.disabled.title)
                         .setDescription(
-                            require(`${process.cwd()}/handlers/functions`).handlemsg(
+                            require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                                 client.la[ls].common.disabled.description,
                                 { prefix: prefix }
                             )

@@ -1,6 +1,6 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { database } = require('../../handlers/music/database')
+const { database } = require('../../services/music/database')
 
 const OK = 0x00ff33, NO = 0xED4245
 

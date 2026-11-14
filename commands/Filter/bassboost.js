@@ -4,5 +4,5 @@ module.exports = {
   description: 'Activa/desactiva Bass Boost',
   usage: 'bassboost',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/filter-command')('bassboost'),
+  run: require('../../services/music/commands/filter')('bassboost'),
 }

@@ -4,5 +4,5 @@ module.exports = {
   description: 'Activa/desactiva Vibrato',
   usage: 'vibrato',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/filter-command')('vibrato'),
+  run: require('../../services/music/commands/filter')('vibrato'),
 }

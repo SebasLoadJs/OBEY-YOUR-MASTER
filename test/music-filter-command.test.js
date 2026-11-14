@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const filterCommand = require('../handlers/music/filter-command')
+const filterCommand = require('../services/music/commands/filter')
 
 function fixture({ current = true, voice = 'voice', filter = 'none', outcome = 'nightcore' } = {}) {
   const state = { currentTrack: current ? { encoded: 'playing' } : null, voiceChannelId: voice, filter }

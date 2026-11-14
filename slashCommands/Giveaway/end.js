@@ -1,4 +1,4 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 module.exports = {
   name: 'end',

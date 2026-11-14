@@ -1,5 +1,5 @@
-const { eligibilityOptions } = require('../../handlers/giveaway-eligibility')
-const obeyUi = require("../../handlers/assets/system")
+const { eligibilityOptions } = require('../../bot/runtime/giveaway')
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, PermissionFlagsBits, ChannelType } = require('discord.js')
 const ms = require('ms')
 module.exports = {

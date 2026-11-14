@@ -1,4 +1,4 @@
-const { runPrefixSlowmode } = require('../../src/modules/moderation/discord/slowmode-commands')
+const { runPrefixSlowmode } = require('../../services/moderation/discord/slowmode')
 
 module.exports = {
   name: 'slowmode', category: 'Administration', aliases: ['slow'],

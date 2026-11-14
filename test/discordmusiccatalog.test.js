@@ -62,7 +62,7 @@ const {
   enqueueCatalogItem,
   searchCatalog,
   toQueueTrack,
-} = require("../bot/modulos/musica/servicios/catalogo")
+} = require("../services/music/catalog")
 
 test('searchCatalog returns Lavalink tracks via client.music.search', async () => {
   let receivedQuery
@@ -161,7 +161,7 @@ test('a real Lavalink track is queued as-is with the requester set', async () =>
 })
 
 test('artist identities come from catalog URLs and keep homonymous artists separate', async () => {
-  const { searchCatalogNodes } = require("../bot/modulos/musica/datos/catalogo")
+  const { searchCatalogNodes } = require("../services/music/catalog/search")
   const make = uri => ({ info: { title: 'Adela', uri, sourceName: 'spotify' }, pluginInfo: { type: 'artist' } })
   const one = 'https://open.spotify.com/artist/1111111111111111111111'
   const two = 'https://open.spotify.com/artist/2222222222222222222222'
@@ -172,7 +172,7 @@ test('artist identities come from catalog URLs and keep homonymous artists separ
 })
 
 test('artist profile preserves provider top order, returns albums, and never enqueues', async () => {
-  const { getArtist } = require('../handlers/music/artists')
+  const { getArtist } = require('../services/music/artists')
   const uri = 'https://open.spotify.com/artist/1111111111111111111111'
   const track = (id, title) => ({ encoded: id, info: { title, author: 'Adela', uri: 'https://open.spotify.com/track/' + id.padEnd(22, '0'), sourceName: 'spotify', length: 180000 }, pluginInfo: { albumName: 'Album', albumUrl: 'https://open.spotify.com/album/3333333333333333333333', artistUrl: uri } })
   let plays = 0
@@ -187,7 +187,7 @@ test('artist profile preserves provider top order, returns albums, and never enq
 })
 
 test('artist profiles reject arbitrary URLs before contacting any node', async () => {
-  const { getArtist } = require('../handlers/music/artists')
+  const { getArtist } = require('../services/music/artists')
   let queries = 0
   const client = { nodePool: { candidates: () => { queries++; return [] } } }
   for (const uri of ['http://127.0.0.1/private', 'https://open.spotify.com.evil.invalid/artist/1111111111111111111111', 'https://open.spotify.com/track/1111111111111111111111']) await assert.rejects(getArtist(client, uri), { code: 'invalid_artist' })
@@ -196,7 +196,7 @@ test('artist profiles reject arbitrary URLs before contacting any node', async (
 
 test('an artist selection opens top tracks and returns to artists without starting playback', async () => {
   const { EventEmitter } = require('node:events')
-  const { openCatalogPicker } = require("../bot/modulos/musica/comandos/buscar")
+  const { openCatalogPicker } = require("../services/music/commands/search")
   const uri = 'https://open.spotify.com/artist/1111111111111111111111'
   const collector = new EventEmitter(); collector.stop = reason => collector.emit('end', [], reason)
   const renders = []; let enqueues = 0
@@ -214,7 +214,7 @@ test('an artist selection opens top tracks and returns to artists without starti
 })
 
 test('NodeLink artist collections with native top-track metadata remain browsable', async () => {
-  const { getArtist } = require('../handlers/music/artists')
+  const { getArtist } = require('../services/music/artists')
   const uri = 'https://open.spotify.com/artist/1111111111111111111111'
   const client = { nodePool: { candidates: () => [{ name: 'nodelink', native: { isNodeLink: true }, rest: { resolve: async () => ({ loadType: 'playlist', data: { info: { name: "Adela's Top Tracks" }, pluginInfo: {}, tracks: [{ encoded: 'a', info: { title: 'Song', author: 'Adela', sourceName: 'spotify', uri: 'https://open.spotify.com/track/2222222222222222222222' } }] } }) } }] } }
   const result = await getArtist(client, uri)
@@ -237,7 +237,7 @@ test('Stop invalidates a pending catalog collection even when its state object i
 })
 
 test('missing album names in artist tops are resolved from the real album identity', async () => {
-  const { getArtist } = require('../handlers/music/artists')
+  const { getArtist } = require('../services/music/artists')
   const uri = 'https://open.spotify.com/artist/1111111111111111111111', album = 'https://open.spotify.com/album/3333333333333333333333'
   const client = { nodePool: { candidates: () => [{ name: 'node', rest: { resolve: async query => query === album
     ? { loadType: 'playlist', data: { info: { name: '21' }, pluginInfo: { type: 'album', url: album, author: 'Adele', totalTracks: 11 }, tracks: [] } }
@@ -248,7 +248,7 @@ test('missing album names in artist tops are resolved from the real album identi
 })
 
 test('a track title match is not discarded when an artist has the same name as the query', () => {
-  const { rankMusicTracks } = require('../handlers/music/recordings')
+  const { rankMusicTracks } = require('../services/music/recordings')
   const track = (title, author, id) => ({ info: { title, author, uri: 'https://example.com/' + id, sourceName: 'spotify' } })
   const results = rankMusicTracks([track('Other song', 'Hello', 'a'), track('Another song', 'Hello', 'b'), track('Hello', 'Adele', 'c'), track('Hello', 'Lionel Richie', 'd')], 'Hello')
   assert.equal(results[0].info.title, 'Hello')
@@ -257,7 +257,7 @@ test('a track title match is not discarded when an artist has the same name as t
 })
 
 test('partial, accented and combined title searches favor song evidence over author-only hits', () => {
-  const { rankMusicTracks } = require('../handlers/music/recordings')
+  const { rankMusicTracks } = require('../services/music/recordings')
   const track = (title, author, id) => ({ info: { title, author, uri: 'https://example.com/' + id, sourceName: 'spotify' } })
   for (const [query, correct] of [['Titanium', track('Titanium (feat. Sia)', 'David Guetta', 't')], ['corazon partio', track('Corazón Partío (Official Video)', 'Alejandro Sanz', 's')], ['Hello Adele', track('Hello', 'Adele', 'h')], ['Adele Hello', track('Hello', 'Adele', 'h2')]]) {
     const unrelated = [track('Unrelated one', query, 'a'), track('Unrelated two', query, 'b')]
@@ -274,7 +274,7 @@ test('an album title remains searchable even if track results identify a homonym
 })
 
 test('YouTube artist prefixes do not turn a catalog artist search into uploader title matches', () => {
-  const { rankMusicTracks } = require('../handlers/music/recordings')
+  const { rankMusicTracks } = require('../services/music/recordings')
   const official = { info: { title: 'Hello', author: 'Adele', sourceName: 'spotify', uri: 'https://open.spotify.com/track/1111111111111111111111' } }
   const upload = { info: { title: 'Adele - Hello (Lyrics)', author: 'Music Channel', sourceName: 'youtube', uri: 'https://www.youtube.com/watch?v=11111111111' } }
   assert.equal(rankMusicTracks([upload, official], 'Adele')[0], official)
@@ -282,13 +282,13 @@ test('YouTube artist prefixes do not turn a catalog artist search into uploader 
 })
 
 test('whole-title matches ignore spacing differences without becoming artist-only matches', () => {
-  const { rankMusicTracks } = require('../handlers/music/recordings')
+  const { rankMusicTracks } = require('../services/music/recordings')
   const track = { info: { title: 'Starboy', author: 'The Weeknd', sourceName: 'spotify' } }
   assert.equal(rankMusicTracks([track], 'star boy')[0], track)
 })
 
 test('catalog search retains title matches and albums and does not implicitly open an artist top', async () => {
-  const { searchCatalogNodes } = require("../bot/modulos/musica/datos/catalogo")
+  const { searchCatalogNodes } = require("../services/music/catalog/search")
   const uri = 'https://open.spotify.com/artist/1111111111111111111111'
   const track = (title, author, id) => ({ info: { title, author, sourceName: 'spotify', uri: 'https://example.com/' + id } })
   const queries = []
@@ -305,7 +305,7 @@ test('catalog search retains title matches and albums and does not implicitly op
 })
 
 test('album-name search uses the native album category without depending on track titles', async () => {
-  const { searchCatalogNodes } = require("../bot/modulos/musica/datos/catalogo")
+  const { searchCatalogNodes } = require("../services/music/catalog/search")
   const uri = 'https://open.spotify.com/album/1111111111111111111111'
   const node = { name: 'node', native: { isNodeLink: true }, rest: { resolve: async query => { assert.equal(query, 'spsearch:album:Discovery'); return { loadType: 'search', data: [{ info: { title: 'Discovery', author: 'Daft Punk', sourceName: 'spotify', uri }, pluginInfo: { type: 'album' } }] } } } }
   const result = await searchCatalogNodes({}, [node], 'Discovery', undefined, { kind: 'albums', source: 'spotify' })
@@ -315,7 +315,7 @@ test('album-name search uses the native album category without depending on trac
 })
 
 test('query intent uses exact names independently, preferring song titles over homonymous artists', () => {
-  const { preferredCatalogTab } = require('../handlers/music/recordings')
+  const { preferredCatalogTab } = require('../services/music/recordings')
   const result = { tracks: [{ info: { title: 'Hello', author: 'Adele' } }, { info: { title: 'Other song', author: 'Discovery' } }], albums: [{ title: 'Discovery', author: 'Daft Punk' }], artists: [{ title: 'Adele' }, { title: 'Hello' }, { title: 'Discovery' }] }
   assert.equal(preferredCatalogTab(result, 'Hello'), 'tracks')
   assert.equal(preferredCatalogTab(result, 'Discovery'), 'albums')
@@ -326,13 +326,13 @@ test('query intent uses exact names independently, preferring song titles over h
 })
 
 test('partial title words remain searchable without requiring an exact artist word', () => {
-  const { rankMusicTracks } = require('../handlers/music/recordings')
+  const { rankMusicTracks } = require('../services/music/recordings')
   const song = { info: { title: 'Titanium', author: 'David Guetta', sourceName: 'spotify' } }
   assert.equal(rankMusicTracks([song], 'titani')[0], song)
 })
 
 test('a title and credited artist query outranks covers that put the artist inside the title', () => {
-  const { rankMusicTracks } = require('../handlers/music/recordings')
+  const { rankMusicTracks } = require('../services/music/recordings')
   const song = { info: { title: 'Hello', author: 'Adele', sourceName: 'spotify' } }
   const cover = { info: { title: 'Hello (Adele)', author: 'PelleK', sourceName: 'applemusic' } }
   const namesake = { info: { title: 'Hello Adele', author: 'Zen Gnarly', sourceName: 'applemusic' } }
@@ -343,7 +343,7 @@ test('a title and credited artist query outranks covers that put the artist insi
 
 test('Discord opens the preferred category while keeping the other search tabs available', async () => {
   const { EventEmitter } = require('node:events')
-  const { openCatalogPicker } = require("../bot/modulos/musica/comandos/buscar")
+  const { openCatalogPicker } = require("../services/music/commands/search")
   for (const preferredTab of ['albums', 'artists']) {
     const collector = new EventEmitter(), renders = []
     const results = { preferredTab, tracks: [{ info: { title: 'Song', author: 'Artist' } }],
@@ -356,19 +356,8 @@ test('Discord opens the preferred category while keeping the other search tabs a
   }
 })
 
-test('the web player highlights the preferred category without losing other result kinds', () => {
-  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../dashboard/views/pages/player.ejs'), 'utf8')
-  const code = source.match(/function resultItems\(catalog, kind\) \{[\s\S]*?\n\}/)[0]
-  const items = require('node:vm').runInNewContext(code + '\nresultItems')
-  const catalog = { tracks: [{ title: 'Song' }], albums: [{ title: 'Discovery' }], artists: [{ title: 'Adele' }], preferredTab: 'albums' }
-  assert.equal(items(catalog, 'all')[0].title, 'Discovery')
-  assert.equal(items(catalog, 'all').length, 3)
-  assert.equal(items(catalog, 'tracks')[0].title, 'Song')
-  assert.equal(items({ ...catalog, preferredTab: 'artists' }, 'all')[0].title, 'Adele')
-})
-
 test('Apple Music artist identity ignores its optional display slug while retaining region and ID', () => {
-  const { artistUri } = require('../handlers/music/artists')
+  const { artistUri } = require('../services/music/artists')
   assert.equal(artistUri('https://music.apple.com/us/artist/adele/262836961'), 'https://music.apple.com/us/artist/262836961')
   assert.equal(artistUri('https://music.apple.com/us/artist/ad%C3%A9la/1765924916'), 'https://music.apple.com/us/artist/1765924916')
   assert.notEqual(artistUri('https://music.apple.com/us/artist/262836961'), artistUri('https://music.apple.com/us/artist/1765924916'))
@@ -376,8 +365,8 @@ test('Apple Music artist identity ignores its optional display slug while retain
 })
 
 test('artist tab and selection open native NodeLink Apple Music tops without enqueuing', async () => {
-  const { EventEmitter } = require('node:events'), { nodeView } = require('../handlers/music/node-view')
-  const { openCatalogPicker } = require("../bot/modulos/musica/comandos/buscar")
+  const { EventEmitter } = require('node:events')
+  const { openCatalogPicker } = require("../services/music/commands/search")
   const collector = new EventEmitter(), renders = [], queries = []
   const track = { encoded: 'top', info: { title: 'Someone Like You', author: 'Adele', sourceName: 'applemusic', uri: 'https://music.apple.com/us/song/420075084' } }
   const native = { identifier: 'native', isNodeLink: true, rest: { loadTracks: async query => {
@@ -387,7 +376,7 @@ test('artist tab and selection open native NodeLink Apple Music tops without enq
     return { loadType: 'artist', data: { info: { name: "Adele's Top Tracks" }, pluginInfo: {}, tracks: [track] } }
   } } }
   let enqueues = 0
-  const client = { nodePool: { candidates: () => [nodeView(native)] }, music: { enqueue: () => enqueues++ } }
+  const client = { nodePool: { candidates: () => [native] }, music: { enqueue: () => enqueues++ } }
   await openCatalogPicker({ client, query: 'Adele', actor: { id: 'owner' }, guild: { id: 'guild' }, results: {
     tracks: [track], albums: [], artists: [{ type: 'artist', title: 'Adele', uri: 'https://music.apple.com/us/artist/adele/262836961', sourceName: 'applemusic' }] },
     edit: async payload => { renders.push(payload); return { createMessageComponentCollector: () => collector } } })
@@ -404,7 +393,7 @@ test('artist tab and selection open native NodeLink Apple Music tops without enq
 })
 
 test('LavaSrc Apple Music artist profiles accept the same ID with a canonical URL', async () => {
-  const { getArtist } = require('../handlers/music/artists')
+  const { getArtist } = require('../services/music/artists')
   const uri = 'https://music.apple.com/us/artist/adele/262836961'
   const client = { nodePool: { candidates: () => [{ name: 'lavasrc', rest: { resolve: async () => ({ loadType: 'playlist', data: {
     info: { name: "Adele's Top Tracks" }, pluginInfo: { type: 'artist', author: 'Adele', url: 'https://music.apple.com/us/artist/262836961' },
@@ -415,7 +404,7 @@ test('LavaSrc Apple Music artist profiles accept the same ID with a canonical UR
 })
 
 test('artist album buttons retain real Apple Music album metadata and reject unrelated URLs', () => {
-  const { albumsFromTracks } = require('../handlers/music/artists')
+  const { albumsFromTracks } = require('../services/music/artists')
   const track = albumUrl => ({ info: { title: 'Hello', author: 'Adele', sourceName: 'applemusic' }, pluginInfo: { albumName: '25', albumUrl } })
   const uri = 'https://music.apple.com/us/album/25/1051394208'
   const albums = albumsFromTracks([track(uri), track(uri.replace('/25/', '/hello/')), track('https://evil.invalid/us/album/25/1051394208'), track('https://music.apple.com/us/song/1051394215')])
@@ -426,7 +415,7 @@ test('artist album buttons retain real Apple Music album metadata and reject unr
 })
 
 test('Discord category buttons query their resource and source changes reload that category', async () => {
-  const { EventEmitter } = require('node:events'), { openCatalogPicker } = require("../bot/modulos/musica/comandos/buscar")
+  const { EventEmitter } = require('node:events'), { openCatalogPicker } = require("../services/music/commands/search")
   const collector = new EventEmitter(), renders = [], calls = []
   const client = { music: { search: async (_query, _who, context) => {
     calls.push({ kind: context.kind, source: context.source })
@@ -447,7 +436,7 @@ test('Discord category buttons query their resource and source changes reload th
 })
 
 test('a Discord search closed during a category lookup ignores its late results', async () => {
-  const { EventEmitter } = require('node:events'), { openCatalogPicker } = require("../bot/modulos/musica/comandos/buscar")
+  const { EventEmitter } = require('node:events'), { openCatalogPicker } = require("../services/music/commands/search")
   const collector = new EventEmitter(), renders = []; let release, entered
   const ready = new Promise(r => { entered = r }), waiting = new Promise(r => { release = r })
   const client = { music: { search: async () => { entered(); await waiting; return { tracks: [], albums: [], artists: [{ type: 'artist', title: 'Late artist', uri: 'https://open.spotify.com/artist/1111111111111111111111' }], statuses: { artists: 'ready' } } } } }
@@ -459,19 +448,4 @@ test('a Discord search closed during a category lookup ignores its late results'
   collector.emit('end', [], 'time'); release(); await pending
   assert.deepEqual(renders.at(-1).components, [])
   assert.equal(renders.some(p => p.embeds?.[0]?.toJSON().description?.includes('Late artist')), false)
-})
-
-test('web category selection sends the selected platform and preserves other loaded categories', async () => {
-  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../dashboard/views/pages/player.ejs'), 'utf8')
-  const code = source.match(/async function selectSearchKind\(kind\) \{[\s\S]*?\n\}/)?.[0]
-  assert.ok(code, 'web category navigation must load a category')
-  const calls = [], rendered = []
-  const context = { lastCatalog: { tracks: [{ title: 'Existing song' }], albums: [], artists: [], statuses: { tracks: 'ready' }, sources: {} }, activeSource: 'applemusic', activeResultKind: 'all', lastSearchQuery: 'Adela', artistGeneration: 0,
-    document: { getElementById: () => ({ innerHTML: '' }) }, renderCatalog: (_container, catalog) => rendered.push(catalog),
-    searchAPI: async (query, source, kind) => { calls.push({ query, source, kind }); return { artists: [{ title: 'Adela' }], statuses: { artists: 'ready' }, sources: { artists: source } } } }
-  const select = require('node:vm').runInNewContext(code + '\nselectSearchKind', context)
-  await select('artists'); await select('tracks'); await select('artists')
-  assert.deepEqual(calls, [{ query: 'Adela', source: 'applemusic', kind: 'artists' }])
-  assert.equal(rendered.at(-1).tracks[0].title, 'Existing song')
-  assert.equal(rendered.at(-1).artists[0].title, 'Adela')
 })

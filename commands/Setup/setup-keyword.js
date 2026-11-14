@@ -1,4 +1,4 @@
-const { openAutomationSetup } = require('../../handlers/setup-automation')
+const { openAutomationSetup } = require('../../bot/setup/automation')
 
 module.exports = {
   name: "setup-keyword",

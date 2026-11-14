@@ -1,8 +1,8 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const Playlist = require('../../database/schemas/PlaylistSchema')
-const { exactPlaylistName } = require('../../handlers/music/playlist-name')
-const { isLikedPlaylist, AUTOMATIC_MESSAGE } = require('../../handlers/music/liked-playlist')
+const { exactPlaylistName } = require('../../services/music/playlists')
+const { isLikedPlaylist, AUTOMATIC_MESSAGE } = require('../../services/music/playlists')
 
 const MAX_PLAYLISTS = 10
 const NAME_RE       = /^[\w\s\-]{1,32}$/

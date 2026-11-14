@@ -1,4 +1,4 @@
-const { runPlaybackControl } = require("../../bot/modulos/musica/comandos/controlar")
+const { runPlaybackControl } = require("../../services/music/commands/control")
 module.exports = {
   name: 'resume', category: 'Music',
   aliases: ['unpause', 'continue'],

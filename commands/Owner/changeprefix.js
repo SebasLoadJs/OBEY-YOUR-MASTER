@@ -1,4 +1,4 @@
-const { changeGlobalPrefix } = require('../../handlers/global-prefix-command')
+const { changeGlobalPrefix } = require('../../bot/runtime/prefix')
 module.exports = {
   name: 'changeprefix', category: 'Owner', type: 'bot', memberpermissions: ['Administrator'],
   description: 'Cambia el prefijo global del bot; conserva los prefijos propios de cada servidor.',

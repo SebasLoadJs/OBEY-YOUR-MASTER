@@ -1,4 +1,4 @@
-const { openLanguageSetup } = require('../../handlers/setup-language')
+const { openLanguageSetup } = require('../../bot/setup/language')
 
 module.exports = {
   name: 'setup-language',

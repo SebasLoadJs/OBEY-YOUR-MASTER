@@ -1,7 +1,7 @@
-const { searchCatalogPicker } = require("../../bot/modulos/musica/comandos/buscar")
-const { localeFor } = require('../../handlers/i18n')
+const { searchCatalogPicker } = require("../../services/music/commands/search")
+const { localeFor } = require('../../services/i18n')
 // /music search estilo Soundy: pestañas 🎵 Pistas / 💿 Álbumes + menú para elegir.
-const { err } = require("../../bot/modulos/musica/vistas/catalogo")
+const { err } = require("../../services/music/catalog/views")
 
 module.exports = {
   name: 'search',

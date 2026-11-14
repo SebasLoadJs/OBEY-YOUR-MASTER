@@ -1,5 +1,5 @@
 const { randomUUID } = require('node:crypto')
-const { JobError, identifier, terminal } = require('../handlers/jobs/service')
+const { JobError, identifier, terminal } = require('../services/jobs/service')
 function createJobProcessor({ repository, handlers, authorize = async () => {} }) {
   return async job => {
     const id = identifier(job.data?.recordId, 'job ID')

@@ -1,1 +1,1 @@
-module.exports = require('../../handlers/music/command-settings')({ name: 'togglerequestonly', aliases: ['requestonly', 'setrequestonly', 'addrequestonly'], key: 'requestonlycmds', label: 'Solo solicitante' })
+module.exports = require('../../services/music/compat').settings({ name: 'togglerequestonly', aliases: ['requestonly', 'setrequestonly', 'addrequestonly'], key: 'requestonlycmds', label: 'Solo solicitante' })

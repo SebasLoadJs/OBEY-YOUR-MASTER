@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const { dashboardReturnTo, sessionAuth } = require('../dashboard/auth')
-const { createDiscordOAuth } = require('../dashboard/oauth')
+const { dashboardReturnTo, sessionAuth } = require('../api/auth')
+const { createDiscordOAuth } = require('../api/oauth')
 
 test('OAuth keeps only approved panel destinations', () => {
   assert.equal(dashboardReturnTo('/panel'), '/panel')

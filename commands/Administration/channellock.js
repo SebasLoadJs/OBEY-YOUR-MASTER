@@ -1,4 +1,4 @@
-const { runPrefixChannelLock } = require('../../src/modules/moderation/discord/channel-lock-commands')
+const { runPrefixChannelLock } = require('../../services/moderation/discord/locks')
 
 module.exports = {
   name: 'channellock', category: 'Administration', aliases: ['chlock', 'lockchannel', 'lockch'],

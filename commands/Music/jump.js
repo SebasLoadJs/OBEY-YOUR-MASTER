@@ -1,4 +1,4 @@
-const { runJump } = require("../../bot/modulos/musica/comandos/saltar")
+const { runJump } = require("../../services/music/commands/jump")
 module.exports = {
   name: "jump",
   category: "Music",

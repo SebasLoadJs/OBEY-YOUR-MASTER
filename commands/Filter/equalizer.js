@@ -5,5 +5,5 @@ module.exports = {
   description: 'Ecualizador (usa /filter)',
   usage: 'equalizer',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('equalizer'),
+  run: require('../../services/music/compat')('equalizer'),
 }

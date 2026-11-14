@@ -1,5 +1,5 @@
-const { fx, err, E } = require("../../bot/modulos/musica/vistas/respuestas")
-const { voteSkip } = require('../../handlers/music/votes')
+const { fx, err, E } = require("../../services/music/replies")
+const { voteSkip } = require('../../services/music/votes')
 module.exports = {
   name: 'voteskip', category: 'Music',
   aliases: ['vskip'],

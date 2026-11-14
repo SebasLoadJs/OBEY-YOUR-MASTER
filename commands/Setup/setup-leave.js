@@ -1,4 +1,4 @@
-const { openMembershipSetup } = require('../../handlers/setup-membership')
+const { openMembershipSetup } = require('../../bot/setup/membership')
 
 module.exports = {
   name: "setup-leave",

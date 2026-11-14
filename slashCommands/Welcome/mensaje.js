@@ -1,5 +1,5 @@
 const { EmbedBuilder } = require('discord.js')
-const { configSchema, configJsonSchema } = require('../../handlers/welcome/index.js')
+const { configSchema, configJsonSchema } = require('../../services/welcome/index.js')
 
 module.exports = {
   name: 'mensaje',
@@ -25,7 +25,7 @@ module.exports = {
       return interaction.editReply({ embeds: [err('❌ No se pudo guardar el mensaje de bienvenida. Inténtalo de nuevo.')] })
     }
 
-    const preview = require('../../handlers/welcome-message').renderWelcomeMessage(msg, interaction.user, interaction.guild)
+    const preview = require('../../services/welcome/message').renderWelcomeMessage(msg, interaction.user, interaction.guild)
 
     await interaction.editReply({
       embeds: [

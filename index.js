@@ -1,84 +1,34 @@
 require('dotenv').config()
-require('./handlers/global-configuration').initializeGlobalConfiguration()
+require('./services/config/global').initializeGlobalConfiguration()
 require('colors')
-const { Client, GatewayIntentBits, Partials, Collection } = require('discord.js')
-const { discordRestOptions, observeRateLimits } = require('./handlers/project/discord-rest')
-
-// Polyfill: splitMessage fue removido en discord.js v14
-;(function patchDiscordJs() {
-  const djs = require('discord.js')
-  function splitMessage(text, { maxLength = 2000, char = '\n', prepend = '', append = '' } = {}) {
-    if (text.length <= maxLength) return [text]
-    const split = text.split(char)
-    const msgs = []
-    let cur = prepend
-    for (const chunk of split) {
-      if ((cur + chunk + append).length > maxLength && cur !== prepend) {
-        msgs.push(cur + append)
-        cur = prepend
-      }
-      cur += (cur !== prepend ? char : '') + chunk
-    }
-    if (cur) msgs.push(cur)
-    return msgs.filter(Boolean)
-  }
-  djs.splitMessage = splitMessage
-  djs.Util = { ...(djs.Util || {}), splitMessage }
-})()
 const fs = require('fs')
 const mongoose = require('mongoose')
 
-const config = require('./botconfig/config.json')
-const emojis = require('./handlers/assets/legacy-config')
+const { config, getPublicFeatures } = require('./config')
+const emojis = require('./services/assets/legacy')
+const { createDiscordClient } = require('./bot/client')
+const { createShutdown } = require('./bot/shutdown')
 
 // ─── Client ───────────────────────────────────────────────────────────────────
 
-const client = new Client({
-  intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMembers,
-    GatewayIntentBits.GuildModeration,
-    GatewayIntentBits.GuildEmojisAndStickers,
-    GatewayIntentBits.GuildIntegrations,
-    GatewayIntentBits.GuildWebhooks,
-    GatewayIntentBits.GuildInvites,
-    GatewayIntentBits.GuildVoiceStates,
-    GatewayIntentBits.GuildPresences,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.GuildMessageReactions,
-    GatewayIntentBits.DirectMessages,
-    GatewayIntentBits.DirectMessageReactions,
-    GatewayIntentBits.MessageContent,
-  ],
-  partials: [
-    Partials.Message,
-    Partials.Channel,
-    Partials.Reaction,
-    Partials.GuildMember,
-    Partials.User,
-  ],
-  allowedMentions: { parse: ['roles', 'users'], repliedUser: false },
-  failIfNotExists: false,
-  rest: discordRestOptions({ onMessageRateLimit: (channelId, retryAfterMs) => require('./handlers/music/liveupdate').deferProgress(channelId, retryAfterMs) }),
-})
-// 27+ handlers registran eventos — aumentar límite para evitar el warning
-observeRateLimits(client.rest)
-client.setMaxListeners(50)
+const client = createDiscordClient()
 
-// ─── Collections ──────────────────────────────────────────────────────────────
+// ─── Config ───────────────────────────────────────────────────────────────────
 
-client.commands      = new Collection()
-client.slashCommands = new Collection()
-client.aliases       = new Collection()
 client.config        = config
+client.features      = getPublicFeatures()
 client.emojis_       = emojis
+
+// ─── Services ─────────────────────────────────────────────────────────────────
+
+require('./services/loader').initServices(client)
 
 // ─── Languages ────────────────────────────────────────────────────────────────
 
-const { prepareLegacyCatalog } = require('./handlers/i18n/legacy')
+const { prepareLegacyCatalog } = require('./services/i18n/legacy')
 const legacyEnglish = require('./languages/en.json')
-client.presentation = require('./handlers/presentation/modules')
-client.emojiAssets = require('./handlers/assets/system')
+client.presentation = require('./services/presentation/modules')
+client.emojiAssets = require('./services/assets/system')
 client.la = {}
 for (const lang of fs.readdirSync('./languages').filter(f => f.endsWith('.json'))) {
   client.la[lang.replace('.json', '')] = prepareLegacyCatalog(legacyEnglish, require('./languages/' + lang))
@@ -97,15 +47,49 @@ mongoose.connect(MONGO_URL).then(() => {
   process.exit(1)
 })
 
-// ─── Shoukaku (reemplaza erela.js) ────────────────────────────────────────────
+// ─── NyxLink (audio y nodos Lavalink / NodeLink) ─────────────────────────────
 
-require('./handlers/music/nodes-runtime').initializeNodes(client, config)
+require('./services/music/nodes/runtime').initializeNodes(client, config)
 
-// ─── Handlers ─────────────────────────────────────────────────────────────────
+// ─── Core Bot & Database ──────────────────────────────────────────────────────
 
-const coreHandlers = [
-  'clientvariables','command','loaddb','assets','configuration','events','slashCommands','cards-runtime','utilities','musichandler','jobs','architect',
-  'logger','owner-notifications','anti_nuke','antidiscord','antilinks','anticaps','antispam',
+for (const [label, load] of [
+  ['commands', () => require('./bot/commands')(client)],
+  ['database', () => require('./database/load')(client)],
+  ['events', () => require('./bot/events')(client)],
+  ['slash', () => require('./bot/slash')(client)],
+  ['music', () => require('./services/music/index')(client)],
+  ['assets', () => require('./services/assets/lifecycle').registerAssetLifecycle(client)],
+  ['cards', () => require('./services/cards/runtime')(client)],
+  ['jobs', () => require('./services/jobs/register')(client)],
+  ['architect', () => require('./services/architect/register')(client)],
+  ['logger', () => require('./services/logs/register')(client)],
+  ['configuration', () => require('./services/config/index')(client)],
+  ['owner-notifications', () => require('./bot/owner/notifications')(client)],
+  ['utilities', () => {
+    client.helpService = require('./bot/runtime/help').helpService(client)
+    client.modules ||= require('./bot/runtime/features').createModuleRegistry()
+    client.modules.register({
+      id: 'utilities', version: '1.0.0', defaults: { helpVisibility: 'available', ephemeralDefault: true },
+      permissions: { read: 'current-guild-member', configure: 'ManageGuild' },
+      commands: { prefix: ['help'], slash: ['info.help'] }, interactions: ['hm_select', 'hm_home', 'hm_prev', 'hm_next', 'hm_categories_prev', 'hm_categories_next'],
+      events: { consumed: ['interactionCreate', 'messageCreate'], emitted: [] }, jobs: [],
+      api: ['GET /help/:guildId', 'GET /api/help/:guildId', 'GET /api/help/:guildId/channels'], realtime: { emitted: [], consumed: [] }, dependencies: ['discord.js'],
+      capabilities: { contextualHelp: 'available', guildPreferences: 'pending', commandToggles: 'pending' },
+    }, client.helpService)
+  }],
+]) {
+  try {
+    Promise.resolve(load()).catch(error => console.error(`[Boot] ${label}: ${error.message}`))
+  } catch (e) {
+    console.warn(`[Boot] ${label}: ${e.message}`)
+  }
+}
+
+// ─── Features ─────────────────────────────────────────────────────────────────
+
+const features = [
+  'anti_nuke','antidiscord','antilinks','anticaps','antispam',
   'blacklist','keyword','antimention','autobackup','apply','ticket',
   'ticketevent','roster','joinvc','boostlog','welcome','leave',
   'ghost_ping_detector','antiselfbot','jointocreate','reactionrole',
@@ -114,14 +98,13 @@ const coreHandlers = [
   'extraevents','giveaway','invitetracking','birthdayScheduler',
 ]
 
-for (const name of coreHandlers) {
+for (const name of features) {
   try {
-    const initialize = require('./handlers/' + name)
-    const core = ['clientvariables', 'command', 'loaddb', 'assets', 'configuration', 'events', 'slashCommands', 'cards-runtime', 'utilities', 'musichandler', 'jobs', 'architect', 'logger', 'owner-notifications'].includes(name)
-    const initialized = core ? initialize(client) : require('./handlers/feature-registration').registerFeature(client, name, initialize)
-    Promise.resolve(initialized).catch(error => console.error('[Handler] ' + name + ': ' + error.message))
+    const initialize = require('./bot/features/' + name)
+    const initialized = require('./bot/runtime/features').registerFeature(client, name, initialize)
+    Promise.resolve(initialized).catch(error => console.error('[Feature] ' + name + ': ' + error.message))
   }
-  catch (e) { console.warn('[Handler] ' + name + ': ' + e.message) }
+  catch (e) { console.warn('[Feature] ' + name + ': ' + e.message) }
 }
 
 for (const name of ['livelog','youtube']) {
@@ -134,47 +117,17 @@ const token = process.env.token || process.env.BOT_TOKEN || config.token
 if (!token) { console.error('[Bot] BOT_TOKEN no configurado'.red); process.exit(1) }
 
 client.once('dbReady', () => {
-  require('./dashboard/index')(client).catch(error => console.warn('[Dashboard] Error:', error.message))
+  require('./api/server')(client).catch(error => console.warn('[API/Web] Error:', error.message))
 
 })
 client.login(token).catch(error => { console.error('[Bot] Login failed:', error.message); process.exitCode = 1 })
-let shuttingDown = false
-async function shutdown() {
-  if (shuttingDown) return
-  shuttingDown = true
-  client._shuttingDown = true
-  const timeout = setTimeout(() => process.exit(1), 20000)
-  timeout.unref()
-  let failed = false
-  const steps = [
-    ['nodes', () => client.stopNodes?.()],
-    ['assets', () => client.stopAssets?.()],
-    ['db-init', () => client.stopDatabaseInitialization?.()],
-    ['presence', () => client.stopBotStatus?.()],
-    ['cards', () => client.stopCards?.()],
-    ['jobs', () => client.stopJobs?.()],
-    ['owner-notices', () => client.stopOwnerNotifications?.()],
-    ['logs', () => client.stopLogs?.()],
-    ['configuration', () => client.stopWelcomeConfiguration?.()],
-    ['setup-operations', () => require('./handlers/setup-operations').stopSetupOperations(client)],
-    ['sessions', () => client.music?.flushSessions?.()],
-    ['database', () => client.flushDatabase?.()],
-    ['voice', async () => {
-      await client.nyxlink.shutdown()
-    }],
-    ['gateway', () => client.destroy()],
-    ['mongo', () => mongoose.disconnect()],
-  ]
-  for (const [name, execute] of steps) {
-    try { await execute() }
-    catch { failed = true; console.error('[Bot] Shutdown step failed: ' + name) }
-  }
-  clearTimeout(timeout)
-  if (failed) console.error('[Bot] Shutdown failed')
-  process.exit(failed ? 1 : 0)
-}
-client.botRestart = require('./handlers/bot-restart').createBotRestart(client, shutdown)
-process.once('SIGTERM', shutdown)
-process.once('SIGINT', shutdown)
+const shutdown = createShutdown({
+  client,
+  mongoose,
+  stopSetupOperations: c => require('./bot/setup/operations').stopSetupOperations(c),
+})
+client.botRestart = require('./bot/runtime/restart').createBotRestart(client, shutdown)
+process.once('SIGTERM', () => shutdown(0))
+process.once('SIGINT', () => shutdown(0))
 
 module.exports = client

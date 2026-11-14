@@ -1,9 +1,9 @@
 const { EmbedBuilder } = require('discord.js')
-const { LANGUAGES, createLanguageSettings } = require('../../handlers/language-settings')
-const { availableLanguages } = require('../../handlers/setup-language')
-const { requireSetupAccess } = require('../../handlers/setup-access')
-const { setupFailureNotice } = require('../../handlers/setup-errors')
-const { t, localeFor } = require('../../handlers/i18n')
+const { LANGUAGES, createLanguageSettings } = require('../../services/config/language')
+const { availableLanguages } = require('../../bot/setup/language')
+const { requireSetupAccess } = require('../../bot/setup/access')
+const { setupFailureNotice } = require('../../bot/setup/errors')
+const { t, localeFor } = require('../../services/i18n')
 
 module.exports = {
   name: 'idioma',

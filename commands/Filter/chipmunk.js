@@ -4,5 +4,5 @@ module.exports = {
   description: 'Activa Crystal Pitch',
   usage: 'chipmunk',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/filter-command')('crystal'),
+  run: require('../../services/music/commands/filter')('crystal'),
 }

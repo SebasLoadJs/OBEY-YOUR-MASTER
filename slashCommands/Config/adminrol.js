@@ -1,4 +1,4 @@
-const { configureRoles } = require('../../handlers/configuration-roles')
+const { configureRoles } = require('../../services/config/roles')
 module.exports = {
   name: 'adminrol',
   description: 'Gestionar los roles con acceso a comandos de administración',

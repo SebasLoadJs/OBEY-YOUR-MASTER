@@ -1,10 +1,10 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, PermissionFlagsBits: F } = require('discord.js')
-const { requireSetupAccess } = require('../../handlers/setup-access')
-const { setupFailureNotice } = require('../../handlers/setup-errors')
-const { createCommandCategorySettings, commandCategoryEnabled } = require('../../handlers/command-category-settings')
-const { t, localeFor } = require('../../handlers/i18n')
+const { requireSetupAccess } = require('../../bot/setup/access')
+const { setupFailureNotice } = require('../../bot/setup/errors')
+const { createCommandCategorySettings, commandCategoryEnabled } = require('../../services/config/categories')
+const { t, localeFor } = require('../../services/i18n')
 
 module.exports = {
   name: 'musica',

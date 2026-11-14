@@ -4,5 +4,5 @@ module.exports = {
   description: 'Activa/desactiva efecto 3D/8D',
   usage: '3d',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/filter-command')('8d'),
+  run: require('../../services/music/commands/filter')('8d'),
 }

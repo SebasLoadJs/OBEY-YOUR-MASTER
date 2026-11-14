@@ -1,4 +1,4 @@
-const { runChannelDeletion } = require('../../src/modules/moderation/discord/resource-deletion-commands')
+const { runChannelDeletion } = require('../../services/moderation/discord/resources')
 module.exports = {
   name: 'deletechannel', category: 'Administration', aliases: ['deletech'],
   description: 'Elimina un canal', usage: 'deletechannel [#canal]', type: 'channel',

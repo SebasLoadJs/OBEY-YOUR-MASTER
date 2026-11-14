@@ -1,4 +1,4 @@
-const { openMusicSlashSetup } = require('../../handlers/setup-music-resources')
+const { openMusicSlashSetup } = require('../../bot/setup/music')
 module.exports = {
   name: 'setupmusic',
   description: 'Crea o elimina un canal de peticiones de música (estilo Soundy)',

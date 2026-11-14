@@ -1,11 +1,11 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const math = require("math-expression-evaluator");
 const ms = require("ms");
 const moment = require("moment");
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const { ButtonBuilder, ActionRowBuilder } = require("discord.js");
 const { Calculator } = require("@m3rcena/weky");
 module.exports = {
@@ -26,7 +26,7 @@ module.exports = {
                         .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                         .setTitle(client.la[ls].common.disabled.title)
                         .setDescription(
-                            require(`${process.cwd()}/handlers/functions`).handlemsg(
+                            require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                                 client.la[ls].common.disabled.description,
                                 { prefix: prefix }
                             )

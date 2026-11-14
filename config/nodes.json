@@ -1,0 +1,14 @@
+{
+  "defaultNodeId": "auto",
+  "nodes": [
+    {
+      "identifier": "Main Lavalink",
+      "host": "127.0.0.1",
+      "port": 2333,
+      "password": "",
+      "secure": false,
+      "priority": 1,
+      "enabled": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const { openMusicSetup } = require('../../handlers/setup-music-resources')
+const { openMusicSetup } = require('../../bot/setup/music')
 const { PermissionFlagsBits } = require('discord.js')
 module.exports = {
   name: "setup-music",

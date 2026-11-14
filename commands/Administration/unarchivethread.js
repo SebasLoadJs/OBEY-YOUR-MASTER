@@ -1,4 +1,4 @@
-const { runPrefixThreadSettings } = require('../../src/modules/moderation/discord/thread-settings-commands')
+const { runPrefixThreadSettings } = require('../../services/moderation/discord/threads')
 
 module.exports = {
   name: 'unarchivethread', category: 'Administration', aliases: ['unathread', 'unclosethread', 'openthread', 'othread'],

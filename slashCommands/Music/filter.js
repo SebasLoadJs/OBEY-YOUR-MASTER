@@ -1,6 +1,6 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { filterLabel } = require('../../handlers/music/filters')
+const { filterLabel } = require('../../services/music/filters')
 module.exports = {
   name: 'filter',
   description: 'Aplica un filtro de audio a la musica',

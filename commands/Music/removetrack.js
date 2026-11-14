@@ -1,4 +1,4 @@
-const { runQueueEdit } = require("../../bot/modulos/musica/comandos/editar-cola")
+const { runQueueEdit } = require("../../services/music/commands/queue")
 module.exports = {
   name: "removetrack",
   category: "Music",

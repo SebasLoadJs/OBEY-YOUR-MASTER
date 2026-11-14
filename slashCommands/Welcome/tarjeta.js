@@ -1,9 +1,9 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const FormData = require('form-data')
 const axios = require('axios')
-const { renderConfiguredWelcomeCard } = require('../../handlers/cards')
-const { deliverCardPayload } = require('../../handlers/card-delivery')
+const { renderConfiguredWelcomeCard } = require('../../services/cards/index')
+const { deliverCardPayload } = require('../../services/cards/delivery')
 
 module.exports = {
   name: 'tarjeta',
@@ -25,8 +25,8 @@ module.exports = {
       const es   = client.settings.get(gid, 'embed') || {}
       const rawC = es.color
       const color = typeof rawC === 'number' ? rawC : parseInt(String(rawC||'').replace('#',''), 16) || 0x5865F2
-      const msg = require('../../handlers/welcome-message').renderWelcomeMessage(
-        require('../../handlers/config-service').welcomeMessage(client.settings, gid) || '¡Bienvenido {user}!', member.user, interaction.guild)
+      const msg = require('../../services/welcome/message').renderWelcomeMessage(
+        require('../../services/config/welcome').welcomeMessage(client.settings, gid) || '¡Bienvenido {user}!', member.user, interaction.guild)
 
       const previewPayload = {
         embeds: [{ color, description: msg || '​', image: { url: 'attachment://tarjeta-bienvenida.png' }, footer: { text: `Vista previa · ${interaction.user.username}` } }],

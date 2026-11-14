@@ -1,4 +1,4 @@
-const { openOwnerSetup } = require('../../handlers/setup-owner-settings')
+const { openOwnerSetup } = require('../../bot/setup/owner')
 module.exports = {
   name: "setup-advertise",
   category: "Owner",

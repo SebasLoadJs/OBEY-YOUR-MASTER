@@ -1,13 +1,13 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const Discord = require("discord.js");
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const moment = require("moment");
 // tiktok-scraper no disponible en Node 22 — comando desactivado temporalmente
 const TikTokScraper = null;
-const { handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const { handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "tiktokinfo",
     aliases: ["tiktokinfo", "tiktokuserinfo", "ttuserinfo", "ttuser", "tiktokuser"],

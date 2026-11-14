@@ -1,11 +1,11 @@
-const { searchCatalogPicker } = require("../../bot/modulos/musica/comandos/buscar")
-const obeyUi = require("../../handlers/assets/system")
-const { localeFor } = require('../../handlers/i18n')
+const { searchCatalogPicker } = require("../../services/music/commands/search")
+const obeyUi = require("../../services/assets/system")
+const { localeFor } = require('../../services/i18n')
 // play estilo Soundy: muestra RESULTADOS (🎵 Pistas / 💿 Álbumes, clasificados) para elegir
 // antes de reproducir. Las URLs (track/playlist) se reproducen directas.
 const { EmbedBuilder, PermissionFlagsBits } = require('discord.js')
-const { config } = require('../../handlers/music/config')
-const { E, err, addedEmbed, playlistAdded } = require("../../bot/modulos/musica/vistas/catalogo")
+const { config } = require('../../services/music/config')
+const { E, err, addedEmbed, playlistAdded } = require("../../services/music/catalog/views")
 
 const isUrl = s => /^https?:\/\//i.test(s)
 

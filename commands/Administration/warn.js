@@ -1,4 +1,4 @@
-const { runPrefixWarn } = require('../../src/modules/moderation')
+const { runPrefixWarn } = require('../../services/moderation')
 
 module.exports = {
     name: 'warn',

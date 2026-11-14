@@ -1,5 +1,5 @@
-const obeyUi = require("../../handlers/assets/system")
-const { registry } = require('../../handlers/assets/registry')
+const obeyUi = require("../../services/assets/system")
+const { registry } = require('../../services/assets/registry')
 const { EmbedBuilder } = require('discord.js')
 module.exports = {
   name: 'loop', description: 'Configura el modo de repeticion',

@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { keyFor, withTicketCreation } = require('../handlers/tickets/create-guard')
+const { keyFor, withTicketCreation } = require('../services/tickets/guard')
 
 test('two simultaneous ticket requests cannot start two channel creations', async () => {
   const key = keyFor('guild', 'member', 'system-1')

@@ -8,7 +8,7 @@ trap 'rm -rf -- "$build_dir"' EXIT
 chmod 755 "$build_dir"
 
 # Compile against the exact dependencies bundled with the deployed Lavalink.
-podman cp obey_lavalink:/opt/Lavalink/Lavalink.jar "$build_dir/Lavalink.jar" >/dev/null
+podman cp obey-audio-lavalink:/opt/Lavalink/Lavalink.jar "$build_dir/Lavalink.jar" >/dev/null
 unzip -q "$build_dir/Lavalink.jar" 'BOOT-INF/lib/*.jar' -d "$build_dir"
 dependencies="$build_dir/BOOT-INF/lib/*"
 mkdir -p "$build_dir/classes"

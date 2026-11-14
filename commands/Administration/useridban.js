@@ -1,4 +1,4 @@
-const { runPrefixBan } = require('../../handlers/moderation/action')
+const { runPrefixBan } = require('../../services/moderation/action')
 
 module.exports = {
     name: 'useridban',

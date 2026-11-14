@@ -1,4 +1,4 @@
-const { openAntiNukeSetup } = require('../../handlers/setup-advanced-security')
+const { openAntiNukeSetup } = require('../../bot/setup/protection')
 module.exports = {
   name: "setup-antinuke",
   category: "Setup",

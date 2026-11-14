@@ -1,9 +1,9 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const Discord = require("discord.js");
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const { handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const { handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "enlarge",
     aliases: ["enlargeemoji"],

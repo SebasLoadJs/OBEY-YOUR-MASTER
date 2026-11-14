@@ -1,0 +1,59 @@
+{
+  "width": 1772,
+  "height": 633,
+  "cover": {
+    "rect": [
+      60,
+      212,
+      279,
+      279
+    ],
+    "cornerRadius": 22
+  },
+  "title": {
+    "rect": [
+      518,
+      275,
+      462,
+      60
+    ]
+  },
+  "artist": {
+    "rect": [
+      567,
+      341,
+      413,
+      41
+    ]
+  },
+  "requester": {
+    "rect": [
+      436,
+      415,
+      232,
+      67
+    ]
+  },
+  "source": {
+    "rect": [
+      713,
+      415,
+      214,
+      67
+    ]
+  },
+  "queue": {
+    "rect": [
+      975,
+      415,
+      193,
+      67
+    ]
+  },
+  "notes": [
+    "All coordinates are [x,y,width,height].",
+    "Draw platform-specific logo, text and accent inside source rectangle.",
+    "The heading is embedded in Spanish; localized headings require a separate layer or base.",
+    "No progress or duration."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "width": 1772,
+  "height": 886,
+  "avatar": {
+    "rect": [
+      88,
+      300,
+      290,
+      290
+    ],
+    "shape": "circle",
+    "foregroundOverlay": "obey_welcome_avatar_overlay.png",
+    "foregroundOverlayPosition": [
+      0,
+      0
+    ]
+  },
+  "username": {
+    "rect": [
+      495,
+      348,
+      450,
+      78
+    ],
+    "fontSize": 65,
+    "align": "left"
+  },
+  "serverName": {
+    "rect": [
+      569,
+      432,
+      354,
+      50
+    ],
+    "fontSize": 36,
+    "align": "left"
+  },
+  "message": {
+    "rect": [
+      480,
+      514,
+      525,
+      38
+    ],
+    "fontSize": 25,
+    "align": "center"
+  },
+  "memberCount": {
+    "rect": [
+      79,
+      678,
+      310,
+      54
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "accountCreatedAt": {
+    "rect": [
+      444,
+      678,
+      336,
+      54
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "accountAge": {
+    "rect": [
+      815,
+      678,
+      350,
+      54
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "joinedAt": {
+    "rect": [
+      1202,
+      678,
+      318,
+      54
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "notes": [
+    "All eight values are dynamic. Spanish heading and labels are embedded.",
+    "Visual review only; @napi-rs/canvas integration not tested.",
+    "Dimensions match farewell review; differ from original 1772 \u00d7 633 plan.",
+    "After drawing avatar, composite foregroundOverlay at [0,0] without resizing."
+  ]
+}

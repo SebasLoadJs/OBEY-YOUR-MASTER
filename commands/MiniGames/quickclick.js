@@ -1,9 +1,9 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
-const { QuickClick } = require('../../handlers/games')
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const { QuickClick } = require('../../services/games')
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 
 module.exports = {
     name: "quickclick",
@@ -19,7 +19,7 @@ module.exports = {
             .setColor(es.wrongcolor)
             .setFooter(obeyMeta.asFooter(client.getFooter(es)))
             .setTitle(obeyUi.limit(client.la[ls].common.disabled.title, 256))
-            .setDescription(obeyUi.limit(require(`${process.cwd()}/handlers/functions`).handlemsg(client.la[ls].common.disabled.description, {prefix: prefix}), 4096))] }
+            .setDescription(obeyUi.limit(require(`${process.cwd()}/bot/runtime/functions`).handlemsg(client.la[ls].common.disabled.description, {prefix: prefix}), 4096))] }
           );
         }
         await QuickClick({

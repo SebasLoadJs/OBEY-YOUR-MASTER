@@ -1,5 +1,5 @@
-const { isRestrictedCommand } = require('../../handlers/command-policy')
-const obeyUi = require("../../handlers/assets/system")
+const { isRestrictedCommand } = require('../../bot/runtime/policy')
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder, PermissionFlagsBits } = require('discord.js')
 const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerStatus } = require('@discordjs/voice')
 const path = require('path')

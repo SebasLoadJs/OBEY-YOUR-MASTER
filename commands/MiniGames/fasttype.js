@@ -1,9 +1,9 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const Canvas = require("@napi-rs/canvas");
 const { EmbedBuilder } = require("discord.js");
-const { FastType } = require("../../handlers/games");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+const { FastType } = require("../../services/games");
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const Discord = require(`discord.js`);
 const fastwords = [
     "medicine",
@@ -1163,7 +1163,7 @@ module.exports = {
                     .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                     .setTitle(client.la[ls].common.disabled.title)
                     .setDescription(
-                        require(`${process.cwd()}/handlers/functions`).handlemsg(client.la[ls].common.disabled.description, {
+                        require(`${process.cwd()}/bot/runtime/functions`).handlemsg(client.la[ls].common.disabled.description, {
                             prefix: prefix,
                         })
                     )] }

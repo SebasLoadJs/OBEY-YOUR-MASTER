@@ -1,8 +1,8 @@
-const { feedMessage } = require('../handlers/feed-settings')
+const { feedMessage } = require('../services/config/feed')
 // ************* IMPORT MODULES *************  //
 const CronJob = require("cron").CronJob;
 // ************ IMPORT FILE DATA ************* //
-const { databasing, delay, getLatestVideos, channelInfo } = require("../handlers/functions");
+const { databasing, delay, getLatestVideos, channelInfo } = require("../bot/runtime/functions");
 
 module.exports = client => {
     client.Jobyoutube = new CronJob(

@@ -5,5 +5,5 @@ module.exports = {
   description: 'Play+skip en SoundCloud',
   usage: 'playskipsc',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('playskipsc'),
+  run: require('../../services/music/compat')('playskipsc'),
 }

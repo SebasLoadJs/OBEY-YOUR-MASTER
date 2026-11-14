@@ -1,8 +1,8 @@
 FROM node:22.23.4-slim AS frontend
 WORKDIR /web
-COPY dashboard/frontend/package*.json ./
+COPY frontend/package*.json ./
 RUN npm ci --ignore-scripts --no-fund
-COPY dashboard/frontend/ ./
+COPY frontend/ ./
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
@@ -18,7 +18,7 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 COPY . .
-COPY --from=frontend /web/out ./dashboard/frontend/out
+COPY --from=frontend /web/out ./frontend/out
 RUN chown -R node:node /app
 USER node
 CMD ["node", "index.js"]

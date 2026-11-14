@@ -1,19 +1,19 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
-const { commandCategoryEnabled } = require('../../handlers/command-policy')
-const { t, localeFor } = require('../../handlers/i18n')
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const { commandCategoryEnabled } = require('../../bot/runtime/policy')
+const { t, localeFor } = require('../../services/i18n')
 /**
  * @INFO
  * Loading all needed File Information Parameters
  */
-const config = require(`${process.cwd()}/botconfig/config.json`); //loading config file with token and prefix, and settings
-const ee = require(`${process.cwd()}/botconfig/embed.json`); //Loading all embed settings like color footertext and icon ...
+const config = require(`${process.cwd()}/config/config.json`); //loading config file with token and prefix, and settings
+const ee = require(`${process.cwd()}/config/embed.json`); //Loading all embed settings like color footertext and icon ...
 const Discord = require("discord.js"); //this is the official discord.js wrapper for the Discord Api, which we use!
 const { EmbedBuilder,
     PermissionFlagsBits
 } = require("discord.js"); //this is the official discord.js wrapper for the Discord Api, which we use!
 const { escapeRegex, delay, simple_databasing, databasing, handlemsg, check_if_dj } = require(
-    `${process.cwd()}/handlers/functions`
+    `${process.cwd()}/bot/runtime/functions`
 ); //Loading all needed functions
 //here the event starts
 module.exports = async (client, message) => {
@@ -37,7 +37,7 @@ module.exports = async (client, message) => {
         if (message.author.bot) return;
         // Canal de peticiones de música (Setup v2): cualquier mensaje = reproducir
         try {
-            const _setup = require('../../handlers/music/setup');
+            const _setup = require('../../services/music/setup');
             if (_setup.isSetupChannel(message.guild.id, message.channel.id)) return _setup.handleSetupMessage(client, message);
         } catch {}
         //if not in the database for some reason use the default prefix
@@ -261,7 +261,7 @@ module.exports = async (client, message) => {
                 const mstate = player ? (client.music?.getState(message.guild.id) ?? null) : null;
 
 
-                const musicDenial = require('../../handlers/music/permissions').commandDenial(client, message.member, command.name, mstate?.currentTrack);
+                const musicDenial = require('../../services/music/permissions').commandDenial(client, message.member, command.name, mstate?.currentTrack);
                 if (musicDenial) return message.reply({ content: musicDenial, allowedMentions: { parse: [] } });
 
                 if (command.parameters) {

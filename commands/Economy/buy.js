@@ -1,12 +1,12 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require("discord.js");
-const { allEmojis } = require("../../botconfig/emojiFunctions");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+const { allEmojis } = require("../../config/emojiFunctions");
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const { parseMilliseconds, duration, GetUser, nFormatter, ensure_economy_user } = require(
-    `${process.cwd()}/handlers/functions`
+    `${process.cwd()}/bot/runtime/functions`
 );
 module.exports = {
     name: "buy",
@@ -26,7 +26,7 @@ module.exports = {
                         .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                         .setTitle(obeyUi.limit(client.la[ls].common.disabled.title, 256))
                         .setDescription(
-                            obeyUi.limit(require(`${process.cwd()}/handlers/functions`).handlemsg(
+                            obeyUi.limit(require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                                 client.la[ls].common.disabled.description,
                                 { prefix: prefix }
                             ), 4096)

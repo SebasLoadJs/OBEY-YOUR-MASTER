@@ -1,4 +1,4 @@
-const { runMusicDefaultCommand } = require('../../handlers/music-default-command')
+const { runMusicDefaultCommand } = require('../../bot/runtime/music')
 module.exports = {
   name: 'defaultequalizer', category: 'Settings', aliases: ['default-equalizer', 'defaulteq', 'default-eq'],
   cooldown: 10, usage: 'defaultequalizer [off|pop|bassboost|metal|treblebass]',

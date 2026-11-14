@@ -1,12 +1,12 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { fail } = require("assert");
 const { EmbedBuilder, PermissionFlagsBits } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require("../../handlers/assets/legacy-config");
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require("../../services/assets/legacy");
 const ms = require("ms");
-const { databasing, delay } = require(`${process.cwd()}/handlers/functions`);
+const { databasing, delay } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "dm",
     category: "Administration",

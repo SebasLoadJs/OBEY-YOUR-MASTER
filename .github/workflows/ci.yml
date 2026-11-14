@@ -27,20 +27,20 @@ jobs:
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            dashboard/frontend/package-lock.json
+            frontend/package-lock.json
       - name: Install native Canvas build requirements
         run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev python3
       - run: npm ci
-      - run: npm ci --prefix dashboard/frontend --ignore-scripts
+      - run: npm ci --prefix frontend --ignore-scripts
       - run: npm run typecheck:welcome
       - run: npm run dependencies:welcome
       - run: npm run web:typecheck
       - run: npm test
       - run: npm audit --audit-level=high
-      - run: npm audit --prefix dashboard/frontend --audit-level=high
+      - run: npm audit --prefix frontend --audit-level=high
       - name: Verify capability classification without promoting functional acceptance
-        run: node scripts/verify-p0-classification.js
-      - run: node scripts/obey-assets.js
+        run: node scripts/verify.js
+      - run: node scripts/assets.js
       - name: Build Next.js panel and runtime image without starting services
         run: docker build -t obey-platform-check .
       - name: Validate effective inventory, owners and alias policy in the image
@@ -64,7 +64,7 @@ jobs:
           }
           const walk = directory => fs.readdirSync(directory, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(`${directory}/${item.name}`) : item.name.endsWith('.js') ? [`${directory}/${item.name}`] : [])
           assert.deepEqual([...entryFiles].sort(), [...walk('commands'), ...walk('slashCommands')].sort())
-          const { buildAliases, PREFERRED_ALIASES } = require('./handlers/command-registry')
+          const { buildAliases, PREFERRED_ALIASES } = require('./bot/runtime/registry')
           const aliases = buildAliases(commands)
           assert.deepEqual([...aliases.aliases].sort(([a], [b]) => a.localeCompare(b)), inventory.aliases.map(entry => [entry.alias, entry.target]))
           for (const { alias } of aliases.conflicts) assert.equal(PREFERRED_ALIASES[alias], aliases.aliases.get(alias), `Explicit policy required for ${alias}`)
@@ -79,10 +79,11 @@ jobs:
           }
           assert.equal(review.coverage.reviewedGroups, intents.size)
           const client = { commands, aliases: aliases.aliases, slashCommands: new Map(), allCommands: [], settings: {}, guilds: { cache: new Map() } }
-          const music = require('./handlers/music/manifest')(client)
-          require('./handlers/configuration')(client)
-          require('./handlers/utilities')(client)
-          require('./handlers/architect')(client)
+          const music = require('./services/music/manifest')(client)
+          require('./services/config/index')(client)
+          client.helpService = require('./bot/runtime/help').helpService(client)
+          client.modules ||= require('./bot/runtime/features').createModuleRegistry()
+          require('./services/architect/register')(client)
           for (const manifest of [music, ...client.modules.list()]) for (const route of manifest.api) {
             const registered = route.replace('/modules/welcome/', '/modules/:moduleId/').replace('/configuration/:guildId/welcome', '/configuration/:guildId/:moduleId')
             assert(routes.has(registered), `Manifest route is not registered: ${route}`)
@@ -108,9 +109,9 @@ jobs:
           for (const method of ['get', 'post', 'put', 'patch', 'delete']) client.rest[method] = () => { throw Error('Network access is forbidden in the registry check') }
           async function verify() {
             try {
-              await require('./handlers/command')(client)
-              await require('./handlers/slashCommands')(client)
-              const { buildCommandCatalog } = require('./handlers/command-registry')
+              await require('./bot/commands')(client)
+              await require('./bot/slash')(client)
+              const { buildCommandCatalog } = require('./bot/runtime/registry')
               const inventory = require('./docs/platform/operation-ownership.json')
               const catalog = buildCommandCatalog(client)
               assert.deepEqual(catalog.map(entry => entry.id).sort(), inventory.commands.map(entry => entry.id).sort())
@@ -120,7 +121,7 @@ jobs:
                 assert.equal(loaded, require('./' + entry.owner), `Loader owner differs for ${entry.id}`)
               }
               assert.deepEqual([...client.aliases].sort(([a], [b]) => a.localeCompare(b)), inventory.aliases.map(entry => [entry.alias, entry.target]))
-              const snapshot = require('./handlers/slash-publication-catalog').snapshotCatalog(client)
+              const snapshot = require('./bot/publication/catalog').snapshotCatalog(client)
               assert.equal(snapshot.invocations, inventory.commands.filter(entry => entry.transport === 'slash').length)
               console.log(JSON.stringify({ prefix: client.commands.size, slash: client.slashCommands.size, roots: snapshot.roots, aliases: client.aliases.size, network: false, login: false }))
             } finally {

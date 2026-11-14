@@ -1,4 +1,4 @@
-const { runPrefixBanList } = require('../../src/modules/moderation/discord/ban-list-commands')
+const { runPrefixBanList } = require('../../services/moderation/discord/bans')
 
 module.exports = {
   name: 'bans', category: 'Administration', aliases: ['listbans', 'list-bans'],

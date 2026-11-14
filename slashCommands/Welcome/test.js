@@ -1,9 +1,9 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const FormData = require('form-data')
 const axios = require('axios')
-const { renderConfiguredWelcomeCard } = require('../../handlers/cards')
-const { deliverCardPayload } = require('../../handlers/card-delivery')
+const { renderConfiguredWelcomeCard } = require('../../services/cards/index')
+const { deliverCardPayload } = require('../../services/cards/delivery')
 
 module.exports = {
   name: 'test',
@@ -31,8 +31,8 @@ module.exports = {
       const es      = client.settings.get(guildId, 'embed') || {}
       const rawC    = es.color
       const color   = typeof rawC === 'number' ? rawC : parseInt(String(rawC || '').replace('#', ''), 16) || 0x5865F2
-      const rawMsg  = require('../../handlers/config-service').welcomeMessage(client.settings, guildId) || '¡Bienvenido {user} al servidor!'
-      const description = require('../../handlers/welcome-message').renderWelcomeMessage(rawMsg, member.user, interaction.guild)
+      const rawMsg  = require('../../services/config/welcome').welcomeMessage(client.settings, guildId) || '¡Bienvenido {user} al servidor!'
+      const description = require('../../services/welcome/message').renderWelcomeMessage(rawMsg, member.user, interaction.guild)
 
       const previewPayload = {
         content: `${member.user} — **Vista previa de la tarjeta de bienvenida**`,

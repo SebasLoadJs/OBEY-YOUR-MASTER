@@ -1,4 +1,4 @@
-const { openEpicVerificationSetup } = require('../../handlers/setup-advanced-security')
+const { openEpicVerificationSetup } = require('../../bot/setup/protection')
 module.exports = {
   name: "setup-epicgamesverify",
   category: "Setup",

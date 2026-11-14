@@ -1,4 +1,4 @@
-const { openFeedsSetup } = require('../../handlers/setup-feeds')
+const { openFeedsSetup } = require('../../bot/setup/feeds')
 
 module.exports = {
   name: "setup-tiktok",

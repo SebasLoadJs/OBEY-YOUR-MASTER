@@ -1,5 +1,5 @@
-const obeyUi = require("../../handlers/assets/system")
-const { voiceErrorText } = require("../../bot/modulos/musica/vistas/respuestas")
+const obeyUi = require("../../services/assets/system")
+const { voiceErrorText } = require("../../services/music/replies")
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js')
 
 module.exports = {

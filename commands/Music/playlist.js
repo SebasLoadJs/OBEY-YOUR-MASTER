@@ -5,5 +5,5 @@ module.exports = {
   description: 'Gestiona playlists guardadas',
   usage: 'playlist',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('playlist'),
+  run: require('../../services/music/compat')('playlist'),
 }

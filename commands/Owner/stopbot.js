@@ -1,4 +1,4 @@
-const { runOwnerOperation } = require('../../handlers/owner-operations-command')
+const { runOwnerOperation } = require('../../bot/owner/operations')
 module.exports = {
   name: 'stopbot', category: 'Owner', aliases: ['botstop'], cooldown: 5, usage: 'stopbot', type: 'bot',
   description: 'Informa al dueño sobre la parada permanente, administrada desde el despliegue.',

@@ -1,4 +1,4 @@
-const { runPrefixPurge } = require('../../src/modules/moderation/discord/purge-commands')
+const { runPrefixPurge } = require('../../services/moderation/discord/purge')
 
 module.exports = {
   name: 'clear', aliases: ['purge'], category: 'Administration', type: 'channel',

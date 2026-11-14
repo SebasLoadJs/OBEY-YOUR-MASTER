@@ -1,4 +1,4 @@
-const { runPriority } = require("../../bot/modulos/musica/comandos/prioridad")
+const { runPriority } = require("../../services/music/commands/priority")
 module.exports = {
   name: "playtop",
   description: "Agrega una cancion al inicio de la cola (siguiente en reproducir)",

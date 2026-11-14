@@ -1,11 +1,11 @@
-const { parseBonusEntries, eligibilityOptions } = require('../../handlers/giveaway-eligibility')
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const { parseBonusEntries, eligibilityOptions } = require('../../bot/runtime/giveaway')
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const Discord = require("discord.js");
 const { EmbedBuilder, PermissionFlagsBits } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const config = require(`${process.cwd()}/config/config.json`);
 const ms = require("ms");
-const { databasing, swap_pages } = require(`${process.cwd()}/handlers/functions`);
+const { databasing, swap_pages } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "giveaway",
     aliases: ["g"],

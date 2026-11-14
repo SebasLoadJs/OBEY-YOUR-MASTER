@@ -1,7 +1,7 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 //Here the command starts
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const fetch = require("node-fetch");
 const { STATUS_CODES } = require("http");
 const { EmbedBuilder } = require(`discord.js`);

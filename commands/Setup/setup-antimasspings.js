@@ -1,4 +1,4 @@
-const { openSecuritySetup } = require('../../handlers/setup-security')
+const { openSecuritySetup } = require('../../bot/setup/security')
 
 module.exports = {
   name: "setup-antimasspings",

@@ -1,12 +1,12 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const Discord = require("discord.js");
 const { EmbedBuilder, ChannelType } = require("discord.js");
-const config = require(`../../botconfig/config.json`);
-var ee = require(`../../botconfig/embed.json`);
-const emoji = require(`../../handlers/assets/legacy-config`);
+const config = require(`../../config/config.json`);
+var ee = require(`../../config/embed.json`);
+const emoji = require(`../../services/assets/legacy`);
 const moment = require("moment");
-const { swap_pages2, handlemsg } = require(`../../handlers/functions`);
+const { swap_pages2, handlemsg } = require(`../../bot/runtime/functions`);
 module.exports = {
     name: "serverinfo",
     aliases: ["sinfo"],

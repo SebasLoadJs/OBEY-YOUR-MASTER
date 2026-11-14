@@ -1,4 +1,4 @@
-const { runPlaybackControl } = require("../../bot/modulos/musica/comandos/controlar")
+const { runPlaybackControl } = require("../../services/music/commands/control")
 module.exports = {
   name: 'skip', description: 'Salta la cancion actual',
   parameters: { type: 'music', activeplayer: true, previoussong: false },

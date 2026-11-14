@@ -1,7 +1,7 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const { t, localeFor } = require('../../handlers/i18n')
-const { registry } = require('../../handlers/assets/registry')
-const { fx, err, E } = require("../../bot/modulos/musica/vistas/respuestas")
+const obeyMeta = require("../../services/presentation/metadata")
+const { t, localeFor } = require('../../services/i18n')
+const { registry } = require('../../services/assets/registry')
+const { fx, err, E } = require("../../services/music/replies")
 const { EmbedBuilder } = require('discord.js')
 module.exports = {
   name: 'grab', category: 'Music',
@@ -14,7 +14,7 @@ module.exports = {
     const mstate = client.music?.getState(message.guild.id)
     if (!mstate?.currentTrack) return message.reply({ allowedMentions: { parse: [] }, embeds: [err(t(locale, 'music.noCurrentTrack'))] }).catch(() => {})
     const info = mstate.currentTrack.info || mstate.currentTrack
-    const dm = new EmbedBuilder().setColor(require('../../handlers/music/config').config.color.primary)
+    const dm = new EmbedBuilder().setColor(require('../../services/music/config').config.color.primary)
       .setTitle(`${registry.markup('icon.music')} ${info.title || '?'}`.slice(0, 250))
       .setDescription(`${registry.markup('icon.profile')} **${info.author || '?'}**\n${registry.markup('icon.link')} [${t(locale, 'music.openLink')}](${info.uri || ''})`)
       .setThumbnail(info.artworkUrl || null)

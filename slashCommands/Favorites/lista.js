@@ -1,6 +1,6 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { getLikedSongs, getLikedSongsCount, buildLikedPages, buildLikedRows } = require('../../handlers/music/likes')
+const { getLikedSongs, getLikedSongsCount, buildLikedPages, buildLikedRows } = require('../../services/music/likes')
 
 module.exports = {
   name: 'lista',

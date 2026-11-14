@@ -1,8 +1,8 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const fetch = require("node-fetch");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 class GuessThePokemon {
     constructor(options = {}) {
         if (!options.message) throw new TypeError("NO_MESSAGE: Please provide a message arguement");
@@ -60,7 +60,7 @@ class GuessThePokemon {
                 embeds: [new EmbedBuilder().setDescription(this.options.thinkMessage).setColor(this.options.embed.color)],
             });
 
-        const data = await require('../../handlers/pokemon-game').getPokemon();
+        const data = await require('../../services/games/pokemon').getPokemon();
         const attachment = new AttachmentBuilder(data.hiddenImage, { name: "question-image.png" });
 
         const embed = new EmbedBuilder()
@@ -143,7 +143,7 @@ module.exports = {
                     .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                     .setTitle(client.la[ls].common.disabled.title)
                     .setDescription(
-                        require(`${process.cwd()}/handlers/functions`).handlemsg(client.la[ls].common.disabled.description, {
+                        require(`${process.cwd()}/bot/runtime/functions`).handlemsg(client.la[ls].common.disabled.description, {
                             prefix: prefix,
                         })
                     )] }

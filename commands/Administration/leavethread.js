@@ -1,4 +1,4 @@
-const { runPrefixThreadAction } = require('../../src/modules/moderation/discord/thread-action-commands')
+const { runPrefixThreadAction } = require('../../services/moderation/discord/threads')
 
 module.exports = {
   name: 'leavethread', category: 'Administration', aliases: ['leaveth'],

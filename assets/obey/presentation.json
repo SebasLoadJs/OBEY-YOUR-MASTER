@@ -163,8 +163,7 @@
         "motion.ticket-espera",
         "motion.ticket-atencion",
         "motion.ticket-confirmado",
-        "motion.character-sobre",
-        "motion.character-gracias",
+        "emoji.gracias",
         "icon.delete"
       ],
       "defaultHeaderCharacter": "emoji.ayuda",

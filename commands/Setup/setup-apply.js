@@ -1,4 +1,4 @@
-const { openSupportSetup } = require('../../handlers/setup-support')
+const { openSupportSetup } = require('../../bot/setup/support')
 module.exports = {
   name: "setup-apply",
   category: "Setup",

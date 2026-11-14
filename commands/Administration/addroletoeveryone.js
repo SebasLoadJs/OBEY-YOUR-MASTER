@@ -1,12 +1,12 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const config = require(`${process.cwd()}/config/config.json`);
 const ms = require(`ms`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
-const { acquireRoleBatch } = require("../../handlers/role-batch-lock");
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
+const { acquireRoleBatch } = require("../../bot/runtime/rolelock");
 const { EmbedBuilder, PermissionFlagsBits } = require(`discord.js`);
-const { databasing, delay } = require(`${process.cwd()}/handlers/functions`);
+const { databasing, delay } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: `addroletoeveryone`,
     category: "Administration",

@@ -1,6 +1,6 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { ensure_economy_user, nFormatter } = require('../../handlers/functions')
+const { ensure_economy_user, nFormatter } = require('../../bot/runtime/functions')
 
 module.exports = {
   name: 'coinflip',

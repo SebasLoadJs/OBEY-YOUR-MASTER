@@ -1,13 +1,13 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
-const imageEffects = require('../../handlers/image-effects');
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const imageEffects = require('../../services/media/effects');
 const Discord = require("discord.js");
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const config = require(`${process.cwd()}/config/config.json`);
 const canvacord = require("canvacord");
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
 const request = require("request");
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 module.exports = {
     name: "blur",
     aliases: [""],
@@ -26,7 +26,7 @@ module.exports = {
                         .setFooter(obeyMeta.asFooter(client.getFooter(es)))
                         .setTitle(client.la[ls].common.disabled.title)
                         .setDescription(
-                            require(`${process.cwd()}/handlers/functions`).handlemsg(
+                            require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                                 client.la[ls].common.disabled.description,
                                 { prefix: prefix }
                             )

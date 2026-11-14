@@ -1,6 +1,6 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { voteSkip } = require('../../handlers/music/votes')
+const { voteSkip } = require('../../services/music/votes')
 module.exports = {
   name: 'removevoteskip', category: 'Music',
   aliases: ['rvs'],

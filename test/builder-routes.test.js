@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const registerArchitectRoutes = require('../dashboard/architect-routes')
+const registerBuilderRoutes = require('../api/routes/builder')
 
 function register() {
   const routes = []
@@ -10,7 +10,7 @@ function register() {
   }
   const client = { architect: {}, guilds: { cache: new Map() } }
   const auth = () => {}, permissions = () => {}
-  registerArchitectRoutes(app, client, {
+  registerBuilderRoutes(app, client, {
     requireAuth: auth, requireFreshGuildPermissions: permissions,
     canManageGuild: () => false,
   })

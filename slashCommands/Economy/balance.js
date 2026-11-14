@@ -1,8 +1,8 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const { localeFor } = require('../../handlers/i18n')
-const views = require('../../handlers/economy/messages')
+const obeyMeta = require("../../services/presentation/metadata")
+const { localeFor } = require('../../services/i18n')
+const views = require('../../services/economy/messages')
 const { EmbedBuilder } = require('discord.js')
-const { ensure_economy_user, nFormatter } = require('../../handlers/functions')
+const { ensure_economy_user, nFormatter } = require('../../bot/runtime/functions')
 
 module.exports = {
   name: 'balance',

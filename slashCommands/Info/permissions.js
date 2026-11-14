@@ -1,12 +1,12 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const Discord = require("discord.js");
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const moment = require("moment");
-const { GetUser, GetGlobalUser } = require(`${process.cwd()}/handlers/functions`);
-const { handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const { GetUser, GetGlobalUser } = require(`${process.cwd()}/bot/runtime/functions`);
+const { handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "permissions",
     description: "Obtén información de permisos sobre un usuario",

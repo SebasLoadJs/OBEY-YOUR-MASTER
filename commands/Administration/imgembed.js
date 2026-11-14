@@ -1,8 +1,8 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder, PermissionFlagsBits } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const { databasing } = require(`${process.cwd()}/handlers/functions`);
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const { databasing } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "imgembed",
     category: "Administration",

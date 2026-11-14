@@ -5,5 +5,5 @@ module.exports = {
   description: 'Busca canciones similares',
   usage: 'searchsimilar',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('searchsimilar'),
+  run: require('../../services/music/compat')('searchsimilar'),
 }

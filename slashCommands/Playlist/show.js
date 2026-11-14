@@ -1,8 +1,8 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
 const Playlist = require('../../database/schemas/PlaylistSchema')
-const { exactPlaylistName } = require('../../handlers/music/playlist-name')
-const { isLikedPlaylist, getLikedPlaylist } = require('../../handlers/music/liked-playlist')
+const { exactPlaylistName } = require('../../services/music/playlists')
+const { isLikedPlaylist, getLikedPlaylist } = require('../../services/music/playlists')
 
 function fmtMs(ms) {
   const s = Math.floor((ms || 0) / 1000)

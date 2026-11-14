@@ -1,4 +1,4 @@
-const { runPrefixRoleMute } = require('../../src/modules/moderation')
+const { runPrefixRoleMute } = require('../../services/moderation')
 
 module.exports = {
   name: 'unmute', category: 'Administration', aliases: [''], cooldown: 4,

@@ -34,7 +34,7 @@ function nativeClient(t, { connected = true, defaults = {} } = {}) {
         channel_id: packet.d.channel_id, session_id: 'voice-session' } })
       if (packet.d.channel_id) await manager.packetUpdate({ t: 'VOICE_SERVER_UPDATE', d: { guild_id: guildId, token: 'voice-token', endpoint: 'test.invalid' } })
     })
-  }, options: { database: { type: 'memory' }, search: { resolver: require('../handlers/music/node-view').resolveLavaSrcSearch } } })
+  }, options: { database: { type: 'memory' }, search: { resolver: require('../services/music/nodes').resolveLavaSrcSearch } } })
   manager.database = new DatabaseManager(manager)
   manager.clientId = BOT; manager.initialized = true
   const node = new Node(manager, config)
@@ -52,7 +52,7 @@ function nativeClient(t, { connected = true, defaults = {} } = {}) {
   client.channels = { cache: new Map() }; client.guilds = { cache: new Map() }
   client.settings = { get: (_id, key) => defaults[key] }
   client.user = { id: BOT }
-  client.nodePool = require('../handlers/music/nodes').createNodePool([{ id: 'main', label: 'Main', enabled: true, visibility: 'public', priority: 1 }])
+  client.nodePool = require('../services/music/nodes').createNodePool([{ id: 'main', label: 'Main', enabled: true, visibility: 'public', priority: 1 }])
   client.nodePool.attach(manager)
   let player
   if (connected) {
@@ -61,12 +61,12 @@ function nativeClient(t, { connected = true, defaults = {} } = {}) {
     player.voice.sessionId = 'voice-session'; player.voice.token = 'voice-token'; player.voice.endpoint = 'test.invalid'; player.voice.setState(VoiceConnectionState.CONNECTED)
     player.stopHealthCheck()
   }
-  require('../handlers/musichandler')(client)
+  require('../services/music/index')(client)
   t.after(async () => {
     client._shuttingDown = true
     await client.music.flushSessions?.()
     for (const player of manager.players.all) { player.stopHealthCheck(); player.voice.destroy() }
-    const { playerStates, liveTimers, liveMessages } = require('../handlers/music/state')
+    const { playerStates, liveTimers, liveMessages } = require('../services/music/state')
     playerStates.delete(GUILD); clearInterval(liveTimers.get(GUILD)); liveTimers.delete(GUILD); liveMessages.delete(GUILD)
     client.nodePool.dispose(); await node.destroy(); await manager.database.shutdown()
   })
@@ -637,7 +637,7 @@ test('seek exposes confirmed positionMs to the existing Discord command consumer
     guildId: GUILD, member: { voice: { channel: { id: VOICE } } },
     deferReply: async () => {}, editReply: async payload => { edits.push(payload); return payload },
   }
-  await require('../handlers/music/seek-command').runSeek(client, context, { action: 'seek', input: '1:15', slash: true })
+  await require('../services/music/commands/seek').runSeek(client, context, { action: 'seek', input: '1:15', slash: true })
   assert.equal(edits.length, 1)
   assert.match(edits[0].embeds[0].data.description, /1:15/)
   assert.doesNotMatch(edits[0].embeds[0].data.description, /confirmar|confirmed/)
@@ -751,7 +751,7 @@ test('a voted skip queued behind another control cannot skip a newer recording',
   const member = { id: 'voter', user: { bot: false }, voice: { channelId: VOICE } }
   const guild = { id: GUILD, channels: { cache: new Map([[VOICE, { id: VOICE, members: new Map([[member.id, member]]) }]]) },
     members: { fetch: async () => member } }
-  const voting = require('../handlers/music/votes').voteSkip(client, guild, member.id)
+  const voting = require('../services/music/votes').voteSkip(client, guild, member.id)
   await waitForBoundary(queuedSkip)
   player.current = new Track(rawTrack('new-recording', 'New recording'))
   release()

@@ -1,4 +1,4 @@
-const { openHelp } = require('../../handlers/helpui')
+const { openHelp } = require('../../bot/runtime/helpui')
 module.exports = {
   name: 'help', category: 'Info', cooldown: 3,
   aliases: ['h', 'helpmenu', 'menu', 'ayuda', 'comandos', 'halp', 'hilfe', 'commandinfo'],

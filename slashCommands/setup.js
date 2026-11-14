@@ -1,5 +1,5 @@
 const { PermissionFlagsBits } = require('discord.js')
-const { openSlashSetup } = require('../handlers/setup-navigation')
+const { openSlashSetup } = require('../bot/setup/navigation')
 
 module.exports = {
   name: 'setup',

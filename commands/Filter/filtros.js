@@ -1,8 +1,8 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 // Menú de filtros de audio estilo Soundy: select menu que aplica el filtro al instante.
 const { EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder } = require('discord.js')
-const { FILTER_NAMES, filterLabel } = require('../../handlers/music/filters')
+const { FILTER_NAMES, filterLabel } = require('../../services/music/filters')
 
 const EMO = {
   bassboost: obeyUi.owned('🔊'), treblebass: obeyUi.owned('🎚️'), nightcore: obeyUi.owned('⚡'), vaporwave: obeyUi.owned('🌊'), lofi: obeyUi.owned('🎧'),

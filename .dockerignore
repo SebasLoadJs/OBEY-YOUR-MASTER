@@ -7,10 +7,10 @@ assets/obey/application-emojis.json*
 *.log
 databases/
 
-image-service
+images
 docs/audit
 __pycache__
 
 **/node_modules
-dashboard/frontend/.next
-dashboard/frontend/out
+frontend/.next
+frontend/out

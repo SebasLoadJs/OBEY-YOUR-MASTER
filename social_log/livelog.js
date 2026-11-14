@@ -1,10 +1,10 @@
-const { validDiscordId } = require('../handlers/feed-settings')
+const { validDiscordId } = require('../services/config/feed')
 const request = require("request"),
     Discord = require("discord.js"),
     CronJob = require("cron").CronJob,
     config = require(`../social_log/streamconfig.json`),
     fs = require("fs");
-const { databasing, delay } = require("../handlers/functions");
+const { databasing, delay } = require("../bot/runtime/functions");
 const moment = require(`moment`);
 module.exports = async client => {
     //function that will run the checks

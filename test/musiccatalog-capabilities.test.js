@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
 const { EventEmitter } = require('node:events')
-const { createNodePool } = require('../handlers/music/nodes')
-const { searchCatalogNodes } = require('../bot/modulos/musica/datos/catalogo')
+const { createNodePool } = require('../services/music/nodes')
+const { searchCatalogNodes } = require('../services/music/catalog/search')
 
 function poolWithInfo(info) {
   const pool = createNodePool([{ id: 'java', enabled: true, visibility: 'public', priority: 10 }])

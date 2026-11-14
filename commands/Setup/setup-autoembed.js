@@ -1,4 +1,4 @@
-const { openCommunitySetup } = require('../../handlers/setup-community')
+const { openCommunitySetup } = require('../../bot/setup/community')
 
 module.exports = {
   name: "setup-autoembed",

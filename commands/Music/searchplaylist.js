@@ -5,5 +5,5 @@ module.exports = {
   description: 'Busca playlists',
   usage: 'searchplaylist',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('searchplaylist'),
+  run: require('../../services/music/compat')('searchplaylist'),
 }

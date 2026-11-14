@@ -1,4 +1,4 @@
-const { openReactionRolesSetup } = require('../../handlers/setup-reaction-roles')
+const { openReactionRolesSetup } = require('../../bot/setup/reactions')
 
 module.exports = {
   name: "setup-reactionrole",

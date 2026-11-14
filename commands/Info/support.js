@@ -1,4 +1,4 @@
-const {runProjectInfo}=require('../../handlers/project/info')
+const {runProjectInfo}=require('../../services/project/info')
 module.exports = {
     name: "support",
     category: "Info",

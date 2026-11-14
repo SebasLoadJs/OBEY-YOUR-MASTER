@@ -4,5 +4,5 @@ module.exports = {
   description: 'Activa/desactiva Tremolo',
   usage: 'tremolo',
   parameters: { type: 'music', activeplayer: true, previoussong: false },
-  run: require('../../handlers/music/filter-command')('tremolo'),
+  run: require('../../services/music/commands/filter')('tremolo'),
 }

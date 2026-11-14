@@ -1,9 +1,9 @@
-const { searchCatalogPicker } = require("../../bot/modulos/musica/comandos/buscar")
-const { localeFor } = require('../../handlers/i18n')
+const { searchCatalogPicker } = require("../../services/music/commands/search")
+const { localeFor } = require('../../services/i18n')
 // /music play estilo Soundy: muestra resultados (🎵 Pistas / 💿 Álbumes) para elegir; URL directa.
 const { EmbedBuilder } = require('discord.js')
-const { config } = require('../../handlers/music/config')
-const { err, addedEmbed, playlistAdded } = require("../../bot/modulos/musica/vistas/catalogo")
+const { config } = require('../../services/music/config')
+const { err, addedEmbed, playlistAdded } = require("../../services/music/catalog/views")
 
 const isUrl = s => /^https?:\/\//i.test(s)
 

@@ -1,4 +1,4 @@
-const { openMusicSetup } = require('../../handlers/setup-music-resources')
+const { openMusicSetup } = require('../../bot/setup/music')
 module.exports = {
   name: 'setupmusic',
   category: 'Music',

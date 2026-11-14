@@ -1,4 +1,4 @@
-const { changeGuildPrefix } = require('../../handlers/prefix-command')
+const { changeGuildPrefix } = require('../../bot/runtime/prefix')
 module.exports = {
   name: 'prefix',
   category: 'Settings',

@@ -1,7 +1,7 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { ensure_economy_user, nFormatter, duration } = require('../../handlers/functions')
+const { ensure_economy_user, nFormatter, duration } = require('../../bot/runtime/functions')
 
 const COOLDOWN = 24 * 60 * 60 * 1000
 const AMOUNT   = 500

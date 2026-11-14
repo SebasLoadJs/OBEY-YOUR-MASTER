@@ -1,7 +1,7 @@
 const { PermissionFlagsBits } = require('discord.js')
-const obeyMeta = require('../../handlers/presentation/metadata')
-const { unbanUser, unbanReply } = require('../../handlers/moderation/action')
-const { t, localeFor } = require('../../handlers/i18n')
+const obeyMeta = require('../../services/presentation/metadata')
+const { unbanUser, unbanReply } = require('../../services/moderation/action')
+const { t, localeFor } = require('../../services/i18n')
 
 module.exports = {
     name: 'unban',

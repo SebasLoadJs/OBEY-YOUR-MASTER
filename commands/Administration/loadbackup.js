@@ -1,4 +1,4 @@
-const { runBackupRestore } = require('../../handlers/backup-restore-command')
+const { runBackupRestore } = require('../../bot/runtime/backup')
 module.exports = {
   name: 'loadbackup', aliases: ['load-backup', 'lbackup', 'backupload'], category: 'Administration',
   description: 'Restaurar una copia con confirmación del propietario de ambos servidores',

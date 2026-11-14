@@ -1,11 +1,11 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const config = require(`${process.cwd()}/botconfig/config.json`);
+const obeyMeta = require("../../services/presentation/metadata")
+const config = require(`${process.cwd()}/config/config.json`);
 const ms = require(`ms`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require(`${process.cwd()}/handlers/assets/legacy-config`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require(`${process.cwd()}/services/assets/legacy`);
 const { EmbedBuilder, PermissionFlagsBits } = require(`discord.js`);
 const Discord = require("discord.js");
-const { databasing } = require(`${process.cwd()}/handlers/functions`);
+const { databasing } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: `removerole`,
     category: "Administration",

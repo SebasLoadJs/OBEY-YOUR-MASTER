@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const { createAuditDeduplication } = require('../handlers/logs/deduplication')
-const { createLogService } = require('../handlers/logs/service')
+const { createAuditDeduplication } = require('../services/logs/deduplication')
+const { createLogService } = require('../services/logs/service')
 
 const ID = '111111111111111111'
 const AUDIT = '333333333333333333'

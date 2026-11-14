@@ -1,6 +1,6 @@
-const obeyUi = require("../../handlers/assets/system")
+const obeyUi = require("../../services/assets/system")
 const { EmbedBuilder } = require('discord.js')
-const { execute } = require('../../handlers/music/saved-queues')
+const { execute } = require('../../services/music/queues')
 module.exports = {
   name: 'savedqueue', category: 'Custom-Queue', aliases: ['savequeue', 'customqueue', 'savedqueue'],
   description: 'Guarda, organiza y reproduce tus colas de música.',

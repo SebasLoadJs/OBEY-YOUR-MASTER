@@ -5,5 +5,5 @@ module.exports = {
   description: 'Busca en SoundCloud',
   usage: 'searchsc',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('searchsc'),
+  run: require('../../services/music/compat')('searchsc'),
 }

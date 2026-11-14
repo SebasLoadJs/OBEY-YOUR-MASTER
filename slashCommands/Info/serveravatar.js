@@ -1,7 +1,7 @@
-const obeyUi = require("../../handlers/assets/system")
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const obeyMeta = require("../../services/presentation/metadata")
 const Discord = require("discord.js");
-const { handlemsg } = require(`${process.cwd()}/handlers/functions`);
+const { handlemsg } = require(`${process.cwd()}/bot/runtime/functions`);
 module.exports = {
     name: "serveravatar",
     description: "Muestra el avatar del servidor",

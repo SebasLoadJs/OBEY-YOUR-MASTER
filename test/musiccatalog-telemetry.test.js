@@ -1,9 +1,9 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const { searchCatalogNodes } = require('../bot/modulos/musica/datos/catalogo')
+const { searchCatalogNodes } = require('../services/music/catalog/search')
 
 test('catalog telemetry correlates attempts and completion without keeping private fields', () => {
-  const { createCatalogTelemetry } = require('../handlers/music/catalog-telemetry')
+  const { createCatalogTelemetry } = require('../services/music/catalog/telemetry')
   const rows = []; let time = 0
   const telemetry = createCatalogTelemetry({ write: row => rows.push(row), now: () => time })
   const operation = telemetry.start('web')
@@ -23,7 +23,7 @@ test('catalog telemetry correlates attempts and completion without keeping priva
 })
 
 test('telemetry labels are finite and snapshots cannot mutate internal counts', () => {
-  const { createCatalogTelemetry } = require('../handlers/music/catalog-telemetry')
+  const { createCatalogTelemetry } = require('../services/music/catalog/telemetry')
   const rows = [], telemetry = createCatalogTelemetry({ write: row => rows.push(row) })
   for (let index = 0; index < 500; index++) {
     const operation = telemetry.start('private actor ' + index)
@@ -38,7 +38,7 @@ test('telemetry labels are finite and snapshots cannot mutate internal counts', 
 })
 
 test('superseded attempts finish only once and do not inflate provider errors', () => {
-  const { createCatalogTelemetry } = require('../handlers/music/catalog-telemetry')
+  const { createCatalogTelemetry } = require('../services/music/catalog/telemetry')
   const telemetry = createCatalogTelemetry({ write: () => {} })
   const operation = telemetry.start('discord'), finish = operation.attempt('tracks', 'spotify', 'nodelink')
   finish('superseded'); finish('timeout')
@@ -50,7 +50,7 @@ test('superseded attempts finish only once and do not inflate provider errors', 
 })
 
 test('latency percentiles reflect the slow tail and retain cumulative histogram counts', () => {
-  const { createCatalogTelemetry } = require('../handlers/music/catalog-telemetry')
+  const { createCatalogTelemetry } = require('../services/music/catalog/telemetry')
   let time = 0
   const telemetry = createCatalogTelemetry({ write: () => {}, now: () => time })
   const operation = telemetry.start('internal')
@@ -80,7 +80,7 @@ test('concurrent callers share one measured provider operation and keep their en
   assert.equal(shared.entryPoint, 'discord')
   assert.equal(lines.filter(row => row.event === 'music_catalog_attempt').length, 1)
   assert.equal(lines.find(row => row.event === 'music_catalog_complete').operationId, shared.operationId)
-  const metrics = require('../handlers/music/catalog-telemetry').catalogTelemetry(client).snapshot()
+  const metrics = require('../services/music/catalog/telemetry').catalogTelemetry(client).snapshot()
   assert.equal(metrics.sharedWaits, 1)
   assert.equal(metrics.completed, 1)
 })

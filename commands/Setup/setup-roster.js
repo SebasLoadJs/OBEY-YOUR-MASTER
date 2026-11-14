@@ -1,4 +1,4 @@
-const { openRoleResources } = require('../../handlers/setup-role-resources')
+const { openRoleResources } = require('../../bot/setup/roles')
 
 module.exports = {
   name: "setup-roster",

@@ -1,4 +1,4 @@
-const { runSlashRemoval } = require('../../src/modules/moderation')
+const { runSlashRemoval } = require('../../services/moderation')
 
 module.exports = {
   name: 'unwarn',

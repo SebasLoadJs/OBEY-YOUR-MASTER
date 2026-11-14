@@ -1,8 +1,8 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder } = require("discord.js");
-const config = require(`${process.cwd()}/botconfig/config.json`);
-var ee = require(`${process.cwd()}/botconfig/embed.json`);
-const emoji = require("../../handlers/assets/legacy-config");
+const config = require(`${process.cwd()}/config/config.json`);
+var ee = require(`${process.cwd()}/config/embed.json`);
+const emoji = require("../../services/assets/legacy");
 module.exports = {
     name: "toggledm",
     aliases: ["toggledmmessage", "toggledmmsg"],

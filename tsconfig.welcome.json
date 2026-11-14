@@ -11,9 +11,9 @@
     "maxNodeModuleJsDepth": 0
   },
   "files": [
-    "handlers/welcome/index.js",
-    "handlers/welcome/contract.js",
-    "handlers/welcome/service.js",
-    "handlers/welcome/ui.js"
+    "services/welcome/index.js",
+    "services/welcome/contract.js",
+    "services/welcome/service.js",
+    "services/welcome/ui.js"
   ]
 }

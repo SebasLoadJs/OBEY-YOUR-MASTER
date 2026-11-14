@@ -1,5 +1,5 @@
 const { MessageFlags } = require('discord.js')
-const { openLogSetup } = require('../../handlers/setup-logs')
+const { openLogSetup } = require('../../bot/setup/logs')
 
 module.exports = {
   name: 'logs',

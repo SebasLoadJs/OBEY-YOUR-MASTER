@@ -1,16 +1,16 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
-const obeyUi = require("../../handlers/assets/system")
-const { commandCategoryEnabled } = require('../../handlers/command-policy')
-const { t, localeFor } = require('../../handlers/i18n')
+const obeyMeta = require("../../services/presentation/metadata")
+const obeyUi = require("../../services/assets/system")
+const { commandCategoryEnabled } = require('../../bot/runtime/policy')
+const { t, localeFor } = require('../../services/i18n')
 //Import Modules
-const config = require(`${process.cwd()}/botconfig/config.json`);
-const ee = require(`${process.cwd()}/botconfig/embed.json`);
-const settings = require(`../../botconfig/settings.json`);
+const config = require(`${process.cwd()}/config/config.json`);
+const ee = require(`${process.cwd()}/config/embed.json`);
+const settings = require(`../../config/settings.json`);
 const { onCoolDown, escapeRegex, delay, simple_databasing, databasing, handlemsg, check_if_dj } = require(
-    `${process.cwd()}/handlers/functions`
+    `${process.cwd()}/bot/runtime/functions`
 );
 const Discord = require("discord.js");
-const { executeSlashCommand } = require('../../handlers/command-execution');
+const { executeSlashCommand } = require('../../bot/runtime/execution');
 module.exports = async (client, interaction) => {
     if (!client._dbReady) return;
     // Autocomplete handler
@@ -150,7 +150,7 @@ module.exports = async (client, interaction) => {
         const mstate = client.music?.getState(guild.id) ?? null;
 
 
-        const musicDenial = require('../../handlers/music/permissions').commandDenial(client, member, command.name, mstate?.currentTrack);
+        const musicDenial = require('../../services/music/permissions').commandDenial(client, member, command.name, mstate?.currentTrack);
         if (musicDenial) return interaction.reply({ content: musicDenial, ephemeral: true });
 
         if (command.parameters) {
@@ -227,7 +227,7 @@ module.exports = async (client, interaction) => {
                         });
                     }
                 }
-                // check same voice channel using Shoukaku state
+                // check same voice channel using NyxLink state
                 const botVcId = mstate?.voiceChannelId || mechannel?.id
                 if (botVcId && channel.id !== botVcId && !command.parameters.notsamechannel) {
                     return interaction?.reply({

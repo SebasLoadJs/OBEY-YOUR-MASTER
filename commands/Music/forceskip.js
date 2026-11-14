@@ -1,4 +1,4 @@
-const { fx, err, E } = require("../../bot/modulos/musica/vistas/respuestas")
+const { fx, err, E } = require("../../services/music/replies")
 module.exports = {
   name: 'forceskip', category: 'Music',
   aliases: ['fskip'],

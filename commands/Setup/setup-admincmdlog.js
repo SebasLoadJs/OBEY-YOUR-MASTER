@@ -1,4 +1,4 @@
-const { openChannelSetup } = require('../../handlers/setup-channel')
+const { openChannelSetup } = require('../../bot/setup/channel')
 
 module.exports = {
   name: "setup-admincmdlog",

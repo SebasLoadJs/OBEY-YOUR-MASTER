@@ -1,285 +1,530 @@
 {
-  "version": 1,
+  "version": 2,
   "entries": {
-    "icon.automation": {
-      "file": "icon_automation.png",
-      "name": "obey_automation_ff8ac28b",
-      "sha256": "ff8ac28b1b6cd3c406edaee53ad9c0516a102678c1c125682932aad0b9651327",
+    "icon.ticket": {
+      "file": "icon_ticket.png",
+      "name": "obey_ticket_eee9d2de",
+      "sha256": "eee9d2de7f921893940ce5263ec96dfdc8753420baf0b30291f2191bbe6768f8",
+      "animated": false,
+      "fallback": "🎫"
+    },
+    "ticket.icon.abrir": {
+      "file": "ticket_icon_abrir.png",
+      "name": "obey_ticket_abrir_2ebe33eb",
+      "sha256": "2ebe33ebb0bfeb7dd01687bfa002d21e71dd70243d370dc40b85b296e560a921",
       "animated": false,
       "fallback": "▫️"
+    },
+    "icon.play": {
+      "file": "icon_play.png",
+      "name": "obey_play_70b55157",
+      "sha256": "70b551573b6de76eaf11be9c121b0ac287b34e57a6db96a3de138328117253e3",
+      "animated": false,
+      "fallback": "▶️"
+    },
+    "icon.shuffle": {
+      "file": "icon_shuffle.png",
+      "name": "obey_shuffle_8ec6a5d9",
+      "sha256": "8ec6a5d910ab531bf23b954a0c0d0a80bb433a53f901bd93b7eb797083a7af0f",
+      "animated": false,
+      "fallback": "🔀"
+    },
+    "icon.loop": {
+      "file": "icon_loop.png",
+      "name": "obey_repeat_76ed2352",
+      "sha256": "76ed2352972e9eb090d53c8adffdb9314573e3733322ea312c9665a70b902650",
+      "animated": false,
+      "fallback": "🔁"
     },
     "icon.autoplay": {
       "file": "icon_autoplay.png",
-      "name": "obey_autoplay_6600f8b4",
-      "sha256": "6600f8b46ebd5c248fd48c4e00dee75706113855d25474bbbd5cefb5669d46f3",
+      "name": "obey_autoplay_3a0ee8b4",
+      "sha256": "3a0ee8b4f89aea337adce5dc061078f4d9d8eafb1039e68c8141530bd2a0e061",
       "animated": false,
       "fallback": "♾"
     },
+    "icon.shield": {
+      "file": "icon_shield.png",
+      "name": "obey_shield_edffd8c9",
+      "sha256": "edffd8c9bcb7c0294a941548faeba0992bc6a57aaa5f9d2f7400173379a2fc0d",
+      "animated": false,
+      "fallback": "🛡️"
+    },
     "icon.bell": {
       "file": "icon_bell.png",
-      "name": "obey_bell_1d106d29",
-      "sha256": "1d106d29ea6097982415065825cfa1ba9f25db5298ef92ecf25f093dd3d71ee9",
+      "name": "obey_bell_4349fa13",
+      "sha256": "4349fa13ab208f17319a59e5696757db838d11bec8b9984bde082a0a6d32fb90",
       "animated": false,
       "fallback": "🔔"
     },
-    "icon.blueprint": {
-      "file": "icon_blueprint.png",
-      "name": "obey_blueprint_67222099",
-      "sha256": "6722209919f7ce848ea309ea69b88e19491c18b7e8167b8d2e9910539d4c04c1",
+    "icon.export": {
+      "file": "icon_export.png",
+      "name": "obey_export_c36d6bac",
+      "sha256": "c36d6bac81d8884a0bfc0e4fcbe48ada7179f88b2af77140d487c7dcd1eb0697",
       "animated": false,
-      "fallback": "👷"
+      "fallback": "📂"
     },
-    "icon.brush": {
-      "file": "icon_brush.png",
-      "name": "obey_brush_df0e7815",
-      "sha256": "df0e78150865a97464b75266041338e85e5aaf206bd519a8edb62d1573b18f50",
+    "icon.image": {
+      "file": "icon_image.png",
+      "name": "obey_image_924f9b44",
+      "sha256": "924f9b44a0b8c86a8120b6bb07fef4b5c55c9b14804829d771807b5ec755c674",
       "animated": false,
-      "fallback": "▫️"
+      "fallback": "🖼️"
     },
-    "icon.calendar": {
-      "file": "icon_calendar.png",
-      "name": "obey_calendar_16f3acf0",
-      "sha256": "16f3acf05b1f0ea3bcce938e0e069ae5b8b1e7a3ab3b0daa11619a7cdd39a8d9",
+    "icon.success": {
+      "file": "icon_success.png",
+      "name": "obey_success_ebdc2124",
+      "sha256": "ebdc2124616dc8b1306bbaafcb4ef37efb7c1b0085a88cfc10d9f5031f5163a9",
       "animated": false,
-      "fallback": "🗓"
+      "fallback": "✅"
     },
-    "icon.case": {
-      "file": "icon_case.png",
-      "name": "obey_case_a65acc8f",
-      "sha256": "a65acc8f94cb94c53803457b388efc83c4aec9d0c77d19a89beb31b222aff69f",
+    "icon.verify": {
+      "file": "icon_verify.png",
+      "name": "obey_verify_45c0ad84",
+      "sha256": "45c0ad8467cadcdd6c9ea76e3c724b67aff08fca7a3443e53f07fcb92aaff9d4",
       "animated": false,
-      "fallback": "▫️"
+      "fallback": "🔰"
     },
-    "icon.chart": {
-      "file": "icon_chart.png",
-      "name": "obey_chart_f0d66a99",
-      "sha256": "f0d66a99f9527621842fbf9a50aff6abf9e35bfb9d325b7bbfa1a36599c6cd79",
+    "icon.previous": {
+      "file": "icon_previous.png",
+      "name": "obey_previous_b20a89a8",
+      "sha256": "b20a89a80140ee3ddca77c0da5d9e38d6eb1055e28acaf6baf0ab1251bdc8810",
       "animated": false,
-      "fallback": "▫️"
+      "fallback": "⏮️"
+    },
+    "icon.skip": {
+      "file": "icon_skip.png",
+      "name": "obey_skip_19b89073",
+      "sha256": "19b890738d1230ab65a86cccde561035d2ebdabe0ccb84024c060a0cdf5f8523",
+      "animated": false,
+      "fallback": "⏭️"
+    },
+    "icon.stop": {
+      "file": "icon_stop.png",
+      "name": "obey_stop_c0f90250",
+      "sha256": "c0f9025054dc880e0cf7e3f76b891a86a0836cffc99d7332150b96e0e6d31ca6",
+      "animated": false,
+      "fallback": "⏹️"
+    },
+    "icon.volume-down": {
+      "file": "icon_volume-down.png",
+      "name": "obey_vol_down_ea1c3ab1",
+      "sha256": "ea1c3ab1e87739071e03e3976a7f20045495d1acd7f8b50cd5b963d7c6b0b94a",
+      "animated": false,
+      "fallback": "🔉"
+    },
+    "icon.volume-up": {
+      "file": "icon_volume-up.png",
+      "name": "obey_vol_up_7da49c92",
+      "sha256": "7da49c92527c9cfa126a2d5f4e2bd674e8eba40019cc890aa46d28daaa53203b",
+      "animated": false,
+      "fallback": "🔊"
+    },
+    "icon.mute": {
+      "file": "icon_mute.png",
+      "name": "obey_mute_a25d1eda",
+      "sha256": "a25d1eda67321d5ef898bde23512d6f97d971801dd225d397f4d8d91565ab880",
+      "animated": false,
+      "fallback": "🔇"
+    },
+    "icon.queue": {
+      "file": "icon_queue.png",
+      "name": "obey_queue_99a7a04b",
+      "sha256": "99a7a04b9242c38b4d39c9ac074245be703ed652127c9dc3a530b6e31797f9cd",
+      "animated": false,
+      "fallback": "📋"
+    },
+    "icon.lyrics": {
+      "file": "icon_lyrics.png",
+      "name": "obey_lyrics_61a10991",
+      "sha256": "61a1099180b1e2cfada4bd3db1814497763a5333eae1acd72b003dd49e236f48",
+      "animated": false,
+      "fallback": "🎤"
+    },
+    "icon.search": {
+      "file": "icon_search.png",
+      "name": "obey_search_a5ceffdd",
+      "sha256": "a5ceffdd592200cb908183942fc6d9a193b1f1f1f4eef5f44af0f42ceb7ac07d",
+      "animated": false,
+      "fallback": "🔎"
+    },
+    "icon.album": {
+      "file": "icon_album.png",
+      "name": "obey_album_35f12b60",
+      "sha256": "35f12b6018e5c9d89662168b897482ee218e3c3e4c00bd27a457e08ce3d9aa17",
+      "animated": false,
+      "fallback": "📀"
+    },
+    "icon.radio": {
+      "file": "icon_radio.png",
+      "name": "obey_radio_ed0727c9",
+      "sha256": "ed0727c95e0343a507204256f9f7a950766ebabdc280307b7106291099f144c0",
+      "animated": false,
+      "fallback": "📻"
+    },
+    "icon.repeat-one": {
+      "file": "icon_repeat-one.png",
+      "name": "obey_repeat_one_0820d9c7",
+      "sha256": "0820d9c745cfd516e798151829d83b0d31509be006648609d7105ee15f7a5899",
+      "animated": false,
+      "fallback": "🔂"
     },
     "icon.claim": {
       "file": "icon_claim.png",
-      "name": "obey_claim_c162029e",
-      "sha256": "c162029ed4e62ed3fe43ceafb6c794a8f41cdcc12e2d35a7b0443f276f76f3b5",
+      "name": "obey_claim_5893bb24",
+      "sha256": "5893bb2493bfa8194e020c8f93b594afa643ddfcb646cad4fc59bb428328835d",
       "animated": false,
       "fallback": "▫️"
     },
     "icon.close": {
       "file": "icon_close.png",
-      "name": "obey_close_be6c8ad7",
-      "sha256": "be6c8ad7787c71d0ba6c96973cf5cf8d57bf743152d7dfe6c745b9f79aad2d8c",
+      "name": "obey_close_f4f0f746",
+      "sha256": "f4f0f746e6a695cfc8799ca9df6059f1bdd4539c99b311c3d3000ea8d0e7c5e1",
       "animated": false,
       "fallback": "✖️"
     },
-    "icon.edit": {
-      "file": "icon_edit.png",
-      "name": "obey_edit_cd04c7f9",
-      "sha256": "cd04c7f92611823426b665f2761c6fa79f3393cbb0e76d1b217ec57b5ee101c2",
-      "animated": false,
-      "fallback": "📝"
-    },
-    "icon.error": {
-      "file": "icon_error.png",
-      "name": "obey_error_28ca2a5b",
-      "sha256": "28ca2a5b18127b4365b4a0ab06fdf991cea97f2d97592d4a66186847f901d43a",
-      "animated": false,
-      "fallback": "❌"
-    },
-    "icon.export": {
-      "file": "icon_export.png",
-      "name": "obey_export_353ce35b",
-      "sha256": "353ce35b04beeee12f2f70062dbc37a3fcdf290f310fab6d64531d42b3278b7c",
-      "animated": false,
-      "fallback": "📂"
-    },
-    "icon.feed": {
-      "file": "icon_feed.png",
-      "name": "obey_feed_5d1fed56",
-      "sha256": "5d1fed56090dcd9cc74cdb303e0f30dd5ed796aed811b13e4dcb5b4409cf97e7",
-      "animated": false,
-      "fallback": "🗞"
-    },
-    "icon.game": {
-      "file": "icon_game.png",
-      "name": "obey_game_98c0c7c7",
-      "sha256": "98c0c7c7150efb0235b5d862b8c04beb23357c7d85ced60b409a26900f70277f",
-      "animated": false,
-      "fallback": "👾"
-    },
-    "icon.gift": {
-      "file": "icon_gift.png",
-      "name": "obey_gift_9b164020",
-      "sha256": "9b1640207c542285a98e99c07c533b2cf4bb4b0bb40d9db24add66dfa8809550",
+    "icon.reopen": {
+      "file": "icon_reopen.png",
+      "name": "obey_reopen_4df79012",
+      "sha256": "4df790120c352c54be5dd748bb9892c0c2ebd1cd76d193e4c02404e6d9afeccb",
       "animated": false,
       "fallback": "▫️"
     },
-    "icon.help": {
-      "file": "icon_help.png",
-      "name": "obey_help_4259f92b",
-      "sha256": "4259f92b31739b7d2fc4ac370e82576f2965e13f7254a631cd7a644051f85ad9",
+    "icon.transcript": {
+      "file": "icon_transcript.png",
+      "name": "obey_transcript_fa71bfae",
+      "sha256": "fa71bfaef9fa988ccf8fe5c8895bef61cc9526a37460bd5b49b8c49818f1e8a9",
       "animated": false,
-      "fallback": "❓"
+      "fallback": "▫️"
     },
-    "icon.idea": {
-      "file": "icon_idea.png",
-      "name": "obey_idea_4fcf0f0d",
-      "sha256": "4fcf0f0d33bdfa43b5d1a00b4f6c307ae93918eeff88f5c72c63e676a2fb442f",
+    "icon.archive": {
+      "file": "icon_archive.png",
+      "name": "obey_archive_74bf15ce",
+      "sha256": "74bf15ceb64e6b988fac4c2a4b05f74f1c5e67968718654c3c7eaf09f7b9d8c2",
       "animated": false,
-      "fallback": "💡"
+      "fallback": "🗃"
     },
-    "icon.image": {
-      "file": "icon_image.png",
-      "name": "obey_image_1dc1f216",
-      "sha256": "1dc1f216ab0e4a5f355db68a6164cd6430de900ef4c6d6d5c944ff35120cc31b",
+    "ticket.icon.valoracion": {
+      "file": "ticket_icon_valoracion.png",
+      "name": "obey_ticket_valoracion_96f8c4ba",
+      "sha256": "96f8c4bafdcabeb58974703e63065ddcea12e092418c7ef1949379651b4e0622",
       "animated": false,
-      "fallback": "🖼️"
+      "fallback": "▫️"
+    },
+    "ticket.icon.reporte": {
+      "file": "ticket_icon_reporte.png",
+      "name": "obey_ticket_reporte_909f6072",
+      "sha256": "909f6072b9e41cfb2017726fc72bcfc8f8dad6bebc949e980d82db53d3503e0f",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "ticket.icon.ayuda": {
+      "file": "ticket_icon_ayuda.png",
+      "name": "obey_ticket_ayuda_b558a60f",
+      "sha256": "b558a60fbae11366c83df60527c82470d68376c898e2b49744a81426c7a4f9af",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "ticket.icon.tecnico": {
+      "file": "ticket_icon_tecnico.png",
+      "name": "obey_ticket_tecnico_c538e853",
+      "sha256": "c538e8537a8058f28127360f9a86fd51ee4cf0caac94573d592be6eb3998ed73",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "ticket.icon.espera": {
+      "file": "ticket_icon_espera.png",
+      "name": "obey_ticket_espera_f1ec326d",
+      "sha256": "f1ec326d03ee4f500b259e17bd6f10902848f17f11c53a6b7430f48bb28975f0",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.error": {
+      "file": "icon_error.png",
+      "name": "obey_error_c779ac6d",
+      "sha256": "c779ac6d95e7f51996df4ffcb6211f3f493bdcdf454a8f9e20622ddb0b0f0853",
+      "animated": false,
+      "fallback": "❌"
+    },
+    "icon.warning": {
+      "file": "icon_warning.png",
+      "name": "obey_warning_4ed9af58",
+      "sha256": "4ed9af585173ccdc1db1c068bfec3ba534e12aa5b4a95d381245a566abf41c77",
+      "animated": false,
+      "fallback": "🚫"
     },
     "icon.info": {
       "file": "icon_info.png",
-      "name": "obey_info_92c364f3",
-      "sha256": "92c364f357c06bd5230dd9f46cde38e20659714c63fb4d622040f28f5bcdab3f",
+      "name": "obey_info_255e94ec",
+      "sha256": "255e94ec3c0881c524decdd76ce55508194059015398b40513b4c85d42d750d9",
       "animated": false,
       "fallback": "ℹ️"
     },
+    "icon.lock": {
+      "file": "icon_lock.png",
+      "name": "obey_lock_b9373e3f",
+      "sha256": "b9373e3f456365537650db3ce02e1135a71075cc8f417363f033e245b5786825",
+      "animated": false,
+      "fallback": "🔒"
+    },
+    "icon.connection": {
+      "file": "icon_connection.png",
+      "name": "obey_connection_caf10775",
+      "sha256": "caf10775c5e17956bbda9f42ff8c4cf133290ff064518f467561ad7cf9bcd33a",
+      "animated": false,
+      "fallback": "🏓"
+    },
+    "icon.join": {
+      "file": "icon_join.png",
+      "name": "obey_join_713f3565",
+      "sha256": "713f356521b801c488581b38cf0ff3acef5f24dec2ee6697e8df14fa3523ea4d",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.exit": {
+      "file": "icon_exit.png",
+      "name": "obey_exit_5cb17bda",
+      "sha256": "5cb17bda708fe5bc83221a8f8c2d84ec987e978284b58d6fb9c28a814b834e5f",
+      "animated": false,
+      "fallback": "🚪"
+    },
+    "icon.roles": {
+      "file": "icon_roles.png",
+      "name": "obey_roles_25ff1cca",
+      "sha256": "25ff1cca899e1891585882a487b5da2e5f4a99f76bc16a1682a1b7de94c8dd08",
+      "animated": false,
+      "fallback": "👥"
+    },
+    "icon.gavel": {
+      "file": "icon_gavel.png",
+      "name": "obey_gavel_3137154c",
+      "sha256": "3137154cd92200120fc911b9fa06e66ef6cb44cd22d1cf81cfd40802eacc88d6",
+      "animated": false,
+      "fallback": "🔨"
+    },
+    "icon.document": {
+      "file": "icon_document.png",
+      "name": "obey_document_b8f68bdd",
+      "sha256": "b8f68bdd9c4b8be5dfb969640fa95e2ff191b3b7adbe1c06bbd7f9d8c8e28ccb",
+      "animated": false,
+      "fallback": "📃"
+    },
     "icon.levels": {
       "file": "icon_levels.png",
-      "name": "obey_levels_2514d72c",
-      "sha256": "2514d72cd82852a5933d8bc89dd5e43e28203f09c870c8c2f6e6ff96036538af",
+      "name": "obey_levels_af52c92e",
+      "sha256": "af52c92e1dbfcbdd1b5703d59ba38abec32069bec8fa165389fbebb0be8900d0",
       "animated": false,
       "fallback": "💯"
     },
+    "icon.profile": {
+      "file": "icon_profile.png",
+      "name": "obey_profile_a9df4e85",
+      "sha256": "a9df4e85773b90e5a1a832b0680e45c29c0a039659a7d4d9e34893e69047dbc5",
+      "animated": false,
+      "fallback": "👤"
+    },
+    "icon.coins": {
+      "file": "icon_coins.png",
+      "name": "obey_coins_6954e0a4",
+      "sha256": "6954e0a4da2f1f3a0d0d470394a8811d198865bbed8b81fad8e842cd1933736d",
+      "animated": false,
+      "fallback": "🪙"
+    },
+    "icon.gift": {
+      "file": "icon_gift.png",
+      "name": "obey_gift_8c719ea6",
+      "sha256": "8c719ea6fc0bfae8f665dc3fdcadd980c34c9aedf5154e6a933204ffad212dd2",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.game": {
+      "file": "icon_game.png",
+      "name": "obey_game_59c4b439",
+      "sha256": "59c4b439a6e66429546502909db63ecc9ef20d13da1dbb6f8f6c920759b82f02",
+      "animated": false,
+      "fallback": "👾"
+    },
+    "icon.medal": {
+      "file": "icon_medal.png",
+      "name": "obey_medal_22603cc9",
+      "sha256": "22603cc9c46d3aefed07ef53a32619dc5cd7716741bd32f687fa79c799c1315b",
+      "animated": false,
+      "fallback": "🥇"
+    },
+    "icon.idea": {
+      "file": "icon_idea.png",
+      "name": "obey_idea_cd6b84bb",
+      "sha256": "cd6b84bb629bb7ca9b6f51bfe39a27355cf7662129ad17e79b04033a2b4493ed",
+      "animated": false,
+      "fallback": "💡"
+    },
+    "icon.calendar": {
+      "file": "icon_calendar.png",
+      "name": "obey_calendar_35d691ce",
+      "sha256": "35d691ce078376bf9738c2901ffacf08d111d20b2eb0615b5a7064d37e01ad9c",
+      "animated": false,
+      "fallback": "🗓"
+    },
+    "icon.conversation": {
+      "file": "icon_conversation.png",
+      "name": "obey_conversation_bc191be2",
+      "sha256": "bc191be23349db10b364a18b7d39bace44986250fc7d054fdbb590e1e317eecf",
+      "animated": false,
+      "fallback": "💬"
+    },
+    "icon.automation": {
+      "file": "icon_automation.png",
+      "name": "obey_automation_6dadc9a0",
+      "sha256": "6dadc9a0718a2580b3a297550e070f3dbfc54f23487989369f82d49731780b25",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.feed": {
+      "file": "icon_feed.png",
+      "name": "obey_feed_b53528da",
+      "sha256": "b53528da87232a2e436faae379aac549db977fca4cecec92ca92d574e019843e",
+      "animated": false,
+      "fallback": "🗞"
+    },
+    "icon.chart": {
+      "file": "icon_chart.png",
+      "name": "obey_chart_b8df2071",
+      "sha256": "b8df20719dca395df9cc134e51d340edbe10066038a76e7e5a6445dc8be65aca",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.blueprint": {
+      "file": "icon_blueprint.png",
+      "name": "obey_blueprint_0752a650",
+      "sha256": "0752a650e35ade57087117d4d954a19a551a838e1e610b8f5c213ae57d117824",
+      "animated": false,
+      "fallback": "👷"
+    },
+    "icon.template": {
+      "file": "icon_template.png",
+      "name": "obey_template_519cc08f",
+      "sha256": "519cc08fb02254589b91e6d7d5685f8f2e862b64a25876c4c4615d80934e540f",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.settings": {
+      "file": "icon_settings.png",
+      "name": "obey_settings_55159a47",
+      "sha256": "55159a4785ecdcbd7ca613532c71f0937b6f41ab84b6e4b856e1c128ecee673e",
+      "animated": false,
+      "fallback": "⚙️"
+    },
+    "icon.edit": {
+      "file": "icon_edit.png",
+      "name": "obey_edit_b7d835f7",
+      "sha256": "b7d835f7325d9abdb1bcbbaad5c46df9e6b5a6d7996d4959e38b72b9bfec6321",
+      "animated": false,
+      "fallback": "📝"
+    },
+    "icon.save": {
+      "file": "icon_save.png",
+      "name": "obey_save_8975ac59",
+      "sha256": "8975ac59b1d977da525dc427fe9382f728a4353225f46829e668e9d83b179d9a",
+      "animated": false,
+      "fallback": "🔖"
+    },
+    "icon.delete": {
+      "file": "icon_delete.png",
+      "name": "obey_delete_49f92ebb",
+      "sha256": "49f92ebb47007560e1fd9583a774cfa0c1507376be553d46b12375d4ad59ece9",
+      "animated": false,
+      "fallback": "🗑"
+    },
+    "icon.microphone": {
+      "file": "icon_microphone.png",
+      "name": "obey_microphone_4e6f1804",
+      "sha256": "4e6f18046fdefae958dce15fc4f3a756eff0b930fded88bee4a35086c9275eca",
+      "animated": false,
+      "fallback": "🎤"
+    },
+    "icon.channel": {
+      "file": "icon_channel.png",
+      "name": "obey_channel_aba018b7",
+      "sha256": "aba018b7e4970c46a56fa29feff45c72fc74dfd52055af8edef75c99a1b42708",
+      "animated": false,
+      "fallback": "📢"
+    },
+    "icon.notify-off": {
+      "file": "icon_notify-off.png",
+      "name": "obey_notify_off_408778d8",
+      "sha256": "408778d80e482f09868335600d3cb29f0fa4b5c3fc8f825052718539ff5c025c",
+      "animated": false,
+      "fallback": "🔕"
+    },
+    "icon.page-previous": {
+      "file": "icon_page-previous.png",
+      "name": "obey_page_previous_bccfb64d",
+      "sha256": "bccfb64de9584202e9dc90773a0ea80858a83d2e9a29330f756c85bfa832d6b5",
+      "animated": false,
+      "fallback": "◀️"
+    },
+    "icon.page-next": {
+      "file": "icon_page-next.png",
+      "name": "obey_page_next_ec96bd72",
+      "sha256": "ec96bd7267ce2189f473012ccc0462a2180c6eae200372c85c3efc14f57866f0",
+      "animated": false,
+      "fallback": "➡️"
+    },
+    "icon.globe": {
+      "file": "icon_globe.png",
+      "name": "obey_globe_1adb49fe",
+      "sha256": "1adb49fe9e1ebacaefacee904717e0543e7f644360c32bd9b5b9712e30cb3316",
+      "animated": false,
+      "fallback": "🎌"
+    },
+    "icon.send": {
+      "file": "icon_send.png",
+      "name": "obey_send_514515a8",
+      "sha256": "514515a814a9d7b8958c5e6a8d285887942878ef9197062ac743c6f5b7cdec7b",
+      "animated": false,
+      "fallback": "📨"
+    },
+    "icon.help": {
+      "file": "icon_help.png",
+      "name": "obey_help_1d1307e6",
+      "sha256": "1d1307e64f69f6cf18e722393bb6823d1bb03657d204e4e833f1d8b1b29312ab",
+      "animated": false,
+      "fallback": "❓"
+    },
+    "icon.brush": {
+      "file": "icon_brush.png",
+      "name": "obey_brush_36ef66f2",
+      "sha256": "36ef66f2a0bab393f948bd694c38540b0ccfe5683dd0a12c208a139df783cf54",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.case": {
+      "file": "icon_case.png",
+      "name": "obey_case_a44a02d8",
+      "sha256": "a44a02d86a13c2aa9ce853e73c26061b9a75f299778ffbe1b8830830e67398f3",
+      "animated": false,
+      "fallback": "▫️"
+    },
     "icon.like": {
       "file": "icon_like.png",
-      "name": "obey_heart_afe77ecb",
-      "sha256": "afe77ecb30e7040ecb3c21733ecee6cd11f449fb06bd869db330040c201cf0c1",
+      "name": "obey_heart_3371665b",
+      "sha256": "3371665bda440be858cd74ca18e6d3f7db94a4090b4b68ac9bbbd98942eb3787",
       "animated": false,
       "fallback": "💛"
     },
     "icon.loading": {
       "file": "icon_loading.png",
-      "name": "obey_loading_6caa0944",
-      "sha256": "6caa0944be86a06ea6871e03e651f1513830958e253cdaf7d90b07c213988d34",
+      "name": "obey_loading_7d479fd2",
+      "sha256": "7d479fd2d36aaff0fa99d0f901e76084e6477a41bfd091715a675a888faa6890",
       "animated": false,
       "fallback": "▫️"
-    },
-    "icon.lock": {
-      "file": "icon_lock.png",
-      "name": "obey_lock_c59eb2a1",
-      "sha256": "c59eb2a143af6c6f5d09e1881c56c426af2292c8022ba18c5c959893cd8a694e",
-      "animated": false,
-      "fallback": "🔒"
-    },
-    "icon.loop": {
-      "file": "icon_loop.png",
-      "name": "obey_repeat_adf56a41",
-      "sha256": "adf56a41033a40c0a6d59536a00dc6cd9918db7419f832064a08427deea952dc",
-      "animated": false,
-      "fallback": "🔁"
-    },
-    "icon.lyrics": {
-      "file": "icon_lyrics.png",
-      "name": "obey_lyrics_0f1cadfe",
-      "sha256": "0f1cadfe9ae1680495d758725a25cfb241281bd9a3860342379ef150e0851e84",
-      "animated": false,
-      "fallback": "🎤"
     },
     "icon.pause": {
       "file": "icon_pause.png",
-      "name": "obey_pause_7fae00b7",
-      "sha256": "7fae00b7a073cb0835749a073d4748ae54d993bf0d3e71f2f4a916530d25ce6a",
+      "name": "obey_pause_ec6d2936",
+      "sha256": "ec6d2936d1b79ed5e6cf57c2b05239eac40c44a8679cf33eadbe698595042794",
       "animated": false,
       "fallback": "⏸️"
-    },
-    "icon.play": {
-      "file": "icon_play.png",
-      "name": "obey_play_1f52bad9",
-      "sha256": "1f52bad956d50e5cf5b2fa0bee737e2081efce1e3589bc7191676ffe85654ace",
-      "animated": false,
-      "fallback": "▶️"
-    },
-    "icon.previous": {
-      "file": "icon_previous.png",
-      "name": "obey_previous_2bb7427f",
-      "sha256": "2bb7427f99af84f618775fec9965a0c9ce57c9f6e19b107cc1b584c7b8298341",
-      "animated": false,
-      "fallback": "⏮️"
-    },
-    "icon.profile": {
-      "file": "icon_profile.png",
-      "name": "obey_profile_12007ca0",
-      "sha256": "12007ca01159f358234825efae254532a5e674a527868a68dd0eabee6fe5158e",
-      "animated": false,
-      "fallback": "👤"
-    },
-    "icon.queue": {
-      "file": "icon_queue.png",
-      "name": "obey_queue_234b0c98",
-      "sha256": "234b0c98341383f882862d2dd53e956f307af2640c56962b43dc43d940d851e3",
-      "animated": false,
-      "fallback": "📋"
-    },
-    "icon.reopen": {
-      "file": "icon_reopen.png",
-      "name": "obey_reopen_ad1e2d48",
-      "sha256": "ad1e2d489f48e8aeb0fabc1ad2d5909fda941d9d8655e1f946e62e9b3dc1bb04",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.roles": {
-      "file": "icon_roles.png",
-      "name": "obey_roles_db2101ae",
-      "sha256": "db2101ae41f2fe7b42fd32fba5605f5e22acad62067343be04c0b387b9ebf68b",
-      "animated": false,
-      "fallback": "👥"
-    },
-    "icon.save": {
-      "file": "icon_save.png",
-      "name": "obey_save_0c3c38cc",
-      "sha256": "0c3c38cc276336b36a9d034811ec7b2e03264c0d2a11bb8866ea1a874bedac68",
-      "animated": false,
-      "fallback": "🔖"
-    },
-    "icon.search": {
-      "file": "icon_search.png",
-      "name": "obey_search_9dff64f1",
-      "sha256": "9dff64f188f698607378a75152d3d155743a6b236f80d29b35b7088a678c511d",
-      "animated": false,
-      "fallback": "🔎"
-    },
-    "icon.send": {
-      "file": "icon_send.png",
-      "name": "obey_send_1c015a92",
-      "sha256": "1c015a925e6a0d22f51e4aa7745f845b57ce3481daad7145f251d8bee65958b6",
-      "animated": false,
-      "fallback": "📨"
-    },
-    "icon.settings": {
-      "file": "icon_settings.png",
-      "name": "obey_settings_6494ae06",
-      "sha256": "6494ae069de4d5e17933e3d6aa68d18824361fb287d8d9535ad2cf69580b2da8",
-      "animated": false,
-      "fallback": "⚙️"
-    },
-    "icon.shield": {
-      "file": "icon_shield.png",
-      "name": "obey_shield_b656aad9",
-      "sha256": "b656aad9134b8c9e2eefafc4471eaa1d4ed7e2fa149cf45898e6988e1fb2ae18",
-      "animated": false,
-      "fallback": "🛡️"
-    },
-    "icon.shuffle": {
-      "file": "icon_shuffle.png",
-      "name": "obey_shuffle_ee8d4410",
-      "sha256": "ee8d441094253425f3569acc0292c3fa02517c8d60f550fc1b7a5f4d81377109",
-      "animated": false,
-      "fallback": "🔀"
-    },
-    "icon.skip": {
-      "file": "icon_skip.png",
-      "name": "obey_skip_0158d45b",
-      "sha256": "0158d45bc7ba690c562f2158edd40f4de05ab6f705d9ce340e52911466cf0381",
-      "animated": false,
-      "fallback": "⏭️"
     },
     "icon.star": {
       "file": "icon_star.png",
@@ -288,96 +533,1391 @@
       "animated": false,
       "fallback": "🌟"
     },
-    "icon.stop": {
-      "file": "icon_stop.png",
-      "name": "obey_stop_449fa926",
-      "sha256": "449fa926f156219c95b1273f983a6d5c9fb6e28f6b047f956c854de3073eb055",
-      "animated": false,
-      "fallback": "⏹️"
-    },
-    "icon.success": {
-      "file": "icon_success.png",
-      "name": "obey_success_b5c6e0de",
-      "sha256": "b5c6e0de45970dee562558d690d24fb22fef01278ec0ae11f745bc73128f4bff",
-      "animated": false,
-      "fallback": "✅"
-    },
-    "icon.template": {
-      "file": "icon_template.png",
-      "name": "obey_template_8600a243",
-      "sha256": "8600a24375134e2ace37a33c850cfe6cf66f74dcea0961cc71b06c620feb8a96",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ticket": {
-      "file": "icon_ticket.png",
-      "name": "obey_ticket_7dea9c5f",
-      "sha256": "7dea9c5fde6f2b9d2756a9b370db9e945c8034e9f636e318a24c2f27621acd0a",
-      "animated": false,
-      "fallback": "🎫"
-    },
-    "icon.transcript": {
-      "file": "icon_transcript.png",
-      "name": "obey_transcript_709bf89d",
-      "sha256": "709bf89d22bb44721dd5f7728d55c97545b6a27ba39c9d673b7b70bed26ee7c1",
-      "animated": false,
-      "fallback": "▫️"
-    },
     "icon.undo": {
       "file": "icon_undo.png",
-      "name": "obey_undo_9f8d221b",
-      "sha256": "9f8d221be3adb913a2fe945be4321c27f2ed76ff2672f90692a8e1ec54cc8d8f",
+      "name": "obey_undo_9e70d5d1",
+      "sha256": "9e70d5d1b67387c9643cb534a535e5c498566f8eb4554dd8b6c89018219b7632",
       "animated": false,
       "fallback": "▫️"
-    },
-    "icon.verify": {
-      "file": "icon_verify.png",
-      "name": "obey_verify_fb7115b1",
-      "sha256": "fb7115b166dbb64f7652a10a44c2f7a3d1c0780d25217b90a3523dd0d117ac4d",
-      "animated": false,
-      "fallback": "🔰"
     },
     "icon.voice": {
       "file": "icon_voice.png",
-      "name": "obey_voice_e90ec587",
-      "sha256": "e90ec587e40f99d7e9b2d79e73e9efeaf0dc3fc913873587afae3dd1f7ab29cf",
+      "name": "obey_voice_4e6f1804",
+      "sha256": "4e6f18046fdefae958dce15fc4f3a756eff0b930fded88bee4a35086c9275eca",
       "animated": false,
       "fallback": "▫️"
     },
-    "icon.volume-down": {
-      "file": "icon_volume-down.png",
-      "name": "obey_vol_down_7871f8aa",
-      "sha256": "7871f8aaec7d50931715d00d8570b35c010c34138f0bcbb05fcd4952f627b1f4",
-      "animated": false,
-      "fallback": "🔉"
-    },
-    "icon.volume-up": {
-      "file": "icon_volume-up.png",
-      "name": "obey_vol_up_10c48e81",
-      "sha256": "10c48e81142a5e09656fb6ebb275bab616274c680dbe6d42d2dfcd2c0e21337c",
-      "animated": false,
-      "fallback": "🔊"
-    },
     "icon.volume": {
       "file": "icon_volume.png",
-      "name": "obey_volume_f91e8bc5",
-      "sha256": "f91e8bc589e1130717b74964bd5bb9ad7fb61af109fe2c6d62206b8da139a72e",
+      "name": "obey_volume_7da49c92",
+      "sha256": "7da49c92527c9cfa126a2d5f4e2bd674e8eba40019cc890aa46d28daaa53203b",
       "animated": false,
       "fallback": "▫️"
     },
     "icon.wallet": {
       "file": "icon_wallet.png",
-      "name": "obey_wallet_0f29a86c",
-      "sha256": "0f29a86cf03d0860182b3a65cac3a8560f02f85fe6cf6bcd10d942a6e88e0dab",
+      "name": "obey_wallet_6954e0a4",
+      "sha256": "6954e0a4da2f1f3a0d0d470394a8811d198865bbed8b81fad8e842cd1933736d",
       "animated": false,
       "fallback": "💰"
     },
-    "icon.warning": {
-      "file": "icon_warning.png",
-      "name": "obey_warning_0085d3d2",
-      "sha256": "0085d3d241714a4a24df581de4daa7a00441af1db4f92dc0e53b98919261588e",
+    "ticket.icon.atencion": {
+      "file": "ticket_icon_atencion.png",
+      "name": "obey_ticket_atencion_52aa4792",
+      "sha256": "52aa479251575665b8f3998c3cedcbc0260c37be84672ab55481af4f60e2c225",
       "animated": false,
-      "fallback": "🚫"
+      "fallback": "▫️"
+    },
+    "ticket.icon.cierre": {
+      "file": "ticket_icon_cierre.png",
+      "name": "obey_ticket_cierre_b0de8bb7",
+      "sha256": "b0de8bb744cc9659c6abe5b1e184e0ddadc67f223d22d1e4ba1b26ff9f23104a",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.bank": {
+      "file": "icon_bank.png",
+      "name": "obey_bank_d7c40b72",
+      "sha256": "d7c40b7251ca3968db81ce3b93e5a89216093a4a48642e342e42122297f1a7aa",
+      "animated": false,
+      "fallback": "🏦"
+    },
+    "icon.vote-up": {
+      "file": "icon_vote-up.png",
+      "name": "obey_vote_up_025905fa",
+      "sha256": "025905fa1210b18d39b84aa3812316ffe12abe4984989225be2370105bd92d70",
+      "animated": false,
+      "fallback": "👍"
+    },
+    "icon.vote-down": {
+      "file": "icon_vote-down.png",
+      "name": "obey_vote_down_f275a736",
+      "sha256": "f275a736bae37a28f1d5f2886369bc8a74c4e6a7b873cf71b250f7ef9e22d2b0",
+      "animated": false,
+      "fallback": "👎"
+    },
+    "icon.music": {
+      "file": "icon_music.png",
+      "name": "obey_music_451936d8",
+      "sha256": "451936d817cf8e4c8a21836558fe114155fe0a408df180e4f7c347618efcc532",
+      "animated": false,
+      "fallback": "🎵"
+    },
+    "icon.link": {
+      "file": "icon_link.png",
+      "name": "obey_link_61e65be2",
+      "sha256": "61e65be2e42519d1f0cb2e4d9d2e2c7fcbf1aaea3623119bc90d5daa012be9b9",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "icon.clock": {
+      "file": "icon_clock.png",
+      "name": "obey_clock_a40d8fb1",
+      "sha256": "a40d8fb1f731de9303cb321b16f56fe3da19145b3e32145cb7469ffb2f29aebb",
+      "animated": false,
+      "fallback": "⌛"
+    },
+    "icon.bot": {
+      "file": "icon_bot.png",
+      "name": "obey_bot_f6911fa4",
+      "sha256": "f6911fa45f691a31b29d1dd1fe2fbf5289510c4844a97d3396f8b65323e80d3b",
+      "animated": false,
+      "fallback": "🤖"
+    },
+    "icon.code": {
+      "file": "icon_code.png",
+      "name": "obey_code_e5cd9a28",
+      "sha256": "e5cd9a283d5fea7748e4261f65758c0d0f55dc67f53cbc0100c50e2ad348d761",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.crown": {
+      "file": "icon_crown.png",
+      "name": "obey_crown_937621a7",
+      "sha256": "937621a7566b64567fd2391929363f6093f5e7599254f14d81df158c89c4533b",
+      "animated": false,
+      "fallback": "👑"
+    },
+    "icon.boost": {
+      "file": "icon_boost.png",
+      "name": "obey_boost_0cc0959d",
+      "sha256": "0cc0959d847ed21359ef6bcc54cbeb28ece5008c688328bcc7670a0bbed07888",
+      "animated": false,
+      "fallback": "⚡"
+    },
+    "icon.rewind": {
+      "file": "icon_rewind.png",
+      "name": "obey_rewind_9df998f3",
+      "sha256": "9df998f3eae0519deff6253e11d4389e2fd42596dfc99c778d60fb36136871ca",
+      "animated": false,
+      "fallback": "⏪"
+    },
+    "icon.forward": {
+      "file": "icon_forward.png",
+      "name": "obey_forward_511df200",
+      "sha256": "511df20023b9fa8498f0c4b68b7cadf4be78f62cf867909af5da1b1904e39c97",
+      "animated": false,
+      "fallback": "⏩"
+    },
+    "icon.headphones": {
+      "file": "icon_headphones.png",
+      "name": "obey_headphones_fd95263f",
+      "sha256": "fd95263f1d17b82fdef8db31eaa2a1d4720b9a06169bb028c10c8c0810c9f03b",
+      "animated": false,
+      "fallback": "🎧"
+    },
+    "icon.equalizer": {
+      "file": "icon_equalizer.png",
+      "name": "obey_equalizer_1af05dc8",
+      "sha256": "1af05dc85cdc20723e3146e115e06d87c829b9f05bbd445411d415913de7fce2",
+      "animated": false,
+      "fallback": "🎚"
+    },
+    "icon.home": {
+      "file": "icon_home.png",
+      "name": "obey_home_c909cb53",
+      "sha256": "c909cb5392f107f1def58e40cc6b86a870d8fe3219cc3f43024c91ed54cea846",
+      "animated": false,
+      "fallback": "🏠"
+    },
+    "icon.pin": {
+      "file": "icon_pin.png",
+      "name": "obey_pin_2d304bac",
+      "sha256": "2d304bac0f3bec3640699394bb902c0c0fb82022afa505d3d75f0fbc8109720a",
+      "animated": false,
+      "fallback": "📌"
+    },
+    "icon.live": {
+      "file": "icon_live.png",
+      "name": "obey_live_fb744422",
+      "sha256": "fb7444224b6ca5b37897e7fe94bb0b562390bc3cfb6cb0df4c8ea2a431adf407",
+      "animated": false,
+      "fallback": "📡"
+    },
+    "icon.cake": {
+      "file": "icon_cake.png",
+      "name": "obey_cake_6381d7cd",
+      "sha256": "6381d7cd253d146c768c83da8a3061bc440a06ec96236c26a95fa49f4c0eb459",
+      "animated": false,
+      "fallback": "🎂"
+    },
+    "icon.shirt": {
+      "file": "icon_shirt.png",
+      "name": "obey_shirt_6552c650",
+      "sha256": "6552c650c246655a5a607b87a6c1357a3efb6a10cd2979dbaef8c2c7da66636c",
+      "animated": false,
+      "fallback": "👕"
+    },
+    "icon.shoe": {
+      "file": "icon_shoe.png",
+      "name": "obey_shoe_4ee92177",
+      "sha256": "4ee9217797efd9eb03c05b53bdfbf5e43e05df6b063ae0ca93a755625f31da8d",
+      "animated": false,
+      "fallback": "👟"
+    },
+    "icon.car": {
+      "file": "icon_car.png",
+      "name": "obey_car_6ef78cd9",
+      "sha256": "6ef78cd90dbb35d7c98dac048c71341a54b57233aca3a49afc22813cb49dbd9f",
+      "animated": false,
+      "fallback": "🚗"
+    },
+    "icon.bike": {
+      "file": "icon_bike.png",
+      "name": "obey_bike_9e1572db",
+      "sha256": "9e1572dba409d31193d610700aa15659fb1acd5ae2bf35c37a424a4f8d78be34",
+      "animated": false,
+      "fallback": "🚲"
+    },
+    "icon.boat": {
+      "file": "icon_boat.png",
+      "name": "obey_boat_364ef29a",
+      "sha256": "364ef29a61c6deb3619dc34a1a8c9c726be36262665623c39f110b745fbe2148",
+      "animated": false,
+      "fallback": "🛥️"
+    },
+    "icon.dog": {
+      "file": "icon_dog.png",
+      "name": "obey_dog_28f70018",
+      "sha256": "28f70018476c74292c1da5ac5de2512737517e93384641f81eb643d00722d624",
+      "animated": false,
+      "fallback": "🐕"
+    },
+    "icon.fish": {
+      "file": "icon_fish.png",
+      "name": "obey_fish_9d4badda",
+      "sha256": "9d4baddaf58a4512d26d3095bb707732aa4a1f5ff457fc62d5e40f680ac0aec8",
+      "animated": false,
+      "fallback": "🐟"
+    },
+    "icon.hamster": {
+      "file": "icon_hamster.png",
+      "name": "obey_hamster_418f4772",
+      "sha256": "418f4772059e5f69b06f4b6792ad06e173255043c4b5c76c8a5454fd79d80990",
+      "animated": false,
+      "fallback": "🐹"
+    },
+    "icon.cat": {
+      "file": "icon_cat.png",
+      "name": "obey_cat_5f06d135",
+      "sha256": "5f06d13588b944388bf1a805a3ce0435d5c5c0b7f39bf7c311ce1ff65795c817",
+      "animated": false,
+      "fallback": "😺"
+    },
+    "icon.bear": {
+      "file": "icon_bear.png",
+      "name": "obey_bear_9f4fff83",
+      "sha256": "9f4fff83879e2d76332da9039ddaf49d4eb2587a9269e27bdbe947deb70f6334",
+      "animated": false,
+      "fallback": "🧸"
+    },
+    "icon.dice": {
+      "file": "icon_dice.png",
+      "name": "obey_dice_f194ed47",
+      "sha256": "f194ed478053a36d8d531591fffd1a88ea7b9c97f5b5b098f5678f4d0f0e61d6",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.cards": {
+      "file": "icon_cards.png",
+      "name": "obey_cards_707d73e0",
+      "sha256": "707d73e072ce1ddfc890328743bdde31d69338a02d935f3d58de85fb9f5b5fa4",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.game-cross": {
+      "file": "icon_game-cross.png",
+      "name": "obey_game_cross_a2cd89a7",
+      "sha256": "a2cd89a795257c2a09cfeb69489465b46b35ff9c0b0c39890e922bceb2362157",
+      "animated": false,
+      "fallback": "✖️"
+    },
+    "icon.game-ring": {
+      "file": "icon_game-ring.png",
+      "name": "obey_game_ring_68946de3",
+      "sha256": "68946de34e5c40cdb8f66bb56fe9a5ef431c2d10815341e604e6afbaf629aa8c",
+      "animated": false,
+      "fallback": "⭕"
+    },
+    "icon.game-empty": {
+      "file": "icon_game-empty.png",
+      "name": "obey_game_empty_a511d312",
+      "sha256": "a511d3124a0e27779a8bf6c82fc61faad38f84ba48a1764910ef5e5a99e9d4ef",
+      "animated": false,
+      "fallback": "⚫️"
+    },
+    "icon.progress-filled": {
+      "file": "icon_progress-filled.png",
+      "name": "obey_progress_filled_3891ac37",
+      "sha256": "3891ac37cb7bfcc666225c71d1eb8dd564c760b0ee74c844ddf9d74a1f80adb5",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.progress-empty": {
+      "file": "icon_progress-empty.png",
+      "name": "obey_progress_empty_8efc585f",
+      "sha256": "8efc585f81c465a9f84ed1bdfb22eb21a5227710f98c972d00cce07a2ccb46b6",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.leaf": {
+      "file": "icon_leaf.png",
+      "name": "obey_leaf_0bbddda9",
+      "sha256": "0bbddda9dd03f5f2cefdd2dfc20449345d090becdafb979b030a165aac789972",
+      "animated": false,
+      "fallback": "🍃"
+    },
+    "icon.gem": {
+      "file": "icon_gem.png",
+      "name": "obey_gem_532dcd0c",
+      "sha256": "532dcd0c9c96142f2cbff61ca4e64b33ced82001d6a6cc92ff3ea768c4d88d93",
+      "animated": false,
+      "fallback": "💎"
+    },
+    "icon.book": {
+      "file": "icon_book.png",
+      "name": "obey_book_6d3c0c6d",
+      "sha256": "6d3c0c6d7c3f7226d2c77917fb6d22e53ab2ced65ac8c6fe89053c1d5f8d3875",
+      "animated": false,
+      "fallback": "📕"
+    },
+    "icon.moon": {
+      "file": "icon_moon.png",
+      "name": "obey_moon_a5d6f858",
+      "sha256": "a5d6f858d14881968f31e9a83695c6d6f6a79bfa3d4736c25db089d69bb841eb",
+      "animated": false,
+      "fallback": "🌑"
+    },
+    "icon.sun": {
+      "file": "icon_sun.png",
+      "name": "obey_sun_ce95513a",
+      "sha256": "ce95513a2cd8decb400c49b38c5a6eea3d14cbd38cde3c74e860508f6e066e08",
+      "animated": false,
+      "fallback": "☀️"
+    },
+    "icon.fire": {
+      "file": "icon_fire.png",
+      "name": "obey_fire_d10b9771",
+      "sha256": "d10b97717b13e9f7ab53656031a746c20280d09cb66871dd0aa5f6bb8bf1a46c",
+      "animated": false,
+      "fallback": "🔥"
+    },
+    "icon.coffee": {
+      "file": "icon_coffee.png",
+      "name": "obey_coffee_6ce2aa45",
+      "sha256": "6ce2aa4576d1460e3fcb59cb51f3a5cda8279982487d429933f433264eb8d345",
+      "animated": false,
+      "fallback": "☕"
+    },
+    "icon.flower": {
+      "file": "icon_flower.png",
+      "name": "obey_flower_b532297a",
+      "sha256": "b532297a6681cbc309824795dfe06b3d6911072b41341226ecc4b499a8b83276",
+      "animated": false,
+      "fallback": "🌸"
+    },
+    "icon.plane": {
+      "file": "icon_plane.png",
+      "name": "obey_plane_8a3cc685",
+      "sha256": "8a3cc685b0a90d28ffb4d42b6763a5f98c0b11fd9a6aa10ab8fd166bf14c5736",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.keyboard": {
+      "file": "icon_keyboard.png",
+      "name": "obey_keyboard_ba7018b7",
+      "sha256": "ba7018b794fcafe09efb6849aa469a8291289a552afa6ea507e161d5c10a73fc",
+      "animated": false,
+      "fallback": "⌨️"
+    },
+    "icon.phone": {
+      "file": "icon_phone.png",
+      "name": "obey_phone_59dc957d",
+      "sha256": "59dc957dacb1b6385f4ffba8d94e033dea6c9bedce8a83f06eff5efc03c2a609",
+      "animated": false,
+      "fallback": "📳"
+    },
+    "icon.monitor": {
+      "file": "icon_monitor.png",
+      "name": "obey_monitor_153c40ba",
+      "sha256": "153c40baa219d01a745f898de11e50cca65e6ee928e954c5e1d94c7eec309f3a",
+      "animated": false,
+      "fallback": "💻"
+    },
+    "icon.arrow-up": {
+      "file": "icon_arrow-up.png",
+      "name": "obey_arrow_up_fed592cb",
+      "sha256": "fed592cbc4f576844d9e3ad7600279767bdf8930d69b26d630683a7d17d85c76",
+      "animated": false,
+      "fallback": "⬆️"
+    },
+    "icon.arrow-down": {
+      "file": "icon_arrow-down.png",
+      "name": "obey_arrow_down_8cd904a0",
+      "sha256": "8cd904a0b8fcc1dc9e56b4d264348e9a8be41722a895d5a367afa288d7857a9f",
+      "animated": false,
+      "fallback": "⬇️"
+    },
+    "icon.arrow-left": {
+      "file": "icon_arrow-left.png",
+      "name": "obey_arrow_left_7c7aadd4",
+      "sha256": "7c7aadd4ed619cba4d85cd2e851908d8dec0f677974d076506118c10d5f6f337",
+      "animated": false,
+      "fallback": "⬅️"
+    },
+    "icon.arrow-right": {
+      "file": "icon_arrow-right.png",
+      "name": "obey_arrow_right_ca732c57",
+      "sha256": "ca732c575e6005cfd68d8edab065acf3f796c14dab05064c92d3053135b9ba56",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.eye": {
+      "file": "icon_eye.png",
+      "name": "obey_eye_226f850e",
+      "sha256": "226f850e57460d179eba2c8f5759434f9361267cd2e4a5cc096a53b74e1431ad",
+      "animated": false,
+      "fallback": "👀"
+    },
+    "icon.palette": {
+      "file": "icon_palette.png",
+      "name": "obey_palette_9ca8ab72",
+      "sha256": "9ca8ab72c5a05fb0790716c8de704aedf3e4cec98b734030a1d36b48052042f5",
+      "animated": false,
+      "fallback": "🎨"
+    },
+    "icon.skull": {
+      "file": "icon_skull.png",
+      "name": "obey_skull_3d881b36",
+      "sha256": "3d881b36eaff8a027ec62de70e0cd48e3cf4eb82bdebc7818424af2d1e146251",
+      "animated": false,
+      "fallback": "💀"
+    },
+    "icon.ghost": {
+      "file": "icon_ghost.png",
+      "name": "obey_ghost_322a2841",
+      "sha256": "322a2841cbf0a4d69d8a34440cf1a65b387d269f31060e863bcb976101c73383",
+      "animated": false,
+      "fallback": "👻"
+    },
+    "icon.heart-broken": {
+      "file": "icon_heart-broken.png",
+      "name": "obey_heart_broken_c093399f",
+      "sha256": "c093399f91621fea2588c8a51b0dd567328e679564665bc598b97c16cdd4622a",
+      "animated": false,
+      "fallback": "💔"
+    },
+    "icon.badge-id": {
+      "file": "icon_badge-id.png",
+      "name": "obey_badge_id_0baf8696",
+      "sha256": "0baf86966dfc1ec57a6518cac734864f48543f1804c2cb142132133e887fd82e",
+      "animated": false,
+      "fallback": "🪪"
+    },
+    "icon.bag": {
+      "file": "icon_bag.png",
+      "name": "obey_bag_aa209db0",
+      "sha256": "aa209db09a537ce41fdf38f2c34e298744f8a84f4e4976c2350bd39ca20412c4",
+      "animated": false,
+      "fallback": "💼"
+    },
+    "icon.hat": {
+      "file": "icon_hat.png",
+      "name": "obey_hat_59f3a405",
+      "sha256": "59f3a405fbd6fbf73e943a5a1497dab2b1794a53f44ad91efa53136784ee356e",
+      "animated": false,
+      "fallback": "🎩"
+    },
+    "icon.swords": {
+      "file": "icon_swords.png",
+      "name": "obey_swords_f2ccd0df",
+      "sha256": "f2ccd0dfb9c1e3dd70837f62707b5514a06e80215ec1e60cca1545e3ffd35443",
+      "animated": false,
+      "fallback": "⚔️"
+    },
+    "icon.wave": {
+      "file": "icon_wave.png",
+      "name": "obey_wave_db9d6124",
+      "sha256": "db9d6124365f07e533bd862f690d951f36be157044646df04cec4aa7256c346e",
+      "animated": false,
+      "fallback": "🌊"
+    },
+    "icon.rocket": {
+      "file": "icon_rocket.png",
+      "name": "obey_rocket_a7aa1ab5",
+      "sha256": "a7aa1ab56102146d66d42a103bdf0fc1ee8cb7ee55a38666ba4182daa222f425",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.location": {
+      "file": "icon_location.png",
+      "name": "obey_location_d6d4b7c1",
+      "sha256": "d6d4b7c1cc516715949b30c6a8ba2dfa34e4d0bb7b361e3120b191c5fa439795",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.food": {
+      "file": "icon_food.png",
+      "name": "obey_food_8aab2f98",
+      "sha256": "8aab2f98bf9019f9f474a2884ccad16e23e488eec6ccbf4f0408e1d11d6ba689",
+      "animated": false,
+      "fallback": "🍔"
+    },
+    "icon.hand": {
+      "file": "icon_hand.png",
+      "name": "obey_hand_b0197343",
+      "sha256": "b0197343d26e1bc5e62ccf7f0acb9fb50e1ab1bb24ea42e6055df72d9ea38c6f",
+      "animated": false,
+      "fallback": "🤘"
+    },
+    "icon.kiss": {
+      "file": "icon_kiss.png",
+      "name": "obey_kiss_6b431002",
+      "sha256": "6b431002252f0ebd78cd21e9b3f32b05bd6e77116d0b0ea67966dc5e94b2e8b9",
+      "animated": false,
+      "fallback": "💋"
+    },
+    "icon.dance": {
+      "file": "icon_dance.png",
+      "name": "obey_dance_aeeeabe2",
+      "sha256": "aeeeabe2ee0019bf20a48e7ae81fcc69b0a1cc109616e9b3fd36c09e14815bee",
+      "animated": false,
+      "fallback": "💃"
+    },
+    "icon.bed": {
+      "file": "icon_bed.png",
+      "name": "obey_bed_9bb303c1",
+      "sha256": "9bb303c1f08c7ca5c9a7d60567aa0e8bf326f1e13f6e8669d0bcf319488754b1",
+      "animated": false,
+      "fallback": "🛏️"
+    },
+    "icon.bat": {
+      "file": "icon_bat.png",
+      "name": "obey_bat_0dbcea14",
+      "sha256": "0dbcea14a2ff1b7e03036f6c28ebd8cfaf8eeced3e932557593ecc4117fb66bc",
+      "animated": false,
+      "fallback": "🦇"
+    },
+    "icon.guitar": {
+      "file": "icon_guitar.png",
+      "name": "obey_guitar_950a88e5",
+      "sha256": "950a88e554df49a1cb717385568f6bd28f2f0ec7df6e60b0154e75c7f7246a00",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.piano": {
+      "file": "icon_piano.png",
+      "name": "obey_piano_e9263785",
+      "sha256": "e9263785ca0f48a58d8824c7b4112002ee1aa987b2aa5b268cf435185bc09bea",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ball": {
+      "file": "icon_ball.png",
+      "name": "obey_ball_4bd7f3e2",
+      "sha256": "4bd7f3e219013a4eeda88c0ecde11ff1b2ba62fafee7637d769f9d6243128235",
+      "animated": false,
+      "fallback": "🎱"
+    },
+    "icon.crystal": {
+      "file": "icon_crystal.png",
+      "name": "obey_crystal_14b1bc93",
+      "sha256": "14b1bc93912ffad191d463ac63046150e7d1339b173e8839da95d11dcee7e057",
+      "animated": false,
+      "fallback": "🔮"
+    },
+    "icon.leaf-palm": {
+      "file": "icon_leaf-palm.png",
+      "name": "obey_leaf_palm_6b38a182",
+      "sha256": "6b38a1825aa82e9ac8da292d25f47eadd67e949d9bd8d2ae22379aa995600a6a",
+      "animated": false,
+      "fallback": "🌴"
+    },
+    "icon.no-mention": {
+      "file": "icon_no-mention.png",
+      "name": "obey_no_mention_c320e34d",
+      "sha256": "c320e34dfe8f4383ad19864cfa64718c7da7b9b0db698cede789c598bad67a79",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.slot-tomato": {
+      "file": "icon_slot-tomato.png",
+      "name": "obey_slot_tomato_24c65bb5",
+      "sha256": "24c65bb52d76a08c02796601c41e73c3610fe7bbfcc56a267e6831f972b9cf88",
+      "animated": false,
+      "fallback": "🍅"
+    },
+    "icon.slot-avocado": {
+      "file": "icon_slot-avocado.png",
+      "name": "obey_slot_avocado_86d8c2f4",
+      "sha256": "86d8c2f42b6b5e457f74c3160e5762209fb029fab5bd81e4d3739c1d326ae1d6",
+      "animated": false,
+      "fallback": "🥑"
+    },
+    "icon.slot-cucumber": {
+      "file": "icon_slot-cucumber.png",
+      "name": "obey_slot_cucumber_f991a3e3",
+      "sha256": "f991a3e325197c52bc22e9c8467c05b42dbfc47a1460d9c0ddc46a3826cda853",
+      "animated": false,
+      "fallback": "🥒"
+    },
+    "icon.slot-eggplant": {
+      "file": "icon_slot-eggplant.png",
+      "name": "obey_slot_eggplant_ca1439ed",
+      "sha256": "ca1439edf17864880ee921e32b1644446d7c91ddb603cf78127d6f753e90ed31",
+      "animated": false,
+      "fallback": "🍆"
+    },
+    "icon.slot-kiwi": {
+      "file": "icon_slot-kiwi.png",
+      "name": "obey_slot_kiwi_1b4a6300",
+      "sha256": "1b4a63002bfb450f9b6368fb474cdcc90c017f2662809f2cbe6eb11c443f9904",
+      "animated": false,
+      "fallback": "🥝"
+    },
+    "icon.slot-grapes": {
+      "file": "icon_slot-grapes.png",
+      "name": "obey_slot_grapes_0f650d3e",
+      "sha256": "0f650d3e5099b57334da13d7f4ede96c6b8e972f645bfe06849704cefbf0a282",
+      "animated": false,
+      "fallback": "🍇"
+    },
+    "icon.slot-watermelon": {
+      "file": "icon_slot-watermelon.png",
+      "name": "obey_slot_watermelon_eb7e194b",
+      "sha256": "eb7e194b3cafa8d99d60e0ed20898bb19dfa077788f9b0f3e2d5ab60b7000f58",
+      "animated": false,
+      "fallback": "🍉"
+    },
+    "icon.slot-orange": {
+      "file": "icon_slot-orange.png",
+      "name": "obey_slot_orange_923501db",
+      "sha256": "923501dbb89db5790fa9f3359b8e040d9cc9f209ffd8a01c4ad44be016f7126e",
+      "animated": false,
+      "fallback": "🍊"
+    },
+    "icon.slot-apple-green": {
+      "file": "icon_slot-apple-green.png",
+      "name": "obey_slot_apple_green_d1d1faf7",
+      "sha256": "d1d1faf7b219bc94c6d7b508c044fc9194f8b9dfbb7ef20c86a15356a7399990",
+      "animated": false,
+      "fallback": "🍏"
+    },
+    "icon.slot-bomb": {
+      "file": "icon_slot-bomb.png",
+      "name": "obey_slot_bomb_ba20ef5c",
+      "sha256": "ba20ef5c83dab3f5268cd44b6ba4f88372a3087ddc2ba63032b0996a3e074f16",
+      "animated": false,
+      "fallback": "💣"
+    },
+    "icon.slot-strawberry": {
+      "file": "icon_slot-strawberry.png",
+      "name": "obey_slot_strawberry_05771633",
+      "sha256": "057716334c5e7e4b4f6f735d3f04f8891b284896587c4cf795e0bbce86588ccd",
+      "animated": false,
+      "fallback": "🍓"
+    },
+    "icon.slot-apple-red": {
+      "file": "icon_slot-apple-red.png",
+      "name": "obey_slot_apple_red_9f74aa9d",
+      "sha256": "9f74aa9d48f25051a8d7dbf329a8bd9c02f7268d1f4f7d8855a7d86152261a05",
+      "animated": false,
+      "fallback": "🍎"
+    },
+    "icon.slot-cherry": {
+      "file": "icon_slot-cherry.png",
+      "name": "obey_slot_cherry_da16df85",
+      "sha256": "da16df8500897d5fc2ca955de67159b11bb1c96a955ad5f228e0c85b8c542939",
+      "animated": false,
+      "fallback": "🍒"
+    },
+    "icon.slot-melon": {
+      "file": "icon_slot-melon.png",
+      "name": "obey_slot_melon_bb77c821",
+      "sha256": "bb77c821dba3cc4afd66790716f9b1316f39b18fcd0ae8f2e5095946db3a6f7b",
+      "animated": false,
+      "fallback": "🍈"
+    },
+    "icon.slot-lemon": {
+      "file": "icon_slot-lemon.png",
+      "name": "obey_slot_lemon_b39e95c5",
+      "sha256": "b39e95c570a4ff1d2aac1b7e8714b09fcf8c38cd4efe0e999ca2c8277c437817",
+      "animated": false,
+      "fallback": "🍋"
+    },
+    "icon.slot-banana": {
+      "file": "icon_slot-banana.png",
+      "name": "obey_slot_banana_7ac79f80",
+      "sha256": "7ac79f803360e50842f87d6192909649e3a374e6ead426587bb8f259d7025150",
+      "animated": false,
+      "fallback": "🍌"
+    },
+    "icon.piece-red": {
+      "file": "icon_piece-red.png",
+      "name": "obey_piece_red_c4c60b11",
+      "sha256": "c4c60b112722e1f436edee63709b5f2170158aad0cf23b10bde97820a88307fc",
+      "animated": false,
+      "fallback": "🔴"
+    },
+    "icon.piece-yellow": {
+      "file": "icon_piece-yellow.png",
+      "name": "obey_piece_yellow_26b4b312",
+      "sha256": "26b4b312a339673e6a87e48818d62f6c5a8baaee9b8ef6266c8f409ed43ca35a",
+      "animated": false,
+      "fallback": "🟠"
+    },
+    "icon.piece-blue": {
+      "file": "icon_piece-blue.png",
+      "name": "obey_piece_blue_91025a3a",
+      "sha256": "91025a3abce42bd6eadf41a48f73dbe2331c6029ae89ad42daba9cc58d1f9b33",
+      "animated": false,
+      "fallback": "🔵"
+    },
+    "icon.piece-green": {
+      "file": "icon_piece-green.png",
+      "name": "obey_piece_green_7283603c",
+      "sha256": "7283603cd2fef994934c3d3ba9f7cc20db25a5744a72e9d8894b6cde692e6e39",
+      "animated": false,
+      "fallback": "🟢"
+    },
+    "icon.face-smile": {
+      "file": "icon_face-smile.png",
+      "name": "obey_face_smile_f42c22ba",
+      "sha256": "f42c22ba1c2cc27a0fd78d2eb8f548c0df54dbe0a503750849de32242f3ff065",
+      "animated": false,
+      "fallback": "😀"
+    },
+    "icon.face-sad": {
+      "file": "icon_face-sad.png",
+      "name": "obey_face_sad_95109373",
+      "sha256": "9510937359519712d3b2b53e5715fd151c4d2acfb13ba551e8acfb9d632f2a3e",
+      "animated": false,
+      "fallback": "😟"
+    },
+    "icon.face-cry": {
+      "file": "icon_face-cry.png",
+      "name": "obey_face_cry_37d33746",
+      "sha256": "37d33746245e41997aec3dd621f7629cad9146185e7981a4279386067b0e0f7e",
+      "animated": false,
+      "fallback": "😓"
+    },
+    "icon.face-angry": {
+      "file": "icon_face-angry.png",
+      "name": "obey_face_angry_7075ef2b",
+      "sha256": "7075ef2b1001b27fcdface8a4213d09ccd407cc4a60fdcdd87991c1f1214075d",
+      "animated": false,
+      "fallback": "😤"
+    },
+    "icon.face-wink": {
+      "file": "icon_face-wink.png",
+      "name": "obey_face_wink_0c29cd92",
+      "sha256": "0c29cd92d894cbb295bd77b562c7ef0b3cda2dabee94c4f3a0b99529cb728fd4",
+      "animated": false,
+      "fallback": "😉"
+    },
+    "icon.face-love": {
+      "file": "icon_face-love.png",
+      "name": "obey_face_love_4017141a",
+      "sha256": "4017141a8e029501f92ceb5c3d07a04d1bbeae27d4c14f510b81ba265810ccb0",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.face-surprise": {
+      "file": "icon_face-surprise.png",
+      "name": "obey_face_surprise_d0b5454c",
+      "sha256": "d0b5454c653c020772ac20c62b2a644bbe15ad4660e735b5b18d0a9f9d277611",
+      "animated": false,
+      "fallback": "😳"
+    },
+    "icon.face-thinking": {
+      "file": "icon_face-thinking.png",
+      "name": "obey_face_thinking_ccd6256a",
+      "sha256": "ccd6256a4ade8edacc7fbea523898343d94c0c9387d9f91b1fed21c41ee463a5",
+      "animated": false,
+      "fallback": "🤔"
+    },
+    "icon.face-cool": {
+      "file": "icon_face-cool.png",
+      "name": "obey_face_cool_95adfa2c",
+      "sha256": "95adfa2c41176dbf91427e1304f816fa45fc36a3de72ac10e10109e3ec0b43e5",
+      "animated": false,
+      "fallback": "😎"
+    },
+    "icon.face-sleep": {
+      "file": "icon_face-sleep.png",
+      "name": "obey_face_sleep_88295998",
+      "sha256": "8829599861f4647a1eab38d4823766caa2ccfe6eb9bb656cd99890df937ec28e",
+      "animated": false,
+      "fallback": "💤"
+    },
+    "icon.face-neutral": {
+      "file": "icon_face-neutral.png",
+      "name": "obey_face_neutral_444379a6",
+      "sha256": "444379a676554090a91332ebcd73b60abedb537f04c8b8618cf44022f043939f",
+      "animated": false,
+      "fallback": "💩"
+    },
+    "icon.face-laugh": {
+      "file": "icon_face-laugh.png",
+      "name": "obey_face_laugh_25b7ecd8",
+      "sha256": "25b7ecd874ec338866757105409af21dc1f39d077a7b6842bf665f08333e73e0",
+      "animated": false,
+      "fallback": "😂"
+    },
+    "icon.face-fear": {
+      "file": "icon_face-fear.png",
+      "name": "obey_face_fear_15172fd6",
+      "sha256": "15172fd65e1257d30d1f38d16314d8757fca37f64a59330986151656fe6caf8a",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.locale-gb": {
+      "file": "icon_locale-gb.png",
+      "name": "obey_locale_gb_fa10eb6c",
+      "sha256": "fa10eb6c633f1ad079189a7bd3dbc5aa1b99461fb7c906a9c4df0f2d4b6d34d9",
+      "animated": false,
+      "fallback": "🇬🇧"
+    },
+    "icon.locale-de": {
+      "file": "icon_locale-de.png",
+      "name": "obey_locale_de_66f7d60c",
+      "sha256": "66f7d60c4eadb82a7ba0b477c6417fd25b131d84c38e335474ada5a3e134c166",
+      "animated": false,
+      "fallback": "🇩🇪"
+    },
+    "icon.locale-fr": {
+      "file": "icon_locale-fr.png",
+      "name": "obey_locale_fr_7065b192",
+      "sha256": "7065b192e470536c80059f4400efa98436088a84d5b09890d468385bb804cbe9",
+      "animated": false,
+      "fallback": "🇫🇷"
+    },
+    "icon.locale-it": {
+      "file": "icon_locale-it.png",
+      "name": "obey_locale_it_f9237aae",
+      "sha256": "f9237aaec8168e831ba01b35741be18f8dcce10ffc901e07f772f651dc0a8e2c",
+      "animated": false,
+      "fallback": "🇮🇹"
+    },
+    "icon.locale-es": {
+      "file": "icon_locale-es.png",
+      "name": "obey_locale_es_395d0c42",
+      "sha256": "395d0c42b3eb8a1d057c48358dc8df958b3fbfcec7c9df012212a72509ce43ce",
+      "animated": false,
+      "fallback": "🇪🇸"
+    },
+    "icon.locale-in": {
+      "file": "icon_locale-in.png",
+      "name": "obey_locale_in_949eadde",
+      "sha256": "949eaddea98d78911b9e140ff7280546ef3bcb91d2588b420aba46ceab9936cb",
+      "animated": false,
+      "fallback": "🇮🇳"
+    },
+    "icon.locale-nl": {
+      "file": "icon_locale-nl.png",
+      "name": "obey_locale_nl_7a9015a3",
+      "sha256": "7a9015a375282428a1b7c09cb2d506c629c0b5b19c88c29a16c7ea377c998fc8",
+      "animated": false,
+      "fallback": "🇳🇱"
+    },
+    "icon.locale-tr": {
+      "file": "icon_locale-tr.png",
+      "name": "obey_locale_tr_a1fb8c1d",
+      "sha256": "a1fb8c1de950af3cde12874d1be6643d1bc7dba3e74179ae3b94796c24c44f12",
+      "animated": false,
+      "fallback": "🇹🇷"
+    },
+    "icon.locale-ir": {
+      "file": "icon_locale-ir.png",
+      "name": "obey_locale_ir_233ba4df",
+      "sha256": "233ba4df0a536ed8d5c457640299b908a11af3eb08baa758f62064a4f91b0437",
+      "animated": false,
+      "fallback": "🇮🇷"
+    },
+    "icon.locale-us": {
+      "file": "icon_locale-us.png",
+      "name": "obey_locale_us_3d677d1a",
+      "sha256": "3d677d1ac609fb2453f698e6c269d282d678019e11c33266f1832d366404de03",
+      "animated": false,
+      "fallback": "🇺🇸"
+    },
+    "icon.locale-at": {
+      "file": "icon_locale-at.png",
+      "name": "obey_locale_at_d86701d6",
+      "sha256": "d86701d6bd7ff3d3632ae4dc2d592ee49892a63ce5603dacb12856de660b6bba",
+      "animated": false,
+      "fallback": "🇦🇹"
+    },
+    "icon.locale-be": {
+      "file": "icon_locale-be.png",
+      "name": "obey_locale_be_3f81032c",
+      "sha256": "3f81032c65031508d2511ea0b73f3c15bd5e831863198b8bd8f31d68eecafdb9",
+      "animated": false,
+      "fallback": "🇧🇪"
+    },
+    "icon.locale-ba": {
+      "file": "icon_locale-ba.png",
+      "name": "obey_locale_ba_78ff0c16",
+      "sha256": "78ff0c162602bac4b98844746bbe491b72a30afc2f2b745e560562b0a1a97e6b",
+      "animated": false,
+      "fallback": "🇧🇦"
+    },
+    "icon.locale-cz": {
+      "file": "icon_locale-cz.png",
+      "name": "obey_locale_cz_08537c43",
+      "sha256": "08537c439e3ec2d6b8eefb2e711677df5a1d67007795bf3c33d282e9a05609a6",
+      "animated": false,
+      "fallback": "🇨🇿"
+    },
+    "icon.locale-dk": {
+      "file": "icon_locale-dk.png",
+      "name": "obey_locale_dk_2241d569",
+      "sha256": "2241d569ae18cf107d227866c878a48aefaa476ac4703908971b9b9f39b5ba73",
+      "animated": false,
+      "fallback": "🇩🇰"
+    },
+    "icon.locale-hu": {
+      "file": "icon_locale-hu.png",
+      "name": "obey_locale_hu_2b0ad901",
+      "sha256": "2b0ad90182eb2cbb8b055429633e7ab46b864734f3a80acd220225cecd38bbb9",
+      "animated": false,
+      "fallback": "🇭🇺"
+    },
+    "icon.locale-ie": {
+      "file": "icon_locale-ie.png",
+      "name": "obey_locale_ie_892d83b6",
+      "sha256": "892d83b6f75e8b9d1d2a04a705b703d4590f20b650295ea16447eb395d722c01",
+      "animated": false,
+      "fallback": "🇮🇪"
+    },
+    "icon.locale-lu": {
+      "file": "icon_locale-lu.png",
+      "name": "obey_locale_lu_57ed7212",
+      "sha256": "57ed7212c1b2181286855b8538123e1658a8b01be8faf29d4aaf6eb473568c6d",
+      "animated": false,
+      "fallback": "🇱🇺"
+    },
+    "icon.locale-ro": {
+      "file": "icon_locale-ro.png",
+      "name": "obey_locale_ro_94440dbc",
+      "sha256": "94440dbc7640abb8919b4f79620be4c7a1eefe6c472ebb4bad68947f09f0a8aa",
+      "animated": false,
+      "fallback": "🇷🇴"
+    },
+    "icon.locale-rs": {
+      "file": "icon_locale-rs.png",
+      "name": "obey_locale_rs_7ec54350",
+      "sha256": "7ec54350194ca9862523acc3198de399a247dbd0baedfe6e3253c361bb602f08",
+      "animated": false,
+      "fallback": "🇷🇸"
+    },
+    "icon.locale-se": {
+      "file": "icon_locale-se.png",
+      "name": "obey_locale_se_3961a394",
+      "sha256": "3961a39499b13a68df0f823ce4c5387b6d1f7c4f9fd679cecff30e35365c2fd3",
+      "animated": false,
+      "fallback": "🇸🇪"
+    },
+    "icon.locale-ua": {
+      "file": "icon_locale-ua.png",
+      "name": "obey_locale_ua_9e2c6aa2",
+      "sha256": "9e2c6aa26f8734948262147e6d3137c342b27198317c3211d7a823953c0037b5",
+      "animated": false,
+      "fallback": "🇺🇦"
+    },
+    "icon.ordinal-0": {
+      "file": "icon_ordinal-0.png",
+      "name": "obey_ordinal_0_a25c4f1d",
+      "sha256": "a25c4f1d0b4d21464359e2e6f9665dd89f0ce8b115349651727277d278bd9893",
+      "animated": false,
+      "fallback": "0️⃣"
+    },
+    "icon.ordinal-1": {
+      "file": "icon_ordinal-1.png",
+      "name": "obey_ordinal_1_02bc9118",
+      "sha256": "02bc9118ccfe64ee57ca824a79dedae8f36151c7335c73fa917e532ae6598035",
+      "animated": false,
+      "fallback": "1️⃣"
+    },
+    "icon.ordinal-2": {
+      "file": "icon_ordinal-2.png",
+      "name": "obey_ordinal_2_4a27f69e",
+      "sha256": "4a27f69e8c6cbb90a2750ed2b3965c2ff41a7978de3faba16958a0a077aaf519",
+      "animated": false,
+      "fallback": "2️⃣"
+    },
+    "icon.ordinal-3": {
+      "file": "icon_ordinal-3.png",
+      "name": "obey_ordinal_3_a165ba46",
+      "sha256": "a165ba4678304971d45b1161d5b9723ec527931e983d8599c725b62948d2dd41",
+      "animated": false,
+      "fallback": "3️⃣"
+    },
+    "icon.ordinal-4": {
+      "file": "icon_ordinal-4.png",
+      "name": "obey_ordinal_4_923dbb05",
+      "sha256": "923dbb0571f6c3071a7db2c582915d68862e2b036d5abc08a3fb07b7096faf8f",
+      "animated": false,
+      "fallback": "4️⃣"
+    },
+    "icon.ordinal-5": {
+      "file": "icon_ordinal-5.png",
+      "name": "obey_ordinal_5_a6c41582",
+      "sha256": "a6c4158287b1f1fc0e0c22df7d615f0c114b684ab531c14e50e4963b42a57801",
+      "animated": false,
+      "fallback": "5️⃣"
+    },
+    "icon.ordinal-6": {
+      "file": "icon_ordinal-6.png",
+      "name": "obey_ordinal_6_17aabede",
+      "sha256": "17aabede6ae25f9c72b90a3b2f5cffeb9b72561808db7b6c576f12a129a65cfc",
+      "animated": false,
+      "fallback": "6️⃣"
+    },
+    "icon.ordinal-7": {
+      "file": "icon_ordinal-7.png",
+      "name": "obey_ordinal_7_f7b2d8ac",
+      "sha256": "f7b2d8aca9b5bca36ffe0d0881811df1ce3bd82d8869ae5da8e62568d56ca88e",
+      "animated": false,
+      "fallback": "7️⃣"
+    },
+    "icon.ordinal-8": {
+      "file": "icon_ordinal-8.png",
+      "name": "obey_ordinal_8_d19f6555",
+      "sha256": "d19f65554ed02f30c6e57280d39bf051d5a6fb9e25407c78d14fd5aa5a559b61",
+      "animated": false,
+      "fallback": "8️⃣"
+    },
+    "icon.ordinal-9": {
+      "file": "icon_ordinal-9.png",
+      "name": "obey_ordinal_9_ce0e81dc",
+      "sha256": "ce0e81dc93213842955ae22caf7b68adb1cd3bb9a725c5eaba5f272ccd90df7b",
+      "animated": false,
+      "fallback": "9️⃣"
+    },
+    "icon.ordinal-10": {
+      "file": "icon_ordinal-10.png",
+      "name": "obey_ordinal_10_53bf5d91",
+      "sha256": "53bf5d91235dd06f025df93ffbfadf481e325f298773fac1687506d017d16c91",
+      "animated": false,
+      "fallback": "🔟"
+    },
+    "icon.ordinal-11": {
+      "file": "icon_ordinal-11.png",
+      "name": "obey_ordinal_11_2b0abb86",
+      "sha256": "2b0abb86db7857761dc6b0bd2f6d7d799b406e7dab68c3b0ce9781540b7bcb89",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-12": {
+      "file": "icon_ordinal-12.png",
+      "name": "obey_ordinal_12_fcee45a2",
+      "sha256": "fcee45a21a514b6d23b43b671286648ed2ba0c53bc5a156ddc4f5daa0543fbe5",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-13": {
+      "file": "icon_ordinal-13.png",
+      "name": "obey_ordinal_13_eeeeac17",
+      "sha256": "eeeeac175f3792a24d60b7af22b70bee6999297af42002f141007235f35f73e7",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-14": {
+      "file": "icon_ordinal-14.png",
+      "name": "obey_ordinal_14_3fe7944f",
+      "sha256": "3fe7944fa5114a9fc9691e1e5dd5e35b0eec08fd41a5da6fa3a80b53f4167ba1",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-15": {
+      "file": "icon_ordinal-15.png",
+      "name": "obey_ordinal_15_1c8a8247",
+      "sha256": "1c8a8247b6f2cad615efe602e39dc7a7b06a4198e0c4030d76de170c94c8b4ae",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-16": {
+      "file": "icon_ordinal-16.png",
+      "name": "obey_ordinal_16_51c315e6",
+      "sha256": "51c315e6fed82ba59723dd542d498c357528019191589556fdaf9dfb65df6d67",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-17": {
+      "file": "icon_ordinal-17.png",
+      "name": "obey_ordinal_17_ee6e1355",
+      "sha256": "ee6e135501cbb3715022e0ef3077eebdba68a2b21000e4213d3961faf2433a24",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-18": {
+      "file": "icon_ordinal-18.png",
+      "name": "obey_ordinal_18_bab3ec27",
+      "sha256": "bab3ec27a551f83bb0819d3d06602853689fadb1121ac219c7b51dafcb79505f",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-19": {
+      "file": "icon_ordinal-19.png",
+      "name": "obey_ordinal_19_96864ca5",
+      "sha256": "96864ca5b245118335d51c1d1e05f19832f3020a0a6dc710936e71bc4b5eb605",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-20": {
+      "file": "icon_ordinal-20.png",
+      "name": "obey_ordinal_20_647fdaa1",
+      "sha256": "647fdaa167249efebf6c09805faa5e5826ed2c26182ba4f10e2d84d52afe34ee",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-21": {
+      "file": "icon_ordinal-21.png",
+      "name": "obey_ordinal_21_05f288eb",
+      "sha256": "05f288eb0b4889855f30be8d67c2715ffb72e145c33c7724e40b32096a82ffd4",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-22": {
+      "file": "icon_ordinal-22.png",
+      "name": "obey_ordinal_22_ac5dabee",
+      "sha256": "ac5dabee3ad0f424a75404e0b53de53f6d22d1cdd55912cc416cef5b7c17f7c7",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-23": {
+      "file": "icon_ordinal-23.png",
+      "name": "obey_ordinal_23_47263b9b",
+      "sha256": "47263b9b52e34a40ac95a96c2eb4be0126040f7579ad0b0355d541ae6c13e877",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-24": {
+      "file": "icon_ordinal-24.png",
+      "name": "obey_ordinal_24_93b167de",
+      "sha256": "93b167de0fead7328efe9f14dd709c8847b4a0f2cbf2158f381131243c90d4d7",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.ordinal-25": {
+      "file": "icon_ordinal-25.png",
+      "name": "obey_ordinal_25_afd63bac",
+      "sha256": "afd63baccf085a81bcef2184c550e48bd791685a8c37c0398eeb98874b26b622",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.drop": {
+      "file": "icon_drop.png",
+      "name": "obey_drop_cbb056b1",
+      "sha256": "cbb056b193dfb1abb5a72aec8fdd6cee2b895a5a8fcf1dcce290e42d8e910ee8",
+      "animated": false,
+      "fallback": "🩸"
+    },
+    "icon.slow": {
+      "file": "icon_slow.png",
+      "name": "obey_slow_a3458306",
+      "sha256": "a345830650701bdd2d3cbe67e11d7f69d52afd4b9f72f076f216e59d9f440580",
+      "animated": false,
+      "fallback": "🐢"
+    },
+    "icon.cloud": {
+      "file": "icon_cloud.png",
+      "name": "obey_cloud_d1feee2d",
+      "sha256": "d1feee2d79dc66d63350b02825a0e95cf6c30e8d9f6e823a7fe6122416a0449e",
+      "animated": false,
+      "fallback": "☁️"
+    },
+    "icon.new": {
+      "file": "icon_new.png",
+      "name": "obey_new_389f775a",
+      "sha256": "389f775a6f4c4d9f7fb4c68fd301d40b058bad19fd6b4da20cbfd96d505e1919",
+      "animated": false,
+      "fallback": "🆕"
+    },
+    "icon.ordinal": {
+      "file": "icon_ordinal.png",
+      "name": "obey_ordinal_00bdf4f7",
+      "sha256": "00bdf4f786e4595d7538c0f5984cb8a4d803cd2c2d2ed542d765132d51e228d0",
+      "animated": false,
+      "fallback": "🔢"
+    },
+    "icon.cut": {
+      "file": "icon_cut.png",
+      "name": "obey_cut_1da46c40",
+      "sha256": "1da46c4092c14f48a62ba81969cb82aa579c0eb2376f19190203d55041a4fd48",
+      "animated": false,
+      "fallback": "✂️"
+    },
+    "icon.dot": {
+      "file": "icon_dot.png",
+      "name": "obey_dot_80246059",
+      "sha256": "802460590c630659f5bb74314b532cb1504a7a01dabc2bac96aee29b983a9b0f",
+      "animated": false,
+      "fallback": "🔘"
+    },
+    "icon.masks": {
+      "file": "icon_masks.png",
+      "name": "obey_masks_55f7cd21",
+      "sha256": "55f7cd21f9f9b41cc898e3939fe4b9ec4722c97624d93948928ccc558cdc7ec4",
+      "animated": false,
+      "fallback": "🎭"
+    },
+    "icon.resize": {
+      "file": "icon_resize.png",
+      "name": "obey_resize_f824254b",
+      "sha256": "f824254b1620b9f5c711e255fd9efbd96a2712f6a030fe78b92c4d3b7f9c759f",
+      "animated": false,
+      "fallback": "↔"
+    },
+    "icon.tooth": {
+      "file": "icon_tooth.png",
+      "name": "obey_tooth_3715adbf",
+      "sha256": "3715adbf8aed89fa1cab16ddf7aff5c46b495a80863d4f0ef1c5a79dd0d21db7",
+      "animated": false,
+      "fallback": "🦷"
+    },
+    "icon.rob": {
+      "file": "icon_rob.png",
+      "name": "obey_rob_0a99151b",
+      "sha256": "0a99151bc63dcbd3f772a32c9d45ee1ff89c7f5dbc66673308f4e28d62c3a1fb",
+      "animated": false,
+      "fallback": "🦹"
+    },
+    "icon.target": {
+      "file": "icon_target.png",
+      "name": "obey_target_f893eb75",
+      "sha256": "f893eb7588fe8171745e2472f7b22f3a862dc9d7d303f9591ce4d7a4d3d6720b",
+      "animated": false,
+      "fallback": "🎯"
+    },
+    "icon.piece-purple": {
+      "file": "icon_piece-purple.png",
+      "name": "obey_piece_purple_84a146af",
+      "sha256": "84a146affc29e46a582cc0385069b6b62c4a1b2bfc4b2e60b6d5f573062d9397",
+      "animated": false,
+      "fallback": "🟣"
+    },
+    "icon.move": {
+      "file": "icon_move.png",
+      "name": "obey_move_08f03fd9",
+      "sha256": "08f03fd944e6c339d8f309521a7072e1204c54a580b70db79c0d9acd9d300df8",
+      "animated": false,
+      "fallback": "▫️"
+    },
+    "icon.bird": {
+      "file": "icon_bird.png",
+      "name": "obey_bird_4c9ae0b9",
+      "sha256": "4c9ae0b9c6db4d87bcabf75b8912b071720bccd6b39b03adebf723a384bf3822",
+      "animated": false,
+      "fallback": "🐦"
+    },
+    "icon.video": {
+      "file": "icon_video.png",
+      "name": "obey_video_bf8b1a5f",
+      "sha256": "bf8b1a5f22788526654d34a2130aaaff04b8d088402263b40bbf3b6127c2eea8",
+      "animated": false,
+      "fallback": "🎥"
+    },
+    "icon.baby": {
+      "file": "icon_baby.png",
+      "name": "obey_baby_2c55c9e7",
+      "sha256": "2c55c9e7562b788597c77d7d36b7edd4a4c492f60f69b59d488065b919baae7b",
+      "animated": false,
+      "fallback": "🍼"
+    },
+    "icon.letter-a": {
+      "file": "icon_letter-a.png",
+      "name": "obey_letter_a_d3ee183f",
+      "sha256": "d3ee183fddcac5b8deb892f7a07d5f705ea62ef7b92e00c548ea9d921d215b4b",
+      "animated": false,
+      "fallback": "🅰️"
+    },
+    "icon.letter-b": {
+      "file": "icon_letter-b.png",
+      "name": "obey_letter_b_9cdb7a47",
+      "sha256": "9cdb7a4724f9237ea9f9b35cb47c0b12989ad1b2997d3cac3d017e7d159c28b5",
+      "animated": false,
+      "fallback": "🅱️"
+    },
+    "icon.letter-m": {
+      "file": "icon_letter-m.png",
+      "name": "obey_letter_m_93411cd4",
+      "sha256": "93411cd44c837d4d8b750c9b35130b2d65c5813146f76a6e61c4c0f4a1e93eea",
+      "animated": false,
+      "fallback": "Ⓜ️"
+    },
+    "icon.letter-o": {
+      "file": "icon_letter-o.png",
+      "name": "obey_letter_o_10aa257c",
+      "sha256": "10aa257c7c2386c1034393fd822fbb71eb5e715e296a47d934926d08180de2d2",
+      "animated": false,
+      "fallback": "🅾️"
+    },
+    "icon.letter-p": {
+      "file": "icon_letter-p.png",
+      "name": "obey_letter_p_083062a2",
+      "sha256": "083062a2efaf82c7a63ade02f41d491f1535479aa40c57f368d603015f4b5820",
+      "animated": false,
+      "fallback": "🅿️"
+    },
+    "brand.spotify": {
+      "file": "brand_spotify.png",
+      "name": "obey_brand_spotify_0957b520",
+      "sha256": "0957b520b4fd4f296c1796efac297613801c917b34adadc410b7e884f34696c6",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.youtube": {
+      "file": "brand_youtube.png",
+      "name": "obey_brand_youtube_7f2a2b0d",
+      "sha256": "7f2a2b0d453ff858b3d87bd2d1459d7481f1be64022d6b7ea042c651d01459af",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.youtubemusic": {
+      "file": "brand_youtubemusic.png",
+      "name": "obey_brand_youtubemusic_0461decf",
+      "sha256": "0461decf35903cb9c9809249195052dc8c463eef2fe63ce37a29942a0ab1defd",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.applemusic": {
+      "file": "brand_applemusic.png",
+      "name": "obey_brand_applemusic_21b7f45c",
+      "sha256": "21b7f45c7ae88c9d22746b29d94360cea3eca7ee9aae5435ca2fa3c65a766c37",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.soundcloud": {
+      "file": "brand_soundcloud.png",
+      "name": "obey_brand_soundcloud_f7e66778",
+      "sha256": "f7e667780deb74407d76e8a6534801924e7334b5c4128112b23e10a508316b8a",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.deezer": {
+      "file": "brand_deezer.png",
+      "name": "obey_brand_deezer_cb0c40cb",
+      "sha256": "cb0c40cb28eb2b5596db496798eb9189024e5937ba5c8ac0c86638a6b8e9f422",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.twitch": {
+      "file": "brand_twitch.png",
+      "name": "obey_brand_twitch_aa610e9a",
+      "sha256": "aa610e9aeae811376ea2374c7fddec5fe337c6ddbb9577bddd2a781bf8a535b5",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.bandcamp": {
+      "file": "brand_bandcamp.png",
+      "name": "obey_brand_bandcamp_97f6ca64",
+      "sha256": "97f6ca64bd6c2fa799400fb1b0f8fafa0837e262acbf3c6d99cdca7a96601784",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.discord": {
+      "file": "brand_discord.png",
+      "name": "obey_brand_discord_035171d9",
+      "sha256": "035171d93b4bf091812bc53f4e631c2fc5ae0c31d753a164c795d42b37dfd1e5",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.github": {
+      "file": "brand_github.png",
+      "name": "obey_brand_github_66bbac5f",
+      "sha256": "66bbac5f957ca4e700e9a9ccf0ad36f794ff70d14f9f334c5d53f93851d3932f",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.tiktok": {
+      "file": "brand_tiktok.png",
+      "name": "obey_brand_tiktok_13fbbb0a",
+      "sha256": "13fbbb0a13f7058eda7ce2c482644a9aaed31f5f953a2d60210361304e894f18",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.x": {
+      "file": "brand_x.png",
+      "name": "obey_brand_x_d732740f",
+      "sha256": "d732740f9cf548593a846f2db72072eaa938d14d937a5ea1b79ef97acb979cbc",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.paypal": {
+      "file": "brand_paypal.png",
+      "name": "obey_brand_paypal_8d512940",
+      "sha256": "8d512940e18ed3de2ee6c33cae107922cfd6e2dcb8604ecd78815cdae548ae9b",
+      "animated": false,
+      "fallback": "🔗"
+    },
+    "brand.patreon": {
+      "file": "brand_patreon.png",
+      "name": "obey_brand_patreon_16e17ea9",
+      "sha256": "16e17ea988c27ba6fc8bad1ebf3451afea83a4e78347da5fdb89985238b61fd6",
+      "animated": false,
+      "fallback": "🔗"
     },
     "emoji.ayuda": {
       "file": "emoji_ayuda.png",
@@ -505,1566 +2045,334 @@
       "animated": true,
       "fallback": "▫️"
     },
-    "motion.character-sobre": {
-      "file": "motion_character-sobre.gif",
-      "name": "obey_motion_character_s_b7a86e37",
-      "sha256": "b7a86e371fe5d7f5a49eccaad9c1f9208c26673831339df1aea15333019fbf5f",
+    "motion.m11": {
+      "file": "motion_m11.gif",
+      "name": "obey_m11_42f29304",
+      "sha256": "42f29304d9e2b324376878c22a253e09448c7e213b63732a41fb06a14e8096da",
       "animated": true,
-      "fallback": "▫️"
+      "fallback": "Miembro entró"
     },
-    "motion.character-gracias": {
-      "file": "motion_character-gracias.gif",
-      "name": "obey_motion_character_g_dac30a71",
-      "sha256": "dac30a71c6f756d6d9b6f71c0a6b590bdafa4e81a2005bc5f138bb7e589e52a3",
+    "motion.m12": {
+      "file": "motion_m12.gif",
+      "name": "obey_m12_35669f2e",
+      "sha256": "35669f2e903eee3b979dd4ce3e777583cfcdd62f7a544fe0309c5e8cc55ab9fe",
       "animated": true,
-      "fallback": "▫️"
+      "fallback": "Miembro salió"
     },
-    "ticket.icon.abrir": {
-      "file": "ticket_icon_abrir.png",
-      "name": "obey_ticket_abrir_9ff3925d",
-      "sha256": "9ff3925d47c4d222e7086b7397bc517828ac4aa62c133a15b40ad4f09886c122",
+    "motion.m13": {
+      "file": "motion_m13.gif",
+      "name": "obey_m13_9274e74d",
+      "sha256": "9274e74d6305ea9e910517f9699de5cccb1a36b2ab26022bf6f3edccb214191d",
+      "animated": true,
+      "fallback": "Entró a voz"
+    },
+    "motion.m14": {
+      "file": "motion_m14.gif",
+      "name": "obey_m14_949ffcde",
+      "sha256": "949ffcde81e797a9add0bfa89b0240b0424d36b853ce63b64697597874982a6f",
+      "animated": true,
+      "fallback": "Salió de voz"
+    },
+    "motion.m15": {
+      "file": "motion_m15.gif",
+      "name": "obey_m15_855941ee",
+      "sha256": "855941eeb98a86f4c4426c4b4f5e5abb9943f0d708c99f1235137c01a155048e",
+      "animated": true,
+      "fallback": "Micrófono silenciado"
+    },
+    "motion.m16": {
+      "file": "motion_m16.gif",
+      "name": "obey_m16_cbf60b61",
+      "sha256": "cbf60b61e25431cb2a43a78c843e45c41c46cc36f0a21691a52ccb3ddb041008",
+      "animated": true,
+      "fallback": "Micrófono habilitado"
+    },
+    "motion.m17": {
+      "file": "motion_m17.gif",
+      "name": "obey_m17_0baea718",
+      "sha256": "0baea7182d15442e1eb8ac114cf733a6d3f0bf75656e3a5cf0df6c8f13fa4647",
+      "animated": true,
+      "fallback": "Transmisión iniciada"
+    },
+    "motion.m18": {
+      "file": "motion_m18.gif",
+      "name": "obey_m18_4254ec3e",
+      "sha256": "4254ec3e5c97876454af9505cef66c26e51aaccf1feff67ed10cb608ebf497dd",
+      "animated": true,
+      "fallback": "Transmisión terminada"
+    },
+    "motion.m19": {
+      "file": "motion_m19.gif",
+      "name": "obey_m19_f330ace3",
+      "sha256": "f330ace37fb2533e06225029b6aeb22865930903767b28909b9dca9b715ff411",
+      "animated": true,
+      "fallback": "Mensaje editado"
+    },
+    "motion.m20": {
+      "file": "motion_m20.gif",
+      "name": "obey_m20_ed4bfcf1",
+      "sha256": "ed4bfcf1f2ab697f32827c5d5620a3372705c9590bef1e4492df53b6cb7594c6",
+      "animated": true,
+      "fallback": "Mensaje borrado"
+    },
+    "motion.m21": {
+      "file": "motion_m21.gif",
+      "name": "obey_m21_f4ae71c6",
+      "sha256": "f4ae71c64a363f9a8049c1b22e24e2ec887a4b2b459eb09e53307ec919d69a03",
+      "animated": true,
+      "fallback": "Rol concedido"
+    },
+    "motion.m22": {
+      "file": "motion_m22.gif",
+      "name": "obey_m22_ba4a0d0c",
+      "sha256": "ba4a0d0c7bb2d22ad92517e1b05a03a1bb5ced034cde99e070a66edd8cbbc980",
+      "animated": true,
+      "fallback": "Rol retirado"
+    },
+    "motion.m23": {
+      "file": "motion_m23.gif",
+      "name": "obey_m23_8240153b",
+      "sha256": "8240153b5a949a5238a2cac93ce3cfe55b45a6812b55067d3b70d15ec84b6188",
+      "animated": true,
+      "fallback": "Attention"
+    },
+    "motion.m24": {
+      "file": "motion_m24.gif",
+      "name": "obey_m24_cce382ad",
+      "sha256": "cce382ad1077708b8912ad2b4eab975afd21eba6313757d52a274ae611496384",
+      "animated": true,
+      "fallback": "Log recording"
+    },
+    "motion.m25": {
+      "file": "motion_m25.gif",
+      "name": "obey_m25_172b3ac2",
+      "sha256": "172b3ac26b63d4efd1d16a8918c6a19c3598984c0407d0faad2937c653f6a8a2",
+      "animated": true,
+      "fallback": "Reconnect"
+    },
+    "motion.m26": {
+      "file": "motion_m26.gif",
+      "name": "obey_m26_63b95f8d",
+      "sha256": "63b95f8db1370969a989cd41940410dadcfee350e99850d0e73266a2c671d9b5",
+      "animated": true,
+      "fallback": "Security scan"
+    },
+    "motion.m27": {
+      "file": "motion_m27.gif",
+      "name": "obey_m27_239e6031",
+      "sha256": "239e60317e85217e02f55e08fb1433815b3a53c6cbc0fb441082e9a211619c8d",
+      "animated": true,
+      "fallback": "Sync"
+    },
+    "motion.m28": {
+      "file": "motion_m28.gif",
+      "name": "obey_m28_13b0d2a9",
+      "sha256": "13b0d2a92036fbe87c2ca5f648cac507a523cd95629892c0a1877f03aeffa31d",
+      "animated": true,
+      "fallback": "Upload"
+    },
+    "motion.m29": {
+      "file": "motion_m29.gif",
+      "name": "obey_m29_3a398458",
+      "sha256": "3a398458ace3fb27cea024d84d8c796b32282ae8350b64c360b32f6d3fa6973a",
+      "animated": true,
+      "fallback": "Traspaso de sesión"
+    },
+    "state.a01.motion": {
+      "file": "state_a01_motion.gif",
+      "name": "obey_st_a01_gif_a2bc0776",
+      "sha256": "a2bc07767735cbfaf9001228d02f460ae4a6a0f075eed09100bbfaa2f1ab466b",
+      "animated": true,
+      "fallback": "Abriendo"
+    },
+    "state.a02.motion": {
+      "file": "state_a02_motion.gif",
+      "name": "obey_st_a02_gif_9e86b19e",
+      "sha256": "9e86b19ebb02d8d73f3bc1f523f82b081c0597e270a985cdc4725600a719ee51",
+      "animated": true,
+      "fallback": "Guardando"
+    },
+    "state.a02.result": {
+      "file": "state_a02_result.png",
+      "name": "obey_st_a02_res_440463df",
+      "sha256": "440463df507904f4d1b97e0c5f72026096daf6735b024c83a00845f3d6f736c8",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a03.motion": {
+      "file": "state_a03_motion.gif",
+      "name": "obey_st_a03_gif_438dccbe",
+      "sha256": "438dccbef225ea13b4d1e972a38fa3a0c4dd411e5838b4f4fbdc343bba4eff09",
+      "animated": true,
+      "fallback": "Reproduciendo"
+    },
+    "state.a04.motion": {
+      "file": "state_a04_motion.gif",
+      "name": "obey_st_a04_gif_22f9ac73",
+      "sha256": "22f9ac73756700003750b58de9d55cea3e1319963d26049ac20c7b92891dde87",
+      "animated": true,
+      "fallback": "Cambiando"
+    },
+    "state.a04.result": {
+      "file": "state_a04_result.png",
+      "name": "obey_st_a04_res_a0201b5f",
+      "sha256": "a0201b5f6f3c5dcca0c8e8fab374839c1ddb4d1bd0d97c82e04b3a3f17f8b5bf",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a05.motion": {
+      "file": "state_a05_motion.gif",
+      "name": "obey_st_a05_gif_39fbb122",
+      "sha256": "39fbb1226f7fd9564f889423d225289cbd4c2d8e2fda96fa425d9003edc07564",
+      "animated": true,
+      "fallback": "Cambiando"
+    },
+    "state.a05.result": {
+      "file": "state_a05_result.png",
+      "name": "obey_st_a05_res_69da3c92",
+      "sha256": "69da3c92a5f5b87c1ceb87a9a8693a16489ecb3146a983f322357655f92a1c22",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a06.motion": {
+      "file": "state_a06_motion.gif",
+      "name": "obey_st_a06_gif_0b32d43e",
+      "sha256": "0b32d43e554833037824786be985661fd8c0b757ddde1c57f8b9d76e677402a6",
+      "animated": true,
+      "fallback": "Cambiando"
+    },
+    "state.a06.result": {
+      "file": "state_a06_result.png",
+      "name": "obey_st_a06_res_363f6db5",
+      "sha256": "363f6db5260dae333efbaa039a598ffe0f333fac9033de4735c5a1a8368da2e6",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a07.motion": {
+      "file": "state_a07_motion.gif",
+      "name": "obey_st_a07_gif_78e53bf3",
+      "sha256": "78e53bf322018d6ae85135629d3e016c8040f2c6a693985a2142ed78ee313f54",
+      "animated": true,
+      "fallback": "Revisando"
+    },
+    "state.a07.result": {
+      "file": "state_a07_result.png",
+      "name": "obey_st_a07_res_658fe317",
+      "sha256": "658fe3177bbcf5a53d3a7adf64ef566b6d63ce0c426b9ca6b145f81c92043b8d",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a08.motion": {
+      "file": "state_a08_motion.gif",
+      "name": "obey_st_a08_gif_1dd32b25",
+      "sha256": "1dd32b2523ae37871e32a8a41699d4eaae12cb54b9fdcab05cab66cce9e55309",
+      "animated": true,
+      "fallback": "Enviando"
+    },
+    "state.a08.result": {
+      "file": "state_a08_result.png",
+      "name": "obey_st_a08_res_ca5b31a3",
+      "sha256": "ca5b31a3b659b58ff64d37d9e43c29dea6747aa3bb50d5ac07f33ab5da33c5fc",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a09.motion": {
+      "file": "state_a09_motion.gif",
+      "name": "obey_st_a09_gif_8a172f85",
+      "sha256": "8a172f851c105049dbeb130a64f24f409242ba5396a8f6063c15d22aff85545f",
+      "animated": true,
+      "fallback": "Preparando"
+    },
+    "state.a09.result": {
+      "file": "state_a09_result.png",
+      "name": "obey_st_a09_res_c9cf334b",
+      "sha256": "c9cf334bd0a4f7e59fca14c5e687b3921f4f6b031f3cbb33cfa1b6aafc21af0a",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a10.motion": {
+      "file": "state_a10_motion.gif",
+      "name": "obey_st_a10_gif_c8171d5d",
+      "sha256": "c8171d5d511cc62a0d8be73caead6643f8dd0bd572decf9b8b8ceab6fba5a26f",
+      "animated": true,
+      "fallback": "Generando"
+    },
+    "state.a10.result": {
+      "file": "state_a10_result.png",
+      "name": "obey_st_a10_res_f6ea2505",
+      "sha256": "f6ea2505a92a0d06c8ad97c4f12dce9e3979646f6053186726a221055c340e92",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "state.a11.motion": {
+      "file": "state_a11_motion.gif",
+      "name": "obey_st_a11_gif_ef618e2c",
+      "sha256": "ef618e2c75e63980130de9388ab2955203067a817870cc0ea770f729b3cfef2b",
+      "animated": true,
+      "fallback": "Confirmado"
+    },
+    "state.a12.motion": {
+      "file": "state_a12_motion.gif",
+      "name": "obey_st_a12_gif_9491eb82",
+      "sha256": "9491eb824101f3a024217ae700eedaaf1c4fe34a16fce67e4cb4731e3fca6b20",
+      "animated": true,
+      "fallback": "Sincronizando"
+    },
+    "state.a12.result": {
+      "file": "state_a12_result.png",
+      "name": "obey_st_a12_res_47e9584f",
+      "sha256": "47e9584fb2237bfe1be55f60719a0cbfb47489d7c1df185eb942bfcd6e50f392",
+      "animated": false,
+      "fallback": "✅"
+    },
+    "cap.b27": {
+      "file": "cap_b27_empty.png",
+      "name": "obey_cap_b27_ico_cf27861f",
+      "sha256": "cf27861f9bf3cfc4294390ac228500d8b0101aea4080392cbb7e0cfdcee2957d",
       "animated": false,
       "fallback": "▫️"
     },
-    "ticket.icon.ayuda": {
-      "file": "ticket_icon_ayuda.png",
-      "name": "obey_ticket_ayuda_1a5cd1f4",
-      "sha256": "1a5cd1f449a0faacc055494fcd30eb1df6c098bcc454ce979fb69550262ade9a",
+    "cap.b28": {
+      "file": "cap_b28_expired.png",
+      "name": "obey_cap_b28_ico_4c062518",
+      "sha256": "4c0625188b47d5456e8fee11efb8c1c83348459ee1d3cd4f95e7ec828c4b9732",
       "animated": false,
       "fallback": "▫️"
     },
-    "ticket.icon.tecnico": {
-      "file": "ticket_icon_tecnico.png",
-      "name": "obey_ticket_tecnico_529d9966",
-      "sha256": "529d9966331b09f22edeb7a22f12b32dbb37d401b638bf17ad34512cbc9d91f4",
+    "cap.b29": {
+      "file": "cap_b29_offline.png",
+      "name": "obey_cap_b29_ico_c1dc02ea",
+      "sha256": "c1dc02ea4f4ea60cbdd2a0df6bac64616c55151943fdfa0994bb88ab66c6e31d",
       "animated": false,
       "fallback": "▫️"
     },
-    "ticket.icon.reporte": {
-      "file": "ticket_icon_reporte.png",
-      "name": "obey_ticket_reporte_8eb22d1a",
-      "sha256": "8eb22d1a3207ea3c2a1230c6c7c860fbc33d589a8517ffd0a5af3c76530298d7",
+    "cap.b48": {
+      "file": "cap_b48_applications.png",
+      "name": "obey_cap_b48_ico_ed82d49d",
+      "sha256": "ed82d49d68670cde2b28d35308048286d43100924c2769acbbc2fa5c3f6e69d7",
       "animated": false,
       "fallback": "▫️"
     },
-    "ticket.icon.atencion": {
-      "file": "ticket_icon_atencion.png",
-      "name": "obey_ticket_atencion_eec33aff",
-      "sha256": "eec33aff4d8952630b142f3bfb9209b33d550749888262a542601343b91d43d1",
+    "cap.b57": {
+      "file": "cap_b57_members.png",
+      "name": "obey_cap_b57_ico_4deb80ba",
+      "sha256": "4deb80baa9e3ed694e12b54f0c7c3ff1d26d4f5ed953775ec69e329a8d500bea",
       "animated": false,
       "fallback": "▫️"
     },
-    "ticket.icon.espera": {
-      "file": "ticket_icon_espera.png",
-      "name": "obey_ticket_espera_1fe4dabb",
-      "sha256": "1fe4dabb23288db3ee9a08a021270addeb7a592da245a9bea68d78a7fb638422",
+    "cap.b62": {
+      "file": "cap_b62_upload.png",
+      "name": "obey_cap_b62_ico_5b4d8abf",
+      "sha256": "5b4d8abf9fd6543519dd299f6ba5131648053690bc4ce95faafcc48cf6b05d90",
       "animated": false,
       "fallback": "▫️"
     },
-    "ticket.icon.cierre": {
-      "file": "ticket_icon_cierre.png",
-      "name": "obey_ticket_cierre_056a89a6",
-      "sha256": "056a89a67312da6aac911a342c477a8f6c5a002f46c99a1fddfd40bf72eafcc8",
+    "cap.b64": {
+      "file": "cap_b64_image.png",
+      "name": "obey_cap_b64_ico_47f75258",
+      "sha256": "47f752585475c3dc22725b65458feca509316265091a0ce72d2414e2b47e975e",
       "animated": false,
       "fallback": "▫️"
-    },
-    "ticket.icon.valoracion": {
-      "file": "ticket_icon_valoracion.png",
-      "name": "obey_ticket_valoracion_c715667e",
-      "sha256": "c715667ec4c62aa87e819faabd8dc5fe8ce1a03f41bf386ef602d55c1a112037",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.bank": {
-      "file": "icon_bank.png",
-      "name": "obey_bank_09206395",
-      "sha256": "09206395d0dafb91fe34211af5a05bd3b4893092ece0ee02b11ad9c216f5d7ef",
-      "animated": false,
-      "fallback": "🏦"
-    },
-    "icon.coins": {
-      "file": "icon_coins.png",
-      "name": "obey_coins_28e0b671",
-      "sha256": "28e0b671f584935134018bd99b4c3760a8d14eef545e0a98e00cfec26ac23ba5",
-      "animated": false,
-      "fallback": "🪙"
-    },
-    "icon.vote-up": {
-      "file": "icon_vote-up.png",
-      "name": "obey_vote_up_8dc3c327",
-      "sha256": "8dc3c3277099229ba5b7942f15a57acc0cab5263a37630f06c08a797d54d5366",
-      "animated": false,
-      "fallback": "👍"
-    },
-    "icon.vote-down": {
-      "file": "icon_vote-down.png",
-      "name": "obey_vote_down_ec487f6b",
-      "sha256": "ec487f6b9ba4a9d9016a48d374ce2180c18fce31c588c8e075395fa71bc4aac0",
-      "animated": false,
-      "fallback": "👎"
-    },
-    "icon.music": {
-      "file": "icon_music.png",
-      "name": "obey_music_4d8cee48",
-      "sha256": "4d8cee4889ac6c906991800c9c204105845fb585a178170f1f19a9ec54d4c6e2",
-      "animated": false,
-      "fallback": "🎵"
-    },
-    "icon.album": {
-      "file": "icon_album.png",
-      "name": "obey_album_0a39690f",
-      "sha256": "0a39690fbcc524794f5371460913fb61061ece0d4094cf10ed896cd1c3370052",
-      "animated": false,
-      "fallback": "📀"
-    },
-    "icon.link": {
-      "file": "icon_link.png",
-      "name": "obey_link_bde1e3a3",
-      "sha256": "bde1e3a3738e4e9fb573eadf34fc0d37b95c98f26437be6b28f647cbe171769b",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "icon.mute": {
-      "file": "icon_mute.png",
-      "name": "obey_mute_9e76a7c3",
-      "sha256": "9e76a7c318260b84ff34db5aa3a1ac70f6648036f4f554528b73a39e99b7be4e",
-      "animated": false,
-      "fallback": "🔇"
-    },
-    "icon.clock": {
-      "file": "icon_clock.png",
-      "name": "obey_clock_f67a52e4",
-      "sha256": "f67a52e4d622c78de999b733d3ef3fad18116daf8bc687d96dca7b8e138f33ef",
-      "animated": false,
-      "fallback": "⌛"
-    },
-    "icon.repeat-one": {
-      "file": "icon_repeat-one.png",
-      "name": "obey_repeat_one_186ed443",
-      "sha256": "186ed4439c6088dc83058bfc484f1159b3c68afb128feccb6b9fb2169d279d30",
-      "animated": false,
-      "fallback": "🔂"
-    },
-    "icon.page-previous": {
-      "file": "icon_page-previous.png",
-      "name": "obey_page_previous_ccbb0000",
-      "sha256": "ccbb000077f61f15e57cffec3965d63863986b03dd74d132c77c956ce2ce1cae",
-      "animated": false,
-      "fallback": "◀️"
-    },
-    "icon.page-next": {
-      "file": "icon_page-next.png",
-      "name": "obey_page_next_5bfb6bbb",
-      "sha256": "5bfb6bbb786b4d233d5ac0a794f3da98115a2e6520e27ab1f762a0988d226323",
-      "animated": false,
-      "fallback": "➡️"
-    },
-    "icon.delete": {
-      "file": "icon_delete.png",
-      "name": "obey_delete_d085b8b0",
-      "sha256": "d085b8b02e6db18958d9ee3a907991feeb779d96b2749104bab4598445725df1",
-      "animated": false,
-      "fallback": "🗑"
-    },
-    "icon.channel": {
-      "file": "icon_channel.png",
-      "name": "obey_channel_e9472337",
-      "sha256": "e9472337d4ea98e28d5452df4cfb44a92a84c630056cbec196cb42acb44af600",
-      "animated": false,
-      "fallback": "📢"
-    },
-    "icon.conversation": {
-      "file": "icon_conversation.png",
-      "name": "obey_conversation_a497d835",
-      "sha256": "a497d8352074f91bb1d91e6a0c22f036c95212bfccb8d8fbd9c83792f83b1374",
-      "animated": false,
-      "fallback": "💬"
-    },
-    "icon.bot": {
-      "file": "icon_bot.png",
-      "name": "obey_bot_19e24835",
-      "sha256": "19e2483562777233fe463f5af37762906af5d69f914e85b1aaf9405da6234e53",
-      "animated": false,
-      "fallback": "🤖"
-    },
-    "icon.code": {
-      "file": "icon_code.png",
-      "name": "obey_code_986af819",
-      "sha256": "986af819808b6ca954b373ebeeb0342b29d556a1e44922238e3696ac8ee02572",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.crown": {
-      "file": "icon_crown.png",
-      "name": "obey_crown_937621a7",
-      "sha256": "937621a7566b64567fd2391929363f6093f5e7599254f14d81df158c89c4533b",
-      "animated": false,
-      "fallback": "👑"
-    },
-    "icon.boost": {
-      "file": "icon_boost.png",
-      "name": "obey_boost_0cc0959d",
-      "sha256": "0cc0959d847ed21359ef6bcc54cbeb28ece5008c688328bcc7670a0bbed07888",
-      "animated": false,
-      "fallback": "⚡"
-    },
-    "icon.rewind": {
-      "file": "icon_rewind.png",
-      "name": "obey_rewind_3643cce2",
-      "sha256": "3643cce219ff4b19ffdc8857f72f393090c775a5af091a4bb59b1fabadf38223",
-      "animated": false,
-      "fallback": "⏪"
-    },
-    "icon.forward": {
-      "file": "icon_forward.png",
-      "name": "obey_forward_f153ef51",
-      "sha256": "f153ef513f3bfe220b802979abe4be747b605122a74cc7500a158f3d10e357b5",
-      "animated": false,
-      "fallback": "⏩"
-    },
-    "icon.headphones": {
-      "file": "icon_headphones.png",
-      "name": "obey_headphones_c6fe9a27",
-      "sha256": "c6fe9a2731f77f347b0ee1a3a1afc6590c2a085f6afca6ce986c9cd9d50ec1b9",
-      "animated": false,
-      "fallback": "🎧"
-    },
-    "icon.equalizer": {
-      "file": "icon_equalizer.png",
-      "name": "obey_equalizer_8c3e5c5c",
-      "sha256": "8c3e5c5ccf791baf7dc8e41fb073f8ef39de2e45c602829d02022cb964c64bf1",
-      "animated": false,
-      "fallback": "🎚"
-    },
-    "icon.microphone": {
-      "file": "icon_microphone.png",
-      "name": "obey_microphone_d4edc64a",
-      "sha256": "d4edc64a23350bc0b6e29bbd1fe560b78b86996ef5a2ae5fef660b2aaa8172a0",
-      "animated": false,
-      "fallback": "🎤"
-    },
-    "icon.globe": {
-      "file": "icon_globe.png",
-      "name": "obey_globe_043f6b63",
-      "sha256": "043f6b6374146d59c1be92314d6678788e3d7b566682424e236ef6b309386d6c",
-      "animated": false,
-      "fallback": "🎌"
-    },
-    "icon.home": {
-      "file": "icon_home.png",
-      "name": "obey_home_0f19f380",
-      "sha256": "0f19f38095b83c0624c89c65ed1718ba6c6ebbb367646c4995954f77ef29341d",
-      "animated": false,
-      "fallback": "🏠"
-    },
-    "icon.pin": {
-      "file": "icon_pin.png",
-      "name": "obey_pin_96a37e8e",
-      "sha256": "96a37e8e4ed145c231c8b95f9c95c0c336ae1d0b4c8f361f920c57d1fbea37a8",
-      "animated": false,
-      "fallback": "📌"
-    },
-    "icon.live": {
-      "file": "icon_live.png",
-      "name": "obey_live_e9fcc0f3",
-      "sha256": "e9fcc0f3d4916279b47a4c7d3e79afdf9194a776b6567b7d22d460694ae52631",
-      "animated": false,
-      "fallback": "📡"
-    },
-    "icon.cake": {
-      "file": "icon_cake.png",
-      "name": "obey_cake_6381d7cd",
-      "sha256": "6381d7cd253d146c768c83da8a3061bc440a06ec96236c26a95fa49f4c0eb459",
-      "animated": false,
-      "fallback": "🎂"
-    },
-    "icon.gavel": {
-      "file": "icon_gavel.png",
-      "name": "obey_gavel_41512c72",
-      "sha256": "41512c724d5c208c1f8b8549ab10650d000953d5da3036b165340c35fed05185",
-      "animated": false,
-      "fallback": "🔨"
-    },
-    "icon.exit": {
-      "file": "icon_exit.png",
-      "name": "obey_exit_2cacc2d3",
-      "sha256": "2cacc2d3a01bb90474249b7f21aeac390fb87812dd22756d1b217076e6238f3b",
-      "animated": false,
-      "fallback": "🚪"
-    },
-    "icon.join": {
-      "file": "icon_join.png",
-      "name": "obey_join_dbd7c4c5",
-      "sha256": "dbd7c4c57eb364a432892985e90a0e5229d6529afc8f6f54a09b638e2105009c",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.document": {
-      "file": "icon_document.png",
-      "name": "obey_document_a1831dbf",
-      "sha256": "a1831dbf8cd66f5de26937efc6ca66f6a03de2f749ad978c8e133c374b5854be",
-      "animated": false,
-      "fallback": "📃"
-    },
-    "icon.radio": {
-      "file": "icon_radio.png",
-      "name": "obey_radio_c7e7f811",
-      "sha256": "c7e7f8117f10b1bb8735f2d9c7d611e5511cfa5a74e8046aa0e56687fc135020",
-      "animated": false,
-      "fallback": "📻"
-    },
-    "icon.medal": {
-      "file": "icon_medal.png",
-      "name": "obey_medal_a5421445",
-      "sha256": "a5421445b7629b6f1cccadef798392a6b5e5013f4a4817ea6b4495a3ee5e0bdc",
-      "animated": false,
-      "fallback": "🥇"
-    },
-    "icon.shirt": {
-      "file": "icon_shirt.png",
-      "name": "obey_shirt_cdeceef1",
-      "sha256": "cdeceef18025ffcfdcbb6c07682501612f8e5960a7a2064c7554d18a8a68d97f",
-      "animated": false,
-      "fallback": "👕"
-    },
-    "icon.shoe": {
-      "file": "icon_shoe.png",
-      "name": "obey_shoe_1d75c290",
-      "sha256": "1d75c290963e40469ced190c40203f90cab821380821d58c8a6c8de6aee02253",
-      "animated": false,
-      "fallback": "👟"
-    },
-    "icon.car": {
-      "file": "icon_car.png",
-      "name": "obey_car_7e420ea8",
-      "sha256": "7e420ea8b5d716f939f36b573c3c266bdc6467f30fae385bc98b17abeb7c168a",
-      "animated": false,
-      "fallback": "🚗"
-    },
-    "icon.bike": {
-      "file": "icon_bike.png",
-      "name": "obey_bike_b0d1f5f5",
-      "sha256": "b0d1f5f5382f9648984889ef797f4372c0f145754dccb51c0826edd6f3d5ec43",
-      "animated": false,
-      "fallback": "🚲"
-    },
-    "icon.boat": {
-      "file": "icon_boat.png",
-      "name": "obey_boat_ff479770",
-      "sha256": "ff4797702970258f4b229e5eab19d48cd274a0923c53957a5b42b55531db1a6a",
-      "animated": false,
-      "fallback": "🛥️"
-    },
-    "icon.dog": {
-      "file": "icon_dog.png",
-      "name": "obey_dog_67f0bf13",
-      "sha256": "67f0bf1382ea8d50f26bd5a0632693ea8d3e2aced0547a0ff6dcc115ef3d98e8",
-      "animated": false,
-      "fallback": "🐕"
-    },
-    "icon.fish": {
-      "file": "icon_fish.png",
-      "name": "obey_fish_03557c51",
-      "sha256": "03557c518ff382176dd6b66033ee1490f4dc47ce285dfe971610c2b152e870f0",
-      "animated": false,
-      "fallback": "🐟"
-    },
-    "icon.hamster": {
-      "file": "icon_hamster.png",
-      "name": "obey_hamster_1cd1a5fa",
-      "sha256": "1cd1a5fac91ee2908e940c2726779108c86effd68727eae4de7daa2bf172b1cd",
-      "animated": false,
-      "fallback": "🐹"
-    },
-    "icon.cat": {
-      "file": "icon_cat.png",
-      "name": "obey_cat_726dab54",
-      "sha256": "726dab54fd31cc8b47f2f874084f9beaa975094b6717ca51fd8e6a87362fac71",
-      "animated": false,
-      "fallback": "😺"
-    },
-    "icon.bear": {
-      "file": "icon_bear.png",
-      "name": "obey_bear_10a8b59d",
-      "sha256": "10a8b59d768bec1c5c2a8e773300b6c7783c2ba6f9f519bd947ed37e6734d5cb",
-      "animated": false,
-      "fallback": "🧸"
-    },
-    "icon.dice": {
-      "file": "icon_dice.png",
-      "name": "obey_dice_3b0db778",
-      "sha256": "3b0db778c85720ea8975f6fa4aad1de2927e5df31bb0e6c0568b257745d4313a",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.cards": {
-      "file": "icon_cards.png",
-      "name": "obey_cards_b66e1378",
-      "sha256": "b66e13781f8ea435d80c97b595f7e3eb7674a4838c3d3a54f560e8b6eb6ee97f",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.game-cross": {
-      "file": "icon_game-cross.png",
-      "name": "obey_game_cross_3de7d5ed",
-      "sha256": "3de7d5ed530fd7b16a0acf13aeed73ebe40faa2524b324218d75ab9b9457dbc3",
-      "animated": false,
-      "fallback": "✖️"
-    },
-    "icon.game-ring": {
-      "file": "icon_game-ring.png",
-      "name": "obey_game_ring_e2130573",
-      "sha256": "e21305737eb4e118e8e35bbdd469868da8185e48047aef4ae219d73c9802c686",
-      "animated": false,
-      "fallback": "⭕"
-    },
-    "icon.game-empty": {
-      "file": "icon_game-empty.png",
-      "name": "obey_game_empty_cb35e1db",
-      "sha256": "cb35e1db6797c76b301f109f7a77fe3dcd1dfa5c98546f52a7dfd675cbec08b1",
-      "animated": false,
-      "fallback": "⚫️"
-    },
-    "icon.progress-filled": {
-      "file": "icon_progress-filled.png",
-      "name": "obey_progress_filled_e7d5ef74",
-      "sha256": "e7d5ef74fcc8423134c531eef7eec238bccfb7cb1695b88caf605966b5757e7e",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.progress-empty": {
-      "file": "icon_progress-empty.png",
-      "name": "obey_progress_empty_0982c488",
-      "sha256": "0982c488cfc35baaaccda7062110e8e9e4ea9c39c69de1356ed6ba1904fadaf4",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.leaf": {
-      "file": "icon_leaf.png",
-      "name": "obey_leaf_a701a986",
-      "sha256": "a701a986db79549846c423603edbce543052f4a76534d789c901dc981e2ffbd3",
-      "animated": false,
-      "fallback": "🍃"
-    },
-    "icon.gem": {
-      "file": "icon_gem.png",
-      "name": "obey_gem_49ca342f",
-      "sha256": "49ca342f608828188b1dd246e2f0fc72d76fe8fc6fcc73448a4a92f8756a2f9a",
-      "animated": false,
-      "fallback": "💎"
-    },
-    "icon.book": {
-      "file": "icon_book.png",
-      "name": "obey_book_5381e2be",
-      "sha256": "5381e2be69fa0c179b293f9877e65bdfe7f8f2ed33d522e070895c72aab095ef",
-      "animated": false,
-      "fallback": "📕"
-    },
-    "icon.moon": {
-      "file": "icon_moon.png",
-      "name": "obey_moon_f19d9a8c",
-      "sha256": "f19d9a8c13bb7073e5c3a6c2500c354ffbea7440f2544def2a1000e6e9a927c4",
-      "animated": false,
-      "fallback": "🌑"
-    },
-    "icon.sun": {
-      "file": "icon_sun.png",
-      "name": "obey_sun_66ed961c",
-      "sha256": "66ed961c07a22dea7e7ceca30ce290790beb6dd12d51733cc62d9c9b2bdd4834",
-      "animated": false,
-      "fallback": "☀️"
-    },
-    "icon.fire": {
-      "file": "icon_fire.png",
-      "name": "obey_fire_72652095",
-      "sha256": "726520957de15c243a5a849445afdf00d3eea92387c515527917aaff064a3aa8",
-      "animated": false,
-      "fallback": "🔥"
-    },
-    "icon.coffee": {
-      "file": "icon_coffee.png",
-      "name": "obey_coffee_8477af6f",
-      "sha256": "8477af6fe02467e61aa659cc3e7aeaa0faf4ade68ebac8d82ffd3d423797373f",
-      "animated": false,
-      "fallback": "☕"
-    },
-    "icon.flower": {
-      "file": "icon_flower.png",
-      "name": "obey_flower_6c30b6bd",
-      "sha256": "6c30b6bd0865825616e78953fba651f04550ad5009d4c2a8b8ecfc71f8f21c46",
-      "animated": false,
-      "fallback": "🌸"
-    },
-    "icon.plane": {
-      "file": "icon_plane.png",
-      "name": "obey_plane_a7472d5e",
-      "sha256": "a7472d5e7436e8b2239733cc869d8920579a932e7f60bfacbb1790f3c221a571",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.keyboard": {
-      "file": "icon_keyboard.png",
-      "name": "obey_keyboard_1698bc1e",
-      "sha256": "1698bc1eef0cc2ff34fddc2ec2a13188235203690bc0a052de53b8bd2583d274",
-      "animated": false,
-      "fallback": "⌨️"
-    },
-    "icon.phone": {
-      "file": "icon_phone.png",
-      "name": "obey_phone_c1cc597f",
-      "sha256": "c1cc597f528b815d818f34c897fb10f647e9e4b10d4466b0e44d51617eee9493",
-      "animated": false,
-      "fallback": "📳"
-    },
-    "icon.monitor": {
-      "file": "icon_monitor.png",
-      "name": "obey_monitor_98d3bc74",
-      "sha256": "98d3bc748665599d6fc3c443e97b5c0d4b4b0c55f592abca009d33209562efca",
-      "animated": false,
-      "fallback": "💻"
-    },
-    "icon.arrow-up": {
-      "file": "icon_arrow-up.png",
-      "name": "obey_arrow_up_e52ceba1",
-      "sha256": "e52ceba1cc5608b0307b6762dd70c7557ca4d268a7458db557f6cd33a2434dbd",
-      "animated": false,
-      "fallback": "⬆️"
-    },
-    "icon.arrow-down": {
-      "file": "icon_arrow-down.png",
-      "name": "obey_arrow_down_fbf49ad9",
-      "sha256": "fbf49ad90d244f0a647cc141d2daaab0e70c06fb1a47938eec2374ce5afe20b8",
-      "animated": false,
-      "fallback": "⬇️"
-    },
-    "icon.arrow-left": {
-      "file": "icon_arrow-left.png",
-      "name": "obey_arrow_left_7552ed14",
-      "sha256": "7552ed14074612844041869de3e238b217220a7dbe36a06c4f8079cab500f24b",
-      "animated": false,
-      "fallback": "⬅️"
-    },
-    "icon.arrow-right": {
-      "file": "icon_arrow-right.png",
-      "name": "obey_arrow_right_dc6fe54f",
-      "sha256": "dc6fe54f91211cf4b43e1f097eecc0ffa901ec4acbca66b7beecbd8608626fc9",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.eye": {
-      "file": "icon_eye.png",
-      "name": "obey_eye_19a4660f",
-      "sha256": "19a4660fa4cdb9c111b7d8052b8db2aa65993d5f95fbc0d07424dd7412451327",
-      "animated": false,
-      "fallback": "👀"
-    },
-    "icon.archive": {
-      "file": "icon_archive.png",
-      "name": "obey_archive_485b5dc3",
-      "sha256": "485b5dc37b5df93f1ce1ef8e1848b4bd23d1a1247a01331357e6a84a71044eaf",
-      "animated": false,
-      "fallback": "🗃"
-    },
-    "icon.palette": {
-      "file": "icon_palette.png",
-      "name": "obey_palette_3bf6a69c",
-      "sha256": "3bf6a69c258077d8017a4c061366d0cb161b8fe73a8b50f9859da6d476bac5ea",
-      "animated": false,
-      "fallback": "🎨"
-    },
-    "icon.skull": {
-      "file": "icon_skull.png",
-      "name": "obey_skull_2447fb3c",
-      "sha256": "2447fb3c3f4abf236642c0b7fa76de2a72db8628d1d31abc1f0e5626d8553904",
-      "animated": false,
-      "fallback": "💀"
-    },
-    "icon.ghost": {
-      "file": "icon_ghost.png",
-      "name": "obey_ghost_46fed3cd",
-      "sha256": "46fed3cd23348d775978ac9674e391cc3dd988e540bfdb7888a7203ad41db484",
-      "animated": false,
-      "fallback": "👻"
-    },
-    "icon.heart-broken": {
-      "file": "icon_heart-broken.png",
-      "name": "obey_heart_broken_c3f28072",
-      "sha256": "c3f28072c757373c7892cf37eb26a2969d26d132ab9069a6a25cd79e254f0b39",
-      "animated": false,
-      "fallback": "💔"
-    },
-    "icon.badge-id": {
-      "file": "icon_badge-id.png",
-      "name": "obey_badge_id_e969a091",
-      "sha256": "e969a091a85f583131b96f7b9e67e9c2beacf26dc9fc0fbb6830ae026c9637d7",
-      "animated": false,
-      "fallback": "🪪"
-    },
-    "icon.bag": {
-      "file": "icon_bag.png",
-      "name": "obey_bag_3aafef99",
-      "sha256": "3aafef9951da15d09e210e353ea2289eebac00010e7b5177dc776e1118b63d57",
-      "animated": false,
-      "fallback": "💼"
-    },
-    "icon.hat": {
-      "file": "icon_hat.png",
-      "name": "obey_hat_9229503a",
-      "sha256": "9229503a3a0d9baa13d9220502677dcdbd9835f05f8884e3d7de5b8a6cb53bcd",
-      "animated": false,
-      "fallback": "🎩"
-    },
-    "icon.swords": {
-      "file": "icon_swords.png",
-      "name": "obey_swords_9493ebb7",
-      "sha256": "9493ebb7753a26503b1573f535d4e5655a9cd992f780c908cc0decb228de7ffd",
-      "animated": false,
-      "fallback": "⚔️"
-    },
-    "icon.wave": {
-      "file": "icon_wave.png",
-      "name": "obey_wave_e7ec9623",
-      "sha256": "e7ec9623df738f91c7f121168e989beb73cb33ddfdb3e4eb613dfa47ca304139",
-      "animated": false,
-      "fallback": "🌊"
-    },
-    "icon.rocket": {
-      "file": "icon_rocket.png",
-      "name": "obey_rocket_78b4ee6b",
-      "sha256": "78b4ee6b0b34bb94235173edc7141b65e091836c632265e1cb0abc7ffacb821a",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.location": {
-      "file": "icon_location.png",
-      "name": "obey_location_4d596f3f",
-      "sha256": "4d596f3f200a7700b947f91b74eb42dfcb3c6cfd887780aac9174721e43c7a99",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.food": {
-      "file": "icon_food.png",
-      "name": "obey_food_58bd9acf",
-      "sha256": "58bd9acf1e316aa01931908ee65662a5f1d608f94eb8315b17744019227657f0",
-      "animated": false,
-      "fallback": "🍔"
-    },
-    "icon.hand": {
-      "file": "icon_hand.png",
-      "name": "obey_hand_239ce504",
-      "sha256": "239ce504e2fb5dfd64e47f02afec1aafabc771da18ccc729ccc2be9ef7872d3d",
-      "animated": false,
-      "fallback": "🤘"
-    },
-    "icon.kiss": {
-      "file": "icon_kiss.png",
-      "name": "obey_kiss_4585bf01",
-      "sha256": "4585bf01d35247de982c780eb95f2c171c2f4c7e4b1a28a042df65b3066d09ab",
-      "animated": false,
-      "fallback": "💋"
-    },
-    "icon.dance": {
-      "file": "icon_dance.png",
-      "name": "obey_dance_0740dc50",
-      "sha256": "0740dc508ee7121e2c5189da45fdd51338fda9a1f9fbd82db5b4150a53438946",
-      "animated": false,
-      "fallback": "💃"
-    },
-    "icon.bed": {
-      "file": "icon_bed.png",
-      "name": "obey_bed_5e3c004c",
-      "sha256": "5e3c004c67fa5f4c0ab76d3349a363b436f76a01ffbc4d835f5586cd95965f5c",
-      "animated": false,
-      "fallback": "🛏️"
-    },
-    "icon.bat": {
-      "file": "icon_bat.png",
-      "name": "obey_bat_1825f8eb",
-      "sha256": "1825f8eb2f72423ebd34466255518956318d2420fd80cc4dccc4cc94e4e623fd",
-      "animated": false,
-      "fallback": "🦇"
-    },
-    "icon.guitar": {
-      "file": "icon_guitar.png",
-      "name": "obey_guitar_bb16a62c",
-      "sha256": "bb16a62c53b2c6be2b5465115835a2b46d8f8e9b098e2d25657479be0d978229",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.piano": {
-      "file": "icon_piano.png",
-      "name": "obey_piano_6610ca4d",
-      "sha256": "6610ca4d4b98f61378385bb67ed1552710ec01f5967c05fed7ff448c384f3cbb",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ball": {
-      "file": "icon_ball.png",
-      "name": "obey_ball_4d709015",
-      "sha256": "4d7090155a9a4be22a8cf302ed61d054bd70f7abe03e136753dc8d25b7731d57",
-      "animated": false,
-      "fallback": "🎱"
-    },
-    "icon.crystal": {
-      "file": "icon_crystal.png",
-      "name": "obey_crystal_5be45c5e",
-      "sha256": "5be45c5e68522e063f4f1e2d2226f964a7d8931100b51039a4962e2fde512cd0",
-      "animated": false,
-      "fallback": "🔮"
-    },
-    "icon.leaf-palm": {
-      "file": "icon_leaf-palm.png",
-      "name": "obey_leaf_palm_d33e6c46",
-      "sha256": "d33e6c46eb3f0acda2aa7f1c634828803b4b1f164525c4fcb6335b962939e442",
-      "animated": false,
-      "fallback": "🌴"
-    },
-    "icon.no-mention": {
-      "file": "icon_no-mention.png",
-      "name": "obey_no_mention_f50291a3",
-      "sha256": "f50291a371a2c549ea0087a25eba54e8ead9764d694215b289435350371061a5",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.notify-off": {
-      "file": "icon_notify-off.png",
-      "name": "obey_notify_off_0a013c2f",
-      "sha256": "0a013c2f55c6dfe9b21f084b8a2f5b887d525e09408832beb836f81cff464642",
-      "animated": false,
-      "fallback": "🔕"
-    },
-    "icon.slot-tomato": {
-      "file": "icon_slot-tomato.png",
-      "name": "obey_slot_tomato_71266917",
-      "sha256": "712669175696734ed26ee50f877bfda91b42d2c97b00ec584b47644ae0b6f76b",
-      "animated": false,
-      "fallback": "🍅"
-    },
-    "icon.slot-avocado": {
-      "file": "icon_slot-avocado.png",
-      "name": "obey_slot_avocado_91d8799a",
-      "sha256": "91d8799af44e7a107e23ff328f88a28d7a5f1d3fd4cd0595d9edbff5183cb18e",
-      "animated": false,
-      "fallback": "🥑"
-    },
-    "icon.slot-cucumber": {
-      "file": "icon_slot-cucumber.png",
-      "name": "obey_slot_cucumber_9369b3a9",
-      "sha256": "9369b3a975af81f2e9f2ef32dc92cce69e3679574de925c7f7c701fd132107fc",
-      "animated": false,
-      "fallback": "🥒"
-    },
-    "icon.slot-eggplant": {
-      "file": "icon_slot-eggplant.png",
-      "name": "obey_slot_eggplant_4fb4c076",
-      "sha256": "4fb4c076805c8ffa16bb145189e38367ab72f00404e59c5010c72074dc7bbded",
-      "animated": false,
-      "fallback": "🍆"
-    },
-    "icon.slot-kiwi": {
-      "file": "icon_slot-kiwi.png",
-      "name": "obey_slot_kiwi_70545fc0",
-      "sha256": "70545fc0bd6c590be40c9cf1cf25301b0456c62c4baf638d35c006d7b791bca3",
-      "animated": false,
-      "fallback": "🥝"
-    },
-    "icon.slot-grapes": {
-      "file": "icon_slot-grapes.png",
-      "name": "obey_slot_grapes_f30e5c72",
-      "sha256": "f30e5c723475f38ed4efb41f34728cf92394ac74b6c3ececf43f69b982421650",
-      "animated": false,
-      "fallback": "🍇"
-    },
-    "icon.slot-watermelon": {
-      "file": "icon_slot-watermelon.png",
-      "name": "obey_slot_watermelon_ddbc0d44",
-      "sha256": "ddbc0d442592013a729cf679ed2ec22e06ac2541ebe74678c51f9e8b197b0dee",
-      "animated": false,
-      "fallback": "🍉"
-    },
-    "icon.slot-orange": {
-      "file": "icon_slot-orange.png",
-      "name": "obey_slot_orange_e88535f5",
-      "sha256": "e88535f5cf9df1083fa590384149bfdd5d37cdd1199d9c58989ec27656eded93",
-      "animated": false,
-      "fallback": "🍊"
-    },
-    "icon.slot-apple-green": {
-      "file": "icon_slot-apple-green.png",
-      "name": "obey_slot_apple_green_5e4bf50d",
-      "sha256": "5e4bf50dea11fe4cd97da68150439e714777f7492af4f3bf96c6f36b0ce91b77",
-      "animated": false,
-      "fallback": "🍏"
-    },
-    "icon.slot-bomb": {
-      "file": "icon_slot-bomb.png",
-      "name": "obey_slot_bomb_7f368cae",
-      "sha256": "7f368cae6a95a36160a89d459f7d81212a306a39062bcf0337161fd9d69a59f4",
-      "animated": false,
-      "fallback": "💣"
-    },
-    "icon.slot-strawberry": {
-      "file": "icon_slot-strawberry.png",
-      "name": "obey_slot_strawberry_cce6325a",
-      "sha256": "cce6325ab3402eb0d133e28529d5f0cc9d1b449dabcc129ac4bf2f07958a3cb3",
-      "animated": false,
-      "fallback": "🍓"
-    },
-    "icon.slot-apple-red": {
-      "file": "icon_slot-apple-red.png",
-      "name": "obey_slot_apple_red_e15f3647",
-      "sha256": "e15f3647b76627981fa5e286f538afea84d3b67e05e07f2f94ccc69150b6b66f",
-      "animated": false,
-      "fallback": "🍎"
-    },
-    "icon.slot-cherry": {
-      "file": "icon_slot-cherry.png",
-      "name": "obey_slot_cherry_5cd6cdb9",
-      "sha256": "5cd6cdb9bbacee56abe8e3f54df2b86bb8a486933486bd8bc5d7cf901385ac15",
-      "animated": false,
-      "fallback": "🍒"
-    },
-    "icon.slot-melon": {
-      "file": "icon_slot-melon.png",
-      "name": "obey_slot_melon_5d24bc34",
-      "sha256": "5d24bc341ae161cdf9ec3fb0b146b9e16ce40c5d57a53fe2888271884d9dfc4d",
-      "animated": false,
-      "fallback": "🍈"
-    },
-    "icon.slot-lemon": {
-      "file": "icon_slot-lemon.png",
-      "name": "obey_slot_lemon_1aa1b79a",
-      "sha256": "1aa1b79ab0636bba573eef92355b86f7dcb3e41540ecb35d79348a6f0f2cb22b",
-      "animated": false,
-      "fallback": "🍋"
-    },
-    "icon.slot-banana": {
-      "file": "icon_slot-banana.png",
-      "name": "obey_slot_banana_d29949f2",
-      "sha256": "d29949f2a844a1e0396649dae09c1a855688f51e76571d91e686149da8894b32",
-      "animated": false,
-      "fallback": "🍌"
-    },
-    "icon.piece-red": {
-      "file": "icon_piece-red.png",
-      "name": "obey_piece_red_5c70ee07",
-      "sha256": "5c70ee07cae8dde4c1cd0647cec8837e0278a21161299c0c849c5fdedab2d2f0",
-      "animated": false,
-      "fallback": "🔴"
-    },
-    "icon.piece-yellow": {
-      "file": "icon_piece-yellow.png",
-      "name": "obey_piece_yellow_a6bb7927",
-      "sha256": "a6bb79279c2915a36524d4176b2781554545358e2d901b1148f3f68af4b5204c",
-      "animated": false,
-      "fallback": "🟠"
-    },
-    "icon.piece-blue": {
-      "file": "icon_piece-blue.png",
-      "name": "obey_piece_blue_580d1426",
-      "sha256": "580d14262eef8ac5bac3ac69269b6a3241ee2fc92ac56d85a2b1f0cbf7467597",
-      "animated": false,
-      "fallback": "🔵"
-    },
-    "icon.piece-green": {
-      "file": "icon_piece-green.png",
-      "name": "obey_piece_green_24e9f50f",
-      "sha256": "24e9f50f22b33f7ad71ac8373f42df91ef05d667266d569d99eb380b7c31686e",
-      "animated": false,
-      "fallback": "🟢"
-    },
-    "icon.face-smile": {
-      "file": "icon_face-smile.png",
-      "name": "obey_face_smile_5a795b9e",
-      "sha256": "5a795b9eede9e54911b0da9edf2fc7732d007849319b0384ba295765a4c7841e",
-      "animated": false,
-      "fallback": "😀"
-    },
-    "icon.face-sad": {
-      "file": "icon_face-sad.png",
-      "name": "obey_face_sad_e0ea0819",
-      "sha256": "e0ea0819fcd3ed01a8a28b3d527a7dc8c69f6ee9dce9a3fba078a31ca9b10e33",
-      "animated": false,
-      "fallback": "😟"
-    },
-    "icon.face-cry": {
-      "file": "icon_face-cry.png",
-      "name": "obey_face_cry_3da426a2",
-      "sha256": "3da426a2b28bf7104d20c2ba1a0ff44dc82628724297de9c3690c54bb93dc747",
-      "animated": false,
-      "fallback": "😓"
-    },
-    "icon.face-angry": {
-      "file": "icon_face-angry.png",
-      "name": "obey_face_angry_f5acde0e",
-      "sha256": "f5acde0ef5822a32b8a716e7a08d9f26f7a77e7561382f5e7eb74f84887f14e2",
-      "animated": false,
-      "fallback": "😤"
-    },
-    "icon.face-wink": {
-      "file": "icon_face-wink.png",
-      "name": "obey_face_wink_6a96b98b",
-      "sha256": "6a96b98bcf019e99b2705496bae0d335e033d413a92b8c557a8bd1be53c778c9",
-      "animated": false,
-      "fallback": "😉"
-    },
-    "icon.face-love": {
-      "file": "icon_face-love.png",
-      "name": "obey_face_love_d900a427",
-      "sha256": "d900a42795861eba6077bf9075f5f7f4da2a5b23507b590095d22a0eb4baf262",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.face-surprise": {
-      "file": "icon_face-surprise.png",
-      "name": "obey_face_surprise_f4547e4f",
-      "sha256": "f4547e4f3c663bf6943470d4632ac3cae404641c0f42355a3816af7af799c006",
-      "animated": false,
-      "fallback": "😳"
-    },
-    "icon.face-thinking": {
-      "file": "icon_face-thinking.png",
-      "name": "obey_face_thinking_f84c6427",
-      "sha256": "f84c642718f8225beddb4f00b97cd41cfe4a4c208db150535e1c3dfb647faf6e",
-      "animated": false,
-      "fallback": "🤔"
-    },
-    "icon.face-cool": {
-      "file": "icon_face-cool.png",
-      "name": "obey_face_cool_06939314",
-      "sha256": "06939314e6551da184cb133d4e861b61e62ef66e06bef23eec064bc620a8f08a",
-      "animated": false,
-      "fallback": "😎"
-    },
-    "icon.face-sleep": {
-      "file": "icon_face-sleep.png",
-      "name": "obey_face_sleep_dff0b448",
-      "sha256": "dff0b448ef490b4bd6658430fc06986e0809d8f286addad9f40e1cd1c91fc9d4",
-      "animated": false,
-      "fallback": "💤"
-    },
-    "icon.face-neutral": {
-      "file": "icon_face-neutral.png",
-      "name": "obey_face_neutral_f82905a5",
-      "sha256": "f82905a56920e9484e4cc8dfef36ccf4f14661583e2b0e224d51b53eca1adf3c",
-      "animated": false,
-      "fallback": "💩"
-    },
-    "icon.face-laugh": {
-      "file": "icon_face-laugh.png",
-      "name": "obey_face_laugh_804a8efc",
-      "sha256": "804a8efcc20a783d68bac8a21570d211d266cb3c5a1d1f30e0f84aaa3373b100",
-      "animated": false,
-      "fallback": "😂"
-    },
-    "icon.face-fear": {
-      "file": "icon_face-fear.png",
-      "name": "obey_face_fear_69bdddd2",
-      "sha256": "69bdddd2a17308cfb76f14cbd396edd3f05091dae17ff64665222029888a1099",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.locale-gb": {
-      "file": "icon_locale-gb.png",
-      "name": "obey_locale_gb_9ef7c86d",
-      "sha256": "9ef7c86d144df71966ea98e983a20d761781f605d835b5681d37af0ac24834f2",
-      "animated": false,
-      "fallback": "🇬🇧"
-    },
-    "icon.locale-de": {
-      "file": "icon_locale-de.png",
-      "name": "obey_locale_de_459f5692",
-      "sha256": "459f5692565f9f2d294bb2fa927ef7262efb7c9dc290fc634f8ee1b352e5705b",
-      "animated": false,
-      "fallback": "🇩🇪"
-    },
-    "icon.locale-fr": {
-      "file": "icon_locale-fr.png",
-      "name": "obey_locale_fr_6ce57125",
-      "sha256": "6ce571252dd7c6796afe1afb086f70174fed154c86ec376a1d88e20b51791c25",
-      "animated": false,
-      "fallback": "🇫🇷"
-    },
-    "icon.locale-it": {
-      "file": "icon_locale-it.png",
-      "name": "obey_locale_it_9cd36c7c",
-      "sha256": "9cd36c7c7e4e4986e4f07d9c9afc92a00d97f6f38ce294ba774a422d55c83ff6",
-      "animated": false,
-      "fallback": "🇮🇹"
-    },
-    "icon.locale-es": {
-      "file": "icon_locale-es.png",
-      "name": "obey_locale_es_c5f99ca4",
-      "sha256": "c5f99ca4aae704ad207a31196a3d217852f331faae2fb8540fde49abc3f935dc",
-      "animated": false,
-      "fallback": "🇪🇸"
-    },
-    "icon.locale-in": {
-      "file": "icon_locale-in.png",
-      "name": "obey_locale_in_c4d0f7e1",
-      "sha256": "c4d0f7e167e3e39b84aa6785302e63ebacddcfc39c1028c38bb5dc8b5a90ab71",
-      "animated": false,
-      "fallback": "🇮🇳"
-    },
-    "icon.locale-nl": {
-      "file": "icon_locale-nl.png",
-      "name": "obey_locale_nl_c339b310",
-      "sha256": "c339b3102997657f4525a1f8979b0e0b811ec169a853b3f713f655c044c63b26",
-      "animated": false,
-      "fallback": "🇳🇱"
-    },
-    "icon.locale-tr": {
-      "file": "icon_locale-tr.png",
-      "name": "obey_locale_tr_7553fdaa",
-      "sha256": "7553fdaa82fca87f121ca5708e97f81e6434810875aff41ef31822a9adee278f",
-      "animated": false,
-      "fallback": "🇹🇷"
-    },
-    "icon.locale-ir": {
-      "file": "icon_locale-ir.png",
-      "name": "obey_locale_ir_6347fb22",
-      "sha256": "6347fb22cecbd34b1bf9efb9fe590d7a6211805d69fab03410da7e0d7af8bedb",
-      "animated": false,
-      "fallback": "🇮🇷"
-    },
-    "icon.locale-us": {
-      "file": "icon_locale-us.png",
-      "name": "obey_locale_us_02ee579e",
-      "sha256": "02ee579eb235bd843a93b4f13287f536c2d4f4f3032ff271d8361a23e1accd2a",
-      "animated": false,
-      "fallback": "🇺🇸"
-    },
-    "icon.locale-at": {
-      "file": "icon_locale-at.png",
-      "name": "obey_locale_at_5f2b67f7",
-      "sha256": "5f2b67f7233d3c613dae28634af19196de26404a93f051de2be16b04fb910795",
-      "animated": false,
-      "fallback": "🇦🇹"
-    },
-    "icon.locale-be": {
-      "file": "icon_locale-be.png",
-      "name": "obey_locale_be_ba440494",
-      "sha256": "ba44049466482342bccbbdeea5ecec74624f9e19cf3ae27f141b00dcaf657bbe",
-      "animated": false,
-      "fallback": "🇧🇪"
-    },
-    "icon.locale-ba": {
-      "file": "icon_locale-ba.png",
-      "name": "obey_locale_ba_d5e2a806",
-      "sha256": "d5e2a8067de499661e4d69513183ad7b2cc56cf8afac9d2c9fd26b6fe3116c3b",
-      "animated": false,
-      "fallback": "🇧🇦"
-    },
-    "icon.locale-cz": {
-      "file": "icon_locale-cz.png",
-      "name": "obey_locale_cz_a2bcf924",
-      "sha256": "a2bcf92493571d3961e110371b31ad019b0123a83597ef168ef8435098b7a4dd",
-      "animated": false,
-      "fallback": "🇨🇿"
-    },
-    "icon.locale-dk": {
-      "file": "icon_locale-dk.png",
-      "name": "obey_locale_dk_8ffb4ba8",
-      "sha256": "8ffb4ba8024090b7860c49264ceeb12d04bf7aadcc764fc520cd0bae6055d296",
-      "animated": false,
-      "fallback": "🇩🇰"
-    },
-    "icon.locale-hu": {
-      "file": "icon_locale-hu.png",
-      "name": "obey_locale_hu_3d8c5d3b",
-      "sha256": "3d8c5d3bca799c9f1bc67cb89e917c94182ba1a22bdd56e98726d46fe72a942e",
-      "animated": false,
-      "fallback": "🇭🇺"
-    },
-    "icon.locale-ie": {
-      "file": "icon_locale-ie.png",
-      "name": "obey_locale_ie_49f0e311",
-      "sha256": "49f0e3119a4b0cd1d5f82981d45d5339f73c4bff85b598d490b0dbfebc981cfd",
-      "animated": false,
-      "fallback": "🇮🇪"
-    },
-    "icon.locale-lu": {
-      "file": "icon_locale-lu.png",
-      "name": "obey_locale_lu_ad7671d1",
-      "sha256": "ad7671d187b392ecdc194eb5293c3f4b56cbe2841e2fe556b9bb1ba5290c0d18",
-      "animated": false,
-      "fallback": "🇱🇺"
-    },
-    "icon.locale-ro": {
-      "file": "icon_locale-ro.png",
-      "name": "obey_locale_ro_19489cc3",
-      "sha256": "19489cc3ca5b2045c79ea75877217feec2805e776925065347594deb92c2c8d9",
-      "animated": false,
-      "fallback": "🇷🇴"
-    },
-    "icon.locale-rs": {
-      "file": "icon_locale-rs.png",
-      "name": "obey_locale_rs_79bc0a19",
-      "sha256": "79bc0a19b4d291e38d4677c73601b0361dde88d8b3790d186dbe3dacfd8a6815",
-      "animated": false,
-      "fallback": "🇷🇸"
-    },
-    "icon.locale-se": {
-      "file": "icon_locale-se.png",
-      "name": "obey_locale_se_839214c0",
-      "sha256": "839214c09f76a159a6a0be12cc9e07340c7a4293a1a286ca324cb54922cede47",
-      "animated": false,
-      "fallback": "🇸🇪"
-    },
-    "icon.locale-ua": {
-      "file": "icon_locale-ua.png",
-      "name": "obey_locale_ua_001a3b8e",
-      "sha256": "001a3b8e49203485c15f4f90f0420549fdf8364476f3678cb9a4e1a89bb71a4e",
-      "animated": false,
-      "fallback": "🇺🇦"
-    },
-    "icon.ordinal-0": {
-      "file": "icon_ordinal-0.png",
-      "name": "obey_ordinal_0_ce197a55",
-      "sha256": "ce197a550973e1f7539ce383930cad55ec78192c73feae4537cf39e0ca626607",
-      "animated": false,
-      "fallback": "0️⃣"
-    },
-    "icon.ordinal-1": {
-      "file": "icon_ordinal-1.png",
-      "name": "obey_ordinal_1_c2f81471",
-      "sha256": "c2f81471074ccc5ffc2bc76b3e6b9011ff298f93a0ebea9b9585a2dd90f9e66e",
-      "animated": false,
-      "fallback": "1️⃣"
-    },
-    "icon.ordinal-2": {
-      "file": "icon_ordinal-2.png",
-      "name": "obey_ordinal_2_ab8e9b11",
-      "sha256": "ab8e9b110555adb00c01440b5a00e1400b07bb3ff4e1de1e4864411f2af7e98a",
-      "animated": false,
-      "fallback": "2️⃣"
-    },
-    "icon.ordinal-3": {
-      "file": "icon_ordinal-3.png",
-      "name": "obey_ordinal_3_54954d78",
-      "sha256": "54954d780cb46bbcda8ec9d901bae2b8eb5c65563564c79565681ab2e7abe2b6",
-      "animated": false,
-      "fallback": "3️⃣"
-    },
-    "icon.ordinal-4": {
-      "file": "icon_ordinal-4.png",
-      "name": "obey_ordinal_4_56005745",
-      "sha256": "56005745c83ede5318ebc2807656fd2a0e241f82c1b5ad71d7d70d08e44cd2b4",
-      "animated": false,
-      "fallback": "4️⃣"
-    },
-    "icon.ordinal-5": {
-      "file": "icon_ordinal-5.png",
-      "name": "obey_ordinal_5_c16a354b",
-      "sha256": "c16a354bbe1d10edef1ef6e61c2818039f0eeb3a3ca860c4fe08f2c07b000d11",
-      "animated": false,
-      "fallback": "5️⃣"
-    },
-    "icon.ordinal-6": {
-      "file": "icon_ordinal-6.png",
-      "name": "obey_ordinal_6_549fe778",
-      "sha256": "549fe778ae62bbc48c044eb4addb10e4b1241a8c3aca5c2ec068e913951e93ab",
-      "animated": false,
-      "fallback": "6️⃣"
-    },
-    "icon.ordinal-7": {
-      "file": "icon_ordinal-7.png",
-      "name": "obey_ordinal_7_065b62ec",
-      "sha256": "065b62eca732df07bbf966a56b2ccdd91c26d8a001261abbefbc1ce82e1b4419",
-      "animated": false,
-      "fallback": "7️⃣"
-    },
-    "icon.ordinal-8": {
-      "file": "icon_ordinal-8.png",
-      "name": "obey_ordinal_8_1ee3afaa",
-      "sha256": "1ee3afaa5bf6a389d83cbe09abd6bfa049ad3b5f7ff2f0c65a4c78b160c042ff",
-      "animated": false,
-      "fallback": "8️⃣"
-    },
-    "icon.ordinal-9": {
-      "file": "icon_ordinal-9.png",
-      "name": "obey_ordinal_9_9e1df090",
-      "sha256": "9e1df0903898ded2fc90eda1cc97622b3ebcca9482d94f411d62dd3f61c45dcd",
-      "animated": false,
-      "fallback": "9️⃣"
-    },
-    "icon.ordinal-10": {
-      "file": "icon_ordinal-10.png",
-      "name": "obey_ordinal_10_077c58d2",
-      "sha256": "077c58d280b855fdbc41690fbc921a8375632f129f66fce5a00776ab834d525e",
-      "animated": false,
-      "fallback": "🔟"
-    },
-    "icon.ordinal-11": {
-      "file": "icon_ordinal-11.png",
-      "name": "obey_ordinal_11_072d2926",
-      "sha256": "072d2926a78d2a685265c2d948dbcccf4818b49f2ea7e137488aa0cc0debf379",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-12": {
-      "file": "icon_ordinal-12.png",
-      "name": "obey_ordinal_12_c4ce612e",
-      "sha256": "c4ce612e07489a0f35f94659b45233d732157623eae02b58862434601a6e1493",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-13": {
-      "file": "icon_ordinal-13.png",
-      "name": "obey_ordinal_13_9612ba8d",
-      "sha256": "9612ba8d08f92de71a94de6c2d342eb5ac75512403ae4af8b40805b3c82e4615",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-14": {
-      "file": "icon_ordinal-14.png",
-      "name": "obey_ordinal_14_16b1b54f",
-      "sha256": "16b1b54f52e4da61b238417d60c0c975ee830ab85b3a223caa0252176198caf0",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-15": {
-      "file": "icon_ordinal-15.png",
-      "name": "obey_ordinal_15_ad8a5e20",
-      "sha256": "ad8a5e203b9bf25e997877eefdf77052f16e98883ae98575cc39c334dde1ebd0",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-16": {
-      "file": "icon_ordinal-16.png",
-      "name": "obey_ordinal_16_2ab4ac88",
-      "sha256": "2ab4ac8835e29099c811111e6cd9a065f78507d45ea7bab9785b0a28895610fc",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-17": {
-      "file": "icon_ordinal-17.png",
-      "name": "obey_ordinal_17_9a27ef91",
-      "sha256": "9a27ef91e737a01cc438ae56138c2327f28b0701463a3965d9a5dd76222ed593",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-18": {
-      "file": "icon_ordinal-18.png",
-      "name": "obey_ordinal_18_8ab6b1c9",
-      "sha256": "8ab6b1c93dde7c6606fffce81207a766f76b2c28f27f0b720aae8f9566a09ee3",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-19": {
-      "file": "icon_ordinal-19.png",
-      "name": "obey_ordinal_19_e7136ba4",
-      "sha256": "e7136ba41dc39ab761341e364ce70bc308f882091aa5ee95db4f4147b163cda5",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-20": {
-      "file": "icon_ordinal-20.png",
-      "name": "obey_ordinal_20_f76e15cb",
-      "sha256": "f76e15cb37a4142bbb4a1d8617877006235bb1b93f825773800336b49a85dd56",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-21": {
-      "file": "icon_ordinal-21.png",
-      "name": "obey_ordinal_21_9fbc04cc",
-      "sha256": "9fbc04cce2291efe8b7acea850489e71e3ce1b983e8ce38680709a7b98251465",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-22": {
-      "file": "icon_ordinal-22.png",
-      "name": "obey_ordinal_22_a2ff0c32",
-      "sha256": "a2ff0c323615e699483660fbecb7553929d6a13d1cf4e02af9c8a1a64a8e59b0",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-23": {
-      "file": "icon_ordinal-23.png",
-      "name": "obey_ordinal_23_8f132de1",
-      "sha256": "8f132de14fb4b517d08353c1501cf97084f57d415ec46a9d839907ac61675392",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-24": {
-      "file": "icon_ordinal-24.png",
-      "name": "obey_ordinal_24_50af2b24",
-      "sha256": "50af2b24fc65d33d57d8319b95fd2f6e234b9ab27e85d4f30dc2597a7ae70e69",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.ordinal-25": {
-      "file": "icon_ordinal-25.png",
-      "name": "obey_ordinal_25_dd2a35b4",
-      "sha256": "dd2a35b42ee5e2cf906f2629d75213a46aa242724ea54829cb058c2ab89de3ed",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.connection": {
-      "file": "icon_connection.png",
-      "name": "obey_connection_8ee49f9b",
-      "sha256": "8ee49f9b960c59b2944322785b18061aac8484613046504059af7bfa5ba99a7e",
-      "animated": false,
-      "fallback": "🏓"
-    },
-    "icon.drop": {
-      "file": "icon_drop.png",
-      "name": "obey_drop_395a2edc",
-      "sha256": "395a2edc4eb4d6ed772a7fddc30dffa0a52697f1c4a2197d4e6a379700af6398",
-      "animated": false,
-      "fallback": "🩸"
-    },
-    "icon.slow": {
-      "file": "icon_slow.png",
-      "name": "obey_slow_0cd9f90d",
-      "sha256": "0cd9f90d221e367609079f6e3c00090ebca8bf43106260704ea107d167c5a2c8",
-      "animated": false,
-      "fallback": "🐢"
-    },
-    "icon.cloud": {
-      "file": "icon_cloud.png",
-      "name": "obey_cloud_124e8c9c",
-      "sha256": "124e8c9c173782d40c467a5975d5daf0774166d319b239feb3d76f8f2ed5f540",
-      "animated": false,
-      "fallback": "☁️"
-    },
-    "icon.new": {
-      "file": "icon_new.png",
-      "name": "obey_new_0119ccb4",
-      "sha256": "0119ccb42cdb3827b0dadabc2664adb88091a48858aa1f04ebfc03be9df0d7d4",
-      "animated": false,
-      "fallback": "🆕"
-    },
-    "icon.ordinal": {
-      "file": "icon_ordinal.png",
-      "name": "obey_ordinal_cb0b88ef",
-      "sha256": "cb0b88ef2a33448592885e409e71916898b805bd558ed349d8fab402a37bdb45",
-      "animated": false,
-      "fallback": "🔢"
-    },
-    "icon.cut": {
-      "file": "icon_cut.png",
-      "name": "obey_cut_b3225fcd",
-      "sha256": "b3225fcdc780da3bddc3a856f04f66bb172a4229ef4cc436489a75d9093a131b",
-      "animated": false,
-      "fallback": "✂️"
-    },
-    "icon.dot": {
-      "file": "icon_dot.png",
-      "name": "obey_dot_6ce44fcd",
-      "sha256": "6ce44fcdb26e16d52bb7ae8587a5120c4178a8649ea517d9f4d410529056d297",
-      "animated": false,
-      "fallback": "🔘"
-    },
-    "icon.masks": {
-      "file": "icon_masks.png",
-      "name": "obey_masks_0bd2c1ed",
-      "sha256": "0bd2c1edaf4b2add498ac054632dba14169461a36d10b7fd9e38bb74208920db",
-      "animated": false,
-      "fallback": "🎭"
-    },
-    "icon.resize": {
-      "file": "icon_resize.png",
-      "name": "obey_resize_33dd3970",
-      "sha256": "33dd3970732610005b5bc61dc8254feed8bfaf9fb6d856bfed06066f1b8c5111",
-      "animated": false,
-      "fallback": "↔"
-    },
-    "icon.tooth": {
-      "file": "icon_tooth.png",
-      "name": "obey_tooth_32dc9d10",
-      "sha256": "32dc9d10aefb80437c874a9a15b1a6eaf644469c94eccbc96a14253fe0d39918",
-      "animated": false,
-      "fallback": "🦷"
-    },
-    "icon.rob": {
-      "file": "icon_rob.png",
-      "name": "obey_rob_6a59487d",
-      "sha256": "6a59487d81ddc74c0fb48c62ff78cf8adf4b03c69dd9a85b4b58ad71c9c85695",
-      "animated": false,
-      "fallback": "🦹"
-    },
-    "icon.target": {
-      "file": "icon_target.png",
-      "name": "obey_target_f5b3e60c",
-      "sha256": "f5b3e60c64c99c5f577eef0ed5cf5dc04b449ab4ff8ee977c94b041426c4f32b",
-      "animated": false,
-      "fallback": "🎯"
-    },
-    "icon.piece-purple": {
-      "file": "icon_piece-purple.png",
-      "name": "obey_piece_purple_fc157b81",
-      "sha256": "fc157b8111b694074a39dce44a43d114b0f7818b5e5617e4bb1d4446206a25d8",
-      "animated": false,
-      "fallback": "🟣"
-    },
-    "icon.move": {
-      "file": "icon_move.png",
-      "name": "obey_move_2b2edecb",
-      "sha256": "2b2edecb0e7174bdd97ab03a8f2db3338ef16d08c02bf6dbcb5dd4c942701c1d",
-      "animated": false,
-      "fallback": "▫️"
-    },
-    "icon.bird": {
-      "file": "icon_bird.png",
-      "name": "obey_bird_486dcdbb",
-      "sha256": "486dcdbba898ae33e883a61984aade69576635077b9916b26d85b63e52a78f14",
-      "animated": false,
-      "fallback": "🐦"
-    },
-    "icon.video": {
-      "file": "icon_video.png",
-      "name": "obey_video_d20930b5",
-      "sha256": "d20930b53db7eed8bc9e6cc7435bffe907b1c130f2245102517e531b686f6a41",
-      "animated": false,
-      "fallback": "🎥"
-    },
-    "icon.baby": {
-      "file": "icon_baby.png",
-      "name": "obey_baby_379c691f",
-      "sha256": "379c691f238ec706a6f7370604234f6906c2101dd08f7d5de06fe2c2cf60a320",
-      "animated": false,
-      "fallback": "🍼"
-    },
-    "icon.letter-a": {
-      "file": "icon_letter-a.png",
-      "name": "obey_letter_a_3ceafa50",
-      "sha256": "3ceafa50563e606606662501e5d46749d4255a9ebf41ed8fa6f11004da965a45",
-      "animated": false,
-      "fallback": "🅰️"
-    },
-    "icon.letter-b": {
-      "file": "icon_letter-b.png",
-      "name": "obey_letter_b_146bdfd4",
-      "sha256": "146bdfd442232fe1382ae37a6faff391d213f3923a2aa52d4b3e316af6ad036c",
-      "animated": false,
-      "fallback": "🅱️"
-    },
-    "icon.letter-m": {
-      "file": "icon_letter-m.png",
-      "name": "obey_letter_m_27cd5cfd",
-      "sha256": "27cd5cfde8acc4df09b0b35123db0fb5bf3e811006cc6fbe8ee0bb0992857c26",
-      "animated": false,
-      "fallback": "Ⓜ️"
-    },
-    "icon.letter-o": {
-      "file": "icon_letter-o.png",
-      "name": "obey_letter_o_a42d6bb3",
-      "sha256": "a42d6bb3df6a4a0b5590c266a169e674daa4cf9cdc3952adc58b730603cf750e",
-      "animated": false,
-      "fallback": "🅾️"
-    },
-    "icon.letter-p": {
-      "file": "icon_letter-p.png",
-      "name": "obey_letter_p_2d6e4b7d",
-      "sha256": "2d6e4b7d21506ba0706d3f2e0eab20d631f524d9632a6021e2736788883aeb9b",
-      "animated": false,
-      "fallback": "🅿️"
-    },
-    "brand.youtube": {
-      "file": "brand_youtube.png",
-      "name": "obey_brand_youtube_c4731068",
-      "sha256": "c4731068132cf460cd0ed93f52d576bc826556ca752fc40e2b6527f3758d3072",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.youtubemusic": {
-      "file": "brand_youtubemusic.png",
-      "name": "obey_brand_youtubemusic_e110a889",
-      "sha256": "e110a8895ec901c74da09676d4702200e3431074cbadcab5c7ba709dd028228e",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.spotify": {
-      "file": "brand_spotify.png",
-      "name": "obey_brand_spotify_9d7f197e",
-      "sha256": "9d7f197e282d5587c2cbad3212125472a6f66fc56a97e3905a0dc20cdd0edf1f",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.applemusic": {
-      "file": "brand_applemusic.png",
-      "name": "obey_brand_applemusic_bd778e01",
-      "sha256": "bd778e011a047ec14c13a7ef108c10646d2ce3b8c51e7cba2052ccb985313c16",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.soundcloud": {
-      "file": "brand_soundcloud.png",
-      "name": "obey_brand_soundcloud_0dbd85a0",
-      "sha256": "0dbd85a05ecd19375adf012ab9ce2de670021f091442a3d0d2f3d8ecd8d91cd0",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.deezer": {
-      "file": "brand_deezer.png",
-      "name": "obey_brand_deezer_2637a145",
-      "sha256": "2637a145b5e9e13661fbb8dd6bd2a00b7efe4e4c9925e54407ad84dd8cad02ac",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.jiosaavn": {
-      "file": "brand_jiosaavn.png",
-      "name": "obey_brand_jiosaavn_e1b23e24",
-      "sha256": "e1b23e242692aa47b584797e9c999d6301421e5b60b6937ea2bf89ea963664cd",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.twitch": {
-      "file": "brand_twitch.png",
-      "name": "obey_brand_twitch_263188c0",
-      "sha256": "263188c0d2261ad173340f049b6f628fc9508ef1ee6f8f128ff644ff30af5055",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.bandcamp": {
-      "file": "brand_bandcamp.png",
-      "name": "obey_brand_bandcamp_82de28a7",
-      "sha256": "82de28a77c188928daa6f206b8509df4a568430e9738bd01d04878407ba36217",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.discord": {
-      "file": "brand_discord.png",
-      "name": "obey_brand_discord_0079e93a",
-      "sha256": "0079e93aa4fe5414ca9a3844d78038dd9ff51c5c3a9ed82218cf775932f3278a",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.github": {
-      "file": "brand_github.png",
-      "name": "obey_brand_github_3acfc2c3",
-      "sha256": "3acfc2c3d1a7a01c30f182983f3d73f18fd263388a8662d84addc931a3bf488b",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.tiktok": {
-      "file": "brand_tiktok.png",
-      "name": "obey_brand_tiktok_ef99b15c",
-      "sha256": "ef99b15c42dd4cd12f2c650810f6ec5dea834099aac6a80471db560d82ba35c4",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.x": {
-      "file": "brand_x.png",
-      "name": "obey_brand_x_45818a1e",
-      "sha256": "45818a1ef0fc425e5e74262accf94ad7bb1108613e009a58306bae5990d684ae",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.paypal": {
-      "file": "brand_paypal.png",
-      "name": "obey_brand_paypal_bc1d836e",
-      "sha256": "bc1d836e9e5395d927a9d7089a39703ddc32d01999a51982eb810b7e0c701ef8",
-      "animated": false,
-      "fallback": "🔗"
-    },
-    "brand.patreon": {
-      "file": "brand_patreon.png",
-      "name": "obey_brand_patreon_d93b99b7",
-      "sha256": "d93b99b7eda3ad2a8ddc76567814b39eaa89f6f056c2f34833c9f6214d7d9aa6",
-      "animated": false,
-      "fallback": "🔗"
     }
   },
   "aliases": {
@@ -2078,6 +2386,131 @@
     "ban": "icon.shield",
     "bell": "icon.bell",
     "calendar": "icon.calendar",
+    "cap.album": "icon.album",
+    "cap.analytics": "icon.chart",
+    "cap.applications": "cap.b48",
+    "cap.architect": "icon.blueprint",
+    "cap.archive": "icon.archive",
+    "cap.audio-filters": "icon.equalizer",
+    "cap.automation": "icon.automation",
+    "cap.b01": "icon.previous",
+    "cap.b02": "icon.skip",
+    "cap.b03": "icon.stop",
+    "cap.b04": "icon.volume-down",
+    "cap.b05": "icon.volume-up",
+    "cap.b06": "icon.mute",
+    "cap.b07": "icon.queue",
+    "cap.b08": "icon.lyrics",
+    "cap.b09": "icon.search",
+    "cap.b10": "icon.album",
+    "cap.b11": "icon.radio",
+    "cap.b12": "icon.repeat-one",
+    "cap.b13": "icon.claim",
+    "cap.b14": "icon.close",
+    "cap.b15": "icon.reopen",
+    "cap.b16": "icon.transcript",
+    "cap.b17": "icon.archive",
+    "cap.b18": "ticket.icon.valoracion",
+    "cap.b19": "ticket.icon.reporte",
+    "cap.b20": "ticket.icon.ayuda",
+    "cap.b21": "ticket.icon.tecnico",
+    "cap.b22": "ticket.icon.espera",
+    "cap.b23": "icon.error",
+    "cap.b24": "icon.warning",
+    "cap.b25": "icon.info",
+    "cap.b26": "icon.lock",
+    "cap.b30": "icon.connection",
+    "cap.b31": "icon.join",
+    "cap.b32": "icon.exit",
+    "cap.b33": "icon.roles",
+    "cap.b34": "icon.gavel",
+    "cap.b35": "icon.document",
+    "cap.b36": "icon.levels",
+    "cap.b37": "icon.profile",
+    "cap.b38": "icon.coins",
+    "cap.b39": "icon.gift",
+    "cap.b40": "icon.game",
+    "cap.b41": "icon.medal",
+    "cap.b42": "icon.idea",
+    "cap.b43": "icon.calendar",
+    "cap.b44": "icon.conversation",
+    "cap.b45": "icon.automation",
+    "cap.b46": "icon.feed",
+    "cap.b47": "icon.chart",
+    "cap.b49": "icon.blueprint",
+    "cap.b50": "icon.template",
+    "cap.b51": "icon.settings",
+    "cap.b52": "icon.edit",
+    "cap.b53": "icon.save",
+    "cap.b54": "icon.delete",
+    "cap.b55": "icon.microphone",
+    "cap.b56": "icon.channel",
+    "cap.b58": "icon.notify-off",
+    "cap.b59": "icon.page-previous",
+    "cap.b60": "icon.page-next",
+    "cap.b61": "icon.globe",
+    "cap.b63": "icon.send",
+    "cap.b65": "icon.help",
+    "cap.b66": "icon.equalizer",
+    "cap.back": "icon.page-previous",
+    "cap.channel": "icon.channel",
+    "cap.claim": "icon.claim",
+    "cap.close": "icon.close",
+    "cap.coins": "icon.coins",
+    "cap.delete": "icon.delete",
+    "cap.edit": "icon.edit",
+    "cap.empty": "cap.b27",
+    "cap.error": "icon.error",
+    "cap.expired": "cap.b28",
+    "cap.farewell": "icon.exit",
+    "cap.feeds": "icon.feed",
+    "cap.games": "icon.game",
+    "cap.gift": "icon.gift",
+    "cap.giveaways": "icon.medal",
+    "cap.help": "icon.help",
+    "cap.image": "cap.b64",
+    "cap.info": "icon.info",
+    "cap.language": "icon.globe",
+    "cap.levels": "icon.levels",
+    "cap.logs": "icon.document",
+    "cap.lyrics": "icon.lyrics",
+    "cap.members": "cap.b57",
+    "cap.messages": "icon.conversation",
+    "cap.moderation": "icon.gavel",
+    "cap.mute": "icon.mute",
+    "cap.next": "icon.page-next",
+    "cap.notify-off": "icon.notify-off",
+    "cap.offline": "cap.b29",
+    "cap.permissions": "icon.lock",
+    "cap.previous": "icon.previous",
+    "cap.profile": "icon.profile",
+    "cap.queue": "icon.queue",
+    "cap.radio": "icon.radio",
+    "cap.rating": "ticket.icon.valoracion",
+    "cap.reconnect": "icon.connection",
+    "cap.reminders": "icon.calendar",
+    "cap.reopen": "icon.reopen",
+    "cap.repeat-one": "icon.repeat-one",
+    "cap.report": "ticket.icon.reporte",
+    "cap.roles": "icon.roles",
+    "cap.save": "icon.save",
+    "cap.search": "icon.search",
+    "cap.send": "icon.send",
+    "cap.settings": "icon.settings",
+    "cap.skip": "icon.skip",
+    "cap.stop": "icon.stop",
+    "cap.suggestions": "icon.idea",
+    "cap.support": "ticket.icon.ayuda",
+    "cap.technical": "ticket.icon.tecnico",
+    "cap.templates": "icon.template",
+    "cap.transcript": "icon.transcript",
+    "cap.upload": "cap.b62",
+    "cap.voice": "icon.microphone",
+    "cap.volume-down": "icon.volume-down",
+    "cap.volume-up": "icon.volume-up",
+    "cap.wait": "ticket.icon.espera",
+    "cap.warning": "icon.warning",
+    "cap.welcome": "icon.join",
     "case": "icon.case",
     "category": "icon.template",
     "channel": "icon.voice",
@@ -2097,6 +2530,196 @@
     "eye": "icon.info",
     "farewell": "icon.image",
     "filter": "icon.search",
+    "g.g001": "icon.brush",
+    "g.g002": "icon.case",
+    "g.g003": "icon.like",
+    "g.g004": "icon.loading",
+    "g.g005": "icon.pause",
+    "g.g006": "icon.star",
+    "g.g007": "icon.undo",
+    "g.g008": "icon.voice",
+    "g.g009": "icon.volume",
+    "g.g010": "icon.wallet",
+    "g.g011": "ticket.icon.atencion",
+    "g.g012": "ticket.icon.cierre",
+    "g.g013": "icon.bank",
+    "g.g014": "icon.vote-up",
+    "g.g015": "icon.vote-down",
+    "g.g016": "icon.music",
+    "g.g017": "icon.link",
+    "g.g018": "icon.clock",
+    "g.g019": "icon.bot",
+    "g.g020": "icon.code",
+    "g.g021": "icon.crown",
+    "g.g022": "icon.boost",
+    "g.g023": "icon.rewind",
+    "g.g024": "icon.forward",
+    "g.g025": "icon.headphones",
+    "g.g026": "icon.equalizer",
+    "g.g027": "icon.home",
+    "g.g028": "icon.pin",
+    "g.g029": "icon.live",
+    "g.g030": "icon.cake",
+    "g.g031": "icon.shirt",
+    "g.g032": "icon.shoe",
+    "g.g033": "icon.car",
+    "g.g034": "icon.bike",
+    "g.g035": "icon.boat",
+    "g.g036": "icon.dog",
+    "g.g037": "icon.fish",
+    "g.g038": "icon.hamster",
+    "g.g039": "icon.cat",
+    "g.g040": "icon.bear",
+    "g.g041": "icon.dice",
+    "g.g042": "icon.cards",
+    "g.g043": "icon.game-cross",
+    "g.g044": "icon.game-ring",
+    "g.g045": "icon.game-empty",
+    "g.g046": "icon.progress-filled",
+    "g.g047": "icon.progress-empty",
+    "g.g048": "icon.leaf",
+    "g.g049": "icon.gem",
+    "g.g050": "icon.book",
+    "g.g051": "icon.moon",
+    "g.g052": "icon.sun",
+    "g.g053": "icon.fire",
+    "g.g054": "icon.coffee",
+    "g.g055": "icon.flower",
+    "g.g056": "icon.plane",
+    "g.g057": "icon.keyboard",
+    "g.g058": "icon.phone",
+    "g.g059": "icon.monitor",
+    "g.g060": "icon.arrow-up",
+    "g.g061": "icon.arrow-down",
+    "g.g062": "icon.arrow-left",
+    "g.g063": "icon.arrow-right",
+    "g.g064": "icon.eye",
+    "g.g065": "icon.palette",
+    "g.g066": "icon.skull",
+    "g.g067": "icon.ghost",
+    "g.g068": "icon.heart-broken",
+    "g.g069": "icon.badge-id",
+    "g.g070": "icon.bag",
+    "g.g071": "icon.hat",
+    "g.g072": "icon.swords",
+    "g.g073": "icon.wave",
+    "g.g074": "icon.rocket",
+    "g.g075": "icon.location",
+    "g.g076": "icon.food",
+    "g.g077": "icon.hand",
+    "g.g078": "icon.kiss",
+    "g.g079": "icon.dance",
+    "g.g080": "icon.bed",
+    "g.g081": "icon.bat",
+    "g.g082": "icon.guitar",
+    "g.g083": "icon.piano",
+    "g.g084": "icon.ball",
+    "g.g085": "icon.crystal",
+    "g.g086": "icon.leaf-palm",
+    "g.g087": "icon.no-mention",
+    "g.g088": "icon.slot-tomato",
+    "g.g089": "icon.slot-avocado",
+    "g.g090": "icon.slot-cucumber",
+    "g.g091": "icon.slot-eggplant",
+    "g.g092": "icon.slot-kiwi",
+    "g.g093": "icon.slot-grapes",
+    "g.g094": "icon.slot-watermelon",
+    "g.g095": "icon.slot-orange",
+    "g.g096": "icon.slot-apple-green",
+    "g.g097": "icon.slot-bomb",
+    "g.g098": "icon.slot-strawberry",
+    "g.g099": "icon.slot-apple-red",
+    "g.g100": "icon.slot-cherry",
+    "g.g101": "icon.slot-melon",
+    "g.g102": "icon.slot-lemon",
+    "g.g103": "icon.slot-banana",
+    "g.g104": "icon.piece-red",
+    "g.g105": "icon.piece-yellow",
+    "g.g106": "icon.piece-blue",
+    "g.g107": "icon.piece-green",
+    "g.g108": "icon.face-smile",
+    "g.g109": "icon.face-sad",
+    "g.g110": "icon.face-cry",
+    "g.g111": "icon.face-angry",
+    "g.g112": "icon.face-wink",
+    "g.g113": "icon.face-love",
+    "g.g114": "icon.face-surprise",
+    "g.g115": "icon.face-thinking",
+    "g.g116": "icon.face-cool",
+    "g.g117": "icon.face-sleep",
+    "g.g118": "icon.face-neutral",
+    "g.g119": "icon.face-laugh",
+    "g.g120": "icon.face-fear",
+    "g.g121": "icon.locale-gb",
+    "g.g122": "icon.locale-de",
+    "g.g123": "icon.locale-fr",
+    "g.g124": "icon.locale-it",
+    "g.g125": "icon.locale-es",
+    "g.g126": "icon.locale-in",
+    "g.g127": "icon.locale-nl",
+    "g.g128": "icon.locale-tr",
+    "g.g129": "icon.locale-ir",
+    "g.g130": "icon.locale-us",
+    "g.g131": "icon.locale-at",
+    "g.g132": "icon.locale-be",
+    "g.g133": "icon.locale-ba",
+    "g.g134": "icon.locale-cz",
+    "g.g135": "icon.locale-dk",
+    "g.g136": "icon.locale-hu",
+    "g.g137": "icon.locale-ie",
+    "g.g138": "icon.locale-lu",
+    "g.g139": "icon.locale-ro",
+    "g.g140": "icon.locale-rs",
+    "g.g141": "icon.locale-se",
+    "g.g142": "icon.locale-ua",
+    "g.g143": "icon.ordinal-0",
+    "g.g144": "icon.ordinal-1",
+    "g.g145": "icon.ordinal-2",
+    "g.g146": "icon.ordinal-3",
+    "g.g147": "icon.ordinal-4",
+    "g.g148": "icon.ordinal-5",
+    "g.g149": "icon.ordinal-6",
+    "g.g150": "icon.ordinal-7",
+    "g.g151": "icon.ordinal-8",
+    "g.g152": "icon.ordinal-9",
+    "g.g153": "icon.ordinal-10",
+    "g.g154": "icon.ordinal-11",
+    "g.g155": "icon.ordinal-12",
+    "g.g156": "icon.ordinal-13",
+    "g.g157": "icon.ordinal-14",
+    "g.g158": "icon.ordinal-15",
+    "g.g159": "icon.ordinal-16",
+    "g.g160": "icon.ordinal-17",
+    "g.g161": "icon.ordinal-18",
+    "g.g162": "icon.ordinal-19",
+    "g.g163": "icon.ordinal-20",
+    "g.g164": "icon.ordinal-21",
+    "g.g165": "icon.ordinal-22",
+    "g.g166": "icon.ordinal-23",
+    "g.g167": "icon.ordinal-24",
+    "g.g168": "icon.ordinal-25",
+    "g.g169": "icon.drop",
+    "g.g170": "icon.slow",
+    "g.g171": "icon.cloud",
+    "g.g172": "icon.new",
+    "g.g173": "icon.ordinal",
+    "g.g174": "icon.cut",
+    "g.g175": "icon.dot",
+    "g.g176": "icon.masks",
+    "g.g177": "icon.resize",
+    "g.g178": "icon.tooth",
+    "g.g179": "icon.rob",
+    "g.g180": "icon.target",
+    "g.g181": "icon.piece-purple",
+    "g.g182": "icon.move",
+    "g.g183": "icon.bird",
+    "g.g184": "icon.video",
+    "g.g185": "icon.baby",
+    "g.g186": "icon.letter-a",
+    "g.g187": "icon.letter-b",
+    "g.g188": "icon.letter-m",
+    "g.g189": "icon.letter-o",
+    "g.g190": "icon.letter-p",
     "gift": "icon.gift",
     "globe": "icon.feed",
     "heart": "icon.like",
@@ -2113,6 +2736,33 @@
     "logout": "icon.close",
     "lyrics": "icon.lyrics",
     "minus": "icon.volume-down",
+    "motion.attention": "motion.m23",
+    "motion.event.q001-member-join": "motion.m11",
+    "motion.event.q002-member-leave": "motion.m12",
+    "motion.event.q005-message-delete": "motion.m20",
+    "motion.event.q007-message-edit": "motion.m19",
+    "motion.event.q008-stream-start": "motion.m17",
+    "motion.event.q009-stream-stop": "motion.m18",
+    "motion.event.q017-speaker-join": "motion.m13",
+    "motion.event.q018-speaker-leave": "motion.m14",
+    "motion.event.q019-microphone-block": "motion.m15",
+    "motion.event.q021-microphone-allow": "motion.m16",
+    "motion.event.q044-role-grant": "motion.m21",
+    "motion.event.q045-role-revoke": "motion.m22",
+    "motion.log-recording": "motion.m24",
+    "motion.m01": "motion.cargando",
+    "motion.m02": "motion.carta-especial",
+    "motion.m03": "motion.exito",
+    "motion.m04": "motion.favorito",
+    "motion.m05": "motion.reproduciendo",
+    "motion.m06": "motion.ticket-espera",
+    "motion.m07": "motion.ticket-atencion",
+    "motion.m08": "motion.ticket-confirmado",
+    "motion.reconnect": "motion.m25",
+    "motion.security-scan": "motion.m26",
+    "motion.sync": "motion.m27",
+    "motion.traspaso": "motion.m29",
+    "motion.upload": "motion.m28",
     "music": "icon.music",
     "muted": "icon.volume-down",
     "next": "icon.skip",
@@ -2131,6 +2781,7 @@
     "restore": "icon.undo",
     "role": "icon.roles",
     "save": "icon.save",
+    "scene.empty-symbol": "cap.b27",
     "search": "icon.search",
     "server": "icon.blueprint",
     "settings": "icon.edit",
@@ -2139,6 +2790,59 @@
     "shuffle": "icon.shuffle",
     "skip": "icon.skip",
     "star": "icon.star",
+    "state.a01.idle": "icon.ticket",
+    "state.a01.result": "ticket.icon.abrir",
+    "state.a02.idle": "icon.like",
+    "state.a03.idle": "icon.play",
+    "state.a03.result": "icon.pause",
+    "state.a04.idle": "icon.shuffle",
+    "state.a05.idle": "icon.loop",
+    "state.a06.idle": "icon.autoplay",
+    "state.a07.idle": "icon.shield",
+    "state.a08.idle": "icon.bell",
+    "state.a09.idle": "icon.export",
+    "state.a10.idle": "icon.image",
+    "state.a11.idle": "icon.success",
+    "state.a11.result": "icon.verify",
+    "state.a12.idle": "icon.loading",
+    "state.autoplay.idle": "icon.autoplay",
+    "state.autoplay.motion": "state.a06.motion",
+    "state.autoplay.result": "state.a06.result",
+    "state.avisos.idle": "icon.bell",
+    "state.avisos.motion": "state.a08.motion",
+    "state.avisos.result": "state.a08.result",
+    "state.confirmacion.idle": "icon.success",
+    "state.confirmacion.motion": "state.a11.motion",
+    "state.confirmacion.result": "icon.verify",
+    "state.escudo.idle": "icon.shield",
+    "state.escudo.motion": "state.a07.motion",
+    "state.escudo.result": "state.a07.result",
+    "state.expired": "cap.b28",
+    "state.exportar.idle": "icon.export",
+    "state.exportar.motion": "state.a09.motion",
+    "state.exportar.result": "state.a09.result",
+    "state.favorito.idle": "icon.like",
+    "state.favorito.motion": "state.a02.motion",
+    "state.favorito.result": "state.a02.result",
+    "state.mezcla.idle": "icon.shuffle",
+    "state.mezcla.motion": "state.a04.motion",
+    "state.mezcla.result": "state.a04.result",
+    "state.offline": "cap.b29",
+    "state.repetir.idle": "icon.loop",
+    "state.repetir.motion": "state.a05.motion",
+    "state.repetir.result": "state.a05.result",
+    "state.reproduccion.idle": "icon.play",
+    "state.reproduccion.motion": "state.a03.motion",
+    "state.reproduccion.result": "icon.pause",
+    "state.sincronizar.idle": "icon.loading",
+    "state.sincronizar.motion": "state.a12.motion",
+    "state.sincronizar.result": "state.a12.result",
+    "state.tarjeta.idle": "icon.image",
+    "state.tarjeta.motion": "state.a10.motion",
+    "state.tarjeta.result": "state.a10.result",
+    "state.ticket.idle": "icon.ticket",
+    "state.ticket.motion": "state.a01.motion",
+    "state.ticket.result": "ticket.icon.abrir",
     "stop": "icon.stop",
     "success": "icon.success",
     "suggestion": "icon.idea",

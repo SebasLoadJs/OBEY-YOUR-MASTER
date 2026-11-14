@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const { voteSkip } = require('../handlers/music/votes')
+const { voteSkip } = require('../services/music/votes')
 
 function fixture(ids = ['one', 'two', 'three']) {
   const state = { currentTrack: { encoded: 'track-one' }, playbackId: 'playing-one',

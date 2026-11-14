@@ -1,4 +1,4 @@
-const { runPrefixThreadAction } = require('../../src/modules/moderation/discord/thread-action-commands')
+const { runPrefixThreadAction } = require('../../services/moderation/discord/threads')
 
 module.exports = {
   name: 'deletethread', category: 'Administration', aliases: ['deleteth'],

@@ -1,4 +1,4 @@
-const { runOwnerOperation } = require('../../handlers/owner-operations-command')
+const { runOwnerOperation } = require('../../bot/owner/operations')
 module.exports = {
   name: 'reloadbot', category: 'Owner', aliases: ['botreload'], cooldown: 5, usage: 'reloadbot', type: 'info',
   description: 'Informa al dueño sobre la recarga en caliente desactivada y el reinicio controlado.',

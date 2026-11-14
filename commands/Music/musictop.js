@@ -1,8 +1,8 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 // Top/charts de música del servidor (canciones + oyentes), usando las stats v2.
 const { EmbedBuilder } = require('discord.js')
-const { database } = require('../../handlers/music/database')
-const { config } = require('../../handlers/music/config')
+const { database } = require('../../services/music/database')
+const { config } = require('../../services/music/config')
 const E = config.emoji
 
 module.exports = {

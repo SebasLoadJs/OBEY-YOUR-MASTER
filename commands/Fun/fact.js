@@ -1,4 +1,4 @@
-const obeyMeta = require("../../handlers/presentation/metadata")
+const obeyMeta = require("../../services/presentation/metadata")
 const { EmbedBuilder } = require("discord.js");
 const https = require("https");
 const path = require("path");
@@ -36,7 +36,7 @@ module.exports = {
             .setFooter(obeyMeta.asFooter(client.getFooter(es)))
             .setTitle(client.la[ls].common.disabled.title)
             .setDescription(
-              require(`${process.cwd()}/handlers/functions`).handlemsg(
+              require(`${process.cwd()}/bot/runtime/functions`).handlemsg(
                 client.la[ls].common.disabled.description,
                 { prefix: prefix }
               )

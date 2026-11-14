@@ -5,5 +5,5 @@ module.exports = {
   description: 'Reproduce una radio',
   usage: 'radio',
   parameters: { type: 'music', activeplayer: false, previoussong: false },
-  run: require('../../handlers/music/prefix-compat')('radio'),
+  run: require('../../services/music/compat')('radio'),
 }
