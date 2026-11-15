@@ -108,10 +108,26 @@ function PanelContent() {
       .then((data) => {
         if (cancelled) return
         setContext(data)
-        const paramGuild = searchParams.get('guild')
-        const first =
-          data.guilds.find((g) => g.id === paramGuild)?.id || data.guilds[0]?.id || null
-        setActiveGuildId(first)
+        const paramGuild =
+          typeof window !== 'undefined'
+            ? new URLSearchParams(window.location.search).get('guild')
+            : null
+        let savedGuild: string | null = null
+        try {
+          savedGuild = typeof window !== 'undefined' ? window.localStorage.getItem('obey.activeGuildId') : null
+        } catch {}
+        const preferred =
+          data.guilds.find((g) => g.id === paramGuild)?.id ||
+          data.guilds.find((g) => g.id === savedGuild)?.id ||
+          data.guilds.find((g) => g.playing)?.id ||
+          data.guilds[0]?.id ||
+          null
+        setActiveGuildId(preferred)
+        if (preferred) {
+          try {
+            window.localStorage.setItem('obey.activeGuildId', preferred)
+          } catch {}
+        }
       })
       .catch((err) => {
         if (cancelled) return
@@ -127,7 +143,20 @@ function PanelContent() {
     return () => {
       cancelled = true
     }
-  }, [searchParams])
+  }, [])
+
+  const selectGuild = useCallback(
+    (guildId: string) => {
+      setActiveGuildId(guildId)
+      try {
+        window.localStorage.setItem('obey.activeGuildId', guildId)
+      } catch {}
+      const params = new URLSearchParams(searchParams.toString())
+      params.set('guild', guildId)
+      router.replace(`/panel?${params.toString()}`)
+    },
+    [router, searchParams],
+  )
 
   const activeGuild: GuildSummary | null =
     context?.guilds.find((g) => g.id === activeGuildId) || context?.guilds[0] || null
@@ -228,7 +257,7 @@ function PanelContent() {
         guilds={context.guilds}
         activeGuild={activeGuild}
         csrfToken={context.csrfToken}
-        onSelectGuild={setActiveGuildId}
+        onSelectGuild={selectGuild}
         onBackToPanel={() => switchView('overview')}
         onLogout={handleLogout}
         musicSession={music}
@@ -273,7 +302,7 @@ function PanelContent() {
             <GuildSwitcher
               guilds={context.guilds}
               activeGuild={activeGuild}
-              onSelect={setActiveGuildId}
+              onSelect={selectGuild}
             />
           </div>
 
@@ -386,7 +415,7 @@ function PanelContent() {
                 <GuildSwitcher
                   guilds={context.guilds}
                   activeGuild={activeGuild}
-                  onSelect={setActiveGuildId}
+                  onSelect={selectGuild}
                   compact
                 />
               </div>

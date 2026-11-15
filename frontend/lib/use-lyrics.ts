@@ -10,45 +10,72 @@ export function useLyrics(guildId: string | null, state: PlayerState | null) {
   const track = state?.active ? state.current : null
   const [lyrics, setLyrics] = useState<LyricsResponse | null>(null)
   const [loading, setLoading] = useState(false)
-  const lastFetchedKeyRef = useRef<string | null>(null)
-  const retriedKeyRef = useRef<string | null>(null)
+  const [retryCount, setRetryCount] = useState(0)
+  const activeKeyRef = useRef<string | null>(null)
+  const completedKeyRef = useRef<string | null>(null)
+
+  const fetchKey =
+    guildId && track
+      ? `${guildId}:${state?.playbackId || ''}:${track.title}:${track.author}`
+      : null
 
   useEffect(() => {
-    if (!guildId || !track) {
+    setRetryCount(0)
+    if (!fetchKey) {
       setLyrics(null)
       setLoading(false)
-      lastFetchedKeyRef.current = null
-      retriedKeyRef.current = null
-      return
+      activeKeyRef.current = null
+      completedKeyRef.current = null
     }
-    const fetchKey = `${guildId}:${state?.playbackId || ''}:${track.title}:${track.author}`
-    const canRetry =
-      lastFetchedKeyRef.current === fetchKey &&
-      retriedKeyRef.current !== fetchKey &&
-      state?.status === 'playing' &&
-      (lyrics?.status === 'unavailable' || lyrics?.status === 'track_changed')
-    if (lastFetchedKeyRef.current === fetchKey && !canRetry) return
-    if (canRetry) retriedKeyRef.current = fetchKey
+  }, [fetchKey])
 
-    lastFetchedKeyRef.current = fetchKey
+  useEffect(() => {
+    if (!guildId || !fetchKey) return
+    const attemptKey = `${fetchKey}#${retryCount}`
+    if (completedKeyRef.current === attemptKey || activeKeyRef.current === attemptKey) return
+
+    activeKeyRef.current = attemptKey
     let cancelled = false
     setLoading(true)
+
     request<{ success: boolean; data?: LyricsResponse } | LyricsResponse>(`/api/music/lyrics/${guildId}`)
       .then((res) => {
         if (cancelled) return
+        completedKeyRef.current = attemptKey
         const payload = res && 'data' in res && res.data ? res.data : (res as LyricsResponse)
         setLyrics(payload)
       })
       .catch(() => {
-        if (!cancelled) setLyrics({ status: 'unavailable' })
+        if (cancelled) return
+        completedKeyRef.current = attemptKey
+        setLyrics({ status: 'unavailable' })
       })
       .finally(() => {
+        if (activeKeyRef.current === attemptKey) activeKeyRef.current = null
         if (!cancelled) setLoading(false)
       })
+
     return () => {
       cancelled = true
+      if (activeKeyRef.current === attemptKey) activeKeyRef.current = null
     }
-  }, [guildId, state?.playbackId, state?.status, track?.title, track?.author, lyrics?.status])
+  }, [guildId, fetchKey, retryCount])
+
+  useEffect(() => {
+    if (
+      !fetchKey ||
+      loading ||
+      retryCount >= 2 ||
+      state?.status !== 'playing' ||
+      (lyrics?.status !== 'unavailable' && lyrics?.status !== 'track_changed')
+    ) {
+      return
+    }
+    const timer = setTimeout(() => {
+      setRetryCount((prev) => prev + 1)
+    }, 1200)
+    return () => clearTimeout(timer)
+  }, [fetchKey, loading, retryCount, state?.status, lyrics?.status])
 
   return { lyrics, loading }
 }

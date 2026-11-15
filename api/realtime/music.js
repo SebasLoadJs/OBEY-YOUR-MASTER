@@ -2,7 +2,7 @@ const { canManageGuild } = require('../../bot/runtime/permissions')
 
 // Verify the session and guild permissions without blocking every 500ms tick on
 // remote MongoDB or Discord REST roundtrips.
-function createSocketAuthorizer(fetchGuilds, { now = Date.now, ttl = 60000, sessionCheckMs = 30000 } = {}) {
+function createSocketAuthorizer(fetchGuilds, { now = Date.now, ttl = 180000, hardTtl = 900000, sessionCheckMs = 30000 } = {}) {
   const permissions = new WeakMap()
   const sessionChecks = new WeakMap()
   const sharedGuildsByToken = new Map() // token -> { guilds, expiresAt, hardExpiresAt, refreshing }
@@ -17,7 +17,7 @@ function createSocketAuthorizer(fetchGuilds, { now = Date.now, ttl = 60000, sess
       sharedGuildsByToken.set(token, {
         guilds,
         expiresAt: fetchedAt + ttl,
-        hardExpiresAt: fetchedAt + 300000,
+        hardExpiresAt: fetchedAt + hardTtl,
         refreshing: null,
       })
       if (sharedGuildsByToken.size > 256) {

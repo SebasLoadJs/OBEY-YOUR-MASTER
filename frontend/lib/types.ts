@@ -9,6 +9,7 @@ export type GuildSummary = {
   name: string
   iconUrl: string | null
   memberCount: number | null
+  playing?: boolean
 }
 
 export type PanelContext = {

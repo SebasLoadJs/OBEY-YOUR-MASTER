@@ -2,8 +2,8 @@ const { reloadSession, saveSession, invalidateSession } = require('./auth')
 const { stamp } = require('./sessions')
 const fail = code => { throw Object.assign(new Error(code), { code }) }
 
-const DEFAULT_GUILD_TTL_MS = 60000
-const STALE_FALLBACK_MAX_AGE_MS = 300000
+const DEFAULT_GUILD_TTL_MS = 180000
+const STALE_FALLBACK_MAX_AGE_MS = 900000
 const inFlightFetchByToken = new Map()
 const inFlightBySession = new Map()
 

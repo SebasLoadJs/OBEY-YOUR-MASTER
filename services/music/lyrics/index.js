@@ -86,25 +86,53 @@ async function fetchNodeLyrics(node, encoded) {
   return lines.some(line => line.text) || plain ? { lines, plain, ...(source ? { source } : {}) } : null
 }
 
+function withTimeout(promise, ms) {
+  let timer = null
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('lyrics node timeout')), ms)
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer)
+  })
+}
+
 async function fetchLavalinkLyrics(options) {
   const { node, fallbackNodes = [], encoded, lyricsPlugin } = options
   if (!lyricsPlugin || !encoded) return null
 
-  let primary = null
-  if (node?.rest) {
-    primary = await fetchNodeLyrics(node, encoded)
-    if (primary?.lines?.some(line => line.words?.length)) return primary
-  }
-
-  // If active node isn't NodeLink (or didn't provide word-level lyrics), query ready NodeLink nodes directly.
+  const candidates = []
+  if (node?.rest) candidates.push({ node, isPrimary: true })
   for (const fallback of fallbackNodes) {
-    const candidate = await fetchNodeLyrics(fallback, encoded)
-    if (candidate?.lines?.length) {
-      if (candidate.lines.some(line => line.words?.length) || !primary?.lines?.length) return candidate
+    if (fallback?.rest) candidates.push({ node: fallback, isPrimary: false })
+  }
+  if (!candidates.length) return null
+
+  const settled = await Promise.allSettled(
+    candidates.map(async ({ node: target, isPrimary }) => ({
+      isPrimary,
+      data: await withTimeout(fetchNodeLyrics(target, encoded), 2500),
+    }))
+  )
+
+  let best = null
+  for (const entry of settled) {
+    if (entry.status !== 'fulfilled' || !entry.value?.data) continue
+    const { isPrimary, data } = entry.value
+    const hasWords = Boolean(data.lines?.some(line => line.words?.length))
+    const hasLines = Boolean(data.lines?.length)
+    if (isPrimary && hasWords) return data
+    if (hasWords && (!best || !best.hasWords)) {
+      best = { data, hasWords, hasLines, isPrimary }
+    } else if (hasLines && (!best || (!best.hasWords && !best.hasLines) || (isPrimary && !best.hasWords))) {
+      best = { data, hasWords, hasLines, isPrimary }
+    } else if (!best) {
+      best = { data, hasWords, hasLines, isPrimary }
     }
   }
 
-  return primary
+  return best?.data || null
 }
 
 function recordingKey(title, artist, options) {
@@ -179,8 +207,12 @@ function scoreSearchCandidate(item, durationSec, expectedTrack, expectedArtist) 
 const CACHE = new Map() // Recording signature → bounded provider result
 const CACHE_TTL = 1000 * 60 * 30  // 30 min
 
-function httpsGet(url) {
-  return requestJson(https, { ...require('node:url').urlToHttpOptions(new URL(url)), headers: { 'User-Agent': 'OBEY-Bot/1.0' } })
+function httpsGet(url, timeoutMs = 4000) {
+  return requestJson(
+    https,
+    { ...require('node:url').urlToHttpOptions(new URL(url)), headers: { 'User-Agent': 'OBEY-Bot/1.0' } },
+    { timeoutMs }
+  )
 }
 
 // Parse LRC and Enhanced LRC (<mm:ss.xx> word timestamps + [offset:ms])
@@ -266,46 +298,54 @@ async function lookupLyrics(title, artist, options) {
       return lines.length ? { lines, plain } : plain ? { lines: [], plain } : null
     }
 
-    try {
-      const lrclibGet = await tryGet(track, normalizedArtist)
-      if (lrclibGet?.lines?.length || (!result && lrclibGet)) result = lrclibGet
-    } catch (error) {
-      unavailable = !/^lyrics HTTP 404$/.test(error.message)
+    const searchQueries = []
+    if (track && normalizedArtist) {
+      searchQueries.push(new URLSearchParams({ track_name: withoutFeat || track, artist_name: normalizedArtist }))
+    }
+    const qCombined = `${withoutFeat || track} ${normalizedArtist}`.trim()
+    if (qCombined) searchQueries.push(new URLSearchParams({ q: qCombined }))
+
+    const [getOutcome, ...searchOutcomes] = await Promise.allSettled([
+      tryGet(track, normalizedArtist),
+      ...searchQueries.map(params => httpsGet(`https://lrclib.net/api/search?${params}`)),
+    ])
+
+    if (getOutcome.status === 'fulfilled') {
+      const lrclibGet = getOutcome.value
+      if (lrclibGet?.lines?.length || (!result && lrclibGet)) {
+        result = lrclibGet
+        unavailable = false
+      }
+    } else if (!/^lyrics HTTP 404$/.test(getOutcome.reason?.message || '')) {
+      unavailable = true
     }
 
     if (!result?.lines?.length) {
-      const searchQueries = []
-      if (track && normalizedArtist) {
-        searchQueries.push(new URLSearchParams({ track_name: withoutFeat || track, artist_name: normalizedArtist }))
+      let bestItem = null
+      let bestScore = Number.NEGATIVE_INFINITY
+      for (const outcome of searchOutcomes) {
+        if (outcome.status !== 'fulfilled') {
+          if (!/^lyrics HTTP 404$/.test(outcome.reason?.message || '')) unavailable = true
+          continue
+        }
+        const items = outcome.value
+        if (!Array.isArray(items) || items.length === 0) continue
+        unavailable = false
+        for (const item of items) {
+          const sc = scoreSearchCandidate(item, duration, withoutFeat || track, normalizedArtist)
+          if (sc > bestScore) {
+            bestScore = sc
+            bestItem = item
+          }
+        }
       }
-      const qCombined = `${withoutFeat || track} ${normalizedArtist}`.trim()
-      if (qCombined) searchQueries.push(new URLSearchParams({ q: qCombined }))
-
-      for (const params of searchQueries) {
-        try {
-          const items = await httpsGet(`https://lrclib.net/api/search?${params}`)
-          if (!Array.isArray(items) || items.length === 0) continue
-          let bestItem = null
-          let bestScore = Number.NEGATIVE_INFINITY
-          for (const item of items) {
-            const sc = scoreSearchCandidate(item, duration, withoutFeat || track, normalizedArtist)
-            if (sc > bestScore) {
-              bestScore = sc
-              bestItem = item
-            }
-          }
-          if (bestItem) {
-            const lines = parseLrc(bestItem.syncedLyrics)
-            const plain = bestItem.plainLyrics || null
-            const candidate = lines.length ? { lines, plain, source: 'lrclib' } : plain ? { lines: [], plain, source: 'lrclib' } : null
-            if (candidate?.lines?.length || (!result && candidate)) {
-              result = candidate
-              unavailable = false
-              if (result?.lines?.length) break
-            }
-          }
-        } catch (error) {
-          if (!/^lyrics HTTP 404$/.test(error.message)) unavailable = true
+      if (bestItem) {
+        const lines = parseLrc(bestItem.syncedLyrics)
+        const plain = bestItem.plainLyrics || null
+        const candidate = lines.length ? { lines, plain, source: 'lrclib' } : plain ? { lines: [], plain, source: 'lrclib' } : null
+        if (candidate?.lines?.length || (!result && candidate)) {
+          result = candidate
+          unavailable = false
         }
       }
     }

@@ -654,7 +654,17 @@ module.exports = client => {
     confirmed(player.guildId); remember(player.guildId, player.current); panel(player)
     const trackInfo = player.current?.info || player.current
     if (trackInfo?.title && !trackInfo?.isStream) {
-      void require('./lyrics').fetchLyrics(trackInfo.title, trackInfo.author, client.music.getLyricsOptions(player.guildId)).catch(() => {})
+      const lyricsMod = require('./lyrics')
+      void lyricsMod.fetchLyrics(trackInfo.title, trackInfo.author, client.music.getLyricsOptions(player.guildId)).catch(() => {})
+      const nextQueued = state.queue?.[0]
+      const nextInfo = nextQueued?.info || nextQueued
+      if (nextInfo?.title && !nextInfo?.isStream) {
+        void lyricsMod.fetchLyrics(nextInfo.title, nextInfo.author, {
+          durationMs: nextInfo.length,
+          albumName: nextInfo.albumName,
+          encoded: nextQueued?.encoded,
+        }).catch(() => {})
+      }
     }
     if (require('./lyrics/live').isActive(player.guildId)) {
       void require('./lyrics/live').start(client, player.guildId).catch(() => {})

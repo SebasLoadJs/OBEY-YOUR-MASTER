@@ -199,7 +199,22 @@ export function useMusic(guildId: string | null, csrfToken: string) {
         return
       }
 
-      let needsFullRefresh = false
+      const prevSnapshot = stateRef.current
+      const needsFullRefresh =
+        !prevSnapshot ||
+        !prevSnapshot.active ||
+        !prevSnapshot.current ||
+        prevSnapshot.sessionId !== tick.sessionId ||
+        prevSnapshot.playbackId !== tick.playbackId ||
+        typeof prevSnapshot.revision !== 'number' ||
+        typeof tick.revision !== 'number' ||
+        tick.revision !== prevSnapshot.revision
+
+      if (needsFullRefresh) {
+        void refresh(guildId)
+        return
+      }
+
       setState((prev) => {
         if (
           !prev ||
@@ -211,7 +226,6 @@ export function useMusic(guildId: string | null, csrfToken: string) {
           typeof tick.revision !== 'number' ||
           tick.revision !== prev.revision
         ) {
-          needsFullRefresh = true
           return prev
         }
 
@@ -230,10 +244,6 @@ export function useMusic(guildId: string | null, csrfToken: string) {
           },
         }
       })
-
-      if (needsFullRefresh) {
-        void refresh(guildId)
-      }
     })
 
     // Solo hacer fallback HTTP si el WebSocket no está conectado; al volver a la pestaña, re-sincronizar por WS o HTTP.
