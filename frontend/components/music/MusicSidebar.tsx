@@ -21,7 +21,7 @@ import { BotAvatar } from '../PublicChrome'
 import { GuildSwitcher } from '../GuildSwitcher'
 import { OBEY_INPUT_CLASS } from '../ui/Controls'
 
-export type StudioView = 'home' | 'queue' | 'search' | 'history' | 'liked' | 'playlist' | 'artist'
+export type StudioView = 'home' | 'queue' | 'search' | 'history' | 'liked' | 'playlist' | 'artist' | 'album'
 
 export function MusicSidebar({
   collapsed,

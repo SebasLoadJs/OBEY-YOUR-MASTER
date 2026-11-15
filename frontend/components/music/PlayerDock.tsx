@@ -23,6 +23,7 @@ import {
 import { formatDuration, safeImageUrl } from '../../lib/api'
 import type { LoopMode, PlayerState } from '../../lib/types'
 import type { PlayerActionName } from '../../lib/use-music'
+import { useArtworkColor } from '../../lib/use-artwork-color'
 
 const FILTER_OPTIONS = [
   { id: 'off', label: 'Sin filtro' },
@@ -61,6 +62,7 @@ export function PlayerDock({
 }) {
   const track = state?.active ? state.current : null
   const artwork = safeImageUrl(track?.artworkUrl)
+  const accentRgb = useArtworkColor(artwork)
   const total = track?.length || 0
   const isStream = Boolean(track?.isStream)
   const canSeek = Boolean(track && !isStream && track.isSeekable !== false && total > 0)
@@ -87,7 +89,12 @@ export function PlayerDock({
   const VolumeIcon = volumeDraft === 0 ? VolumeX : volumeDraft < 50 ? Volume1 : Volume2
 
   return (
-    <footer className="relative z-30 flex h-[84px] shrink-0 items-center justify-between gap-4 border-t border-white/10 bg-[#0b0b0f]/95 px-4 backdrop-blur-md">
+    <footer
+      style={{
+        borderTopColor: track ? `rgba(${accentRgb}, 0.28)` : undefined,
+      }}
+      className="relative z-30 flex h-[84px] shrink-0 items-center justify-between gap-4 border-t border-white/10 bg-[#0b0b0f]/95 px-4 backdrop-blur-md transition-colors duration-700"
+    >
       {/* Left: Now playing track */}
       <div className="flex min-w-0 flex-1 items-center gap-3 sm:max-w-[280px]">
         {artwork ? (
@@ -217,7 +224,7 @@ export function PlayerDock({
                 }
               }}
               style={{
-                background: `linear-gradient(to right, #f43f5e ${progressPct}%, rgba(255,255,255,0.14) ${progressPct}%)`,
+                background: `linear-gradient(to right, rgb(${accentRgb}) ${progressPct}%, rgba(255,255,255,0.14) ${progressPct}%)`,
               }}
               className="obey-range h-1 w-full cursor-pointer appearance-none rounded-full disabled:cursor-default disabled:opacity-40"
             />

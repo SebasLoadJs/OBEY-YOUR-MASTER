@@ -118,6 +118,8 @@ export function MusicStudio({
   const [banner, setBanner] = useState<string | null>(null)
   const [playlistPickerTrack, setPlaylistPickerTrack] = useState<Track | null>(null)
   const [albumPreview, setAlbumPreview] = useState<{ title: string; tracks: Track[] } | null>(null)
+  const [albumLoading, setAlbumLoading] = useState(false)
+  const [albumDetail, setAlbumDetail] = useState<{ album: SearchAlbum; tracks: Track[] } | null>(null)
   const [artistLoading, setArtistLoading] = useState(false)
   const [artistProfile, setArtistProfile] = useState<{
     artist: SearchArtist
@@ -424,6 +426,9 @@ export function MusicStudio({
   }
 
   const handlePreviewAlbum = async (album: SearchAlbum) => {
+    setAlbumDetail({ album, tracks: [] })
+    setAlbumLoading(true)
+    navigate('album')
     try {
       const res = await request<{ ok: boolean; title?: string; tracks?: Track[] }>(
         `/api/player/${activeGuild.id}/preview`,
@@ -434,12 +439,17 @@ export function MusicStudio({
         },
       )
       if (res.ok && res.tracks) {
-        setAlbumPreview({ title: res.title || album.title, tracks: res.tracks })
+        setAlbumDetail({
+          album: { ...album, title: res.title || album.title },
+          tracks: res.tracks,
+        })
       } else {
-        void playOrAddUri(album.uri, album.title)
+        toast.error('No se pudo cargar el detalle del álbum.')
       }
     } catch {
-      void playOrAddUri(album.uri, album.title)
+      toast.error('No se pudo cargar el detalle del álbum.')
+    } finally {
+      setAlbumLoading(false)
     }
   }
 
@@ -876,6 +886,17 @@ export function MusicStudio({
                 onToggleLike={toggleLike}
                 onPlayUri={playOrAddUri}
                 onPreviewAlbum={handlePreviewAlbum}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+
+            {activeView === 'album' && albumDetail ? (
+              <AlbumDetailView
+                detail={albumDetail}
+                loading={albumLoading}
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={playOrAddUri}
                 onPickPlaylist={setPlaylistPickerTrack}
               />
             ) : null}
@@ -1522,12 +1543,26 @@ function HomeDiscoveryView({
   onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
   onPickPlaylist: (t: Track) => void
 }) {
+  const hour = new Date().getHours()
+  const greeting =
+    hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches'
+
   return (
     <div className="space-y-8">
       <section>
-        <div className="mb-3 flex items-center gap-2">
-          <Clock className="h-4 w-4 text-rose-400" />
-          <h2 className="text-lg font-bold text-white">Escuchado recientemente</h2>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              {greeting}
+            </h1>
+            <p className="mt-0.5 text-xs text-zinc-400">
+              Retoma lo que estabas escuchando o descubre algo nuevo
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-zinc-300">
+            <Clock className="h-3.5 w-3.5 text-rose-400" />
+            Recientes
+          </span>
         </div>
         {recent.length === 0 ? (
           <p className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-xs text-zinc-500">
@@ -1968,6 +2003,96 @@ function ArtistDetailView({
             </section>
           ) : null}
         </>
+      )}
+    </div>
+  )
+}
+
+function AlbumDetailView({
+  detail,
+  loading,
+  isLiked,
+  onToggleLike,
+  onPlayUri,
+  onPickPlaylist,
+}: {
+  detail: { album: SearchAlbum; tracks: Track[] }
+  loading: boolean
+  isLiked: (t?: Track | null) => boolean
+  onToggleLike: (t: Track) => void
+  onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
+  onPickPlaylist: (t: Track) => void
+}) {
+  const { album, tracks } = detail
+  const art = safeImageUrl(album.artworkUrl) || safeImageUrl(tracks[0]?.artworkUrl)
+
+  return (
+    <div className="space-y-6">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#14141b] p-6 sm:p-8">
+        {art ? (
+          <img
+            src={art}
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
+          />
+        ) : null}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d12] via-[#0d0d12]/65 to-transparent" />
+
+        <div className="relative flex flex-col items-center gap-5 sm:flex-row sm:items-end">
+          {art ? (
+            <img
+              src={art}
+              alt={album.title}
+              className="h-32 w-32 shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-white/15 sm:h-40 sm:w-40"
+            />
+          ) : (
+            <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-zinc-500 ring-1 ring-white/10 sm:h-40 sm:w-40">
+              <Disc3 className="h-12 w-12" />
+            </div>
+          )}
+
+          <div className="min-w-0 flex-1 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-zinc-300">
+              {album.sourceName ? <PlatformIcon source={album.sourceName} className="h-3.5 w-3.5" /> : null}
+              <span>Álbum</span>
+            </div>
+            <h1 className="mt-2 truncate text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {album.title}
+            </h1>
+            <p className="mt-1 truncate text-sm text-zinc-300">
+              {album.author || 'Artista'}
+              {album.releaseDate ? ` · ${album.releaseDate.slice(0, 4)}` : ''}
+              {tracks.length > 0 ? ` · ${tracks.length} canciones` : ''}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+              <button
+                type="button"
+                onClick={() => onPlayUri(album.uri, album.title)}
+                className="inline-flex items-center gap-2 rounded-full bg-rose-500 px-5 py-2 text-xs font-semibold text-white shadow-lg shadow-rose-500/25 transition hover:bg-rose-400"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Reproducir álbum
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="flex items-center gap-2 py-8 text-sm text-zinc-400">
+          <Loader2 className="h-4 w-4 animate-spin text-rose-400" />
+          Cargando canciones del álbum…
+        </div>
+      ) : (
+        <TrackRows
+          tracks={tracks}
+          emptyText="No encontramos pistas disponibles en este álbum."
+          isLiked={isLiked}
+          onToggleLike={onToggleLike}
+          onPlayUri={onPlayUri}
+          onPickPlaylist={onPickPlaylist}
+        />
       )}
     </div>
   )
