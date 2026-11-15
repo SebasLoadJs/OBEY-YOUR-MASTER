@@ -953,6 +953,14 @@ export function MusicStudio({
                 onSeek={(posMs) => void handleAction('seek', posMs)}
                 onJump={(pos) => void handleAction('jump', pos)}
                 onOpenFullLyrics={() => setLyricsOpen(true)}
+                onOpenArtist={(artistName, artistUrl) => {
+                  if (artistUrl) {
+                    void handleOpenArtist({ name: artistName, title: artistName, uri: artistUrl })
+                  } else {
+                    void runSearch(artistName)
+                    setSearchTab('artists')
+                  }
+                }}
                 onClose={() => setRightPanelOpen(false)}
               />
             </motion.div>

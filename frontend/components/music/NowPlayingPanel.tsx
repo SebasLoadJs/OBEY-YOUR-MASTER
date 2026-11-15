@@ -25,6 +25,7 @@ export function NowPlayingPanel({
   onSeek,
   onJump,
   onOpenFullLyrics,
+  onOpenArtist,
   onClose,
 }: {
   guildId: string
@@ -37,6 +38,7 @@ export function NowPlayingPanel({
   onSeek?: (positionMs: number) => void
   onJump?: (pos: number) => void
   onOpenFullLyrics?: () => void
+  onOpenArtist?: (artistName: string, artistUrl?: string | null) => void
   onClose: () => void
 }) {
   const track = state?.active ? state.current : null
@@ -468,6 +470,46 @@ export function NowPlayingPanel({
               </div>
             </dl>
           </div>
+
+          {/* About the artist card (Kennyy style) */}
+          {track.author ? (
+            <div className="rounded-xl border border-white/10 bg-[#16161b] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Sobre el artista
+                </h4>
+                {onOpenArtist ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpenArtist(track.author, track.artistUrl)}
+                    className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white transition hover:border-rose-500/50 hover:bg-rose-500/15"
+                  >
+                    Ver perfil
+                  </button>
+                ) : null}
+              </div>
+              <div className="mt-3 flex items-center gap-3">
+                {artwork ? (
+                  <img
+                    src={artwork}
+                    alt={track.author}
+                    className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-white/10"
+                  />
+                ) : (
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-500">
+                    <User2 className="h-5 w-5" />
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-white">{track.author}</p>
+                  <p className="text-xs text-zinc-400">
+                    {formatSourceName(track.sourceName)}
+                    {track.albumName ? ` · ${track.albumName}` : ''}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           {/* Up Next peek drawer */}
           {(() => {
