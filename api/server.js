@@ -726,7 +726,7 @@ module.exports = async client => {
     if (!guild) return res.json({ ok: false, error: 'guild_not_found' })
     if (!canManageGuild(req.session.user, guildId))
       return res.json({ ok: false, error: 'no_permission' })
-    const { uri, voiceChannelId } = req.body
+    const { uri, voiceChannelId, title: fallbackTitle, author: fallbackAuthor } = req.body
     if (!uri) return res.json({ ok: false, error: 'no_uri' })
     const music = client.music
     if (!music) return res.json({ ok: false, error: 'no_music' })
@@ -751,13 +751,20 @@ module.exports = async client => {
           ? `https://cdn.discordapp.com/avatars/${sessionUser.id}/${sessionUser.avatar}.png?size=64`
           : null,
       }
-      let result = await music.play(guildId, vcId, textChannelId, uri, webRequester)
-      // If direct URI failed (deleted/unavailable), try fallback search by title from history
+      let result = await music.play(guildId, vcId, textChannelId, uri, webRequester).catch(err => {
+        console.warn('[Dashboard] /add direct play failed:', err?.message || err)
+        return null
+      })
+      // If direct URI failed (deleted/unavailable/rate-limited), try fallback search by title/author or history
       if (!result) {
-        const MusicHistory = require('../database/schemas/MusicHistorySchema')
-        const hist = await MusicHistory.findOne({ guildId, uri }).lean().catch(() => null)
-        if (hist?.title) {
-          result = await music.play(guildId, vcId, textChannelId, `${hist.title} ${hist.author || ''}`.trim(), webRequester).catch(() => null)
+        let query = [fallbackTitle, fallbackAuthor].filter(Boolean).join(' ').trim()
+        if (!query) {
+          const MusicHistory = require('../database/schemas/MusicHistorySchema')
+          const hist = await MusicHistory.findOne({ guildId, uri }).lean().catch(() => null)
+          if (hist?.title) query = `${hist.title} ${hist.author || ''}`.trim()
+        }
+        if (query) {
+          result = await music.play(guildId, vcId, textChannelId, query, webRequester).catch(() => null)
         }
       }
       if (!result) return res.json({ ok: false, error: 'no_results' })
@@ -765,7 +772,8 @@ module.exports = async client => {
       const nowPlaying  = !!result.state?.currentTrack && result.state.currentTrack?.info?.uri === result.result?.tracks?.[0]?.info?.uri
       res.json({ ok: true, added: isPlaylist ? result.result.tracks.length : 1, nowPlaying, playlistName: result.result?.playlistName, state: music.getPublicState(guildId) })
     } catch (e) {
-      res.json({ ok: false, error: 'add_unavailable' })
+      console.warn('[Dashboard] /add error:', e?.message || e)
+      res.json({ ok: false, error: e?.code === 'music_search_busy' ? 'search_busy' : 'add_unavailable' })
     }
   })
 
