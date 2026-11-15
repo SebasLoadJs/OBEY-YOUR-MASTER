@@ -664,12 +664,16 @@ export function MusicStudio({
               </button>
             </div>
 
-            <div ref={searchBoxRef} className="relative min-w-[180px] flex-1">
+            <div ref={searchBoxRef} className="relative min-w-[220px] flex-1">
               <form
                 onSubmit={handleSearch}
-                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0a0a0c] py-1 pl-3 pr-1.5 focus-within:border-rose-500/60"
+                className="flex items-center gap-2 rounded-full border border-white/10 bg-[#121216] py-1.5 pl-3.5 pr-1.5 transition focus-within:border-rose-500/60"
               >
-                <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                {searching ? (
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin text-rose-400" />
+                ) : (
+                  <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+                )}
                 <input
                   type="text"
                   value={query}
@@ -685,7 +689,7 @@ export function MusicStudio({
                     aria-label="Limpiar búsqueda"
                     className="rounded-full p-1 text-zinc-500 transition hover:text-white"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-3.5 w-3.5" />
                   </button>
                 ) : null}
                 <CustomSelect
@@ -709,15 +713,6 @@ export function MusicStudio({
                     ),
                   }))}
                 />
-                <button
-                  type="submit"
-                  disabled={searching}
-                  aria-label="Buscar"
-                  title="Buscar"
-                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white transition hover:bg-rose-400 disabled:opacity-50"
-                >
-                  {searching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
-                </button>
               </form>
 
               {searchFocused &&
@@ -847,15 +842,13 @@ export function MusicStudio({
                 <button
                   type="button"
                   onClick={() => setActivityOpen((prev) => !prev)}
-                  title="Actividad en vivo de la sesión"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:bg-white/10"
+                  title={`Actividad de la sesión (${activityFeed.length})`}
+                  aria-label="Actividad de la sesión"
+                  className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:bg-white/10 hover:text-white"
                 >
-                  <ScrollText className="h-3.5 w-3.5 text-rose-400" />
-                  <span className="hidden md:inline">Actividad</span>
+                  <ScrollText className="h-3.5 w-3.5" />
                   {activityFeed.length > 0 ? (
-                    <span className="rounded-full bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">
-                      {activityFeed.length}
-                    </span>
+                    <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-500" />
                   ) : null}
                 </button>
                 {activityOpen ? (
@@ -891,8 +884,9 @@ export function MusicStudio({
               <button
                 type="button"
                 onClick={() => realMusic.reconnect()}
-                title="Estado de conexión en tiempo real"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:bg-white/10"
+                title={connection === 'live' ? 'Conectado en vivo (clic para reconectar)' : 'Reconectar sesión en vivo'}
+                aria-label="Estado de conexión en tiempo real"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:bg-white/10"
               >
                 <Activity
                   className={`h-3.5 w-3.5 ${
@@ -905,9 +899,6 @@ export function MusicStudio({
                           : 'text-rose-400'
                   }`}
                 />
-                <span className="hidden sm:inline">
-                  {connection === 'live' ? 'En vivo' : 'Reconectar'}
-                </span>
               </button>
             </div>
           </header>
