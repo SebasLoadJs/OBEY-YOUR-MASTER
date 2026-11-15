@@ -89,7 +89,7 @@ export type VoiceChannel = {
 }
 
 export type SearchKind = 'all' | 'tracks' | 'albums' | 'artists' | 'artist'
-export type SearchSource = 'auto' | 'spotify' | 'applemusic' | 'ytmusic' | 'youtube'
+export type SearchSource = 'auto' | 'spotify' | 'applemusic' | 'ytmusic' | 'youtube' | 'deezer' | 'soundcloud' | 'qobuz'
 
 export type SearchAlbum = {
   title: string
@@ -171,6 +171,20 @@ export type LibrarySnapshot = {
   recent: Track[]
   topTracks: Track[]
   topUsers: Array<{ userId: string; username?: string; plays: number }>
+}
+
+export type DiscoverGenre = {
+  id: string
+  name: string
+  artworkUrl?: string | null
+}
+
+export type DiscoverCatalog = {
+  genreId: string
+  tracks: Track[]
+  albums: SearchAlbum[]
+  artists: SearchArtist[]
+  genres: DiscoverGenre[]
 }
 
 export type PublicHealth = {

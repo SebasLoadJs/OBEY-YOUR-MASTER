@@ -3,11 +3,11 @@ const net = require('node:net')
 const { isYouTubeShort, isYouTubeChannel } = require('../recordings')
 const ADULT_SOURCES = new Set(['pornhub', 'soundgasm', 'hentai', 'nsfw'])
 // HTTP is the transport for radio; ytdlp is the existing YouTube audio adapter.
-const MUSIC_SOURCES = new Set(['youtube', 'ytmusic', 'youtubemusic', 'ytdlp', 'spotify', 'applemusic', 'http'])
+const MUSIC_SOURCES = new Set(['youtube', 'ytmusic', 'youtubemusic', 'ytdlp', 'spotify', 'applemusic', 'deezer', 'soundcloud', 'qobuz', 'http'])
 function assertMusicQuery(value) {
   if (typeof value !== 'string' || !value.trim() || value.length > 2000) throw new Error('invalid_music_query')
   const query = value.trim()
-  if (/^[a-z][a-z0-9]*search:/i.test(query) && !/^(?:ytsearch|ytmsearch|spsearch|amsearch):/i.test(query)) throw new Error('source_not_allowed')
+  if (/^[a-z][a-z0-9]*search:/i.test(query) && !/^(?:ytsearch|ytmsearch|spsearch|amsearch|dzsearch|scsearch|qbsearch):/i.test(query)) throw new Error('source_not_allowed')
   if (isYouTubeShort(query)) throw new Error('Los Shorts no se reproducen. Busca el título y el artista o envía el enlace de la canción completa.')
   if (/^(?:tts|speak|ftts|flowerytts|reddit|tiktok|clypit|yarn):/i.test(query)) throw new Error('source_not_allowed')
   if (/^(?:pornhub|phsearch|soundgasm|hentai|nsfw):/i.test(query)) throw new Error('source_not_allowed')

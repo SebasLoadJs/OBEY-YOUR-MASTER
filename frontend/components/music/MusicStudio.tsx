@@ -31,6 +31,7 @@ import {
 import { formatDuration, formatSourceName, request, safeImageUrl } from '../../lib/api'
 import type {
   AuthUser,
+  DiscoverCatalog,
   GuildSummary,
   LibrarySnapshot,
   PlayerState,
@@ -59,9 +60,12 @@ type SessionActivityEntry = { id: string; text: string; time: string }
 const SOURCE_OPTIONS: Array<{ id: SearchSource; label: string; subtitle: string }> = [
   { id: 'auto', label: 'Todo', subtitle: 'Automático · Mejor coincidencia global' },
   { id: 'spotify', label: 'Spotify', subtitle: 'Pistas, álbumes y artistas de Spotify' },
-  { id: 'ytmusic', label: 'YT Music', subtitle: 'Audio oficial y versiones de estudio' },
   { id: 'youtube', label: 'YouTube', subtitle: 'Videos musicales, remixes y directos' },
+  { id: 'ytmusic', label: 'YT Music', subtitle: 'Audio oficial y versiones de estudio' },
   { id: 'applemusic', label: 'Apple Music', subtitle: 'Catálogo de Apple Music Hi-Res' },
+  { id: 'deezer', label: 'Deezer', subtitle: 'Catálogo y éxitos en alta fidelidad' },
+  { id: 'soundcloud', label: 'SoundCloud', subtitle: 'Remixes, sets y lanzamientos' },
+  { id: 'qobuz', label: 'Qobuz', subtitle: 'Catálogo Hi-Res Studio' },
 ]
 
 export function MusicStudio({
@@ -104,6 +108,9 @@ export function MusicStudio({
 
   const [library, setLibrary] = useState<LibrarySnapshot | null>(null)
   const [recommendations, setRecommendations] = useState<Track[]>([])
+  const [discover, setDiscover] = useState<DiscoverCatalog | null>(null)
+  const [discoverLoading, setDiscoverLoading] = useState(false)
+  const [discoverGenreId, setDiscoverGenreId] = useState('0')
   const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null)
   const [selectedPlaylist, setSelectedPlaylist] = useState<UserPlaylist | null>(null)
 
@@ -260,10 +267,43 @@ export function MusicStudio({
         if (!cancelled) setRecommendations([])
       })
 
+    setDiscoverGenreId('0')
+    setDiscoverLoading(true)
+    request<{ success: boolean; data?: DiscoverCatalog }>(
+      `/api/music/discover/${activeGuild.id}?genreId=0`,
+    )
+      .then((res) => {
+        if (!cancelled) setDiscover(res?.data || null)
+      })
+      .catch(() => {
+        if (!cancelled) setDiscover(null)
+      })
+      .finally(() => {
+        if (!cancelled) setDiscoverLoading(false)
+      })
+
     return () => {
       cancelled = true
     }
   }, [activeGuild.id, loadLibrary])
+
+  const handleSelectDiscoverGenre = useCallback(
+    async (genreId: string) => {
+      setDiscoverGenreId(genreId)
+      setDiscoverLoading(true)
+      try {
+        const res = await request<{ success: boolean; data?: DiscoverCatalog }>(
+          `/api/music/discover/${activeGuild.id}?genreId=${encodeURIComponent(genreId)}`,
+        )
+        if (res?.data) setDiscover(res.data)
+      } catch {
+        // Ignore transient genre fetch failure
+      } finally {
+        setDiscoverLoading(false)
+      }
+    },
+    [activeGuild.id],
+  )
 
   useEffect(() => {
     if (state?.voiceChannelId) {
@@ -328,7 +368,12 @@ export function MusicStudio({
         {
           method: 'POST',
           csrfToken,
-          body: { uri, voiceChannelId: targetVoice },
+          body: {
+            uri,
+            voiceChannelId: targetVoice,
+            ...(typeof _trackObj?.title === 'string' && _trackObj.title ? { title: _trackObj.title } : {}),
+            ...(typeof _trackObj?.author === 'string' && _trackObj.author ? { author: _trackObj.author } : {}),
+          },
         },
       )
       if (!res.ok) {
@@ -979,12 +1024,17 @@ export function MusicStudio({
               <HomeDiscoveryView
                 recent={activeLibrary?.recent || state?.history || []}
                 recommendations={recommendations}
+                discover={discover}
+                discoverLoading={discoverLoading}
+                activeGenreId={discoverGenreId}
                 topTracks={activeLibrary?.topTracks || []}
                 isLiked={isTrackLiked}
                 onToggleLike={toggleLike}
                 onPlayUri={playOrAddUri}
                 onPickPlaylist={setPlaylistPickerTrack}
-                onBrowseCategory={(q) => void runSearch(q)}
+                onSelectGenre={(genreId) => void handleSelectDiscoverGenre(genreId)}
+                onOpenAlbum={(album) => void handlePreviewAlbum(album)}
+                onOpenArtist={(artist) => void handleOpenArtist(artist)}
               />
             ) : null}
 
@@ -1715,39 +1765,42 @@ function SearchResultsView({
   )
 }
 
-const DISCOVERY_CATEGORIES = [
-  { label: 'Top Global', query: 'Top 50 Global hits', gradient: 'from-rose-600/85 to-orange-500/75' },
-  { label: 'Pop Hits', query: 'Pop hits 2025', gradient: 'from-pink-600/85 to-purple-600/75' },
-  { label: 'Urbano & Reggaetón', query: 'Reggaeton urbano hits', gradient: 'from-amber-500/85 to-red-600/75' },
-  { label: 'Rock & Indie', query: 'Indie rock classics', gradient: 'from-emerald-600/85 to-teal-700/75' },
-  { label: 'Electrónica', query: 'Electronic dance hits', gradient: 'from-cyan-500/85 to-blue-600/75' },
-  { label: 'Lo-Fi & Chill', query: 'Lofi chill beats', gradient: 'from-indigo-600/85 to-slate-700/80' },
-  { label: 'Hip-Hop & Trap', query: 'Hip Hop Trap hits', gradient: 'from-violet-600/85 to-fuchsia-600/75' },
-  { label: 'Anime & Gaming', query: 'Anime opening OST', gradient: 'from-sky-500/85 to-indigo-600/75' },
-]
-
 function HomeDiscoveryView({
   recent,
   recommendations,
+  discover,
+  discoverLoading,
+  activeGenreId,
   topTracks,
   isLiked,
   onToggleLike,
   onPlayUri,
   onPickPlaylist,
-  onBrowseCategory,
+  onSelectGenre,
+  onOpenAlbum,
+  onOpenArtist,
 }: {
   recent: Track[]
   recommendations: Track[]
+  discover: DiscoverCatalog | null
+  discoverLoading: boolean
+  activeGenreId: string
   topTracks: Track[]
   isLiked: (t?: Track | null) => boolean
   onToggleLike: (t: Track) => void
   onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
   onPickPlaylist: (t: Track) => void
-  onBrowseCategory: (query: string) => void
+  onSelectGenre: (genreId: string) => void
+  onOpenAlbum: (album: SearchAlbum) => void
+  onOpenArtist: (artist: SearchArtist) => void
 }) {
   const hour = new Date().getHours()
   const greeting =
     hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches'
+  const liveTracks = discover?.tracks || []
+  const liveAlbums = discover?.albums || []
+  const liveArtists = discover?.artists || []
+  const liveGenres = discover?.genres || []
 
   return (
     <div className="space-y-8">
@@ -1758,19 +1811,17 @@ function HomeDiscoveryView({
               {greeting}
             </h1>
             <p className="mt-0.5 text-xs text-zinc-400">
-              Retoma lo que estabas escuchando o explora el catálogo
+              Retoma lo que estabas escuchando o explora lanzamientos en vivo
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-zinc-300">
-            <Clock className="h-3.5 w-3.5 text-rose-400" />
-            Recientes
-          </span>
+          {recent.length > 0 ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-zinc-300">
+              <Clock className="h-3.5 w-3.5 text-rose-400" />
+              Recientes
+            </span>
+          ) : null}
         </div>
-        {recent.length === 0 ? (
-          <p className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-xs text-zinc-500">
-            Aún no hay historial reciente. Busca una canción arriba o elige una categoría abajo para empezar.
-          </p>
-        ) : (
+        {recent.length > 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
             {recent.slice(0, 8).map((track, idx) => {
               const art = safeImageUrl(track.artworkUrl)
@@ -1799,7 +1850,7 @@ function HomeDiscoveryView({
               )
             })}
           </div>
-        )}
+        ) : null}
       </section>
 
       {recent.length > 0 && recommendations.length > 0 ? (
@@ -1938,28 +1989,210 @@ function HomeDiscoveryView({
         </section>
       ) : null}
 
-      <section>
-        <div className="mb-3 flex items-center gap-2">
-          <Disc3 className="h-4 w-4 text-rose-400" />
-          <h2 className="text-lg font-bold text-white">Explorar catálogo</h2>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {DISCOVERY_CATEGORIES.map((cat) => (
-            <button
-              key={cat.label}
-              type="button"
-              onClick={() => onBrowseCategory(cat.query)}
-              className={`group relative overflow-hidden rounded-xl bg-gradient-to-br ${cat.gradient} p-4 text-left shadow-md transition hover:scale-[1.02] hover:brightness-110`}
-            >
-              <p className="relative z-10 text-sm font-extrabold tracking-tight text-white">
-                {cat.label}
-              </p>
-              <p className="relative z-10 mt-0.5 text-[11px] text-white/80">Explorar</p>
-              <Disc3 className="pointer-events-none absolute -bottom-3 -right-3 h-16 w-16 rotate-12 text-black/20 transition duration-300 group-hover:rotate-45" />
-            </button>
-          ))}
-        </div>
-      </section>
+      {liveGenres.length > 0 || liveTracks.length > 0 || discoverLoading ? (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Radio className="h-4 w-4 text-rose-400" />
+              <h2 className="text-lg font-bold text-white">Tendencias en vivo</h2>
+              {discoverLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-400" /> : null}
+            </div>
+            {liveGenres.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onSelectGenre('0')}
+                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                    activeGenreId === '0'
+                      ? 'bg-rose-500 text-white'
+                      : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  Global
+                </button>
+                {liveGenres.slice(0, 7).map((genre) => (
+                  <button
+                    key={genre.id}
+                    type="button"
+                    onClick={() => onSelectGenre(genre.id)}
+                    className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                      activeGenreId === genre.id
+                        ? 'bg-rose-500 text-white'
+                        : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    {genre.name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          {liveTracks.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {liveTracks.slice(0, 10).map((track, idx) => {
+                const art = safeImageUrl(track.artworkUrl)
+                const liked = isLiked(track)
+                return (
+                  <div
+                    key={`${track.uri || track.title}-chart-${idx}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => onPlayUri(track.uri, track.title, track)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        onPlayUri(track.uri, track.title, track)
+                      }
+                    }}
+                    className="group cursor-pointer rounded-xl border border-white/5 bg-white/[0.03] p-3 transition hover:bg-white/[0.08]"
+                  >
+                    <div className="relative overflow-hidden rounded-lg bg-zinc-900">
+                      {art ? (
+                        <img
+                          src={art}
+                          alt={track.title}
+                          className="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex aspect-square w-full items-center justify-center text-zinc-500">
+                          <Disc3 className="h-8 w-8" />
+                        </div>
+                      )}
+                      <span className="absolute left-2 top-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
+                        #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onPlayUri(track.uri, track.title, track)
+                        }}
+                        aria-label={`Reproducir ${track.title}`}
+                        className="absolute bottom-2 right-2 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition hover:scale-105 hover:bg-rose-400 group-hover:translate-y-0 group-hover:opacity-100"
+                      >
+                        <Play className="h-4 w-4 fill-current" />
+                      </button>
+                    </div>
+                    <p className="mt-2.5 truncate text-xs font-semibold text-white">{track.title}</p>
+                    <div className="mt-1 flex items-center justify-between gap-1.5">
+                      <p className="flex min-w-0 items-center gap-1 truncate text-[11px] text-zinc-400">
+                        {track.sourceName ? (
+                          <PlatformIcon source={track.sourceName} className="h-3 w-3 shrink-0" />
+                        ) : null}
+                        <span className="truncate">{track.author}</span>
+                      </p>
+                      <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition group-hover:opacity-100">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onToggleLike(track)
+                          }}
+                          aria-label="Favorito"
+                          className={`rounded p-1 ${liked ? 'text-rose-500' : 'text-zinc-400 hover:text-white'}`}
+                        >
+                          <Heart className={`h-3 w-3 ${liked ? 'fill-current' : ''}`} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onPickPlaylist(track)
+                          }}
+                          aria-label="Añadir a playlist"
+                          className="rounded p-1 text-zinc-400 hover:text-white"
+                        >
+                          <ListPlus className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      {liveAlbums.length > 0 ? (
+        <section>
+          <div className="mb-3 flex items-center gap-2">
+            <Disc3 className="h-4 w-4 text-rose-400" />
+            <h2 className="text-lg font-bold text-white">Álbumes populares</h2>
+          </div>
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {liveAlbums.slice(0, 10).map((album, idx) => {
+              const art = safeImageUrl(album.artworkUrl)
+              return (
+                <button
+                  key={`${album.uri}-${idx}`}
+                  type="button"
+                  onClick={() => onOpenAlbum(album)}
+                  className="group rounded-xl border border-white/5 bg-white/[0.03] p-3 text-left transition hover:bg-white/[0.08]"
+                >
+                  <div className="relative overflow-hidden rounded-lg bg-zinc-900">
+                    {art ? (
+                      <img
+                        src={art}
+                        alt={album.title}
+                        className="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex aspect-square w-full items-center justify-center text-zinc-500">
+                        <Disc3 className="h-8 w-8" />
+                      </div>
+                    )}
+                    <span className="absolute bottom-2 right-2 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100">
+                      <Play className="h-4 w-4 fill-current" />
+                    </span>
+                  </div>
+                  <p className="mt-2.5 truncate text-xs font-semibold text-white">{album.title}</p>
+                  <p className="mt-0.5 truncate text-[11px] text-zinc-400">{album.author}</p>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {liveArtists.length > 0 ? (
+        <section>
+          <div className="mb-3 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-rose-400" />
+            <h2 className="text-lg font-bold text-white">Artistas destacados</h2>
+          </div>
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+            {liveArtists.slice(0, 10).map((artist, idx) => {
+              const art = safeImageUrl(artist.artworkUrl)
+              return (
+                <button
+                  key={`${artist.uri}-${idx}`}
+                  type="button"
+                  onClick={() => onOpenArtist(artist)}
+                  className="group flex flex-col items-center rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition hover:bg-white/[0.08]"
+                >
+                  <div className="relative h-24 w-24 overflow-hidden rounded-full bg-zinc-900 shadow-lg">
+                    {art ? (
+                      <img
+                        src={art}
+                        alt={artist.title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-zinc-500">
+                        <Disc3 className="h-8 w-8" />
+                      </div>
+                    )}
+                  </div>
+                  <p className="mt-3 w-full truncate text-xs font-semibold text-white">{artist.title}</p>
+                  <p className="mt-0.5 text-[11px] text-zinc-400">Artista</p>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      ) : null}
 
       {topTracks.length > 0 ? (
         <section>

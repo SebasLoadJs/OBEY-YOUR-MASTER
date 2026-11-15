@@ -11,6 +11,8 @@ function catalogUri(value, kind) {
     if (url.hostname === 'open.spotify.com' && new RegExp(`^/${kind}/[A-Za-z0-9]{22}$`).test(url.pathname)) return url.origin + url.pathname
     const apple = url.pathname.match(new RegExp(`^/([a-z]{2})/${kind}/(?:[^/]+/)?(\\d+)$`))
     if (url.hostname === 'music.apple.com' && apple) return `${url.origin}/${apple[1]}/${kind}/${apple[2]}`
+    const deezer = url.pathname.match(new RegExp(`^(?:/[a-z]{2})?/${kind}/(\\d+)$`))
+    if ((url.hostname === 'www.deezer.com' || url.hostname === 'deezer.com') && deezer) return `https://www.deezer.com/${kind}/${deezer[1]}`
   } catch {}
   return null
 }
@@ -21,7 +23,7 @@ function normalizeArtist(item) {
   const uri = artistUri(plugin.url || info.uri), title = String(plugin.author || info.title || info.name || '').trim()
   if (!uri || !title) return null
   return { type: 'artist', title, author: title, uri, identifier: uri.split('/').at(-1),
-    sourceName: uri.includes('open.spotify.com') ? 'spotify' : 'applemusic', artworkUrl: image(plugin.artworkUrl || info.artworkUrl) }
+    sourceName: uri.includes('open.spotify.com') ? 'spotify' : uri.includes('deezer.com') ? 'deezer' : 'applemusic', artworkUrl: image(plugin.artworkUrl || info.artworkUrl) }
 }
 function normalizeAlbum(item) {
   const info = item?.info || item || {}, plugin = item?.pluginInfo || {}
@@ -29,7 +31,7 @@ function normalizeAlbum(item) {
   if (!uri || !title) return null
   const count = Number(plugin.totalTracks ?? plugin.trackCount ?? info.totalTracks)
   return { type: 'album', title, author: String(plugin.author || info.author || '').trim(), uri,
-    sourceName: uri.includes('open.spotify.com') ? 'spotify' : 'applemusic', artworkUrl: image(plugin.artworkUrl || info.artworkUrl),
+    sourceName: uri.includes('open.spotify.com') ? 'spotify' : uri.includes('deezer.com') ? 'deezer' : 'applemusic', artworkUrl: image(plugin.artworkUrl || info.artworkUrl),
     ...(Number.isInteger(count) && count > 0 ? { totalTracks: count } : {}) }
 }
 function albumsFromTracks(tracks) {
@@ -51,6 +53,13 @@ async function getArtist(client, value, { guildId, signal } = {}) {
   if (!cache) { cache = new Map(); caches.set(client, cache) }
   const cached = cache.get(uri)
   if (cached && cached.expires > Date.now()) return cached.value
+  if (uri.includes('deezer.com/artist/')) {
+    const profile = await require('./catalog/discover').fetchDeezerArtist(uri).catch(() => null)
+    if (!profile) throw Object.assign(Error('No se pudieron cargar las canciones populares del artista.'), { code: 'artist_unavailable', reason: 'provider_unavailable' })
+    if (cache.size >= 100) cache.delete(cache.keys().next().value)
+    cache.set(uri, { expires: Date.now() + 60000, value: profile })
+    return profile
+  }
   const candidates = client.nodePool?.candidates(guildId) || [client.music?.getNode?.(guildId)].filter(Boolean)
   const score = node => Number(Boolean(client.nodePool?.supportsPlugin?.(nodeId(node), 'lavasrc'))) * 2 + Number(Boolean(client.nodePool?.supportsPlugin?.(nodeId(node), 'lavasearch')))
   const nodes = candidates.slice().sort((a, b) => score(b) - score(a))

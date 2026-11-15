@@ -702,14 +702,20 @@ module.exports = async client => {
     try {
       const { normalizePublicTrack } = require('../services/music/utils')
       const identifier = uri.replace(/^spotify:(album|playlist):([A-Za-z0-9]{22})$/, 'https://open.spotify.com/$1/$2')
-      const result = await music.search(identifier, req.session.user.username, { guildId })
+      const result = await music.search(identifier, req.session.user.username, { guildId }).catch(() => null)
+      if (result && ['playlist', 'album'].includes(result.loadType)) {
+        const tracks = (result.tracks || []).map(t => normalizePublicTrack(t)).filter(Boolean)
+        if (tracks.length) return res.json({ ok: true, title: result.playlistName || 'Colección', tracks })
+      }
+      if (/^https?:\/\/(?:www\.)?deezer\.com\/(?:[a-z]{2}\/)?(?:album|playlist)\/\d+/i.test(identifier)) {
+        const dz = await require('../services/music/catalog/discover').fetchDeezerCollection(identifier).catch(() => null)
+        if (dz?.tracks?.length) return res.json({ ok: true, title: dz.title, tracks: dz.tracks })
+      }
       if (!result) return res.json({ ok: false, error: 'collection_unavailable' })
       if (!['playlist', 'album'].includes(result.loadType)) {
         return res.json({ ok: false, error: 'collection_not_supported' })
       }
-      const tracks = (result.tracks || []).map(t => normalizePublicTrack(t)).filter(Boolean)
-      if (!tracks.length) return res.json({ ok: false, error: 'collection_no_tracks' })
-      res.json({ ok: true, title: result.playlistName || 'Colección', tracks })
+      return res.json({ ok: false, error: 'collection_no_tracks' })
     } catch (e) {
       // Never pass upstream provider/transport exception messages to the browser.
       const { catalogFailure } = require('../services/music/catalog/errors')

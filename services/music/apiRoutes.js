@@ -97,6 +97,9 @@ module.exports = (app, client, {
     res.set('Cache-Control', 'private, no-store')
     ok(res, await repository.getLikedSongs(uid(req)))
   }))
+  app.get('/api/music/discover/:guildId', apiAuth, requireFreshGuildPermissions, guildAccess,
+    wrap(async (req, res) => ok(res, await require('./catalog/discover').fetchChart(req.query.genreId || '0'))))
+
   app.get('/api/music/recommendations/:guildId', apiAuth, requireFreshGuildPermissions, guildAccess, wrap(async (req, res) => {
     const { allowedMusicTrack } = require('./nodes/config')
     const state = music()?.getState?.(req.params.guildId)
