@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Disc3, Heart, Maximize2, Minimize2, Mic2, RotateCcw, User2, X } from 'lucide-react'
+import { Disc3, Heart, ListMusic, Maximize2, Minimize2, Mic2, Play, RotateCcw, User2, X } from 'lucide-react'
 import { formatDuration, formatSourceName, safeImageUrl } from '../../lib/api'
 import type { LyricsResponse, PlayerState } from '../../lib/types'
 import {
@@ -23,6 +23,7 @@ export function NowPlayingPanel({
   lyricsLoading: externalLyricsLoading,
   onToggleLike,
   onSeek,
+  onJump,
   onOpenFullLyrics,
   onClose,
 }: {
@@ -34,6 +35,7 @@ export function NowPlayingPanel({
   lyricsLoading?: boolean
   onToggleLike: () => void
   onSeek?: (positionMs: number) => void
+  onJump?: (pos: number) => void
   onOpenFullLyrics?: () => void
   onClose: () => void
 }) {
@@ -408,6 +410,55 @@ export function NowPlayingPanel({
               </div>
             </dl>
           </div>
+
+          {/* Up Next peek drawer */}
+          {(() => {
+            const upNext = (state?.queue || []).filter((t) => (t.pos ?? 0) > 0).slice(0, 4)
+            if (upNext.length === 0) return null
+            return (
+              <div className="rounded-xl border border-white/10 bg-[#16161b] p-4">
+                <div className="mb-2.5 flex items-center justify-between">
+                  <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <ListMusic className="h-3.5 w-3.5 text-rose-400" />
+                    A continuación
+                  </h4>
+                  <span className="text-[11px] tabular-nums text-zinc-500">{upNext.length}</span>
+                </div>
+                <div className="space-y-1.5">
+                  {upNext.map((nextTrack, idx) => {
+                    const pos = nextTrack.pos || idx + 1
+                    const nextArt = safeImageUrl(nextTrack.artworkUrl)
+                    return (
+                      <button
+                        key={`${nextTrack.uri || nextTrack.title}-${pos}`}
+                        type="button"
+                        onClick={() => onJump?.(pos)}
+                        className="group flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition hover:bg-white/5"
+                      >
+                        {nextArt ? (
+                          <img src={nextArt} alt="" className="h-8 w-8 shrink-0 rounded object-cover" />
+                        ) : (
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-zinc-800 text-zinc-500">
+                            <Disc3 className="h-3.5 w-3.5" />
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-medium text-zinc-200 group-hover:text-white">
+                            {nextTrack.title}
+                          </p>
+                          <p className="truncate text-[11px] text-zinc-500">{nextTrack.author}</p>
+                        </div>
+                        <span className="shrink-0 text-[11px] tabular-nums text-zinc-500 group-hover:hidden">
+                          {formatDuration(nextTrack.length, nextTrack.isStream)}
+                        </span>
+                        <Play className="hidden h-3.5 w-3.5 shrink-0 fill-current text-rose-400 group-hover:block" />
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })()}
         </div>
       )}
     </aside>

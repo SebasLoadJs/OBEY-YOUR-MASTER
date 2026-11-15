@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { toast } from 'sonner'
 import {
@@ -11,14 +11,17 @@ import {
   ChevronRight,
   Clock,
   Disc3,
+  GripVertical,
   Heart,
   Home,
   ListMusic,
   ListPlus,
   Loader2,
+  MoreVertical,
   Play,
   Plus,
   Radio,
+  ScrollText,
   Search,
   Sparkles,
   Trash2,
@@ -50,6 +53,7 @@ import { PlatformIcon } from './PlatformIcons'
 import { CustomSelect } from '../CustomSelect'
 
 type SearchTab = 'tracks' | 'albums' | 'artists'
+type SessionActivityEntry = { id: string; text: string; time: string }
 
 const SOURCE_OPTIONS: Array<{ id: SearchSource; label: string; subtitle: string }> = [
   { id: 'auto', label: 'Todo', subtitle: 'Automático · Mejor coincidencia global' },
@@ -110,6 +114,81 @@ export function MusicStudio({
   const [banner, setBanner] = useState<string | null>(null)
   const [playlistPickerTrack, setPlaylistPickerTrack] = useState<Track | null>(null)
   const [albumPreview, setAlbumPreview] = useState<{ title: string; tracks: Track[] } | null>(null)
+  const [activityOpen, setActivityOpen] = useState(false)
+  const [activityFeed, setActivityFeed] = useState<SessionActivityEntry[]>([])
+  const prevStateRef = useRef<{
+    playbackId?: string
+    paused?: boolean
+    volume?: number
+    filter?: string
+    loop?: string
+    shuffle?: boolean
+    autoplay?: boolean
+    queueTotal?: number
+  } | null>(null)
+
+  const pushActivity = useCallback((text: string) => {
+    const now = new Date()
+    const time = now.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    setActivityFeed((prev) => [{ id: `${now.getTime()}-${Math.random()}`, text, time }, ...prev].slice(0, 25))
+  }, [])
+
+  useEffect(() => {
+    setActivityFeed([])
+    prevStateRef.current = null
+  }, [activeGuild.id])
+
+  useEffect(() => {
+    if (!state) return
+    const prev = prevStateRef.current
+    if (!prev) {
+      prevStateRef.current = {
+        playbackId: state.playbackId,
+        paused: state.paused,
+        volume: state.volume,
+        filter: state.filter,
+        loop: state.loop,
+        shuffle: state.shuffle,
+        autoplay: state.autoplay,
+        queueTotal: state.queueTotal,
+      }
+      return
+    }
+    if (state.playbackId && state.playbackId !== prev.playbackId && state.current?.title) {
+      pushActivity(`Reproduciendo "${state.current.title}"${state.current.requester ? ` (${state.current.requester})` : ''}`)
+    }
+    if (state.paused !== prev.paused) {
+      pushActivity(state.paused ? 'Reproducción en pausa' : 'Reproducción reanudada')
+    }
+    if (typeof state.volume === 'number' && state.volume !== prev.volume) {
+      pushActivity(`Volumen ajustado a ${state.volume}%`)
+    }
+    if (state.filter && state.filter !== prev.filter) {
+      pushActivity(`Filtro de audio: ${state.filter === 'off' || state.filter === 'none' ? 'Desactivado' : state.filter}`)
+    }
+    if (state.loop && state.loop !== prev.loop) {
+      pushActivity(`Modo repetición: ${state.loop}`)
+    }
+    if (typeof state.shuffle === 'boolean' && state.shuffle !== prev.shuffle) {
+      pushActivity(state.shuffle ? 'Modo aleatorio activado' : 'Modo aleatorio desactivado')
+    }
+    if (typeof state.autoplay === 'boolean' && state.autoplay !== prev.autoplay) {
+      pushActivity(state.autoplay ? 'Autoplay activado' : 'Autoplay desactivado')
+    }
+    if (typeof state.queueTotal === 'number' && state.queueTotal !== prev.queueTotal && state.queueTotal > (prev.queueTotal ?? 0)) {
+      pushActivity(`Cola actualizada (${state.queueTotal} en espera)`)
+    }
+    prevStateRef.current = {
+      playbackId: state.playbackId,
+      paused: state.paused,
+      volume: state.volume,
+      filter: state.filter,
+      loop: state.loop,
+      shuffle: state.shuffle,
+      autoplay: state.autoplay,
+      queueTotal: state.queueTotal,
+    }
+  }, [state, pushActivity])
 
   const navigate = useCallback(
     (nextView: StudioView) => {
@@ -502,6 +581,51 @@ export function MusicStudio({
                 onNodeChanged={() => void realMusic.refresh()}
               />
 
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setActivityOpen((prev) => !prev)}
+                  title="Actividad en vivo de la sesión"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:bg-white/10"
+                >
+                  <ScrollText className="h-3.5 w-3.5 text-rose-400" />
+                  <span className="hidden md:inline">Actividad</span>
+                  {activityFeed.length > 0 ? (
+                    <span className="rounded-full bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">
+                      {activityFeed.length}
+                    </span>
+                  ) : null}
+                </button>
+                {activityOpen ? (
+                  <div className="absolute right-0 top-10 z-40 w-80 rounded-2xl border border-white/10 bg-[#141419] p-3 shadow-2xl">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-xs font-bold text-white">Actividad de la sesión</span>
+                      <button
+                        type="button"
+                        onClick={() => setActivityOpen(false)}
+                        className="rounded p-0.5 text-zinc-400 hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    {activityFeed.length === 0 ? (
+                      <p className="py-4 text-center text-xs text-zinc-500">
+                        Los cambios en vivo de la sesión aparecerán aquí.
+                      </p>
+                    ) : (
+                      <div className="max-h-64 space-y-1.5 overflow-y-auto pr-1">
+                        {activityFeed.map((item) => (
+                          <div key={item.id} className="rounded-lg bg-white/[0.03] px-2.5 py-2 text-xs">
+                            <p className="text-zinc-200">{item.text}</p>
+                            <p className="mt-0.5 text-[10px] tabular-nums text-zinc-500">{item.time}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+
               <button
                 type="button"
                 onClick={() => realMusic.reconnect()}
@@ -652,6 +776,7 @@ export function MusicStudio({
                   if (state?.current) void toggleLike(state.current)
                 }}
                 onSeek={(posMs) => void handleAction('seek', posMs)}
+                onJump={(pos) => void handleAction('jump', pos)}
                 onOpenFullLyrics={() => setLyricsOpen(true)}
                 onClose={() => setRightPanelOpen(false)}
               />
@@ -814,6 +939,29 @@ function QueueView({
   onExplore: () => void
   onPickPlaylist: (t: Track) => void
 }) {
+  const [draggedPos, setDraggedPos] = useState<number | null>(null)
+  const [dropTargetPos, setDropTargetPos] = useState<number | null>(null)
+  const [contextMenu, setContextMenu] = useState<{
+    track: Track
+    pos: number
+    x: number
+    y: number
+  } | null>(null)
+
+  useEffect(() => {
+    if (!contextMenu) return
+    const close = () => setContextMenu(null)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+    }
+    window.addEventListener('click', close)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('click', close)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [contextMenu])
+
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
@@ -821,7 +969,7 @@ function QueueView({
           <h1 className="text-xl font-bold text-white">Cola de reproducción</h1>
           <p className="text-xs text-zinc-400">
             {upcoming.length > 0
-              ? `${upcoming.length} ${upcoming.length === 1 ? 'pista en espera' : 'pistas en espera'}`
+              ? `${upcoming.length} ${upcoming.length === 1 ? 'pista en espera' : 'pistas en espera'} · Arrastra para reordenar o haz clic derecho`
               : 'No hay canciones en espera'}
           </p>
         </div>
@@ -853,7 +1001,7 @@ function QueueView({
         </div>
       ) : (
         <div className="overflow-hidden rounded-xl border border-white/10 bg-black/20">
-          <div className="grid grid-cols-[40px_1fr_130px_65px_124px] items-center gap-3 border-b border-white/10 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 max-sm:grid-cols-[32px_1fr_96px]">
+          <div className="grid grid-cols-[54px_1fr_130px_65px_144px] items-center gap-3 border-b border-white/10 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 max-sm:grid-cols-[42px_1fr_96px]">
             <span>#</span>
             <span>Título</span>
             <span className="max-sm:hidden">Añadido por</span>
@@ -870,19 +1018,58 @@ function QueueView({
               const pos = track.pos || idx + 1
               const art = safeImageUrl(track.artworkUrl)
               const liked = isLiked(track)
+              const isDragging = draggedPos === pos
+              const isDropTarget = dropTargetPos === pos && draggedPos !== null && draggedPos !== pos
               return (
                 <div
                   key={`${track.uri || track.title}-${pos}`}
-                  className="group grid grid-cols-[40px_1fr_130px_65px_124px] items-center gap-3 border-b border-white/5 px-4 py-2.5 text-sm transition last:border-0 hover:bg-white/[0.04] max-sm:grid-cols-[32px_1fr_96px]"
+                  draggable
+                  onDragStart={(e) => {
+                    setDraggedPos(pos)
+                    e.dataTransfer.effectAllowed = 'move'
+                    e.dataTransfer.setData('text/plain', String(pos))
+                  }}
+                  onDragOver={(e) => {
+                    e.preventDefault()
+                    e.dataTransfer.dropEffect = 'move'
+                    if (dropTargetPos !== pos) setDropTargetPos(pos)
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    const from = draggedPos
+                    setDraggedPos(null)
+                    setDropTargetPos(null)
+                    if (from !== null && from !== pos) {
+                      onMove(from, pos)
+                    }
+                  }}
+                  onDragEnd={() => {
+                    setDraggedPos(null)
+                    setDropTargetPos(null)
+                  }}
+                  onContextMenu={(e) => {
+                    e.preventDefault()
+                    const menuW = 200
+                    const menuH = 210
+                    const x = Math.min(e.clientX, window.innerWidth - menuW - 12)
+                    const y = Math.min(e.clientY, window.innerHeight - menuH - 12)
+                    setContextMenu({ track, pos, x, y })
+                  }}
+                  className={`group grid grid-cols-[54px_1fr_130px_65px_144px] items-center gap-3 border-b border-white/5 px-4 py-2.5 text-sm transition last:border-0 hover:bg-white/[0.04] max-sm:grid-cols-[42px_1fr_96px] ${
+                    isDragging ? 'opacity-40' : ''
+                  } ${isDropTarget ? 'border-t-2 border-t-rose-500 bg-rose-500/10' : ''}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => onJump(pos)}
-                    title="Saltar a esta canción"
-                    className="text-left text-xs tabular-nums text-zinc-500 group-hover:text-rose-400"
-                  >
-                    {pos}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <GripVertical className="h-3.5 w-3.5 cursor-grab text-zinc-600 opacity-0 transition group-hover:opacity-100" />
+                    <button
+                      type="button"
+                      onClick={() => onJump(pos)}
+                      title="Saltar a esta canción"
+                      className="text-left text-xs tabular-nums text-zinc-500 group-hover:text-rose-400"
+                    >
+                      {pos}
+                    </button>
+                  </div>
                   <div className="flex min-w-0 items-center gap-3">
                     {art ? (
                       <img src={art} alt={track.title} className="h-9 w-9 shrink-0 rounded object-cover" />
@@ -942,12 +1129,21 @@ function QueueView({
                     </button>
                     <button
                       type="button"
-                      onClick={() => onRemove(pos)}
-                      title="Quitar de la cola"
-                      aria-label="Quitar de la cola"
-                      className="rounded p-1 text-zinc-500 hover:text-rose-400"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        const rect = e.currentTarget.getBoundingClientRect()
+                        setContextMenu({
+                          track,
+                          pos,
+                          x: Math.min(rect.left - 150, window.innerWidth - 212),
+                          y: Math.min(rect.bottom + 6, window.innerHeight - 220),
+                        })
+                      }}
+                      title="Más opciones"
+                      aria-label="Más opciones"
+                      className="rounded p-1 text-zinc-500 hover:text-white"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <MoreVertical className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
@@ -956,6 +1152,73 @@ function QueueView({
           )}
         </div>
       )}
+
+      {contextMenu ? (
+        <div
+          style={{ left: contextMenu.x, top: contextMenu.y }}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed z-50 w-48 overflow-hidden rounded-xl border border-white/10 bg-[#181820] p-1.5 shadow-2xl"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              onJump(contextMenu.pos)
+              setContextMenu(null)
+            }}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/10"
+          >
+            <Play className="h-3.5 w-3.5 text-rose-400" />
+            Reproducir ahora
+          </button>
+          {contextMenu.pos > 1 ? (
+            <button
+              type="button"
+              onClick={() => {
+                onMove(contextMenu.pos, 1)
+                setContextMenu(null)
+              }}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/10"
+            >
+              <ArrowUp className="h-3.5 w-3.5 text-zinc-400" />
+              Mover al siguiente
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => {
+              onPickPlaylist(contextMenu.track)
+              setContextMenu(null)
+            }}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/10"
+          >
+            <ListPlus className="h-3.5 w-3.5 text-zinc-400" />
+            Añadir a playlist
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onToggleLike(contextMenu.track)
+              setContextMenu(null)
+            }}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-200 hover:bg-white/10"
+          >
+            <Heart className={`h-3.5 w-3.5 ${isLiked(contextMenu.track) ? 'fill-current text-rose-500' : 'text-zinc-400'}`} />
+            {isLiked(contextMenu.track) ? 'Quitar de favoritos' : 'Añadir a favoritos'}
+          </button>
+          <div className="my-1 border-t border-white/10" />
+          <button
+            type="button"
+            onClick={() => {
+              onRemove(contextMenu.pos)
+              setContextMenu(null)
+            }}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-rose-300 hover:bg-rose-500/15"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            Quitar de la cola
+          </button>
+        </div>
+      ) : null}
     </div>
   )
 }
