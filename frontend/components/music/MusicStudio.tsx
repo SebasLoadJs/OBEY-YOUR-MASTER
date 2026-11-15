@@ -813,7 +813,7 @@ export function MusicStudio({
 
             <div className="flex shrink-0 items-center gap-1.5">
               {voiceChannels.length > 0 ? (
-                <div className="max-w-[145px] sm:max-w-[200px]">
+                <div className="max-w-[125px] sm:max-w-[155px]">
                   <CustomSelect
                     variant="pill"
                     align="right"
@@ -982,6 +982,7 @@ export function MusicStudio({
                 onToggleLike={toggleLike}
                 onPlayUri={playOrAddUri}
                 onPickPlaylist={setPlaylistPickerTrack}
+                onBrowseCategory={(q) => void runSearch(q)}
               />
             ) : null}
 
@@ -1704,6 +1705,17 @@ function SearchResultsView({
   )
 }
 
+const DISCOVERY_CATEGORIES = [
+  { label: 'Top Global', query: 'Top 50 Global hits', gradient: 'from-rose-600/85 to-orange-500/75' },
+  { label: 'Pop Hits', query: 'Pop hits 2025', gradient: 'from-pink-600/85 to-purple-600/75' },
+  { label: 'Urbano & Reggaetón', query: 'Reggaeton urbano hits', gradient: 'from-amber-500/85 to-red-600/75' },
+  { label: 'Rock & Indie', query: 'Indie rock classics', gradient: 'from-emerald-600/85 to-teal-700/75' },
+  { label: 'Electrónica', query: 'Electronic dance hits', gradient: 'from-cyan-500/85 to-blue-600/75' },
+  { label: 'Lo-Fi & Chill', query: 'Lofi chill beats', gradient: 'from-indigo-600/85 to-slate-700/80' },
+  { label: 'Hip-Hop & Trap', query: 'Hip Hop Trap hits', gradient: 'from-violet-600/85 to-fuchsia-600/75' },
+  { label: 'Anime & Gaming', query: 'Anime opening OST', gradient: 'from-sky-500/85 to-indigo-600/75' },
+]
+
 function HomeDiscoveryView({
   recent,
   recommendations,
@@ -1712,6 +1724,7 @@ function HomeDiscoveryView({
   onToggleLike,
   onPlayUri,
   onPickPlaylist,
+  onBrowseCategory,
 }: {
   recent: Track[]
   recommendations: Track[]
@@ -1720,6 +1733,7 @@ function HomeDiscoveryView({
   onToggleLike: (t: Track) => void
   onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
   onPickPlaylist: (t: Track) => void
+  onBrowseCategory: (query: string) => void
 }) {
   const hour = new Date().getHours()
   const greeting =
@@ -1734,7 +1748,7 @@ function HomeDiscoveryView({
               {greeting}
             </h1>
             <p className="mt-0.5 text-xs text-zinc-400">
-              Retoma lo que estabas escuchando o descubre algo nuevo
+              Retoma lo que estabas escuchando o explora el catálogo
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-zinc-300">
@@ -1744,7 +1758,7 @@ function HomeDiscoveryView({
         </div>
         {recent.length === 0 ? (
           <p className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-xs text-zinc-500">
-            Aún no hay historial reciente. Busca una canción arriba para empezar.
+            Aún no hay historial reciente. Busca una canción arriba o elige una categoría abajo para empezar.
           </p>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -1755,10 +1769,10 @@ function HomeDiscoveryView({
                   key={`${track.uri || track.title}-${idx}`}
                   type="button"
                   onClick={() => onPlayUri(track.uri, track.title, track)}
-                  className="group flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.04] p-2.5 text-left transition hover:bg-white/[0.08]"
+                  className="group flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.04] p-2.5 text-left transition hover:bg-white/[0.09]"
                 >
                   {art ? (
-                    <img src={art} alt={track.title} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                    <img src={art} alt={track.title} className="h-12 w-12 shrink-0 rounded-lg object-cover shadow" />
                   ) : (
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-zinc-500">
                       <Disc3 className="h-5 w-5" />
@@ -1768,7 +1782,9 @@ function HomeDiscoveryView({
                     <p className="truncate text-xs font-semibold text-white">{track.title}</p>
                     <p className="truncate text-[11px] text-zinc-400">{track.author}</p>
                   </div>
-                  <Play className="h-4 w-4 shrink-0 text-rose-400 opacity-0 transition group-hover:opacity-100" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-md transition group-hover:opacity-100">
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                  </span>
                 </button>
               )
             })}
@@ -1778,20 +1794,117 @@ function HomeDiscoveryView({
 
       {recommendations.length > 0 ? (
         <section>
-          <div className="mb-3 flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-rose-400" />
-            <h2 className="text-lg font-bold text-white">Recomendaciones para ti</h2>
+          <div className="mb-3 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-rose-400" />
+              <h2 className="text-lg font-bold text-white">Recomendaciones para ti</h2>
+            </div>
+            <span className="text-[11px] text-zinc-500">{recommendations.length} pistas</span>
           </div>
-          <TrackRows
-            tracks={recommendations}
-            emptyText=""
-            isLiked={isLiked}
-            onToggleLike={onToggleLike}
-            onPlayUri={onPlayUri}
-            onPickPlaylist={onPickPlaylist}
-          />
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {recommendations.slice(0, 10).map((track, idx) => {
+              const art = safeImageUrl(track.artworkUrl)
+              const liked = isLiked(track)
+              return (
+                <div
+                  key={`${track.uri || track.title}-${idx}`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onPlayUri(track.uri, track.title, track)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      onPlayUri(track.uri, track.title, track)
+                    }
+                  }}
+                  className="group cursor-pointer rounded-xl border border-white/5 bg-white/[0.03] p-3 transition hover:bg-white/[0.08]"
+                >
+                  <div className="relative overflow-hidden rounded-lg bg-zinc-900">
+                    {art ? (
+                      <img
+                        src={art}
+                        alt={track.title}
+                        className="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex aspect-square w-full items-center justify-center text-zinc-500">
+                        <Disc3 className="h-8 w-8" />
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onPlayUri(track.uri, track.title, track)
+                      }}
+                      aria-label={`Reproducir ${track.title}`}
+                      className="absolute bottom-2 right-2 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition hover:scale-105 hover:bg-rose-400 group-hover:translate-y-0 group-hover:opacity-100"
+                    >
+                      <Play className="h-4 w-4 fill-current" />
+                    </button>
+                  </div>
+                  <p className="mt-2.5 truncate text-xs font-semibold text-white">{track.title}</p>
+                  <div className="mt-1 flex items-center justify-between gap-1.5">
+                    <p className="flex min-w-0 items-center gap-1 truncate text-[11px] text-zinc-400">
+                      {track.sourceName ? (
+                        <PlatformIcon source={track.sourceName} className="h-3 w-3 shrink-0" />
+                      ) : null}
+                      <span className="truncate">{track.author}</span>
+                    </p>
+                    <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition group-hover:opacity-100">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onToggleLike(track)
+                        }}
+                        aria-label="Favorito"
+                        className={`rounded p-1 ${liked ? 'text-rose-500' : 'text-zinc-400 hover:text-white'}`}
+                      >
+                        <Heart className={`h-3 w-3 ${liked ? 'fill-current' : ''}`} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onPickPlaylist(track)
+                        }}
+                        aria-label="Añadir a playlist"
+                        className="rounded p-1 text-zinc-400 hover:text-white"
+                      >
+                        <ListPlus className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </section>
       ) : null}
+
+      <section>
+        <div className="mb-3 flex items-center gap-2">
+          <Disc3 className="h-4 w-4 text-rose-400" />
+          <h2 className="text-lg font-bold text-white">Explorar catálogo</h2>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {DISCOVERY_CATEGORIES.map((cat) => (
+            <button
+              key={cat.label}
+              type="button"
+              onClick={() => onBrowseCategory(cat.query)}
+              className={`group relative overflow-hidden rounded-xl bg-gradient-to-br ${cat.gradient} p-4 text-left shadow-md transition hover:scale-[1.02] hover:brightness-110`}
+            >
+              <p className="relative z-10 text-sm font-extrabold tracking-tight text-white">
+                {cat.label}
+              </p>
+              <p className="relative z-10 mt-0.5 text-[11px] text-white/80">Explorar</p>
+              <Disc3 className="pointer-events-none absolute -bottom-3 -right-3 h-16 w-16 rotate-12 text-black/20 transition duration-300 group-hover:rotate-45" />
+            </button>
+          ))}
+        </div>
+      </section>
 
       {topTracks.length > 0 ? (
         <section>
@@ -1799,14 +1912,46 @@ function HomeDiscoveryView({
             <Radio className="h-4 w-4 text-rose-400" />
             <h2 className="text-lg font-bold text-white">Lo más sonado en el servidor</h2>
           </div>
-          <TrackRows
-            tracks={topTracks}
-            emptyText=""
-            isLiked={isLiked}
-            onToggleLike={onToggleLike}
-            onPlayUri={onPlayUri}
-            onPickPlaylist={onPickPlaylist}
-          />
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {topTracks.slice(0, 10).map((track, idx) => {
+              const art = safeImageUrl(track.artworkUrl)
+              return (
+                <button
+                  key={`${track.uri || track.title}-top-${idx}`}
+                  type="button"
+                  onClick={() => onPlayUri(track.uri, track.title, track)}
+                  className="group rounded-xl border border-white/5 bg-white/[0.03] p-3 text-left transition hover:bg-white/[0.08]"
+                >
+                  <div className="relative overflow-hidden rounded-lg bg-zinc-900">
+                    {art ? (
+                      <img
+                        src={art}
+                        alt={track.title}
+                        className="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex aspect-square w-full items-center justify-center text-zinc-500">
+                        <Disc3 className="h-8 w-8" />
+                      </div>
+                    )}
+                    <span className="absolute left-2 top-2 rounded-md bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
+                      #{idx + 1}
+                    </span>
+                    <span className="absolute bottom-2 right-2 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100">
+                      <Play className="h-4 w-4 fill-current" />
+                    </span>
+                  </div>
+                  <p className="mt-2.5 truncate text-xs font-semibold text-white">{track.title}</p>
+                  <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-zinc-400">
+                    {track.sourceName ? (
+                      <PlatformIcon source={track.sourceName} className="h-3 w-3 shrink-0" />
+                    ) : null}
+                    <span className="truncate">{track.author}</span>
+                  </p>
+                </button>
+              )
+            })}
+          </div>
         </section>
       ) : null}
     </div>
