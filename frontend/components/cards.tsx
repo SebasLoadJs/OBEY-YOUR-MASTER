@@ -201,8 +201,8 @@ export function CardsPanel({ guild, csrfToken }: { guild: Guild; csrfToken: stri
                 textAlign: 'left',
                 padding: '10px 14px',
                 borderRadius: 12,
-                background: active ? 'rgba(255,59,78,0.14)' : 'var(--surface)',
-                border: `1px solid ${active ? 'rgba(255,92,108,0.5)' : 'var(--border)'}`,
+                background: active ? 'rgba(37,99,235,0.16)' : 'var(--surface)',
+                border: `1px solid ${active ? 'var(--border-cobalt)' : 'var(--border)'}`,
                 color: 'var(--text)',
               }}
             >
@@ -281,7 +281,7 @@ export function CardsPanel({ guild, csrfToken }: { guild: Guild; csrfToken: stri
                   borderRadius: 14,
                   overflow: 'hidden',
                   background: 'var(--surface)',
-                  border: `1px solid ${isSelected ? 'rgba(255,92,108,0.6)' : 'var(--border)'}`,
+                  border: `1px solid ${isSelected ? 'var(--border-cobalt)' : 'var(--border)'}`,
                   display: 'grid',
                 }}
               >
@@ -315,21 +315,23 @@ export function CardsPanel({ guild, csrfToken }: { guild: Guild; csrfToken: stri
                       type="button"
                       className="secondary"
                       title="Previsualizar"
+                      aria-label={`Previsualizar fondo ${item.name || item.id}`}
                       style={{ minHeight: 34, padding: '4px 10px' }}
                       disabled={busy}
                       onClick={() => renderPreview(item.id)}
                     >
-                      <Eye size={13} />
+                      <Eye size={13} aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       className="secondary"
                       title="Eliminar"
-                      style={{ minHeight: 34, padding: '4px 10px', color: 'var(--signal)' }}
+                      aria-label={`Eliminar fondo ${item.name || item.id}`}
+                      style={{ minHeight: 34, padding: '4px 10px', color: 'var(--crimson)' }}
                       disabled={busy}
                       onClick={() => removeAsset(item.id)}
                     >
-                      <Trash2 size={13} />
+                      <Trash2 size={13} aria-hidden="true" />
                     </button>
                   </div>
                 </div>

@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import { FileText, Heart, Music } from 'lucide-react'
 import { toast } from 'sonner'
 import { request } from '../lib/api'
+import { useI18n } from '../lib/i18n'
 import type { Track } from '../lib/player-state'
+import { EmptyState } from './ui'
 
 type Lyrics = { status: string; mode?: string; text?: string; lines?: { ms: number; text: string }[]; playbackId?: string | null }
 type Liked = { uri?: string; trackId?: string }
@@ -26,6 +28,7 @@ export function MusicExtras({
   available: boolean
   mode?: 'compact' | 'stage'
 }) {
+  const { locale, t } = useI18n()
   const [liked, setLiked] = useState(false)
   const [saving, setSaving] = useState(false)
   const [open, setOpen] = useState(mode === 'stage')
@@ -48,11 +51,13 @@ export function MusicExtras({
           }
         })
         .catch(() => {
-          if (!controller.signal.aborted && mode === 'compact') setNotice('No pude consultar Tus Me gusta.')
+          if (!controller.signal.aborted && mode === 'compact') {
+            setNotice(locale === 'en' ? 'Could not check liked tracks.' : 'No pude consultar Tus Me gusta.')
+          }
         })
     }
     return () => controller.abort()
-  }, [current?.uri, mode])
+  }, [current?.uri, mode, locale])
 
   useEffect(() => {
     setLyrics(null)
@@ -95,12 +100,19 @@ export function MusicExtras({
       })
       if (!result.success || result.data?.liked !== !liked) throw Error('like_unconfirmed')
       setLiked(result.data.liked)
-      const msg = result.data.liked ? 'Añadida a Tus Me gusta.' : 'Quitada de Tus Me gusta.'
+      const msg = result.data.liked
+        ? locale === 'en'
+          ? 'Added to Liked.'
+          : 'Añadida a Tus Me gusta.'
+        : locale === 'en'
+          ? 'Removed from Liked.'
+          : 'Quitada de Tus Me gusta.'
       setNotice(msg)
       toast.success(msg)
     } catch {
-      setNotice('No se pudo guardar en favoritos.')
-      toast.error('No se pudo guardar en favoritos.')
+      const errMsg = locale === 'en' ? 'Could not update favorites.' : 'No se pudo guardar en favoritos.'
+      setNotice(errMsg)
+      toast.error(errMsg)
     } finally {
       setSaving(false)
     }
@@ -114,33 +126,40 @@ export function MusicExtras({
 
   if (mode === 'stage') {
     return (
-      <div style={{ display: 'grid', gap: 14 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Music size={15} style={{ color: 'var(--signal)' }} />
-            <span style={{ fontSize: 13.5, fontWeight: 600 }}>
-              {current ? `${current.title} — ${current.author}` : 'Sin canción activa'}
+      <div style={{ display: 'grid', gap: 12, minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: '1 1 120px' }}>
+            <Music size={15} aria-hidden="true" style={{ color: 'var(--accent)', flexShrink: 0 }} />
+            <span style={{ fontSize: 13.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+              {current ? `${current.title} — ${current.author}` : locale === 'en' ? 'No active track' : 'Sin canción activa'}
             </span>
           </div>
           <button
             type="button"
             className={`studio-chip-btn ${liked ? 'active' : ''}`}
+            style={liked ? { borderColor: 'rgba(244,63,94,0.45)', background: 'rgba(244,63,94,0.14)', color: '#fda4af' } : undefined}
             disabled={!current?.uri || !available || saving}
             aria-pressed={liked}
             onClick={toggleLike}
           >
-            <Heart size={14} fill={liked ? 'currentColor' : 'none'} />
-            {liked ? 'En Me gusta' : 'Guardar en Me gusta'}
+            <Heart size={14} aria-hidden="true" fill={liked ? 'currentColor' : 'none'} />
+            {liked ? t('music.liked') : t('music.like')}
           </button>
         </div>
 
         {!current ? (
-          <div className="sp-lyrics-stage" style={{ placeItems: 'center', textAlign: 'center', padding: 48 }}>
-            <p style={{ color: 'var(--muted)', fontSize: 14 }}>Reproduce una canción para seguir la letra sincronizada aquí.</p>
-          </div>
+          <EmptyState
+            jokerBadge="/brand/badges/obey_badge_music.png"
+            title={locale === 'en' ? 'Synced lyrics standby' : 'Letra sincronizada en espera'}
+            description={
+              locale === 'en'
+                ? 'Play any track in voice to follow synced lyrics here.'
+                : 'Reproduce una canción en Discord para seguir la letra sincronizada aquí.'
+            }
+          />
         ) : loading ? (
-          <div className="sp-lyrics-stage" style={{ placeItems: 'center', padding: 48 }} role="status">
-            <p style={{ color: 'var(--muted)', fontSize: 14 }}>Buscando letra…</p>
+          <div className="sp-lyrics-stage" style={{ placeItems: 'center', padding: 36 }} role="status">
+            <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>{locale === 'en' ? 'Fetching lyrics…' : 'Buscando letra…'}</p>
           </div>
         ) : lyrics?.status === 'ready' ? (
           lines.length ? (
@@ -153,21 +172,29 @@ export function MusicExtras({
             </div>
           ) : (
             <div className="sp-lyrics-stage" tabIndex={0}>
-              <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 16, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+              <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
                 {lyrics.text?.slice(0, 30000)}
               </pre>
             </div>
           )
         ) : (
-          <div className="sp-lyrics-stage" style={{ placeItems: 'center', textAlign: 'center', padding: 48 }}>
-            <p role="status" style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
+          <div className="sp-lyrics-stage" style={{ placeItems: 'center', textAlign: 'center', padding: 36 }}>
+            <p role="status" style={{ fontSize: 13.5, color: 'var(--muted)', margin: 0 }}>
               {lyrics?.status === 'stream'
-                ? 'Las emisiones en directo no disponen de letra.'
+                ? locale === 'en'
+                  ? 'Live streams do not include lyrics.'
+                  : 'Las emisiones en directo no disponen de letra.'
                 : lyrics?.status === 'missing'
-                  ? 'No encontramos la letra de esta pista.'
+                  ? locale === 'en'
+                    ? 'No lyrics found for this track.'
+                    : 'No encontramos la letra de esta pista.'
                   : lyrics?.status === 'track_changed'
-                    ? 'La pista cambió. Espera un momento a que sincronice.'
-                    : 'Letra no disponible para esta pista.'}
+                    ? locale === 'en'
+                      ? 'Track changed. Syncing…'
+                      : 'La pista cambió. Espera un momento a que sincronice.'
+                    : locale === 'en'
+                      ? 'Lyrics unavailable for this track.'
+                      : 'Letra no disponible para esta pista.'}
             </p>
           </div>
         )}
@@ -181,12 +208,13 @@ export function MusicExtras({
         <button
           type="button"
           className={`studio-chip-btn ${liked ? 'active' : ''}`}
+          style={liked ? { borderColor: 'rgba(244,63,94,0.45)', background: 'rgba(244,63,94,0.14)', color: '#fda4af' } : undefined}
           disabled={!current?.uri || !available || saving}
           aria-pressed={liked}
           onClick={toggleLike}
         >
-          <Heart size={14} fill={liked ? 'currentColor' : 'none'} />
-          {liked ? 'En Me gusta' : 'Guardar en Me gusta'}
+          <Heart size={14} aria-hidden="true" fill={liked ? 'currentColor' : 'none'} />
+          {liked ? t('music.liked') : t('music.like')}
         </button>
         <button
           type="button"
@@ -196,8 +224,8 @@ export function MusicExtras({
           aria-controls="music-lyrics"
           onClick={() => setOpen(value => !value)}
         >
-          <FileText size={14} />
-          {open ? 'Ocultar letra' : 'Ver letra'}
+          <FileText size={14} aria-hidden="true" />
+          {open ? (locale === 'en' ? 'Hide lyrics' : 'Ocultar letra') : locale === 'en' ? 'Show lyrics' : 'Ver letra'}
         </button>
       </div>
 
@@ -210,11 +238,11 @@ export function MusicExtras({
       {open && (
         <section id="music-lyrics" aria-labelledby="music-lyrics-title" style={{ display: 'grid', gap: 8 }}>
           <h4 id="music-lyrics-title" style={{ margin: 0, fontSize: 13.5 }}>
-            Letra
+            {t('music.lyrics')}
           </h4>
           {loading ? (
             <p role="status" style={{ fontSize: 13, color: 'var(--muted)' }}>
-              Buscando letras…
+              {locale === 'en' ? 'Fetching lyrics…' : 'Buscando letras…'}
             </p>
           ) : lyrics?.status === 'ready' ? (
             lines.length ? (
@@ -231,11 +259,15 @@ export function MusicExtras({
           ) : (
             <p role="status" style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>
               {lyrics?.status === 'stream'
-                ? 'Las emisiones en directo no tienen letras.'
+                ? locale === 'en'
+                  ? 'Live streams do not have lyrics.'
+                  : 'Las emisiones en directo no tienen letras.'
                 : lyrics?.status === 'missing'
-                  ? 'No hay letras para esta canción.'
-                  : lyrics?.status === 'track_changed'
-                    ? 'La canción cambió. Cierra y vuelve a abrir las letras.'
+                  ? locale === 'en'
+                    ? 'No lyrics for this song.'
+                    : 'No hay letras para esta canción.'
+                  : locale === 'en'
+                    ? 'Could not load lyrics.'
                     : 'No pude cargar las letras.'}
             </p>
           )}

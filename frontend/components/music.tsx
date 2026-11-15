@@ -1,18 +1,12 @@
 'use client'
 
 import { ArrowUpRight, Disc3, Library, Pause, Play, Radio, SkipBack, SkipForward, Square, Volume1, Volume2, VolumeX } from 'lucide-react'
+import { useI18n } from '../lib/i18n'
 import { duration, type Guild } from '../lib/player-state'
 import { useElapsed, useMusic } from '../lib/use-music'
+import { Button, ErrorBanner, IconButton, Skeleton, SliderControl, StatusBadge } from './ui'
 
 export type MusicSession = ReturnType<typeof useMusic>
-
-const labels = {
-  loading: 'Conectando…',
-  ready: 'Sincronizado',
-  live: 'En vivo',
-  offline: 'Desconectado',
-  denied: 'Sin permiso',
-}
 
 export function Glyph({ name }: { name: string }) {
   return <img className="glyph" src={`/obey-icons/icon_${name}.svg`} alt="" width={18} height={18} />
@@ -79,11 +73,30 @@ function MusicPanelView({
   openLibrary?: () => void
   openMusic?: () => void
 }) {
+  const { locale, t } = useI18n()
   const { state, connection, error, pending, action, reconnect } = music
   const elapsed = useElapsed(state)
   const available = !!state?.active && ['ready', 'live'].includes(connection) && !pending
   const totalLen = state?.current?.length || 1
-  const progressPct = Math.min(100, Math.max(0, (Math.min(elapsed, totalLen) / totalLen) * 100))
+
+  const connLabel =
+    connection === 'live'
+      ? locale === 'en'
+        ? 'Live'
+        : 'En vivo'
+      : connection === 'ready'
+        ? t('state.synced')
+        : connection === 'loading'
+          ? locale === 'en'
+            ? 'Connecting…'
+            : 'Conectando…'
+          : connection === 'denied'
+            ? locale === 'en'
+              ? 'No permission'
+              : 'Sin permiso'
+            : locale === 'en'
+              ? 'Offline'
+              : 'Desconectado'
 
   const handleOpenMusic = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (openMusic && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
@@ -101,66 +114,42 @@ function MusicPanelView({
 
   return (
     <section className="ln-panel" aria-labelledby="music-title" style={{ position: 'relative' }}>
-      {state?.active && state.current?.artworkUrl ? (
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            height: 150,
-            backgroundImage: `url(${state.current.artworkUrl})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            filter: 'blur(42px)',
-            opacity: 0.16,
-            pointerEvents: 'none',
-          }}
-        />
-      ) : null}
-
       <div className="ln-panel-head" style={{ position: 'relative', zIndex: 1 }}>
         <h2 id="music-title" style={{ fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 7, margin: 0 }}>
-          <Radio size={15} style={{ color: 'var(--signal)' }} />
-          Ahora sonando
+          <Radio size={15} aria-hidden="true" style={{ color: 'var(--accent)' }} />
+          {locale === 'en' ? 'Now Playing' : 'Ahora sonando'}
         </h2>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--muted)' }} role="status">
-          <span
-            className={connection === 'live' || connection === 'ready' ? 'obey-dot-live' : 'obey-dot-warn'}
-          />
-          {labels[connection]}
-        </span>
+        <StatusBadge tone={connection === 'live' || connection === 'ready' ? 'live' : 'gold'} dot>
+          {connLabel}
+        </StatusBadge>
       </div>
 
       <div style={{ padding: 16, display: 'grid', gap: 14, position: 'relative', zIndex: 1 }}>
         {error ? (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 10px', borderRadius: 8, background: 'rgba(225,29,72,0.08)', border: '1px solid rgba(225,29,72,0.25)', fontSize: 12.5 }} role="alert">
-            <span>{error}</span>
-            <button
-              type="button"
-              className="secondary"
-              style={{ minHeight: 28, padding: '3px 10px', fontSize: 12 }}
-              onClick={connection === 'denied' ? verify : reconnect}
-            >
-              Reintentar
-            </button>
-          </div>
+          <ErrorBanner
+            message={error}
+            onRetry={connection === 'denied' ? verify : reconnect}
+            retryLabel={t('state.retry')}
+          />
         ) : null}
 
         {connection === 'loading' && !state ? (
-          <div className="obey-skeleton" style={{ height: 92 }} role="status" aria-label="Cargando reproductor" />
+          <Skeleton height={92} radius={10} />
         ) : !state?.active ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '8px 2px' }}>
-            <div style={{ width: 64, height: 64, borderRadius: 10, background: 'var(--raised)', border: '1px solid var(--border)', display: 'grid', placeItems: 'center', flex: 'none' }}>
-              <Disc3 size={28} style={{ color: 'var(--muted)' }} />
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '6px 2px', flexWrap: 'wrap' }}>
+            <img
+              src="/brand/badges/obey_badge_music.png"
+              alt=""
+              width={56}
+              height={56}
+              style={{ width: 56, height: 56, borderRadius: 12, border: '1px solid var(--border-cobalt)', flex: 'none' }}
+            />
             <div style={{ minWidth: 0, flex: 1 }}>
-              <strong style={{ display: 'block', fontSize: 14.5 }}>Cola en reposo</strong>
-              <p style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 2 }}>
-                Busca temas en Spotify, Apple Music o YT Music desde el reproductor.
-              </p>
+              <strong style={{ display: 'block', fontSize: 14.5 }}>{t('music.idleTitle')}</strong>
+              <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '2px 0 0' }}>{t('music.idleDesc')}</p>
             </div>
-            <a className="primary" style={{ minHeight: 34, padding: '6px 12px', fontSize: 12.5, flex: 'none' }} href={`/panel/?server=${guild.id}&view=music`} onClick={handleOpenMusic}>
-              Abrir
+            <a className="ph-btn ph-btn-primary ph-btn-sm" href={`/panel/?server=${guild.id}&view=music`} onClick={handleOpenMusic}>
+              {locale === 'en' ? 'Open Studio' : 'Abrir estudio'}
             </a>
           </div>
         ) : (
@@ -173,11 +162,11 @@ function MusicPanelView({
                   width={76}
                   height={76}
                   referrerPolicy="no-referrer"
-                  style={{ width: 76, height: 76, borderRadius: 9, objectFit: 'cover', flex: 'none', boxShadow: '0 10px 26px rgba(0,0,0,0.45)' }}
+                  style={{ width: 76, height: 76, borderRadius: 10, objectFit: 'cover', flex: 'none', border: '1px solid var(--border-gold)' }}
                 />
               ) : (
-                <div style={{ width: 76, height: 76, borderRadius: 9, background: 'var(--raised)', border: '1px solid var(--border)', display: 'grid', placeItems: 'center', flex: 'none' }}>
-                  <Disc3 size={30} style={{ color: 'var(--muted)' }} />
+                <div style={{ width: 76, height: 76, borderRadius: 10, background: 'var(--raised)', border: '1px solid var(--border-cobalt)', display: 'grid', placeItems: 'center', flex: 'none' }}>
+                  <Disc3 size={30} aria-hidden="true" style={{ color: 'var(--accent)' }} />
                 </div>
               )}
 
@@ -185,60 +174,72 @@ function MusicPanelView({
                 <strong style={{ display: 'block', fontSize: 15.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {state.current?.title}
                 </strong>
-                <span style={{ display: 'block', fontSize: 12.5, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: 10 }}>
+                <span style={{ display: 'block', fontSize: 12.5, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: 6 }}>
                   {state.current?.author}
                 </span>
-                <div style={{ height: 4, borderRadius: 999, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
-                  <div style={{ width: `${progressPct}%`, height: '100%', background: '#f4f4f6', transition: 'width .2s linear' }} />
-                </div>
-                <div className="obey-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>
+                <SliderControl
+                  label={locale === 'en' ? 'Playback progress' : 'Progreso de reproducción'}
+                  value={Math.min(elapsed, totalLen)}
+                  max={totalLen}
+                  step={5000}
+                  disabled={!available || !state.current?.length || state.current.isStream}
+                  valueText={`${duration(elapsed)} / ${duration(state.current?.length || 0)}`}
+                  onSeek={nextMs => action('seek', nextMs)}
+                />
+                <div className="ph-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>
                   <span>{duration(elapsed)}</span>
                   <span>{duration(state.current?.length || 0)}</span>
                 </div>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <button className="icon-button" style={{ width: 34, height: 34 }} disabled={!available || !state.historyLength} aria-label="Anterior" onClick={() => action('previous')}>
-                  <SkipBack size={16} />
-                </button>
-                <button className="play-button" style={{ width: 36, height: 36 }} disabled={!available} aria-label={state.paused ? 'Reanudar' : 'Pausar'} onClick={() => action('pause')}>
-                  {state.paused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
-                </button>
-                <button className="icon-button" style={{ width: 34, height: 34 }} disabled={!available} aria-label="Siguiente" onClick={() => action('skip')}>
-                  <SkipForward size={16} />
-                </button>
-                <button className="icon-button" style={{ width: 34, height: 34 }} disabled={!available} aria-label="Detener" onClick={() => action('stop')}>
-                  <Square size={14} />
-                </button>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <IconButton size="sm" variant="ghost" disabled={!available || !state.historyLength} label={t('music.prev')} onClick={() => action('previous')}>
+                  <SkipBack size={15} aria-hidden="true" />
+                </IconButton>
+                <IconButton
+                  size="md"
+                  variant="primary"
+                  disabled={!available}
+                  label={state.paused ? t('music.resume') : t('music.pause')}
+                  onClick={() => action('pause')}
+                >
+                  {state.paused ? <Play size={16} fill="currentColor" aria-hidden="true" /> : <Pause size={16} fill="currentColor" aria-hidden="true" />}
+                </IconButton>
+                <IconButton size="sm" variant="ghost" disabled={!available} label={t('music.skip')} onClick={() => action('skip')}>
+                  <SkipForward size={15} aria-hidden="true" />
+                </IconButton>
+                <IconButton size="sm" variant="ghost" disabled={!available} label={t('music.stop')} onClick={() => action('stop')}>
+                  <Square size={13} aria-hidden="true" />
+                </IconButton>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <button className="icon-button" style={{ width: 30, height: 30 }} disabled={!available || state.volume === 0} aria-label="Bajar volumen" onClick={() => action('volume', Math.max(0, state.volume - 10))}>
-                  {state.volume === 0 ? <VolumeX size={14} /> : <Volume1 size={14} />}
-                </button>
-                <span className="obey-mono" style={{ fontSize: 11.5, color: 'var(--muted)', minWidth: 34, textAlign: 'center' }}>{state.volume}%</span>
-                <button className="icon-button" style={{ width: 30, height: 30 }} disabled={!available || state.volume >= 200} aria-label="Subir volumen" onClick={() => action('volume', Math.min(200, state.volume + 10))}>
-                  <Volume2 size={14} />
-                </button>
+                <IconButton size="sm" variant="ghost" disabled={!available || state.volume === 0} label={locale === 'en' ? 'Volume down' : 'Bajar volumen'} onClick={() => action('volume', Math.max(0, state.volume - 10))}>
+                  {state.volume === 0 ? <VolumeX size={14} aria-hidden="true" /> : <Volume1 size={14} aria-hidden="true" />}
+                </IconButton>
+                <span className="ph-mono" style={{ fontSize: 11.5, color: 'var(--muted)', minWidth: 36, textAlign: 'center' }}>{state.volume}%</span>
+                <IconButton size="sm" variant="ghost" disabled={!available || state.volume >= 200} label={locale === 'en' ? 'Volume up' : 'Subir volumen'} onClick={() => action('volume', Math.min(200, state.volume + 10))}>
+                  <Volume2 size={14} aria-hidden="true" />
+                </IconButton>
               </div>
             </div>
 
             {state.queue.length ? (
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10, display: 'grid', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: 'var(--muted)' }}>
-                  <span>Siguiente en cola</span>
-                  <a href={`/panel/?server=${guild.id}&view=music`} onClick={handleOpenMusic} style={{ color: 'var(--text)', fontWeight: 500 }}>
-                    Ver ({state.queueTotal}) →
+                  <span>{locale === 'en' ? 'Up next' : 'Siguiente en cola'}</span>
+                  <a href={`/panel/?server=${guild.id}&view=music`} onClick={handleOpenMusic} style={{ color: 'var(--accent)', fontWeight: 600 }}>
+                    {locale === 'en' ? `View (${state.queueTotal})` : `Ver (${state.queueTotal})`} →
                   </a>
                 </div>
                 {state.queue.slice(0, 3).map((track, i) => (
                   <div key={`${i}:${track.title}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, fontSize: 12.5 }}>
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text-secondary)' }}>
-                      <span className="obey-mono" style={{ color: 'var(--muted)', marginRight: 8 }}>{i + 1}</span>
+                      <span className="ph-mono" style={{ color: 'var(--muted)', marginRight: 8 }}>{i + 1}</span>
                       {track.title}
                     </span>
-                    <span className="obey-mono" style={{ fontSize: 11.5, color: 'var(--muted)', flex: 'none' }}>{duration(track.length)}</span>
+                    <span className="ph-mono" style={{ fontSize: 11.5, color: 'var(--muted)', flex: 'none' }}>{duration(track.length)}</span>
                   </div>
                 ))}
               </div>
@@ -248,10 +249,10 @@ function MusicPanelView({
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 12.5 }}>
           <a href={`/panel/?server=${guild.id}&view=library`} onClick={handleOpenLibrary} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--muted)' }}>
-            <Library size={13} /> Mi biblioteca
+            <Library size={13} aria-hidden="true" /> {t('view.library')}
           </a>
           <a href={`/panel/?server=${guild.id}&view=music`} onClick={handleOpenMusic} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--accent)', fontWeight: 600 }}>
-            Abrir reproductor <ArrowUpRight size={13} />
+            {t('view.music')} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -270,16 +271,16 @@ export function PlayerDock({
   openMusic: (tab?: 'queue' | 'lyrics' | 'search') => void
   openLibrary: () => void
 }) {
+  const { locale, t } = useI18n()
   const { state, connection, pending, action } = music
   const elapsed = useElapsed(state)
   if (!state?.active || !state.current) return null
 
   const available = ['ready', 'live'].includes(connection) && !pending
   const totalLen = state.current.length || 1
-  const progressPct = Math.min(100, Math.max(0, (Math.min(elapsed, totalLen) / totalLen) * 100))
 
   return (
-    <aside className="sp-dock" aria-label="Reproductor persistente">
+    <aside className="sp-dock" aria-label={locale === 'en' ? 'Persistent music dock' : 'Reproductor persistente'}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
         {state.current.artworkUrl ? (
           <img
@@ -288,17 +289,17 @@ export function PlayerDock({
             width={44}
             height={44}
             referrerPolicy="no-referrer"
-            style={{ width: 44, height: 44, borderRadius: 6, objectFit: 'cover', flex: 'none' }}
+            style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover', flex: 'none', border: '1px solid var(--border-gold)' }}
           />
         ) : (
-          <div style={{ width: 44, height: 44, borderRadius: 6, background: 'var(--raised)', display: 'grid', placeItems: 'center', flex: 'none' }}>
-            <Disc3 size={20} style={{ color: 'var(--muted)' }} />
+          <div style={{ width: 44, height: 44, borderRadius: 8, background: 'var(--raised)', display: 'grid', placeItems: 'center', flex: 'none' }}>
+            <Disc3 size={20} aria-hidden="true" style={{ color: 'var(--accent)' }} />
           </div>
         )}
         <button
           type="button"
           onClick={() => openMusic('queue')}
-          style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left', color: 'inherit', minWidth: 0 }}
+          style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left', color: 'inherit', minWidth: 0, cursor: 'pointer' }}
         >
           <strong style={{ display: 'block', fontSize: 13.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {state.current.title}
@@ -309,37 +310,43 @@ export function PlayerDock({
         </button>
       </div>
 
-      <div className="sp-dock-center" style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button type="button" className="icon-button" style={{ width: 32, height: 32 }} disabled={!available || !state.historyLength} aria-label="Anterior" onClick={() => action('previous')}>
-            <SkipBack size={15} />
-          </button>
-          <button type="button" className="play-button" style={{ width: 34, height: 34 }} disabled={!available} aria-label={state.paused ? 'Reanudar' : 'Pausar'} onClick={() => action('pause')}>
-            {state.paused ? <Play size={15} fill="currentColor" /> : <Pause size={15} fill="currentColor" />}
-          </button>
-          <button type="button" className="icon-button" style={{ width: 32, height: 32 }} disabled={!available} aria-label="Siguiente" onClick={() => action('skip')}>
-            <SkipForward size={15} />
-          </button>
+      <div className="sp-dock-center" style={{ display: 'grid', gap: 4, justifyItems: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <IconButton size="sm" variant="ghost" disabled={!available || !state.historyLength} label={t('music.prev')} onClick={() => action('previous')}>
+            <SkipBack size={15} aria-hidden="true" />
+          </IconButton>
+          <IconButton size="sm" variant="primary" disabled={!available} label={state.paused ? t('music.resume') : t('music.pause')} onClick={() => action('pause')}>
+            {state.paused ? <Play size={15} fill="currentColor" aria-hidden="true" /> : <Pause size={15} fill="currentColor" aria-hidden="true" />}
+          </IconButton>
+          <IconButton size="sm" variant="ghost" disabled={!available} label={t('music.skip')} onClick={() => action('skip')}>
+            <SkipForward size={15} aria-hidden="true" />
+          </IconButton>
         </div>
         <div style={{ width: '100%', maxWidth: 420, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span className="obey-mono" style={{ fontSize: 11, color: 'var(--muted)', minWidth: 34, textAlign: 'right' }}>{duration(elapsed)}</span>
-          <div style={{ flex: 1, height: 4, borderRadius: 999, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
-            <div style={{ width: `${progressPct}%`, height: '100%', background: '#f4f4f6' }} />
-          </div>
-          <span className="obey-mono" style={{ fontSize: 11, color: 'var(--muted)', minWidth: 34 }}>{duration(state.current.length)}</span>
+          <span className="ph-mono" style={{ fontSize: 11, color: 'var(--muted)', minWidth: 34, textAlign: 'right' }}>{duration(elapsed)}</span>
+          <SliderControl
+            label={locale === 'en' ? 'Dock track progress' : 'Progreso de la pista'}
+            value={Math.min(elapsed, totalLen)}
+            max={totalLen}
+            step={5000}
+            disabled={!available || !state.current.length || state.current.isStream}
+            valueText={`${duration(elapsed)} / ${duration(state.current.length)}`}
+            onSeek={nextMs => action('seek', nextMs)}
+          />
+          <span className="ph-mono" style={{ fontSize: 11, color: 'var(--muted)', minWidth: 34 }}>{duration(state.current.length)}</span>
         </div>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <button type="button" className="secondary" style={{ minHeight: 30, padding: '3px 10px', fontSize: 12 }} onClick={() => openMusic('lyrics')}>
-          Letra
-        </button>
-        <button type="button" className="secondary" style={{ minHeight: 30, padding: '3px 10px', fontSize: 12 }} onClick={openLibrary}>
-          Biblioteca
-        </button>
-        <button type="button" className="primary" style={{ minHeight: 30, padding: '3px 10px', fontSize: 12 }} onClick={() => openMusic('queue')}>
-          Expandir
-        </button>
+        <Button size="sm" variant="secondary" onClick={() => openMusic('lyrics')}>
+          {locale === 'en' ? 'Lyrics' : 'Letra'}
+        </Button>
+        <Button size="sm" variant="secondary" onClick={openLibrary}>
+          {locale === 'en' ? 'Library' : 'Biblioteca'}
+        </Button>
+        <Button size="sm" variant="primary" onClick={() => openMusic('queue')}>
+          {t('music.expand')}
+        </Button>
       </div>
     </aside>
   )

@@ -262,11 +262,12 @@ export function BuilderPanel({ guild, csrfToken }: { guild: Guild; csrfToken: st
                       type="button"
                       className="secondary"
                       title="Eliminar plantilla"
-                      style={{ minHeight: 34, padding: '4px 10px', color: 'var(--signal)', flex: 'none' }}
+                      aria-label={`Eliminar plantilla ${tpl.name || tpl.id}`}
+                      style={{ minHeight: 34, padding: '4px 10px', color: 'var(--crimson)', flex: 'none' }}
                       disabled={busy}
                       onClick={() => removeTemplate(tpl.id)}
                     >
-                      <Trash2 size={13} />
+                      <Trash2 size={13} aria-hidden="true" />
                     </button>
                   </motion.div>
                 ))}

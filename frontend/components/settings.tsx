@@ -7,6 +7,7 @@ import { ApiError, request } from '../lib/api'
 import { cachedRequest, getPanelCache, invalidatePanelCache } from '../lib/panel-cache'
 import type { Guild } from '../lib/player-state'
 import { Glyph } from './music'
+import { SwitchControl } from './ui'
 
 type ChannelOption = { id: string; name: string }
 type RoleOption = { id: string; name: string; color?: string }
@@ -88,23 +89,7 @@ function SwitchRow({
   checked: boolean
   onChange: (next: boolean) => void
 }) {
-  return (
-    <label className="obey-switch">
-      <div style={{ minWidth: 0 }}>
-        <div style={{ fontWeight: 600, fontSize: 13.5 }}>{label}</div>
-        <div style={{ fontSize: 12, color: 'var(--muted)' }}>{hint}</div>
-      </div>
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={e => onChange(e.target.checked)}
-        style={{ position: 'absolute', opacity: 0, width: 1, height: 1 }}
-      />
-      <span className="obey-switch-track" data-on={checked ? 'true' : 'false'} aria-hidden="true">
-        <span className="obey-switch-thumb" />
-      </span>
-    </label>
-  )
+  return <SwitchControl label={label} description={hint} checked={checked} onChange={onChange} />
 }
 
 export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild; csrfToken: string; openWelcome: () => void }) {
@@ -674,8 +659,8 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
                       borderRadius: 999,
                       fontSize: 12.5,
                       fontWeight: 600,
-                      background: active ? 'rgba(255,59,78,0.16)' : 'var(--surface)',
-                      border: `1px solid ${active ? 'rgba(255,59,78,0.5)' : 'var(--border)'}`,
+                      background: active ? 'rgba(37,99,235,0.16)' : 'var(--surface)',
+                      border: `1px solid ${active ? 'var(--border-cobalt)' : 'var(--border)'}`,
                       color: active ? '#fff' : 'var(--muted)',
                     }}
                   >
