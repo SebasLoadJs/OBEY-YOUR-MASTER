@@ -483,8 +483,8 @@ export function MusicStudio({
         />
 
         <div className="flex min-w-0 flex-1 flex-col bg-gradient-to-b from-[#171219] via-[#101014] to-[#0a0a0c]">
-          <header className="flex flex-wrap items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-1.5">
+          <header className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-2.5 sm:px-5 xl:flex-nowrap">
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 disabled={!canGoBack}
@@ -507,7 +507,7 @@ export function MusicStudio({
                 type="button"
                 onClick={() => navigate('home')}
                 aria-label="Inicio musical"
-                className="ml-1 rounded-full bg-black/40 p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+                className="ml-0.5 rounded-full bg-black/40 p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white"
               >
                 <Home className="h-4 w-4" />
               </button>
@@ -515,15 +515,15 @@ export function MusicStudio({
 
             <form
               onSubmit={handleSearch}
-              className="flex min-w-[220px] flex-1 items-center gap-2 rounded-full border border-white/10 bg-[#0a0a0c] px-3.5 py-1.5 focus-within:border-rose-500/60"
+              className="flex min-w-[180px] flex-1 items-center gap-1.5 rounded-full border border-white/10 bg-[#0a0a0c] py-1 pl-3 pr-1.5 focus-within:border-rose-500/60"
             >
-              <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+              <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="¿Qué quieres escuchar? Busca o pega un enlace…"
-                className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                placeholder="¿Qué quieres escuchar?"
+                className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-zinc-500 focus:outline-none sm:text-sm"
               />
               <CustomSelect
                 variant="pill"
@@ -548,13 +548,15 @@ export function MusicStudio({
               <button
                 type="submit"
                 disabled={searching}
-                className="rounded-full bg-rose-500 px-3 py-1 text-xs font-semibold text-white transition hover:bg-rose-400 disabled:opacity-50"
+                aria-label="Buscar"
+                title="Buscar"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white transition hover:bg-rose-400 disabled:opacity-50"
               >
-                {searching ? 'Buscando…' : 'Buscar'}
+                {searching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
               </button>
             </form>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5">
               {voiceChannels.length > 0 ? (
                 <div className="max-w-[145px] sm:max-w-[200px]">
                   <CustomSelect

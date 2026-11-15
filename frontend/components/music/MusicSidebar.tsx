@@ -12,6 +12,7 @@ import {
   ListMusic,
   LogOut,
   Plus,
+  Search,
   Volume2,
 } from 'lucide-react'
 import { safeImageUrl } from '../../lib/api'
@@ -61,6 +62,12 @@ export function MusicSidebar({
 }) {
   const [creating, setCreating] = useState(false)
   const [newName, setNewName] = useState('')
+  const [searchingLib, setSearchingLib] = useState(false)
+  const [libQuery, setLibQuery] = useState('')
+
+  const filteredPlaylists = libQuery.trim()
+    ? playlists.filter((pl) => pl.name.toLowerCase().includes(libQuery.trim().toLowerCase()))
+    : playlists
 
   const activeChannel = voiceChannels.find((c) => c.id === activeVoiceId)
   const userAvatar = safeImageUrl(user.avatarUrl)
@@ -181,16 +188,45 @@ export function MusicSidebar({
               <span className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                 Tu Biblioteca
               </span>
-              <button
-                type="button"
-                onClick={() => setCreating((prev) => !prev)}
-                title="Crear playlist"
-                aria-label="Crear playlist"
-                className="rounded-md p-1 text-zinc-400 transition hover:bg-white/5 hover:text-white"
-              >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex items-center gap-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchingLib((prev) => !prev)
+                    if (searchingLib) setLibQuery('')
+                  }}
+                  title="Buscar en tu biblioteca"
+                  aria-label="Buscar en tu biblioteca"
+                  className={`rounded-md p-1 transition hover:bg-white/5 hover:text-white ${
+                    searchingLib ? 'text-rose-400' : 'text-zinc-400'
+                  }`}
+                >
+                  <Search className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCreating((prev) => !prev)}
+                  title="Crear playlist"
+                  aria-label="Crear playlist"
+                  className="rounded-md p-1 text-zinc-400 transition hover:bg-white/5 hover:text-white"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
+
+            {searchingLib ? (
+              <div className="mb-2 px-1">
+                <input
+                  type="text"
+                  value={libQuery}
+                  onChange={(e) => setLibQuery(e.target.value)}
+                  placeholder="Filtrar playlists…"
+                  autoFocus
+                  className={`${OBEY_INPUT_CLASS} !rounded-lg !px-2.5 !py-1.5 !text-xs`}
+                />
+              </div>
+            ) : null}
 
             {creating ? (
               <form onSubmit={handleCreate} className="mb-2 px-1">
@@ -207,10 +243,12 @@ export function MusicSidebar({
             ) : null}
 
             <div className="space-y-0.5">
-              {playlists.length === 0 ? (
-                <p className="px-2 py-2 text-xs text-zinc-500">Sin playlists aún</p>
+              {filteredPlaylists.length === 0 ? (
+                <p className="px-2 py-2 text-xs text-zinc-500">
+                  {playlists.length === 0 ? 'Sin playlists aún' : 'Sin coincidencias'}
+                </p>
               ) : (
-                playlists.map((pl) => {
+                filteredPlaylists.map((pl) => {
                   const id = pl._id || pl.id || pl.name
                   const isActive = activeView === 'playlist' && selectedPlaylistId === id
                   return (
