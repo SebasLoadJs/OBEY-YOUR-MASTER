@@ -1064,6 +1064,7 @@ export function MusicStudio({
                     setSearchTab('artists')
                   }
                 }}
+                onOpenQueue={() => navigate('queue')}
                 onClose={() => setRightPanelOpen(false)}
               />
             </motion.div>
@@ -1792,6 +1793,51 @@ function HomeDiscoveryView({
         )}
       </section>
 
+      {recent.length > 0 && recommendations.length > 0 ? (
+        <section>
+          <div className="mb-3">
+            <h2 className="text-lg font-bold text-white">Basado en lo que escuchaste</h2>
+            <p className="mt-0.5 text-xs text-zinc-400">
+              Escuchaste recientemente a <span className="font-semibold text-zinc-200">{recent[0].author}</span>
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {recommendations.slice(0, 3).map((track, idx) => {
+              const art = safeImageUrl(track.artworkUrl)
+              return (
+                <button
+                  key={`${track.uri || track.title}-rythm-${idx}`}
+                  type="button"
+                  onClick={() => onPlayUri(track.uri, track.title, track)}
+                  className="group relative aspect-[16/11] overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 text-left shadow-lg transition hover:border-white/25"
+                >
+                  {art ? (
+                    <img
+                      src={art}
+                      alt={track.title}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-zinc-800 text-zinc-500">
+                      <Disc3 className="h-10 w-10" />
+                    </div>
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-black/55 px-4 py-3 backdrop-blur-xl">
+                    <div className="min-w-0 flex-1 text-center">
+                      <p className="truncate text-sm font-bold text-white">{track.title}</p>
+                      <p className="truncate text-xs text-zinc-300">{track.author}</p>
+                    </div>
+                  </div>
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+                    <Play className="h-4 w-4 fill-current" />
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      ) : null}
+
       {recommendations.length > 0 ? (
         <section>
           <div className="mb-3 flex items-center justify-between">
@@ -2246,10 +2292,16 @@ function ArtistDetailView({
   const { artist, tracks, albums } = profile
   const name = artist.name || artist.title || 'Artista'
   const art = safeImageUrl(artist.artworkUrl)
+  const artistRgb = useArtworkColor(art)
 
   return (
     <div className="space-y-8">
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#14141b] p-6 sm:p-8">
+      <div
+        style={{
+          backgroundImage: `linear-gradient(180deg, rgba(${artistRgb}, 0.42) 0%, rgba(16, 16, 22, 0.96) 100%)`,
+        }}
+        className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#14141b] p-6 sm:p-8 transition-[background-image] duration-700"
+      >
         {art ? (
           <img
             src={art}
@@ -2258,7 +2310,7 @@ function ArtistDetailView({
             className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
           />
         ) : null}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d12] via-[#0d0d12]/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d12]/90 via-transparent to-transparent" />
 
         <div className="relative flex flex-col items-center gap-5 sm:flex-row sm:items-end">
           {art ? (
@@ -2278,7 +2330,7 @@ function ArtistDetailView({
               {artist.sourceName ? <PlatformIcon source={artist.sourceName} className="h-3.5 w-3.5" /> : null}
               <span>Artista</span>
             </div>
-            <h1 className="mt-2 truncate text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-2 truncate text-3xl font-black tracking-tight text-white sm:text-5xl">
               {name}
             </h1>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">

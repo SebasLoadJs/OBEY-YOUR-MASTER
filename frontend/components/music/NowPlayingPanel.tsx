@@ -28,6 +28,7 @@ export function NowPlayingPanel({
   onJump,
   onOpenFullLyrics,
   onOpenArtist,
+  onOpenQueue,
   onClose,
 }: {
   guildId: string
@@ -41,6 +42,7 @@ export function NowPlayingPanel({
   onJump?: (pos: number) => void
   onOpenFullLyrics?: () => void
   onOpenArtist?: (artistName: string, artistUrl?: string | null) => void
+  onOpenQueue?: () => void
   onClose: () => void
 }) {
   const track = state?.active ? state.current : null
@@ -568,7 +570,17 @@ export function NowPlayingPanel({
                     <ListMusic className="h-3.5 w-3.5 text-rose-400" />
                     A continuación
                   </h4>
-                  <span className="text-[11px] tabular-nums text-zinc-500">{upNext.length}</span>
+                  {onOpenQueue ? (
+                    <button
+                      type="button"
+                      onClick={onOpenQueue}
+                      className="text-[11px] font-semibold text-zinc-400 transition hover:text-white"
+                    >
+                      Abrir cola
+                    </button>
+                  ) : (
+                    <span className="text-[11px] tabular-nums text-zinc-500">{upNext.length}</span>
+                  )}
                 </div>
                 <div className="space-y-1.5">
                   {upNext.map((nextTrack, idx) => {
