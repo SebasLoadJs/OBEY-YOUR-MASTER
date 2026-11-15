@@ -1370,8 +1370,15 @@ function QueueView({
                       <p className="truncate text-xs text-zinc-400">{track.author}</p>
                     </div>
                   </div>
-                  <span className="truncate text-xs text-zinc-400 max-sm:hidden">
-                    {track.requester || 'Web'}
+                  <span className="flex items-center gap-1.5 truncate text-xs text-zinc-400 max-sm:hidden">
+                    {safeImageUrl(track.requesterAvatar) ? (
+                      <img
+                        src={safeImageUrl(track.requesterAvatar)!}
+                        alt={track.requester || 'Usuario'}
+                        className="h-4 w-4 shrink-0 rounded-full object-cover"
+                      />
+                    ) : null}
+                    <span className="truncate">{track.requester || 'Web'}</span>
                   </span>
                   <span className="text-right text-xs tabular-nums text-zinc-400 max-sm:hidden">
                     {formatDuration(track.length, track.isStream)}

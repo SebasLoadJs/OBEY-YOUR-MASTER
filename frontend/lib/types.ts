@@ -27,6 +27,7 @@ export type Track = {
   length: number
   elapsed: number
   requester?: string
+  requesterAvatar?: string | null
   sourceName: string
   albumName?: string | null
   albumUrl?: string | null

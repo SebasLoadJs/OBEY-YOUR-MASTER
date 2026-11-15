@@ -93,6 +93,7 @@ function normalizePublicTrack(track, extra = {}) {
     length:      Number(info.length || info.durationMs || pluginInfo.durationMs || extra.length || 0),
     elapsed:     Number(extra.elapsed || 0),
     requester:   cleanText(info.requester || pluginInfo.requester || extra.requester),
+    requesterAvatar: safeUrl(info.requesterAvatar || pluginInfo.requesterAvatar || extra.requesterAvatar),
     sourceName,
     albumName:   cleanText(info.albumName   || pluginInfo.albumName  || pluginInfo.album   || extra.albumName) || null,
     albumUrl:    cleanText(pluginInfo.albumUrl  || pluginInfo.albumUri  || extra.albumUrl)  || null,

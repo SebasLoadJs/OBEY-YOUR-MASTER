@@ -305,7 +305,15 @@ export function NowPlayingPanel({
               </span>
               {track.requester ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 text-zinc-300">
-                  <User2 className="h-3 w-3 text-zinc-400" />
+                  {safeImageUrl(track.requesterAvatar) ? (
+                    <img
+                      src={safeImageUrl(track.requesterAvatar)!}
+                      alt={track.requester}
+                      className="h-4 w-4 shrink-0 rounded-full object-cover"
+                    />
+                  ) : (
+                    <User2 className="h-3 w-3 text-zinc-400" />
+                  )}
                   Pedido por <strong className="font-medium text-white">{track.requester}</strong>
                 </span>
               ) : null}

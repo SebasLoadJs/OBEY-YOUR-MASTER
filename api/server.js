@@ -743,13 +743,21 @@ module.exports = async client => {
 
     try {
       const textChannelId = music.getState(guildId)?.textChannelId || guild.systemChannelId || ''
-      let result = await music.play(guildId, vcId, textChannelId, uri, req.session.user.username)
+      const sessionUser = req.session.user
+      const webRequester = {
+        id: sessionUser.id,
+        username: sessionUser.globalName || sessionUser.username,
+        avatarUrl: sessionUser.avatar
+          ? `https://cdn.discordapp.com/avatars/${sessionUser.id}/${sessionUser.avatar}.png?size=64`
+          : null,
+      }
+      let result = await music.play(guildId, vcId, textChannelId, uri, webRequester)
       // If direct URI failed (deleted/unavailable), try fallback search by title from history
       if (!result) {
         const MusicHistory = require('../database/schemas/MusicHistorySchema')
         const hist = await MusicHistory.findOne({ guildId, uri }).lean().catch(() => null)
         if (hist?.title) {
-          result = await music.play(guildId, vcId, textChannelId, `${hist.title} ${hist.author || ''}`.trim(), req.session.user.username).catch(() => null)
+          result = await music.play(guildId, vcId, textChannelId, `${hist.title} ${hist.author || ''}`.trim(), webRequester).catch(() => null)
         }
       }
       if (!result) return res.json({ ok: false, error: 'no_results' })
