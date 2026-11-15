@@ -4,6 +4,9 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Check, Send, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import { request, safeImageUrl } from '../../lib/api'
+import { BotAvatar } from '../PublicChrome'
+import { CustomSelect } from '../CustomSelect'
+import { OBEY_INPUT_CLASS, OBEY_TEXTAREA_CLASS, ObeyColorPicker } from '../ui/Controls'
 
 export function EmbedBuilderModule({
   guildId,
@@ -70,28 +73,21 @@ export function EmbedBuilderModule({
         <form onSubmit={handleSend} className="space-y-4 rounded-2xl border border-white/10 bg-[#121217] p-6">
           <div className="grid gap-4 sm:grid-cols-[1fr_110px]">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300">Canal destino</label>
-              <select
+              <label className="mb-1.5 block text-xs font-semibold text-zinc-300">Canal destino</label>
+              <CustomSelect
+                ariaLabel="Canal destino"
                 value={channelId}
-                onChange={(e) => setChannelId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-sm text-white"
-              >
-                <option value="">Selecciona canal…</option>
-                {channels.map((ch) => (
-                  <option key={ch.id} value={ch.id}>
-                    #{ch.name}
-                  </option>
-                ))}
-              </select>
+                onChange={setChannelId}
+                placeholder="Selecciona canal…"
+                options={[
+                  { value: '', label: 'Selecciona canal…' },
+                  ...channels.map((ch) => ({ value: ch.id, label: `#${ch.name}` })),
+                ]}
+              />
             </div>
             <div>
               <label className="block text-xs font-semibold text-zinc-300">Color</label>
-              <input
-                type="color"
-                value={color}
-                onChange={(e) => setColor(e.target.value)}
-                className="mt-1.5 h-[38px] w-full cursor-pointer rounded-xl border border-white/10 bg-[#181820] p-1"
-              />
+              <ObeyColorPicker value={color} onChange={setColor} ariaLabel="Color del embed" />
             </div>
           </div>
 
@@ -102,7 +98,7 @@ export function EmbedBuilderModule({
               maxLength={256}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3.5 py-2 text-sm text-white"
+              className={`mt-1.5 ${OBEY_INPUT_CLASS}`}
             />
           </div>
 
@@ -113,7 +109,7 @@ export function EmbedBuilderModule({
               maxLength={4000}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] p-3.5 text-sm text-white"
+              className={`mt-1.5 ${OBEY_TEXTAREA_CLASS}`}
             />
           </div>
 
@@ -125,7 +121,7 @@ export function EmbedBuilderModule({
                 maxLength={200}
                 value={footer}
                 onChange={(e) => setFooter(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3.5 py-2 text-sm text-white"
+                className={`mt-1.5 ${OBEY_INPUT_CLASS}`}
               />
             </div>
             <div>
@@ -135,7 +131,7 @@ export function EmbedBuilderModule({
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="https://..."
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500"
+                className={`mt-1.5 ${OBEY_INPUT_CLASS}`}
               />
             </div>
           </div>
@@ -165,9 +161,7 @@ export function EmbedBuilderModule({
             Vista previa en Discord
           </p>
           <div className="flex gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-500 text-xs font-black text-white">
-              O
-            </div>
+            <BotAvatar size={36} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold text-white">OBEY</span>

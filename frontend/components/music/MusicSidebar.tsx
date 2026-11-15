@@ -16,6 +16,9 @@ import {
 } from 'lucide-react'
 import { safeImageUrl } from '../../lib/api'
 import type { AuthUser, GuildSummary, UserPlaylist, VoiceChannel } from '../../lib/types'
+import { BotAvatar } from '../PublicChrome'
+import { GuildSwitcher } from '../GuildSwitcher'
+import { OBEY_INPUT_CLASS } from '../ui/Controls'
 
 export type StudioView = 'home' | 'queue' | 'search' | 'history' | 'liked' | 'playlist'
 
@@ -60,7 +63,6 @@ export function MusicSidebar({
   const [newName, setNewName] = useState('')
 
   const activeChannel = voiceChannels.find((c) => c.id === activeVoiceId)
-  const guildIcon = safeImageUrl(activeGuild.iconUrl)
   const userAvatar = safeImageUrl(user.avatarUrl)
 
   const handleCreate = async (e: FormEvent) => {
@@ -81,18 +83,16 @@ export function MusicSidebar({
       {/* Brand + Collapse */}
       <div className="flex h-14 items-center justify-between px-4">
         {!collapsed ? (
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500 text-xs font-black text-white shadow-sm shadow-rose-500/40">
-              O
-            </span>
+          <div className="flex items-center gap-2.5">
+            <BotAvatar size={28} showPulse />
             <span className="text-lg font-extrabold tracking-tight text-white">
               OBEY<span className="text-rose-500">.</span>
             </span>
           </div>
         ) : (
-          <span className="mx-auto inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500 text-xs font-black text-white">
-            O
-          </span>
+          <div className="mx-auto">
+            <BotAvatar size={30} showPulse />
+          </div>
         )}
         {!collapsed ? (
           <button
@@ -126,41 +126,18 @@ export function MusicSidebar({
             Reproduciendo en
           </p>
         ) : null}
-        <div
-          className={`rounded-xl border border-white/10 bg-[#15151c] p-2 ${
-            collapsed ? 'flex justify-center' : ''
-          }`}
-        >
-          <div className="flex items-center gap-2.5">
-            {guildIcon ? (
-              <img src={guildIcon} alt={activeGuild.name} className="h-8 w-8 shrink-0 rounded-lg object-cover" />
-            ) : (
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-500/20 text-xs font-bold text-rose-300">
-                {activeGuild.name.slice(0, 2).toUpperCase()}
-              </div>
-            )}
-            {!collapsed ? (
-              <div className="min-w-0 flex-1">
-                <select
-                  aria-label="Cambiar servidor"
-                  value={activeGuild.id}
-                  onChange={(e) => onSelectGuild(e.target.value)}
-                  className="w-full cursor-pointer truncate bg-transparent text-xs font-semibold text-white focus:outline-none"
-                >
-                  {guilds.map((g) => (
-                    <option key={g.id} value={g.id} className="bg-[#15151c] text-white">
-                      {g.name}
-                    </option>
-                  ))}
-                </select>
-                <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-zinc-400">
-                  <Volume2 className="h-3 w-3 shrink-0 text-rose-400" />
-                  <span className="truncate">{activeChannel ? activeChannel.name : 'Sin canal de voz'}</span>
-                </p>
-              </div>
-            ) : null}
-          </div>
-        </div>
+        <GuildSwitcher
+          guilds={guilds}
+          activeGuild={activeGuild}
+          onSelect={onSelectGuild}
+          collapsed={collapsed}
+          subtitle={
+            <span className="flex items-center gap-1">
+              <Volume2 className="h-3 w-3 shrink-0 text-rose-400" />
+              <span className="truncate">{activeChannel ? activeChannel.name : 'Sin canal de voz'}</span>
+            </span>
+          }
+        />
       </div>
 
       {/* Navigation & Library */}
@@ -224,7 +201,7 @@ export function MusicSidebar({
                   placeholder="Nombre de la playlist…"
                   maxLength={60}
                   autoFocus
-                  className="w-full rounded-lg border border-white/15 bg-[#16161d] px-2.5 py-1.5 text-xs text-white placeholder:text-zinc-500"
+                  className={`${OBEY_INPUT_CLASS} !rounded-lg !px-2.5 !py-1.5 !text-xs`}
                 />
               </form>
             ) : null}

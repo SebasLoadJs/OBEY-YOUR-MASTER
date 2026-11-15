@@ -40,7 +40,9 @@ export function PlayerDock({
   pending,
   isLiked,
   rightPanelOpen,
+  lyricsOpen,
   onToggleRightPanel,
+  onToggleLyrics,
   onOpenQueue,
   onToggleLike,
   onAction,
@@ -50,7 +52,9 @@ export function PlayerDock({
   pending: boolean
   isLiked: boolean
   rightPanelOpen: boolean
+  lyricsOpen?: boolean
   onToggleRightPanel: () => void
+  onToggleLyrics?: () => void
   onOpenQueue?: () => void
   onToggleLike?: () => void
   onAction: (name: PlayerActionName, value?: unknown) => Promise<unknown>
@@ -294,16 +298,31 @@ export function PlayerDock({
           </button>
         ) : null}
 
+        {onToggleLyrics ? (
+          <button
+            type="button"
+            disabled={!track}
+            onClick={onToggleLyrics}
+            title="Letras sincronizadas (Apple / Spotify)"
+            aria-label="Abrir letras en pantalla completa"
+            className={`rounded-md p-2 transition disabled:opacity-35 ${
+              lyricsOpen ? 'bg-rose-500/20 text-rose-400' : 'text-zinc-400 hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            <Mic2 className="h-4 w-4" />
+          </button>
+        ) : null}
+
         <button
           type="button"
           onClick={onToggleRightPanel}
-          title="Panel Ahora Suena y Letras"
+          title="Panel Ahora Suena"
           aria-label="Alternar panel derecho"
           className={`rounded-md p-2 transition ${
             rightPanelOpen ? 'bg-rose-500/15 text-rose-400' : 'text-zinc-400 hover:bg-white/5 hover:text-white'
           }`}
         >
-          {rightPanelOpen ? <PanelRight className="h-4 w-4" /> : <Mic2 className="h-4 w-4" />}
+          {onToggleLyrics || rightPanelOpen ? <PanelRight className="h-4 w-4" /> : <Mic2 className="h-4 w-4" />}
         </button>
 
         {track ? (
@@ -344,6 +363,9 @@ export function PlayerDock({
             onChange={(e) => setVolumeDraft(Number(e.target.value))}
             onMouseUp={() => void onAction('volume', volumeDraft)}
             onTouchEnd={() => void onAction('volume', volumeDraft)}
+            style={{
+              background: `linear-gradient(to right, #f43f5e ${volumeDraft}%, rgba(255,255,255,0.14) ${volumeDraft}%)`,
+            }}
             className="obey-range h-1 w-20 cursor-pointer appearance-none rounded-full bg-white/15 disabled:opacity-35"
           />
         </div>

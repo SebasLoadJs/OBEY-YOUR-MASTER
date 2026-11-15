@@ -40,18 +40,23 @@ import type {
   VoiceChannel,
 } from '../../lib/types'
 import { useElapsed, useMusic, type PlayerActionName } from '../../lib/use-music'
+import { useLyrics } from '../../lib/use-lyrics'
 import { MusicSidebar, type StudioView } from './MusicSidebar'
 import { NowPlayingPanel } from './NowPlayingPanel'
 import { PlayerDock } from './PlayerDock'
+import { LyricsModal } from './LyricsModal'
+import { NodeSwitcher } from './NodeSwitcher'
+import { PlatformIcon } from './PlatformIcons'
+import { CustomSelect } from '../CustomSelect'
 
 type SearchTab = 'tracks' | 'albums' | 'artists'
 
-const SOURCE_OPTIONS: Array<{ id: SearchSource; label: string }> = [
-  { id: 'auto', label: 'Todo' },
-  { id: 'spotify', label: 'Spotify' },
-  { id: 'ytmusic', label: 'YT Music' },
-  { id: 'youtube', label: 'YouTube' },
-  { id: 'applemusic', label: 'Apple Music' },
+const SOURCE_OPTIONS: Array<{ id: SearchSource; label: string; subtitle: string }> = [
+  { id: 'auto', label: 'Todo', subtitle: 'Automático · Mejor coincidencia global' },
+  { id: 'spotify', label: 'Spotify', subtitle: 'Pistas, álbumes y artistas de Spotify' },
+  { id: 'ytmusic', label: 'YT Music', subtitle: 'Audio oficial y versiones de estudio' },
+  { id: 'youtube', label: 'YouTube', subtitle: 'Videos musicales, remixes y directos' },
+  { id: 'applemusic', label: 'Apple Music', subtitle: 'Catálogo de Apple Music Hi-Res' },
 ]
 
 export function MusicStudio({
@@ -83,6 +88,8 @@ export function MusicStudio({
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [rightPanelOpen, setRightPanelOpen] = useState(true)
+  const [lyricsOpen, setLyricsOpen] = useState(false)
+  const { lyrics, loading: lyricsLoading } = useLyrics(activeGuild.id, state)
   const [viewHistory, setViewHistory] = useState<StudioView[]>(['queue'])
   const [historyIdx, setHistoryIdx] = useState(0)
   const activeView = viewHistory[historyIdx] || 'queue'
@@ -131,24 +138,38 @@ export function MusicStudio({
   }, [activeGuild.id])
 
   useEffect(() => {
+    let cancelled = false
     setBanner(null)
     setSearchResult(null)
     setSelectedPlaylist(null)
+    setVoiceChannels([])
+    setSelectedVoiceId('')
     void loadLibrary()
 
     request<{ channels?: VoiceChannel[] }>(`/api/player/${activeGuild.id}/voice-channels`)
       .then((res) => {
+        if (cancelled) return
         const list = res.channels || []
         setVoiceChannels(list)
-        if (!selectedVoiceId && list.length > 0) setSelectedVoiceId(list[0].id)
+        setSelectedVoiceId((prev) => (prev && list.some((c) => c.id === prev) ? prev : list[0]?.id || ''))
       })
-      .catch(() => setVoiceChannels([]))
+      .catch(() => {
+        if (!cancelled) setVoiceChannels([])
+      })
 
     request<{ success: boolean; data?: { tracks?: Track[] } }>(
       `/api/music/recommendations/${activeGuild.id}`,
     )
-      .then((res) => setRecommendations(res?.data?.tracks || []))
-      .catch(() => setRecommendations([]))
+      .then((res) => {
+        if (!cancelled) setRecommendations(res?.data?.tracks || [])
+      })
+      .catch(() => {
+        if (!cancelled) setRecommendations([])
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [activeGuild.id, loadLibrary])
 
   useEffect(() => {
@@ -209,7 +230,7 @@ export function MusicStudio({
     }
     setBanner(null)
     try {
-      const res = await request<{ ok: boolean; error?: string; added?: number; nowPlaying?: boolean }>(
+      const res = await request<{ ok: boolean; error?: string; added?: number; nowPlaying?: boolean; state?: PlayerState }>(
         `/api/player/${activeGuild.id}/add`,
         {
           method: 'POST',
@@ -226,7 +247,8 @@ export function MusicStudio({
       const okMsg = res.nowPlaying ? `Reproduciendo ahora: ${label || 'pista'}` : `Añadido a la cola (${res.added || 1})`
       setBanner(okMsg)
       toast.success(okMsg)
-      void realMusic.refresh()
+      if (res.state) realMusic.applyState(res.state, activeGuild.id)
+      else void realMusic.refresh(activeGuild.id)
     } catch {
       setBanner('No pude añadir la pista a la cola.')
       toast.error('No pude añadir la pista a la cola.')
@@ -278,6 +300,10 @@ export function MusicStudio({
   }
 
   const handleSelectPlaylist = async (playlistId: string) => {
+    if (playlistId === 'liked') {
+      navigate('liked')
+      return
+    }
     setSelectedPlaylistId(playlistId)
     navigate('playlist')
     try {
@@ -327,12 +353,16 @@ export function MusicStudio({
       return
     }
     try {
-      await request(`/api/music/liked/play/${activeGuild.id}`, {
-        method: 'POST',
-        csrfToken,
-        body: { voiceChannelId: targetVoice },
-      })
-      void realMusic.refresh()
+      const res = await request<{ success: boolean; data?: { state?: PlayerState } }>(
+        `/api/music/liked/play/${activeGuild.id}`,
+        {
+          method: 'POST',
+          csrfToken,
+          body: { voiceChannelId: targetVoice },
+        },
+      )
+      if (res?.data?.state) realMusic.applyState(res.data.state, activeGuild.id)
+      else void realMusic.refresh(activeGuild.id)
       navigate('queue')
     } catch {
       setBanner('No se pudieron reproducir tus favoritos.')
@@ -344,7 +374,10 @@ export function MusicStudio({
     return rows.filter((row) => (row.pos ?? 0) > 0)
   }, [state?.queue])
 
-  const activePlaylists = library?.playlists || []
+  const activePlaylists = useMemo(
+    () => (library?.playlists || []).filter((pl) => pl.id !== 'liked' && !pl.automatic),
+    [library?.playlists]
+  )
   const activeLibrary = library
 
   return (
@@ -403,7 +436,7 @@ export function MusicStudio({
 
             <form
               onSubmit={handleSearch}
-              className="flex min-w-[220px] flex-1 items-center gap-2 rounded-full border border-white/10 bg-[#181820] px-3.5 py-1.5 focus-within:border-rose-500/60"
+              className="flex min-w-[220px] flex-1 items-center gap-2 rounded-full border border-white/10 bg-[#0a0a0c] px-3.5 py-1.5 focus-within:border-rose-500/60"
             >
               <Search className="h-4 w-4 shrink-0 text-zinc-400" />
               <input
@@ -413,18 +446,26 @@ export function MusicStudio({
                 placeholder="¿Qué quieres escuchar? Busca o pega un enlace…"
                 className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
               />
-              <select
-                aria-label="Fuente de búsqueda"
+              <CustomSelect
+                variant="pill"
+                align="right"
+                searchable={false}
+                ariaLabel="Plataforma de búsqueda"
                 value={source}
-                onChange={(e) => setSource(e.target.value as SearchSource)}
-                className="cursor-pointer rounded-full bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300 focus:outline-none"
-              >
-                {SOURCE_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id} className="bg-[#16161c] text-white">
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setSource(val as SearchSource)}
+                menuClassName="w-72"
+                options={SOURCE_OPTIONS.map((opt) => ({
+                  value: opt.id,
+                  label: opt.label,
+                  subtitle: opt.subtitle,
+                  triggerIcon: <PlatformIcon source={opt.id} className="h-4 w-4" />,
+                  icon: (
+                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#0b0b0f] ring-1 ring-white/10">
+                      <PlatformIcon source={opt.id} className="h-4 w-4" />
+                    </span>
+                  ),
+                }))}
+              />
               <button
                 type="submit"
                 disabled={searching}
@@ -436,22 +477,30 @@ export function MusicStudio({
 
             <div className="flex items-center gap-2">
               {voiceChannels.length > 0 ? (
-                <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-zinc-300 xl:flex">
-                  <Volume2 className="h-3.5 w-3.5 text-rose-400" />
-                  <select
-                    aria-label="Canal de voz"
+                <div className="max-w-[145px] sm:max-w-[200px]">
+                  <CustomSelect
+                    variant="pill"
+                    align="right"
+                    ariaLabel="Canal de voz"
                     value={selectedVoiceId}
-                    onChange={(e) => setSelectedVoiceId(e.target.value)}
-                    className="cursor-pointer bg-transparent text-xs text-zinc-200 focus:outline-none"
-                  >
-                    {voiceChannels.map((ch) => (
-                      <option key={ch.id} value={ch.id} className="bg-[#16161c] text-white">
-                        {ch.name} ({ch.members})
-                      </option>
-                    ))}
-                  </select>
+                    onChange={setSelectedVoiceId}
+                    leadingIcon={<Volume2 className="h-3.5 w-3.5 text-rose-400" />}
+                    menuClassName="w-60 sm:w-64"
+                    options={voiceChannels.map((ch) => ({
+                      value: ch.id,
+                      label: ch.name,
+                      badge: `${ch.members}`,
+                    }))}
+                  />
                 </div>
               ) : null}
+
+              <NodeSwitcher
+                guildId={activeGuild.id}
+                csrfToken={csrfToken}
+                state={state}
+                onNodeChanged={() => void realMusic.refresh()}
+              />
 
               <button
                 type="button"
@@ -597,9 +646,13 @@ export function MusicStudio({
                 state={state}
                 elapsed={elapsed}
                 isLiked={isTrackLiked(state?.current)}
+                lyrics={lyrics}
+                lyricsLoading={lyricsLoading}
                 onToggleLike={() => {
                   if (state?.current) void toggleLike(state.current)
                 }}
+                onSeek={(posMs) => void handleAction('seek', posMs)}
+                onOpenFullLyrics={() => setLyricsOpen(true)}
                 onClose={() => setRightPanelOpen(false)}
               />
             </motion.div>
@@ -701,13 +754,33 @@ export function MusicStudio({
         ) : null}
       </AnimatePresence>
 
+      <AnimatePresence>
+        {lyricsOpen ? (
+          <LyricsModal
+            state={state}
+            elapsed={elapsed}
+            pending={pending}
+            isLiked={isTrackLiked(state?.current)}
+            lyrics={lyrics}
+            lyricsLoading={lyricsLoading}
+            onToggleLike={() => {
+              if (state?.current) void toggleLike(state.current)
+            }}
+            onAction={handleAction}
+            onClose={() => setLyricsOpen(false)}
+          />
+        ) : null}
+      </AnimatePresence>
+
       <PlayerDock
         state={state}
         elapsed={elapsed}
         pending={pending}
         isLiked={isTrackLiked(state?.current)}
         rightPanelOpen={rightPanelOpen}
+        lyricsOpen={lyricsOpen}
         onToggleRightPanel={() => setRightPanelOpen((prev) => !prev)}
+        onToggleLyrics={() => setLyricsOpen((prev) => !prev)}
         onOpenQueue={() => navigate('queue')}
         onToggleLike={() => {
           if (state?.current) void toggleLike(state.current)

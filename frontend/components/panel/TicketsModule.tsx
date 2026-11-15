@@ -4,6 +4,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Check, Loader2, Save, Ticket } from 'lucide-react'
 import { toast } from 'sonner'
 import { request } from '../../lib/api'
+import { CustomSelect } from '../CustomSelect'
+import { OBEY_INPUT_CLASS, ObeySwitch } from '../ui/Controls'
 
 type TicketConfig = {
   enabled: boolean
@@ -114,66 +116,59 @@ export function TicketsModule({
       ) : (
         <>
           <form onSubmit={handleSave} className="space-y-4 rounded-2xl border border-white/10 bg-[#121217] p-6">
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
               <div>
                 <p className="text-sm font-medium text-white">Activar sistema de tickets</p>
                 <p className="text-xs text-zinc-400">Permite abrir tickets desde el panel en Discord</p>
               </div>
-              <input
-                type="checkbox"
+              <ObeySwitch
                 checked={config.enabled}
-                onChange={(e) => setConfig((c) => ({ ...c, enabled: e.target.checked }))}
-                className="h-4 w-4 accent-rose-500"
+                onChange={(checked) => setConfig((c) => ({ ...c, enabled: checked }))}
+                ariaLabel="Activar sistema de tickets"
               />
-            </label>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">Categoría de tickets</label>
-                <select
+                <label className="mb-1.5 block text-xs font-semibold text-zinc-300">Categoría de tickets</label>
+                <CustomSelect
+                  ariaLabel="Categoría de tickets"
                   value={config.categoryId}
-                  onChange={(e) => setConfig((c) => ({ ...c, categoryId: e.target.value }))}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-sm text-white"
-                >
-                  <option value="">Sin categoría</option>
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(val) => setConfig((c) => ({ ...c, categoryId: val }))}
+                  placeholder="Sin categoría"
+                  options={[
+                    { value: '', label: 'Sin categoría', subtitle: 'Crear tickets fuera de categoría' },
+                    ...categories.map((cat) => ({ value: cat.id, label: cat.name })),
+                  ]}
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">Canal del panel</label>
-                <select
+                <label className="mb-1.5 block text-xs font-semibold text-zinc-300">Canal del panel</label>
+                <CustomSelect
+                  ariaLabel="Canal del panel"
                   value={config.panelChannelId}
-                  onChange={(e) => setConfig((c) => ({ ...c, panelChannelId: e.target.value }))}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-sm text-white"
-                >
-                  <option value="">Selecciona canal…</option>
-                  {textChannels.map((ch) => (
-                    <option key={ch.id} value={ch.id}>
-                      #{ch.name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(val) => setConfig((c) => ({ ...c, panelChannelId: val }))}
+                  placeholder="Selecciona canal…"
+                  options={[
+                    { value: '', label: 'Selecciona canal…' },
+                    ...textChannels.map((ch) => ({ value: ch.id, label: `#${ch.name}` })),
+                  ]}
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">Rol de Staff</label>
-                <select
+                <label className="mb-1.5 block text-xs font-semibold text-zinc-300">Rol de Staff</label>
+                <CustomSelect
+                  ariaLabel="Rol de Staff"
                   value={config.staffRoleId}
-                  onChange={(e) => setConfig((c) => ({ ...c, staffRoleId: e.target.value }))}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3 py-2 text-sm text-white"
-                >
-                  <option value="">Selecciona rol…</option>
-                  {roles.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      @{r.name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(val) => setConfig((c) => ({ ...c, staffRoleId: val }))}
+                  placeholder="Selecciona rol…"
+                  options={[
+                    { value: '', label: 'Selecciona rol…' },
+                    ...roles.map((r) => ({ value: r.id, label: `@${r.name}` })),
+                  ]}
+                />
               </div>
             </div>
 
@@ -184,7 +179,7 @@ export function TicketsModule({
                   type="text"
                   value={config.title}
                   onChange={(e) => setConfig((c) => ({ ...c, title: e.target.value }))}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3.5 py-2 text-sm text-white"
+                  className={`mt-1.5 ${OBEY_INPUT_CLASS}`}
                 />
               </div>
               <div>
@@ -193,7 +188,7 @@ export function TicketsModule({
                   type="text"
                   value={config.description}
                   onChange={(e) => setConfig((c) => ({ ...c, description: e.target.value }))}
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#181820] px-3.5 py-2 text-sm text-white"
+                  className={`mt-1.5 ${OBEY_INPUT_CLASS}`}
                 />
               </div>
             </div>

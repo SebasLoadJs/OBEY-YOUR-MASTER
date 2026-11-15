@@ -41,10 +41,14 @@ export type Track = {
 export type NodeView = {
   id?: string
   name?: string
+  label?: string
   connected?: boolean
   ready?: boolean
   ping?: number
   players?: number
+  preferenceId?: string
+  currentId?: string
+  nodes?: AudioNodePublic[]
 }
 
 export type LoopMode = 'none' | 'track' | 'queue'
@@ -118,27 +122,41 @@ export type SearchResponse = {
   reason?: string
 }
 
+export type LyricWord = {
+  ms: number
+  duration?: number
+  text: string
+}
+
 export type LyricLine = {
   ms: number
+  duration?: number
   text: string
+  words?: LyricWord[]
 }
 
 export type LyricsResponse = {
   status: 'idle' | 'stream' | 'unavailable' | 'track_changed' | 'missing' | 'ready'
   guildId?: string
   mode?: 'synced' | 'plain'
+  source?: string
   text?: string
   lines?: LyricLine[]
   title?: string
   author?: string
   elapsed?: number
+  updatedAt?: number
   paused?: boolean
+  playbackRate?: number
+  clockRunning?: boolean
+  revision?: number
 }
 
 export type UserPlaylist = {
   _id?: string
   id?: string
   name: string
+  automatic?: boolean
   trackCount?: number
   tracks?: Track[]
   updatedAt?: string
@@ -166,4 +184,41 @@ export type PublicStats = {
   players?: number
   uptime?: number
   ping?: number
+}
+
+export type AudioNodePublic = {
+  id?: string
+  label?: string
+  name?: string
+  status?: 'online' | 'disabled' | 'connecting' | 'offline' | string
+  version?: string | null
+  connected?: boolean
+  ready?: boolean
+  ping?: number | null
+  players?: number | null
+  playingPlayers?: number | null
+  cpuLoad?: number | null
+  memoryMb?: number | null
+  uptime?: number | null
+  penalties?: number | null
+}
+
+export type PublicBotHealth = {
+  ok: boolean
+  ready: boolean
+  guilds: number
+  users?: number
+  players?: number
+  uptimeSeconds: number
+  botId?: string | null
+  botName: string
+  avatarUrl?: string | null
+  pingMs: number | null
+  database: boolean
+  commandsCount: number
+  slashRootsCount?: number
+  audioNodes?: AudioNodePublic[]
+  supportServer?: string
+  githubUrl?: string
+  inviteUrl?: string | null
 }

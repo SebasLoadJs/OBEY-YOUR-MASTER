@@ -1,84 +1,140 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { Disc3, Heart, Maximize2, Minimize2, Mic2, Radio, User2, X } from 'lucide-react'
-import { formatSourceName, request, safeImageUrl } from '../../lib/api'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Disc3, Heart, Maximize2, Minimize2, Mic2, RotateCcw, User2, X } from 'lucide-react'
+import { formatDuration, formatSourceName, safeImageUrl } from '../../lib/api'
 import type { LyricsResponse, PlayerState } from '../../lib/types'
+import {
+  computeLineTiming,
+  findActiveLyricIndex,
+  useLyrics,
+  useLyricSyncOffset,
+} from '../../lib/use-lyrics'
+import { useSmoothElapsedReader } from '../../lib/use-music'
+import { AnimatedLyricLine } from './AnimatedLyricLine'
+import { PlatformIcon } from './PlatformIcons'
 
 export function NowPlayingPanel({
   guildId,
   state,
   elapsed,
   isLiked,
+  lyrics: externalLyrics,
+  lyricsLoading: externalLyricsLoading,
   onToggleLike,
+  onSeek,
+  onOpenFullLyrics,
   onClose,
 }: {
   guildId: string
   state: PlayerState | null
   elapsed: number
   isLiked: boolean
+  lyrics?: LyricsResponse | null
+  lyricsLoading?: boolean
   onToggleLike: () => void
+  onSeek?: (positionMs: number) => void
+  onOpenFullLyrics?: () => void
   onClose: () => void
 }) {
   const track = state?.active ? state.current : null
   const artwork = safeImageUrl(track?.artworkUrl)
-  const [lyrics, setLyrics] = useState<LyricsResponse | null>(null)
-  const [lyricsLoading, setLyricsLoading] = useState(false)
+
+  const ownLyrics = useLyrics(externalLyrics !== undefined ? null : guildId, state)
+  const lyrics = externalLyrics !== undefined ? externalLyrics : ownLyrics.lyrics
+  const lyricsLoading = externalLyricsLoading !== undefined ? externalLyricsLoading : ownLyrics.loading
+
+  const getLiveElapsed = useSmoothElapsedReader(state)
+  const trackSyncKey = track ? `${track.title}::${track.author}` : null
+  const { offsetMs } = useLyricSyncOffset(trackSyncKey)
+  const [activeLineIndex, setActiveLineIndex] = useState(-1)
   const [lyricsExpanded, setLyricsExpanded] = useState(false)
+  const [userScrolling, setUserScrolling] = useState(false)
+
+  const scrollBoxRef = useRef<HTMLDivElement | null>(null)
+  const lineRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const isSynced = lyrics?.status === 'ready' && lyrics.mode === 'synced' && Boolean(lyrics.lines?.length)
+  const totalLength = track?.length || 0
+  const lineTimings = useMemo(() => {
+    if (!isSynced || !lyrics?.lines?.length) return []
+    return lyrics.lines.map((_, i) => computeLineTiming(lyrics.lines!, i, totalLength))
+  }, [isSynced, lyrics?.lines, totalLength])
 
   useEffect(() => {
-    if (!guildId || !track) {
-      setLyrics(null)
+    const lines = isSynced ? lyrics?.lines || [] : []
+    if (!lines.length) {
+      setActiveLineIndex(-1)
       return
     }
-    let cancelled = false
-    setLyricsLoading(true)
-    request< { success: boolean; data?: LyricsResponse } | LyricsResponse >(`/api/music/lyrics/${guildId}`)
-      .then((res) => {
-        if (cancelled) return
-        const payload = res && 'data' in res && res.data ? res.data : (res as LyricsResponse)
-        setLyrics(payload)
-      })
-      .catch(() => {
-        if (!cancelled) setLyrics({ status: 'unavailable' })
-      })
-      .finally(() => {
-        if (!cancelled) setLyricsLoading(false)
-      })
+    const syncCheck = () => {
+      const idx = findActiveLyricIndex(lines, getLiveElapsed() + offsetMs)
+      setActiveLineIndex((prev) => (prev === idx ? prev : idx))
+    }
+    syncCheck()
+    if (!state?.active || state.paused || !state.clockRunning || track?.isStream) return
+    let rafId = 0
+    const loop = () => {
+      syncCheck()
+      rafId = requestAnimationFrame(loop)
+    }
+    rafId = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(rafId)
+  }, [
+    isSynced,
+    lyrics?.lines,
+    offsetMs,
+    getLiveElapsed,
+    state?.active,
+    state?.paused,
+    state?.clockRunning,
+    state?.revision,
+    track?.isStream,
+  ])
+
+  const centerLine = useCallback(
+    (behavior: ScrollBehavior = 'smooth') => {
+      const box = scrollBoxRef.current
+      if (!box || activeLineIndex < 0) return
+      const el = lineRefs.current[activeLineIndex]
+      if (!el) return
+      const targetTop = el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2
+      box.scrollTo({ top: Math.max(0, targetTop), behavior })
+    },
+    [activeLineIndex]
+  )
+
+  useEffect(() => {
+    if (!userScrolling && activeLineIndex >= 0) {
+      centerLine('smooth')
+    }
+  }, [activeLineIndex, userScrolling, centerLine])
+
+  useEffect(() => {
+    setUserScrolling(false)
+    if (scrollBoxRef.current) scrollBoxRef.current.scrollTo({ top: 0, behavior: 'auto' })
+  }, [state?.playbackId, track?.title])
+
+  useEffect(() => {
     return () => {
-      cancelled = true
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
     }
-  }, [guildId, state?.playbackId, track?.title, track?.author])
+  }, [])
 
-  const activeLineIndex = useMemo(() => {
-    if (lyrics?.status !== 'ready' || lyrics.mode !== 'synced' || !lyrics.lines?.length) return -1
-    let idx = -1
-    for (let i = 0; i < lyrics.lines.length; i++) {
-      if (lyrics.lines[i].ms <= elapsed + 250) idx = i
-      else break
-    }
-    return idx
-  }, [lyrics, elapsed])
+  const onManualScroll = () => {
+    setUserScrolling(true)
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
+    resumeTimerRef.current = setTimeout(() => setUserScrolling(false), 4000)
+  }
 
-  const previewLines = useMemo(() => {
-    if (lyrics?.status !== 'ready') return []
-    if (lyrics.mode === 'synced' && lyrics.lines?.length) {
-      if (lyricsExpanded) return lyrics.lines.map((line, idx) => ({ key: `${line.ms}-${idx}`, text: line.text, active: idx === activeLineIndex }))
-      const center = Math.max(0, activeLineIndex)
-      const start = Math.max(0, center - 1)
-      return lyrics.lines.slice(start, start + 5).map((line, offset) => ({
-        key: `${line.ms}-${start + offset}`,
-        text: line.text,
-        active: start + offset === activeLineIndex,
-      }))
-    }
-    const raw = (lyrics.text || '').split('\n').filter(Boolean)
-    const slice = lyricsExpanded ? raw : raw.slice(0, 6)
-    return slice.map((text, idx) => ({ key: `plain-${idx}`, text, active: false }))
-  }, [lyrics, lyricsExpanded, activeLineIndex])
+  const plainLines = useMemo(() => {
+    if (lyrics?.status !== 'ready' || lyrics.mode === 'synced') return []
+    return (lyrics.text || '').split('\n').filter(Boolean)
+  }, [lyrics])
 
   return (
-    <aside className="flex h-full w-full flex-col overflow-y-auto border-l border-white/10 bg-[#101014] p-4 lg:w-[320px] xl:w-[350px]">
+    <aside className="flex h-full w-full flex-col overflow-y-auto border-l border-white/10 bg-[#101014] p-4 lg:w-[320px] xl:w-[360px]">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Ahora suena</h2>
         <button
@@ -133,8 +189,8 @@ export function NowPlayingPanel({
             </div>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 font-medium text-zinc-200">
-                <Radio className="h-3 w-3 text-rose-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0b0b0e] px-2.5 py-1 font-medium text-zinc-200">
+                <PlatformIcon source={track.sourceName} className="h-3.5 w-3.5" />
                 {formatSourceName(track.sourceName)}
               </span>
               {track.requester ? (
@@ -146,49 +202,159 @@ export function NowPlayingPanel({
             </div>
           </div>
 
-          {/* Lyrics Preview Card (Kennyy-inspired) */}
-          <div className="rounded-xl bg-gradient-to-br from-rose-900/65 via-rose-950/55 to-[#171219] p-4 ring-1 ring-white/10">
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-200">
-                <Mic2 className="h-3.5 w-3.5" />
-                {lyrics?.mode === 'synced' ? 'Letra sincronizada' : 'Vista previa de letra'}
-              </span>
-              {lyrics?.status === 'ready' ? (
-                <button
-                  type="button"
-                  onClick={() => setLyricsExpanded((prev) => !prev)}
-                  aria-label={lyricsExpanded ? 'Contraer letra' : 'Expandir letra'}
-                  className="rounded-md p-1 text-rose-200/80 transition hover:bg-white/10 hover:text-white"
-                >
-                  {lyricsExpanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-                </button>
-              ) : null}
-            </div>
+          {/* Apple / Spotify Style Lyrics Card */}
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#1a1017] p-4 shadow-lg">
+            {artwork ? (
+              <img
+                src={artwork}
+                alt=""
+                aria-hidden
+                className="pointer-events-none absolute inset-0 h-full w-full scale-150 object-cover opacity-25 blur-2xl saturate-150"
+              />
+            ) : null}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/45 to-black/75" />
 
-            {lyricsLoading ? (
-              <p className="text-xs text-rose-100/60">Buscando letra…</p>
-            ) : lyrics?.status === 'ready' && previewLines.length > 0 ? (
-              <div className={`space-y-1.5 ${lyricsExpanded ? 'max-h-72 overflow-y-auto pr-1' : ''}`}>
-                {previewLines.map((line) => (
-                  <p
-                    key={line.key}
-                    className={`text-sm leading-snug transition-colors ${
-                      line.active
-                        ? 'font-bold text-white'
-                        : lyrics.mode === 'synced'
-                          ? 'text-rose-100/55'
-                          : 'text-rose-100/85'
-                    }`}
-                  >
-                    {line.text || '♪'}
-                  </p>
-                ))}
+            <div className="relative z-10">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-rose-200">
+                  <Mic2 className="h-3.5 w-3.5" />
+                  {isSynced ? 'Letra en vivo' : 'Letra'}
+                </span>
+                <div className="flex items-center gap-1">
+                  {isSynced && userScrolling ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
+                        setUserScrolling(false)
+                        centerLine('smooth')
+                      }}
+                      className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold text-white transition hover:bg-white/25"
+                    >
+                      <RotateCcw className="h-2.5 w-2.5" />
+                      Sync
+                    </button>
+                  ) : null}
+                  {lyrics?.status === 'ready' ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (onOpenFullLyrics) onOpenFullLyrics()
+                        else setLyricsExpanded((prev) => !prev)
+                      }}
+                      title={onOpenFullLyrics ? 'Abrir vista inmersiva de letras' : 'Expandir letra'}
+                      aria-label={onOpenFullLyrics ? 'Abrir letras en pantalla completa' : 'Alternar letra'}
+                      className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20"
+                    >
+                      {onOpenFullLyrics ? (
+                        <>
+                          <Maximize2 className="h-3 w-3" />
+                          <span>Ampliar</span>
+                        </>
+                      ) : lyricsExpanded ? (
+                        <Minimize2 className="h-3.5 w-3.5" />
+                      ) : (
+                        <Maximize2 className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+                  ) : null}
+                </div>
               </div>
-            ) : lyrics?.status === 'stream' ? (
-              <p className="text-xs text-rose-100/70">Las transmisiones en vivo no tienen letra disponible.</p>
-            ) : (
-              <p className="text-xs text-rose-100/70">No encontramos letra para esta canción.</p>
-            )}
+
+              {lyricsLoading ? (
+                <p className="py-6 text-center text-xs text-white/60">Buscando letra sincronizada…</p>
+              ) : isSynced && lyrics?.lines ? (
+                <div
+                  ref={scrollBoxRef}
+                  onWheel={onManualScroll}
+                  onTouchStart={onManualScroll}
+                  className={`${lyricsExpanded ? 'h-80' : 'h-60'} overflow-y-auto py-20 pr-1`}
+                  style={{
+                    maskImage:
+                      'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+                  }}
+                >
+                  <div className="space-y-3">
+                    {lyrics.lines.map((line, idx) => {
+                      const active = idx === activeLineIndex
+                      const past = activeLineIndex >= 0 && idx < activeLineIndex
+                      if (!line.text.trim()) {
+                        return (
+                          <button
+                            key={`${line.ms}-${idx}`}
+                            ref={(el) => {
+                              lineRefs.current[idx] = el
+                            }}
+                            type="button"
+                            onClick={() => onSeek?.(line.ms)}
+                            className={`flex items-center gap-1.5 py-1 text-left transition ${
+                              active ? 'opacity-100' : 'opacity-30'
+                            }`}
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                          </button>
+                        )
+                      }
+                      return (
+                        <button
+                          key={`${line.ms}-${idx}`}
+                          ref={(el) => {
+                            lineRefs.current[idx] = el
+                          }}
+                          type="button"
+                          onClick={() => onSeek?.(line.ms)}
+                          title={onSeek ? `Ir a ${formatDuration(line.ms, false)}` : undefined}
+                          className={`block w-full origin-left text-left transition-all duration-300 ${
+                            onSeek ? 'cursor-pointer hover:text-white' : 'cursor-default'
+                          } ${active ? 'scale-[1.03]' : ''}`}
+                        >
+                          <AnimatedLyricLine
+                            line={line}
+                            singDurationMs={lineTimings[idx]?.singDurationMs ?? 3200}
+                            isActive={active}
+                            isPast={past}
+                            theme="apple"
+                            getLiveElapsed={getLiveElapsed}
+                            syncOffsetMs={offsetMs}
+                            paused={Boolean(state?.paused)}
+                            revision={state?.revision ?? 0}
+                            className={
+                              active
+                                ? 'block text-[15px] font-extrabold leading-snug'
+                                : 'block text-[13px] font-semibold leading-snug'
+                            }
+                          />
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              ) : lyrics?.status === 'ready' && plainLines.length > 0 ? (
+                <div
+                  className={`${lyricsExpanded ? 'max-h-80' : 'max-h-56'} space-y-2 overflow-y-auto pr-1`}
+                  style={{
+                    maskImage:
+                      'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+                  }}
+                >
+                  {plainLines.map((line, idx) => (
+                    <p key={`plain-${idx}`} className="text-[13px] font-semibold leading-snug text-white/85">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              ) : lyrics?.status === 'stream' ? (
+                <p className="py-4 text-xs text-white/65">Las transmisiones en vivo no tienen letra disponible.</p>
+              ) : (
+                <p className="py-4 text-xs text-white/65">No encontramos letra para esta canción.</p>
+              )}
+            </div>
           </div>
 
           {/* About / Session details */}
@@ -213,9 +379,31 @@ export function NowPlayingPanel({
               ) : null}
               <div className="flex justify-between gap-2">
                 <dt className="text-zinc-500">Nodo de audio</dt>
-                <dd className="font-medium text-zinc-200">
-                  {state?.node?.name || state?.node?.id || 'Lavalink'}
-                  {typeof state?.node?.ping === 'number' ? ` · ${state.node.ping}ms` : ''}
+                <dd className="flex items-center gap-1.5 font-medium text-zinc-200">
+                  {(() => {
+                    const activeNode = state?.node?.nodes?.find((n) => n.id === state?.node?.currentId)
+                    const label = activeNode?.label || state?.node?.name || state?.node?.currentId || state?.node?.id || 'Auto'
+                    const ping = typeof activeNode?.ping === 'number' ? activeNode.ping : state?.node?.ping
+                    const ver = activeNode?.version ? ` · v${activeNode.version}` : ''
+                    return (
+                      <>
+                        <span>{`${label}${ver}`}</span>
+                        {typeof ping === 'number' ? (
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                              ping <= 65
+                                ? 'bg-emerald-500/15 text-emerald-300'
+                                : ping <= 140
+                                  ? 'bg-amber-500/15 text-amber-300'
+                                  : 'bg-rose-500/15 text-rose-300'
+                            }`}
+                          >
+                            {ping}ms
+                          </span>
+                        ) : null}
+                      </>
+                    )
+                  })()}
                 </dd>
               </div>
             </dl>

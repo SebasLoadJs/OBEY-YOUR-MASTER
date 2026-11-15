@@ -7,16 +7,30 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Activity,
   ArrowUpRight,
+  Blocks,
   Disc3,
+  FileText,
+  Image as ImageIcon,
+  LayoutDashboard,
   Loader2,
   LogOut,
+  MessageCircle,
+  Pencil,
+  PlusCircle,
+  Radio,
   Server,
+  Shield,
   Sliders,
   Terminal,
+  Ticket,
+  Trophy,
   UserPlus,
   Users,
 } from 'lucide-react'
 import { ApiError, request, safeImageUrl } from '../../lib/api'
+import { OBEY_LINKS } from '../../lib/use-public-health'
+import { BotAvatar, GitHubIcon } from '../../components/PublicChrome'
+import { GuildSwitcher } from '../../components/GuildSwitcher'
 import type { GuildSummary, PanelContext } from '../../lib/types'
 import { useElapsed, useMusic } from '../../lib/use-music'
 import { MusicStudio } from '../../components/music/MusicStudio'
@@ -45,11 +59,12 @@ type PanelView =
   | 'builder'
 
 type GuildOverview = {
-  prefix?: string
-  language?: string
-  djRoles?: string[]
-  memberCount?: number
-  playerActive?: boolean
+  guild?: { memberCount?: number }
+  settings?: {
+    prefix?: string
+    language?: string
+    djroles?: string[]
+  }
 }
 
 const VALID_VIEWS: PanelView[] = [
@@ -79,6 +94,7 @@ function PanelContent() {
   const [activeGuildId, setActiveGuildId] = useState<string | null>(null)
   const [view, setView] = useState<PanelView>(initialView)
   const [overview, setOverview] = useState<GuildOverview | null>(null)
+  const [overviewUpdatedAt, setOverviewUpdatedAt] = useState<number | null>(null)
 
   useEffect(() => {
     if (rawView && VALID_VIEWS.includes(rawView)) {
@@ -121,9 +137,25 @@ function PanelContent() {
 
   useEffect(() => {
     if (!activeGuild?.id || view !== 'overview') return
-    request<GuildOverview>(`/api/guild/${activeGuild.id}/overview`)
-      .then(setOverview)
-      .catch(() => setOverview(null))
+    let cancelled = false
+    const load = () => {
+      request<GuildOverview>(`/api/guild/${activeGuild.id}/overview`)
+        .then((res) => {
+          if (!cancelled) {
+            setOverview(res)
+            setOverviewUpdatedAt(Date.now())
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setOverview(null)
+        })
+    }
+    load()
+    const timer = setInterval(load, 15000)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
   }, [activeGuild?.id, view])
 
   const handleLogout = useCallback(async () => {
@@ -206,18 +238,18 @@ function PanelContent() {
 
   const userAvatar = safeImageUrl(context.user.avatarUrl)
 
-  const navItems: Array<{ id: PanelView; label: string; iconSrc: string }> = [
-    { id: 'overview', label: 'Resumen', iconSrc: '/obey-icons/icon_home.svg' },
-    { id: 'settings', label: 'Ajustes y DJ', iconSrc: '/obey-icons/icon_settings.svg' },
-    { id: 'moderation', label: 'Moderación / AutoMod', iconSrc: '/obey-icons/icon_shield.svg' },
-    { id: 'tickets', label: 'Tickets', iconSrc: '/obey-icons/icon_ticket.svg' },
-    { id: 'embeds', label: 'Creador de Embeds', iconSrc: '/obey-icons/icon_edit.svg' },
-    { id: 'leaderboard', label: 'Clasificación', iconSrc: '/obey-icons/icon_levels.svg' },
-    { id: 'welcome', label: 'Bienvenida', iconSrc: '/obey-icons/icon_join.svg' },
-    { id: 'logs', label: 'Registros / Logs', iconSrc: '/obey-icons/icon_document.svg' },
-    { id: 'cards', label: 'Tarjetas', iconSrc: '/obey-icons/icon_image.svg' },
-    { id: 'nodes', label: 'Nodos de Audio', iconSrc: '/obey-icons/icon_radio.svg' },
-    { id: 'builder', label: 'Constructor', iconSrc: '/obey-icons/icon_blueprint.svg' },
+  const navItems: Array<{ id: PanelView; label: string; Icon: typeof LayoutDashboard }> = [
+    { id: 'overview', label: 'Resumen', Icon: LayoutDashboard },
+    { id: 'settings', label: 'Ajustes y DJ', Icon: Sliders },
+    { id: 'moderation', label: 'Moderación / AutoMod', Icon: Shield },
+    { id: 'tickets', label: 'Tickets', Icon: Ticket },
+    { id: 'embeds', label: 'Creador de Embeds', Icon: Pencil },
+    { id: 'leaderboard', label: 'Clasificación', Icon: Trophy },
+    { id: 'welcome', label: 'Bienvenida', Icon: UserPlus },
+    { id: 'logs', label: 'Registros / Logs', Icon: FileText },
+    { id: 'cards', label: 'Tarjetas Canvas', Icon: ImageIcon },
+    { id: 'nodes', label: 'Nodos de Audio', Icon: Radio },
+    { id: 'builder', label: 'Constructor', Icon: Blocks },
   ]
 
   return (
@@ -226,10 +258,8 @@ function PanelContent() {
         {/* Management Sidebar */}
         <aside className="flex w-[240px] shrink-0 flex-col border-r border-white/10 bg-[#0d0d11] max-md:hidden">
           <div className="flex h-14 items-center justify-between px-4">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500 text-xs font-black text-white">
-                O
-              </span>
+            <Link href="/" className="flex items-center gap-2.5">
+              <BotAvatar size={28} showPulse />
               <span className="text-lg font-extrabold tracking-tight text-white">
                 OBEY<span className="text-rose-500">.</span>
               </span>
@@ -237,26 +267,20 @@ function PanelContent() {
           </div>
 
           <div className="px-3 pb-3">
-            <label className="mb-1 block px-1 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
+            <span className="mb-1.5 block px-1 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
               Servidor activo
-            </label>
-            <select
-              aria-label="Seleccionar servidor"
-              value={activeGuild.id}
-              onChange={(e) => setActiveGuildId(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#15151c] px-3 py-2 text-xs font-semibold text-white"
-            >
-              {context.guilds.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.name}
-                </option>
-              ))}
-            </select>
+            </span>
+            <GuildSwitcher
+              guilds={context.guilds}
+              activeGuild={activeGuild}
+              onSelect={setActiveGuildId}
+            />
           </div>
 
           <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-1">
             {navItems.map((item) => {
               const active = view === item.id
+              const NavIcon = item.Icon
               return (
                 <button
                   key={item.id}
@@ -273,10 +297,10 @@ function PanelContent() {
                       className="absolute inset-0 rounded-lg bg-white/10"
                     />
                   ) : null}
-                  <img
-                    src={item.iconSrc}
-                    alt=""
-                    className={`relative z-10 h-4 w-4 object-contain transition ${active ? 'opacity-100' : 'opacity-75'}`}
+                  <NavIcon
+                    className={`relative z-10 h-4 w-4 transition ${
+                      active ? 'text-rose-400' : 'text-zinc-400'
+                    }`}
                   />
                   <span className="relative z-10">{item.label}</span>
                 </button>
@@ -290,7 +314,7 @@ function PanelContent() {
                 className="flex w-full items-center justify-between rounded-xl bg-rose-500/15 px-3 py-2.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/25"
               >
                 <span className="flex items-center gap-2.5">
-                  <img src="/obey-icons/icon_music.png" alt="" className="h-4 w-4 object-contain" />
+                  <Disc3 className="h-4 w-4 text-rose-400" />
                   Estudio Musical
                 </span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -298,7 +322,36 @@ function PanelContent() {
             </div>
           </nav>
 
-          <div className="border-t border-white/10 p-3">
+          <div className="space-y-2 border-t border-white/10 p-3">
+            <div className="flex items-center justify-between gap-1.5 px-1 text-[11px] text-zinc-400">
+              <a
+                href={OBEY_LINKS.supportServer}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 transition hover:text-rose-300"
+              >
+                <MessageCircle className="h-3 w-3 text-rose-400" />
+                Soporte
+              </a>
+              <a
+                href={OBEY_LINKS.invite}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 transition hover:text-white"
+              >
+                <PlusCircle className="h-3 w-3" />
+                Invitar
+              </a>
+              <a
+                href={OBEY_LINKS.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 transition hover:text-white"
+              >
+                <GitHubIcon className="h-3 w-3" />
+                GitHub
+              </a>
+            </div>
             <div className="flex items-center gap-2.5 rounded-xl bg-[#15151c] p-2">
               {userAvatar ? (
                 <img src={userAvatar} alt={context.user.name} className="h-7 w-7 rounded-full object-cover" />
@@ -324,27 +377,45 @@ function PanelContent() {
         {/* Main Content */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Mobile top header */}
-          <header className="flex items-center justify-between border-b border-white/10 bg-[#0d0d11] px-4 py-3 md:hidden">
-            <select
-              aria-label="Seleccionar servidor"
-              value={activeGuild.id}
-              onChange={(e) => setActiveGuildId(e.target.value)}
-              className="rounded-lg border border-white/10 bg-[#15151c] px-2.5 py-1.5 text-xs font-semibold text-white"
-            >
-              {context.guilds.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.name}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => switchView('music')}
-              className="inline-flex items-center gap-1.5 rounded-full bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white"
-            >
-              <Disc3 className="h-3.5 w-3.5" />
-              Música
-            </button>
+          <header className="border-b border-white/10 bg-[#0d0d11] md:hidden">
+            <div className="flex items-center justify-between gap-2 px-4 py-3">
+              <div className="flex items-center gap-2">
+                <Link href="/" aria-label="Inicio OBEY">
+                  <BotAvatar size={28} showPulse />
+                </Link>
+                <GuildSwitcher
+                  guilds={context.guilds}
+                  activeGuild={activeGuild}
+                  onSelect={setActiveGuildId}
+                  compact
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => switchView('music')}
+                className="inline-flex items-center gap-1.5 rounded-full bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white"
+              >
+                <Disc3 className="h-3.5 w-3.5" />
+                Música
+              </button>
+            </div>
+            <nav className="flex gap-1.5 overflow-x-auto px-4 pb-2.5">
+              {navItems.map((item) => {
+                const active = view === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => switchView(item.id)}
+                    className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                      active ? 'bg-rose-500 text-white' : 'bg-white/5 text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                )
+              })}
+            </nav>
           </header>
 
           <main className="min-h-0 flex-1 overflow-y-auto px-6 py-8">
@@ -359,19 +430,27 @@ function PanelContent() {
               >
               {view === 'overview' ? (
                 <div className="space-y-6">
-                  <div>
-                    <h1 className="text-2xl font-bold text-white">{activeGuild.name}</h1>
-                    <p className="text-xs text-zinc-400">Panel de gestión completa del bot y audio en vivo</p>
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <h1 className="text-2xl font-bold text-white">{activeGuild.name}</h1>
+                      <p className="text-xs text-zinc-400">Panel de gestión completa del bot y audio en vivo</p>
+                    </div>
+                    {overviewUpdatedAt ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-zinc-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        Actualizado {new Date(overviewUpdatedAt).toLocaleTimeString('es-ES')}
+                      </span>
+                    ) : null}
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div className="rounded-2xl border border-white/10 bg-[#121217] p-5">
                       <div className="flex items-center gap-2 text-xs text-zinc-400">
                         <Users className="h-4 w-4 text-rose-400" />
                         Miembros
                       </div>
                       <p className="mt-2 text-2xl font-bold text-white">
-                        {activeGuild.memberCount ?? overview?.memberCount ?? '—'}
+                        {overview?.guild?.memberCount ?? activeGuild.memberCount ?? '—'}
                       </p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-[#121217] p-5">
@@ -379,8 +458,40 @@ function PanelContent() {
                         <Activity className="h-4 w-4 text-rose-400" />
                         Reproductor
                       </div>
-                      <p className="mt-2 text-2xl font-bold text-white">
-                        {music.state?.active ? 'Activo' : 'En espera'}
+                      <p className="mt-2 truncate text-lg font-bold text-white">
+                        {music.state?.active && music.state.current
+                          ? music.state.current.title
+                          : 'En espera'}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-zinc-500">
+                        {music.state?.active
+                          ? music.state.paused
+                            ? 'En pausa'
+                            : 'Reproduciendo en vivo'
+                          : 'Sin música activa'}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-[#121217] p-5">
+                      <div className="flex items-center gap-2 text-xs text-zinc-400">
+                        <Radio className="h-4 w-4 text-emerald-400" />
+                        Conexión de Audio
+                      </div>
+                      <p className="mt-2 truncate text-lg font-bold text-white">
+                        {music.state?.node?.label || music.state?.node?.name || music.state?.node?.id || 'Nodo Auto'}
+                      </p>
+                      <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-zinc-400">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            music.state?.node?.connected !== false && music.state?.node?.ready !== false
+                              ? 'bg-emerald-400'
+                              : 'bg-amber-400'
+                          }`}
+                        />
+                        {typeof music.state?.node?.ping === 'number'
+                          ? `${music.state.node.ping} ms · Sincronizado`
+                          : music.connection === 'live' || music.connection === 'ready'
+                            ? 'WebSocket activo'
+                            : 'Conectando…'}
                       </p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-[#121217] p-5">
@@ -389,12 +500,12 @@ function PanelContent() {
                         Prefijo / Idioma
                       </div>
                       <p className="mt-2 text-2xl font-bold text-white">
-                        {overview?.prefix || '!'} · {overview?.language || 'es'}
+                        {overview?.settings?.prefix || '!'} · {overview?.settings?.language || 'es'}
                       </p>
                     </div>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <button
                       type="button"
                       onClick={() => switchView('music')}
@@ -417,6 +528,54 @@ function PanelContent() {
                         <p className="mt-1 text-xs text-zinc-400">Prefijo, idioma, volumen y ecualizador</p>
                       </div>
                       <Sliders className="h-4 w-4 text-zinc-400" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => switchView('logs')}
+                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#121217] p-5 text-left transition hover:border-sky-500/40"
+                    >
+                      <div>
+                        <h2 className="text-sm font-bold text-white">Registros / Logs</h2>
+                        <p className="mt-1 text-xs text-zinc-400">Auditoría por canales y exclusiones</p>
+                      </div>
+                      <FileText className="h-4 w-4 text-sky-400" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => switchView('moderation')}
+                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#121217] p-5 text-left transition hover:border-rose-500/35"
+                    >
+                      <div>
+                        <h2 className="text-sm font-bold text-white">Moderación</h2>
+                        <p className="mt-1 text-xs text-zinc-400">AutoMod, filtros e historial de casos</p>
+                      </div>
+                      <Shield className="h-4 w-4 text-rose-400" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => switchView('tickets')}
+                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#121217] p-5 text-left transition hover:border-emerald-500/35"
+                    >
+                      <div>
+                        <h2 className="text-sm font-bold text-white">Tickets</h2>
+                        <p className="mt-1 text-xs text-zinc-400">Panel de soporte y categoría activa</p>
+                      </div>
+                      <Ticket className="h-4 w-4 text-emerald-400" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => switchView('nodes')}
+                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#121217] p-5 text-left transition hover:border-cyan-500/35"
+                    >
+                      <div>
+                        <h2 className="text-sm font-bold text-white">Nodos de Audio</h2>
+                        <p className="mt-1 text-xs text-zinc-400">Estado, latencia y nodo preferido</p>
+                      </div>
+                      <Radio className="h-4 w-4 text-cyan-400" />
                     </button>
 
                     <button
@@ -469,7 +628,9 @@ function PanelContent() {
               {view === 'nodes' ? (
                 <NodesModule guildId={activeGuild.id} csrfToken={context.csrfToken} />
               ) : null}
-              {view === 'cards' ? <CardsModule guildId={activeGuild.id} /> : null}
+              {view === 'cards' ? (
+                <CardsModule guildId={activeGuild.id} csrfToken={context.csrfToken} />
+              ) : null}
               {view === 'builder' ? <BuilderModule guildId={activeGuild.id} /> : null}
               </motion.div>
             </AnimatePresence>

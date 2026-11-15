@@ -43,12 +43,52 @@ body {
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 input[type="range"].obey-range {
+  -webkit-appearance: none;
+  appearance: none;
   accent-color: var(--accent);
+  border-radius: 9999px;
+}
+
+input[type="range"].obey-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+}
+
+input[type="range"].obey-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  margin-top: -4.5px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].obey-range:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.75);
+}
+
+input[type="range"].obey-range::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+}
+
+input[type="range"].obey-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }

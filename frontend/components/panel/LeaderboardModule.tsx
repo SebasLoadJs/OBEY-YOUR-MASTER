@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Coins, ExternalLink, Loader2, Trophy } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { Coins, ExternalLink, Loader2, RefreshCw, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { request, safeImageUrl } from '../../lib/api'
 
@@ -34,28 +34,36 @@ export function LeaderboardModule({
   const [economy, setEconomy] = useState<EconomyEntry[]>([])
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    request<{ ranking?: RankEntry[]; economy?: EconomyEntry[] }>(`/api/public/leaderboard/${guildId}`)
-      .then((res) => {
-        if (cancelled) return
+  const load = useCallback(
+    async (silent = false) => {
+      if (!silent) setLoading(true)
+      try {
+        const res = await request<{ ranking?: RankEntry[]; economy?: EconomyEntry[] }>(
+          `/api/public/leaderboard/${guildId}`
+        )
         setRanking(res.ranking || [])
         setEconomy(res.economy || [])
-      })
-      .catch(() => {
-        if (!cancelled) {
+      } catch {
+        if (!silent) {
           setRanking([])
           setEconomy([])
         }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [guildId])
+      } finally {
+        if (!silent) setLoading(false)
+      }
+    },
+    [guildId]
+  )
+
+  useEffect(() => {
+    void load(false)
+    const timer = setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        void load(true)
+      }
+    }, 20_000)
+    return () => clearInterval(timer)
+  }, [load])
 
   return (
     <div className="space-y-6">
@@ -66,19 +74,29 @@ export function LeaderboardModule({
           </div>
           <div>
             <h1 className="text-xl font-bold text-white">Clasificación (Rank y Economía)</h1>
-            <p className="text-xs text-zinc-400">Top miembros por nivel de actividad y balance</p>
+            <p className="text-xs text-zinc-400">Top miembros por nivel de actividad y balance en vivo</p>
           </div>
         </div>
 
-        {showPublicLink ? (
-          <Link
-            href={`/leaderboard?guild=${guildId}`}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void load(false)}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-white/10"
           >
-            Vista pública
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
-        ) : null}
+            <RefreshCw className="h-3.5 w-3.5" />
+            Actualizar
+          </button>
+          {showPublicLink ? (
+            <Link
+              href={`/leaderboard?guild=${guildId}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-white/10"
+            >
+              Vista pública
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
+          ) : null}
+        </div>
       </div>
 
       <div className="flex gap-2">
