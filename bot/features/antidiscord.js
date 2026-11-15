@@ -66,7 +66,7 @@ module.exports = client => {
                     enabled: false,
                     whitelistedchannels: [],
                     mute_amount: 2,
-                    whitelistedlinks: ["github.com/melodiabl", "discord.gg/djs"],
+                    whitelistedlinks: ["github.com/SebasLoadJs", "discord.gg/djs"],
                 },
             });
             client.settings.ensure(message.guild.id, {

@@ -62,7 +62,7 @@ module.exports = {
             message.reply({
                 embeds: [
                     new Discord.EmbedBuilder()
-                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.invites.author, { usertag: user.username }), iconURL: user.displayAvatarURL(), url: "https://github.com/melodiabl" }))
+                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.invites.author, { usertag: user.username }), iconURL: user.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }))
                         .setColor(es.color)
                         .setThumbnail(
                             es.thumb

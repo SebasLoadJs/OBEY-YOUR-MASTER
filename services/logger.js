@@ -1,8 +1,21 @@
 'use strict'
-const { consola } = require('consola')
+if (process.env.NO_COLOR == null && process.env.FORCE_COLOR == null) {
+  process.env.FORCE_COLOR = '1'
+}
+const util = require('node:util')
+const colors = require('colors')
+if (process.env.NO_COLOR == null) colors.enable()
+const { consola, createConsola } = require('consola')
 const cfonts = require('cfonts')
 
 const SECRET_KEY_PATTERN = /(token|password|secret|mongourl|authorization|cookie)/i
+const LEVEL_STYLES = {
+  info: { badge: ' INFO ', color: text => colors.bgCyan(colors.black(text)), text: text => colors.cyan(text), stream: () => process.stdout },
+  ready: { badge: ' READY ', color: text => colors.bgGreen(colors.black(text)), text: text => colors.green(text), stream: () => process.stdout },
+  success: { badge: '  OK  ', color: text => colors.bgGreen(colors.black(text)), text: text => colors.green(text), stream: () => process.stdout },
+  warn: { badge: ' WARN ', color: text => colors.bgYellow(colors.black(text)), text: text => colors.yellow(text), stream: () => process.stderr },
+  error: { badge: ' ERR  ', color: text => colors.bgRed(colors.white(text)), text: text => colors.red(text), stream: () => process.stderr },
+}
 
 /**
  * Recursively redacts sensitive fields from log payloads.
@@ -34,9 +47,42 @@ function redactSecrets(value, depth = 0) {
 function createLogger(baseConsola = consola, options = {}) {
   const format = options.format || process.env.LOG_FORMAT || 'pretty'
   const baseContext = options.context || {}
+  const useColors = process.env.NO_COLOR == null
+  const customPrinter = baseConsola !== consola
 
   function scope(tag) {
     return tag ? baseConsola.withTag(String(tag)) : baseConsola
+  }
+
+  function formatPrettyMessage(raw) {
+    const text = String(raw || '')
+    if (!useColors) return text
+    return text
+      .replace(/^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b/, m => colors.bold(colors.white(m)))
+      .replace(/\s->\s(\d{3})\b/, (_, code) => {
+        const num = Number(code)
+        const styled = num >= 500 ? colors.bold(colors.red(code)) : num >= 400 ? colors.bold(colors.yellow(code)) : colors.bold(colors.green(code))
+        return ` ${colors.gray('->')} ${styled}`
+      })
+  }
+
+  function formatMeta(args) {
+    if (!args.length) return ''
+    return args.map(item => {
+      if (item && typeof item === 'object' && !Array.isArray(item)) {
+        const parts = Object.entries(item)
+          .filter(([, value]) => value !== undefined)
+          .map(([k, v]) => {
+            const valStr = typeof v === 'object' && v !== null ? util.inspect(v, { depth: 2, colors: useColors, breakLength: Infinity }) : String(v)
+            const coloredVal = k === 'durationMs' && Number(v) >= 500 ? colors.yellow(`${valStr}ms`)
+              : k === 'durationMs' ? colors.dim(`${valStr}ms`)
+              : useColors ? colors.gray(valStr) : valStr
+            return `${useColors ? colors.dim(k + '=') : k + '='}${coloredVal}`
+          })
+        return parts.join(' ')
+      }
+      return util.inspect(item, { depth: 3, colors: useColors, breakLength: Infinity })
+    }).filter(Boolean).join(' ')
   }
 
   function emitJson(level, tag, message, args) {
@@ -59,13 +105,37 @@ function createLogger(baseConsola = consola, options = {}) {
   }
 
   function logWith(level, tag, message, ...args) {
-    if (format === 'json') {
-      return emitJson(level, tag, message, args)
+    let resolvedMessage = message
+    let resolvedArgs = args
+    if (message && typeof message === 'object' && !Array.isArray(message)) {
+      if (typeof args[0] === 'string') {
+        resolvedMessage = args[0]
+        resolvedArgs = [message, ...args.slice(1)]
+      } else {
+        resolvedMessage = ''
+        resolvedArgs = [message, ...args]
+      }
     }
-    const safeArgs = args.map(arg => redactSecrets(arg))
-    const target = scope(tag || baseContext.tag)
-    const fn = typeof target[level] === 'function' ? target[level].bind(target) : target.info.bind(target)
-    return fn(message, ...safeArgs)
+    if (format === 'json') {
+      return emitJson(level, tag, resolvedMessage, resolvedArgs)
+    }
+    const safeArgs = resolvedArgs.map(arg => redactSecrets(arg))
+    if (customPrinter) {
+      const target = scope(tag || baseContext.tag)
+      const fn = typeof target[level] === 'function' ? target[level].bind(target) : target.info.bind(target)
+      return fn(resolvedMessage, ...safeArgs)
+    }
+    const style = LEVEL_STYLES[level] || LEVEL_STYLES.info
+    const resolvedTag = tag || baseContext.tag || 'OBEY'
+    const ts = new Date().toISOString().slice(11, 19)
+    const timePrefix = useColors ? colors.gray(ts) : ts
+    const tagPrefix = useColors ? colors.bold(colors.magenta(`[${resolvedTag}]`)) : `[${resolvedTag}]`
+    const badge = useColors ? style.color(style.badge) : `[${level.toUpperCase()}]`
+    const reqPart = baseContext.requestId ? (useColors ? colors.dim(`#${baseContext.requestId}`) : `#${baseContext.requestId}`) : ''
+    const metaPart = formatMeta(safeArgs)
+    const line = [timePrefix, badge, tagPrefix, reqPart, formatPrettyMessage(resolvedMessage), metaPart].filter(Boolean).join(' ')
+    style.stream().write(`${line}\n`)
+    return line
   }
 
   /**
@@ -82,7 +152,8 @@ function createLogger(baseConsola = consola, options = {}) {
       space: false,
     })
     if (rendered?.string) process.stdout.write(`${rendered.string}\n`)
-    baseConsola.box(subtitle)
+    const printer = customPrinter ? baseConsola : createConsola({ fancy: true })
+    printer.box(useColors ? colors.bold(colors.cyan(subtitle)) : subtitle)
     return { banner: rendered?.string || '', subtitle }
   }
 

@@ -78,7 +78,7 @@ module.exports = {
                         .setAuthor(obeyMeta.asAuthor({
                             name: handlemsg(client.la[ls].cmds.info.invites.author, { usertag: user.username }),
                             iconURL: user.displayAvatarURL(),
-                            url: "https://github.com/melodiabl"
+                            url: "https://github.com/SebasLoadJs"
                         }))
                         .setColor(es.color)
                         .setThumbnail(

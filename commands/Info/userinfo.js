@@ -112,7 +112,7 @@ module.exports = {
                 embeduserinfo.setThumbnail(
                     customavatar ? customavatar : member.user.displayAvatarURL({ size: 512 })
                 );
-                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.userinfo.author, { usertag: member.user.username }), iconURL: member.user.displayAvatarURL(), url: "https://github.com/melodiabl" }));
+                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.userinfo.author, { usertag: member.user.username }), iconURL: member.user.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }));
                 embeduserinfo.addFields({ name: client.la[ls].cmds.info.userinfo.field1, value: `> <@${member.user.id}>\n\`${member.user.username}\``, inline: true });
                 embeduserinfo.addFields({ name: client.la[ls].cmds.info.userinfo.field2, value: `> \`${member.id}\``, inline: true });
                 embeduserinfo.addFields({ name: client.la[ls].cmds.info.userinfo.field3, value: `> [\`Link to avatar\`](${member.user.displayAvatarURL()})${customavatar ? `\n\n> [\`Link to Custom Avatar\`](${customavatar})` : ""}`,
@@ -181,7 +181,7 @@ module.exports = {
                 embeduserinfo.setThumbnail(
                     customavatar ? customavatar : user.displayAvatarURL({ size: 512 })
                 );
-                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.userinfo.author, { usertag: user.username }), iconURL: user.displayAvatarURL(), url: "https://github.com/melodiabl" }));
+                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.userinfo.author, { usertag: user.username }), iconURL: user.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }));
                 embeduserinfo.addFields({ name: client.la[ls].cmds.info.userinfo.field1, value: `<@${user.id}>\n\`${user.username}\``, inline: true });
                 embeduserinfo.addFields({ name: client.la[ls].cmds.info.userinfo.field2, value: `\`${user.id}\``, inline: true });
                 embeduserinfo.addFields({ name: client.la[ls].cmds.info.userinfo.field3, value: `[\`Link to avatar\`](${user.displayAvatarURL()})`, inline: true });

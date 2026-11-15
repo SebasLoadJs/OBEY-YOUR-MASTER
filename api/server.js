@@ -595,17 +595,11 @@ module.exports = async client => {
       tracks: state.queue.slice(offset, offset + limit).map((row, index) => normalizePublicTrack(row, { pos: offset + index + 1 })) })
   })
 
-  app.post('/api/player/:guildId/action', requireAuth, requireFreshGuildPermissions, async (req, res) => {
-    const guildId   = req.params.guildId
-    const guild     = client.guilds.cache.get(guildId)
-    if (!guild) return res.json({ ok: false, error: 'guild_not_found' })
-    if (!canManageGuild(req.session.user, guildId))
-      return res.json({ ok: false, error: 'no_permission' })
-
-    const { action, value } = req.body
+  async function executePlayerAction(guildId, action, value) {
+    const guild = client.guilds.cache.get(guildId)
+    if (!guild) return { ok: false, error: 'guild_not_found' }
     const music = client.music
-    if (!music) return res.json({ ok: false, error: 'no_music' })
-
+    if (!music) return { ok: false, error: 'no_music' }
     try {
       switch (action) {
         case 'pause':    if (typeof await music.pause(guildId) !== 'boolean') throw Error('control_unconfirmed'); break
@@ -615,7 +609,7 @@ module.exports = async client => {
         case 'shuffle':  if (typeof await music.shuffle(guildId) !== 'boolean') throw Error('control_unconfirmed'); break
         case 'autoplay': if (typeof music.setAutoplay(guildId) !== 'boolean') throw Error('control_unconfirmed'); break
         case 'loop': {
-          if (!['none', 'track', 'queue'].includes(value)) return res.json({ ok: false, error: 'invalid_loop' })
+          if (!['none', 'track', 'queue'].includes(value)) return { ok: false, error: 'invalid_loop' }
           if (music.setLoop(guildId, value) !== value) throw Error('control_unconfirmed')
           break
         }
@@ -631,21 +625,29 @@ module.exports = async client => {
         case 'move':     if (await music.move(guildId, require('../services/music/utils').parseQueuePosition(value?.from), require('../services/music/utils').parseQueuePosition(value?.to)) !== true) throw Error('control_unconfirmed'); break
         case 'seek': {
           const position = Number(value)
-          if (!Number.isSafeInteger(position) || position < 0 || value === null || value === '') return res.json({ ok: false, error: 'invalid_position' })
+          if (!Number.isSafeInteger(position) || position < 0 || value === null || value === '') return { ok: false, error: 'invalid_position' }
           if (!Number.isSafeInteger((await music.seek(guildId, position))?.positionMs)) throw Error('control_unconfirmed')
           break
         }
-        default: return res.json({ ok: false, error: 'unknown_action' })
+        default: return { ok: false, error: 'unknown_action' }
       }
-      res.json({ ok: true, state: music.getPublicState(guildId) })
+      return { ok: true, state: music.getPublicState(guildId) }
     } catch (e) {
       if (['jump', 'remove', 'move', 'clearqueue'].includes(action)) {
         const { localeFor, t } = require('../services/i18n')
         const keys = { music_jump_invalid: 'jumpInvalid', music_queue_invalid: 'jumpInvalid', music_queue_changed: 'jumpChanged', music_playback_cancelled: 'controlCancelled' }
-        return res.json({ ok: false, error: t(localeFor(client, guildId), 'music.' + (keys[e?.code] || 'controlFailed')) })
+        return { ok: false, error: t(localeFor(client, guildId), 'music.' + (keys[e?.code] || 'controlFailed')) }
       }
-      res.json({ ok: false, error: 'control_failed' })
+      return { ok: false, error: 'control_failed' }
     }
+  }
+
+  app.post('/api/player/:guildId/action', requireAuth, requireFreshGuildPermissions, async (req, res) => {
+    const guildId = req.params.guildId
+    if (!client.guilds.cache.get(guildId)) return res.json({ ok: false, error: 'guild_not_found' })
+    if (!canManageGuild(req.session.user, guildId)) return res.json({ ok: false, error: 'no_permission' })
+    const { action, value } = req.body
+    res.json(await executePlayerAction(guildId, action, value))
   })
 
   app.get('/api/player/:guildId/top-tracks', requireAuth, async (req, res) => {
@@ -753,7 +755,7 @@ module.exports = async client => {
       if (!result) return res.json({ ok: false, error: 'no_results' })
       const isPlaylist  = result.result?.loadType === 'playlist'
       const nowPlaying  = !!result.state?.currentTrack && result.state.currentTrack?.info?.uri === result.result?.tracks?.[0]?.info?.uri
-      res.json({ ok: true, added: isPlaylist ? result.result.tracks.length : 1, nowPlaying, playlistName: result.result?.playlistName })
+      res.json({ ok: true, added: isPlaylist ? result.result.tracks.length : 1, nowPlaying, playlistName: result.result?.playlistName, state: music.getPublicState(guildId) })
     } catch (e) {
       res.json({ ok: false, error: 'add_unavailable' })
     }
@@ -779,7 +781,7 @@ module.exports = async client => {
   io.use((socket, next) => {
     authorizeSocket(socket).then(() => next(), () => next(new Error('Unauthorized')))
   })
-  const realtime = createMusicRealtime(io, client, authorizeSocket)
+  const realtime = createMusicRealtime(io, client, authorizeSocket, { onAction: executePlayerAction })
 
   // Escuchar cambios de estado del player y emitir por Socket.IO
   client.on('playerStateUpdate', guildId => {
@@ -790,7 +792,7 @@ module.exports = async client => {
     realtime.publish(guildId, 'player:state', () => music.getPublicState?.(guildId) || { guildId, active: false })
   })
 
-  // Tick de posición cada 2s — solo guilds con reproductores activos y sin pausa
+  // Tick de posición cada 500ms — delta ligero para guilds con reproductores activos y clientes escuchando
   setInterval(() => {
     const music = client.music
     if (!music?.playerStates) return
@@ -801,11 +803,25 @@ module.exports = async client => {
       realtime.publish(guildId, 'player:tick', () => {
         const current = music.playerStates.get(guildId)
         if (!current?.currentTrack || current.paused) return null
-        const snapshot = music.getPublicState(guildId)
-        return { ...snapshot, guildId, elapsed: snapshot.current?.elapsed || 0, length: snapshot.current?.length || 0 }
+        const snapshot = music.getPublicState(guildId, { queueLimit: 0 })
+        return {
+          tick: true,
+          guildId,
+          active: snapshot.active,
+          sessionId: snapshot.sessionId,
+          revision: snapshot.revision,
+          playbackId: snapshot.playbackId,
+          paused: snapshot.paused,
+          status: snapshot.status,
+          playbackRate: snapshot.playbackRate,
+          clockRunning: snapshot.clockRunning,
+          updatedAt: snapshot.updatedAt,
+          elapsed: snapshot.current?.elapsed || 0,
+          length: snapshot.current?.length || 0,
+        }
       })
     }
-  }, 2000)
+  }, 500)
 
   server.listen(PORT, () => {
     console.log(`[Dashboard] Activo en ${BASE_URL} (puerto ${PORT})`.cyan)

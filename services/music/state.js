@@ -84,11 +84,11 @@ function anchor(state, elapsed, now = Date.now()) {
   state.startedAt = state.paused ? null : now - elapsed
 }
 
-function nodePosition(state, sample, now = Date.now()) {
+function nodePosition(state, sample) {
   if (!Number.isFinite(sample?.position) || sample.position < 0) return null
-  // Public nodes may have a different wall clock; compensate only plausible transit time.
-  const age = Number.isFinite(sample.time) && now >= sample.time && now - sample.time <= 2000 ? now - sample.time : 0
-  const advance = !state.paused && sample.connected !== false ? age * rate(state) : 0
+  // Remote nodes have independent wall clocks; use bounded WebSocket transit rather than comparing Date.now() - sample.time.
+  const transitMs = Number.isFinite(sample.ping) && sample.ping > 0 ? Math.min(200, Math.round(sample.ping / 4)) : 40
+  const advance = !state.paused && sample.connected !== false ? transitMs * rate(state) : 0
   return clampMs(sample.position + advance, Number((state.currentTrack?.info || state?.currentTrack)?.length || 0))
 }
 

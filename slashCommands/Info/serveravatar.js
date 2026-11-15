@@ -30,7 +30,7 @@ module.exports = {
                         .setAuthor(obeyMeta.asAuthor({
                             name: handlemsg(client.la[ls].cmds.info.serveravatar.author, { servername: guild.name }),
                             iconURL: guild.iconURL(),
-                            url: "https://github.com/melodiabl"
+                            url: "https://github.com/SebasLoadJs"
                         }))
                         .setColor(es.color)
                         .setThumbnail(

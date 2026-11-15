@@ -1,6 +1,10 @@
+if (process.env.NO_COLOR == null && process.env.FORCE_COLOR == null) {
+  process.env.FORCE_COLOR = '1'
+}
 require('dotenv').config()
 require('./services/config/global').initializeGlobalConfiguration()
-require('colors')
+const colors = require('colors')
+if (process.env.NO_COLOR == null) colors.enable()
 const fs = require('fs')
 const mongoose = require('mongoose')
 

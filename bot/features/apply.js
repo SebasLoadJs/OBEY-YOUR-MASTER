@@ -137,13 +137,13 @@ module.exports = client => {
                                     : null
                             )
                             .setDescription(obeyUi.limit(qu, 4096))
-                            .setAuthor(
-                                obeyMeta.asAuthor(client.getAuthor(
-                                    `Question ${counter + 1} / ${Questions.length}`,
-                                    client.user.displayAvatarURL(),
-                                    `https://discord.gg/MBPsvcphGf`
-                                ))
-                            )
+                                .setAuthor(
+                                    obeyMeta.asAuthor(client.getAuthor(
+                                        `Question ${counter + 1} / ${Questions.length}`,
+                                        client.user.displayAvatarURL(),
+                                        `https://discord.gg/NaNXXUDsTU`
+                                    ))
+                                )
                             .setFooter(obeyMeta.asFooter(client.getFooter(es))),
                     ],
                 })

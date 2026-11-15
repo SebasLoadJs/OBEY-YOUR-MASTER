@@ -56,6 +56,10 @@ function createDiscordClient() {
       Discord.Partials.ThreadMember,
       Discord.Partials.GuildScheduledEvent,
     ],
+    makeCache: Discord.Options.cacheWithLimits({
+      ...Discord.Options.DefaultMakeCacheSettings,
+      MessageManager: 500,
+    }),
     allowedMentions: { parse: ['roles', 'users'], repliedUser: false },
     failIfNotExists: false,
     rest: discordRestOptions({

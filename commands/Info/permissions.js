@@ -40,7 +40,7 @@ module.exports = {
                 //create the EMBED
                 const embeduserinfo = new EmbedBuilder();
                 embeduserinfo.setThumbnail(member.user.displayAvatarURL({ size: 512 }));
-                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.permissions.from, { usertag: member.user.username }), iconURL: member.user.displayAvatarURL(), url: "https://discord.com/api/oauth2/authorize?client_id=734513783338434591&permissions=8&scope=bot%20applications.commands" }));
+                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.permissions.from, { usertag: member.user.username }), iconURL: member.user.displayAvatarURL(), url: "https://discord.com/api/oauth2/authorize?client_id=1460818547193417931&permissions=8&scope=bot%20applications.commands" }));
                 embeduserinfo.setDescription(
                     `>>> ${
                         member.permissions.toArray().includes("ADMINISTRATOR")
@@ -70,7 +70,7 @@ module.exports = {
                 //create the EMBED
                 const embeduserinfo = new EmbedBuilder();
                 embeduserinfo.setThumbnail(user.displayAvatarURL({ size: 512 }));
-                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.permissions.from, { usertag: member.user.username }), iconURL: member.user.displayAvatarURL(), url: "https://discord.com/api/oauth2/authorize?client_id=734513783338434591&permissions=8&scope=bot%20applications.commands" }));
+                embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.permissions.from, { usertag: member.user.username }), iconURL: member.user.displayAvatarURL(), url: "https://discord.com/api/oauth2/authorize?client_id=1460818547193417931&permissions=8&scope=bot%20applications.commands" }));
                 embeduserinfo.addFields({ name: handlemsg(client.la[ls].cmds.info.permissions.from2), value: `${member.permissions
                         .toArray()
                         .sort((a, b) => a.localeCompare(b))

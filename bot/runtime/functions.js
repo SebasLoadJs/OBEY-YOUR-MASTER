@@ -1778,6 +1778,7 @@ function databasing(client, guildid, userid) {
                     channel: "no",
                     webhook_id: "",
                     webhook_token: "",
+                    includeMessageContent: true,
                 },
                 welcome: {
                     captcha: false,

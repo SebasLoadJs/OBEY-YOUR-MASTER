@@ -25,7 +25,7 @@ module.exports = {
                 .then(res => {
                     let embed = new EmbedBuilder()
                         .setColor(es.color)
-                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.translate.to, { to: args[1] }), iconURL: "https://imgur.com/0DQuCgg.png", url: "https://github.com/melodiabl" }))
+                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.translate.to, { to: args[1] }), iconURL: "https://imgur.com/0DQuCgg.png", url: "https://github.com/SebasLoadJs" }))
                         .setFooter(obeyMeta.asFooter({ text: handlemsg(client.la[ls].cmds.info.translate.from, { from: args[0] }), iconURL: message.author.displayAvatarURL() }))
                         .setDescription(eval(client.la[ls]["cmds"]["info"]["translate"]["variable1"]));
                     message.reply({ embeds: [embed] });

@@ -19,6 +19,7 @@ function registerNodesRoutes(app, client, { canManageGuild, requireAuth, require
   })
 
   app.get('/api/player/:guildId/nodes', requireAuth, requireFreshGuildPermissions, access, (req, res) => {
+    void client.nodePool?.measurePings?.(false).catch(() => {})
     res.json(client.music.getNodes(req.params.guildId))
   })
 

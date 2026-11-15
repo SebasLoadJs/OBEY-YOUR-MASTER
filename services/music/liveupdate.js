@@ -68,7 +68,7 @@ function startLiveUpdate(client, guildId) {
   const timer = setInterval(() => {
     if (!liveMessages.has(guildId) || !getState(guildId).currentTrack) return stopLiveUpdate(guildId)
     if (!pending.has(guildId) && Date.now() >= (progressDeferred.get(guildId) || 0)) updatePanel(client, guildId)
-  }, 5000)
+  }, 15000)
   timer.unref?.()
   liveTimers.set(guildId, timer)
 }

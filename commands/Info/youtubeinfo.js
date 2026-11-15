@@ -61,7 +61,7 @@ module.exports = {
                 embeds: [
                     new Discord.EmbedBuilder()
                         .setColor(es.color)
-                        .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.youtubeinfo.loading, iconURL: obeyUi.image("motion.cargando"), url: "https://github.com/melodiabl" })),
+                        .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.youtubeinfo.loading, iconURL: obeyUi.image("motion.cargando"), url: "https://github.com/SebasLoadJs" })),
                 ],
             });
             let Channel = await channelInfo(url);

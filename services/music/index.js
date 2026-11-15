@@ -54,7 +54,7 @@ module.exports = client => {
   }
   function publicState(id, options = {}) {
     const state = getState(id), limit = Math.max(1, Math.min(100, Number(options.queueLimit || 50)))
-    const base = { node: client.nodePool?.view(id), active: Boolean(state.currentTrack), status: state.status,
+    const base = { guildId: id, node: client.nodePool?.view(id), active: Boolean(state.currentTrack), status: state.status,
       sessionId: state.sessionId, revision: state.revision, volume: state.volume ?? 100, updatedAt: Date.now() }
     if (!state.currentTrack) return base
     const track = normalizePublicTrack(state.currentTrack, { pos: 0, elapsed: clock.position(state) })
@@ -75,22 +75,54 @@ module.exports = client => {
     if (requester !== 'system') database.updateUserStats(requester, id).catch(() => {})
   }
   async function prepare(id, rows, requester, state, epoch) {
-    const result = []
-    for (let row of rows) {
+    const isCollection = rows.length > 1
+    async function resolveOne(row) {
       assertCurrent(id, state, epoch)
-      if (!allowedMusicTrack(viewTrack(row))) throw Error('source_not_allowed')
+      if (!allowedMusicTrack(viewTrack(row))) {
+        if (isCollection) return null
+        throw Error('source_not_allowed')
+      }
       if (!row.encoded) {
         const info = row.info || row, query = info.uri || `${info.title || ''} ${info.author || ''}`.trim()
-        const found = await client.music.search(query, requester || info.requester || 'Playlist', { guildId: id })
+        let found = null
+        try {
+          found = await client.music.search(query, requester || info.requester || 'Playlist', { guildId: id })
+        } catch (err) {
+          if (!isCollection) throw err
+          return null
+        }
         assertCurrent(id, state, epoch)
         row = found?.tracks?.find(candidate => candidate.encoded && require('./recordings').sameRecording(row, candidate))
-        if (!row) throw Error('No se pudo resolver una canción de la playlist.')
+          || (isCollection ? found?.tracks?.find(candidate => candidate.encoded) : null)
+        if (!row) {
+          if (isCollection) return null
+          throw Error('No se pudo resolver una canción de la playlist.')
+        }
       }
       const player = required(id)
-      if (row._resolvedNode && row._resolvedNode !== player.node.identifier) row = await require('./nodes/search').trackOnNode(row, player.node)
+      if (row._resolvedNode && row._resolvedNode !== player.node.identifier) {
+        try {
+          row = await require('./nodes/search').trackOnNode(row, player.node)
+        } catch (err) {
+          if (!isCollection) throw err
+          return null
+        }
+      }
       assertCurrent(id, state, epoch)
-      result.push(toTrack(row, requester, player.node))
+      return toTrack(row, requester, player.node)
     }
+
+    const result = []
+    if (!isCollection) {
+      for (const row of rows) result.push(await resolveOne(row))
+      return result
+    }
+    for (let i = 0; i < rows.length; i += 3) {
+      assertCurrent(id, state, epoch)
+      const chunk = await Promise.all(rows.slice(i, i + 3).map(resolveOne))
+      for (const item of chunk) if (item) result.push(item)
+    }
+    if (!result.length) throw Error('No se pudo resolver ninguna canción de la colección.')
     return result
   }
   function editQueue(id, positions, { expected, authorize } = {}, change) {
@@ -117,9 +149,19 @@ module.exports = client => {
     getNode(id) { const node = active(id)?.node; return isNodeReady(node) ? node : client.nodePool ? client.nodePool.choose(id) : manager.nodes.findNode() },
     getNodes(id) { return client.nodePool?.view(id) },
     getCatalogMetrics() { return require('./catalog/telemetry').catalogTelemetry(client).snapshot() },
-    getLyricsOptions(id) { const state = getState(id), node = active(id)?.node; return { node, encoded: state.currentTrack?.encoded,
-      durationMs: state.currentTrack?.info?.length, albumName: state.currentTrack?.info?.albumName,
-      lyricsPlugin: Boolean(isNodeLink(node) || client.nodePool?.supportsPlugin(nodeId(node), 'lavalyrics')) } },
+    getLyricsOptions(id) {
+      const state = getState(id), node = active(id)?.node
+      const fallbackNodes = [...(manager?.nodes?.nodes?.values?.() || [])]
+        .filter(candidate => candidate !== node && isNodeLink(candidate) && isNodeReady(candidate))
+      return {
+        node,
+        fallbackNodes,
+        encoded: state.currentTrack?.encoded,
+        durationMs: state.currentTrack?.info?.length,
+        albumName: state.currentTrack?.info?.albumName,
+        lyricsPlugin: Boolean(isNodeLink(node) || client.nodePool?.supportsPlugin(nodeId(node), 'lavalyrics') || fallbackNodes.length > 0),
+      }
+    },
     search(query, requester, context) { return require('./nodes/search').searchNodes(client, query, requester, context) },
     recommend(seed, requester, context) { return require('./recommendations').recommendTracks(client, seed, requester, context) },
     async joinChannel(id, voiceChannelId, textChannelId, { applyDefaults = true } = {}) {
@@ -134,13 +176,15 @@ module.exports = client => {
         if (applyDefaults) await persistence.retry(id, state)
         return player
       }
-      const defaults = applyDefaults ? musicDefaultsForConnection(client, id) : { volume: 100, autoplay: false, equalizer: 'off' }, chosen = this.getNode(id)
+      const defaults = applyDefaults ? musicDefaultsForConnection(client, id) : { volume: 100, autoplay: false, equalizer: 'off' }
+      const chosen = this.getNode(id)
       if (!chosen || !isNodeReady(chosen)) throw Error('No hay nodos de música disponibles.')
       state.status = 'connecting'
       player = manager.players.create({ guildId: id, voiceChannelId, textChannelId, volume: defaults.volume, autoPlay: defaults.autoplay, selfDeaf: true })
-      // NyxLink exposes node as a writable native field; choose it before the
-      // first voice connection, when no remote player exists to transfer.
-      player.node = chosen.native || chosen
+      const nativeChosen = chosen.native || chosen
+      if (player.node !== nativeChosen) {
+        player.node = nativeChosen
+      }
       bindState(state, player)
       try {
         await player.connect({ selfDeaf: true })
@@ -233,7 +277,7 @@ module.exports = client => {
       if (desired) await player.pause(); else await player.resume()
       if (player.current !== track || player.destroyed) throw cancelled()
       if (player.paused !== desired) throw Error('No se pudo confirmar la pausa.')
-      confirmed(id); clock.anchor(state, elapsed); scheduleNpUpdate(client, id); return player.paused
+      confirmed(id); clock.anchor(state, elapsed); state.positionChangeAt = Date.now(); scheduleNpUpdate(client, id); return player.paused
     },
     async skip(id, count = 1, expected = null) {
       const player = required(id), state = getState(id), track = player.current, epoch = state.stopRequestEpoch || 0
@@ -395,21 +439,21 @@ module.exports = client => {
       state.filter = 'custom'; state.customFilters = player.filters.toJSON(); confirmed(id)
     },
     async relocateVoice(id, request) { return require('./voice').relocateVoice(client, id, request, { actions, emitState, confirmed }) },
-    async setNodePreference(id, nodeId) {
+    async setNodePreference(id, selectedNodeId) {
       if (!client._dbReady || client._shuttingDown || !client.nodePool) throw Error('nodes_unavailable')
-      client.nodePool.validateSelection(nodeId)
+      client.nodePool.validateSelection(selectedNodeId)
       const state = getState(id), epoch = state.stopRequestEpoch || 0
       return actions.run(id, async () => {
         assertCurrent(id, state, epoch)
         client.nodePool.unpin(id)
-        const target = client.nodePool.choose(id, { preference: nodeId }), player = active(id)
+        const target = client.nodePool.choose(id, { preference: selectedNodeId }), player = active(id)
         if (!target) throw Error('node_unavailable')
         state.nodeTransition = true
         try {
           if (player && player.node.identifier !== nodeId(target) && !await player.transferNode(target.native || target)) throw Error('node_change_failed')
           assertCurrent(id, state, epoch)
-          await sessions.save(id, { ...state, nodePreference: nodeId })
-          state.nodePreference = nodeId
+          await sessions.save(id, { ...state, nodePreference: selectedNodeId })
+          state.nodePreference = selectedNodeId
         } finally { state.nodeTransition = false; confirmed(id) }
         return client.nodePool.view(id)
       })
@@ -554,9 +598,10 @@ module.exports = client => {
   })
 
 
-  // Serialize application metadata with other guild requests. Audio commands
-  // themselves still go through NyxLink's native command queue.
-  for (const name of ['joinChannel', 'pause', 'skip', 'previous', 'setVolume', 'seek', 'setFilter', 'setAudioParameter', 'shuffle', 'unshuffle']) {
+  // Serialize player creation/join across concurrent guild requests.
+  // Playback controls go directly through NyxLink's native PlayerCommandQueue
+  // so pause/skip/seek/volume are never stalled behind long playlist prep.
+  for (const name of ['joinChannel']) {
     const operation = client.music[name]
     client.music[name] = function (id, ...args) {
       const state = getState(id), epoch = state.stopRequestEpoch || 0
@@ -591,7 +636,7 @@ module.exports = client => {
     if (!validPlayer(player)) return
     const state = getState(player.guildId)
     state.playbackId = randomUUID(); state.confirmedPaused = false; state.status = 'loading'; state.startedAt = null
-    state.lastPosition = track.position || 0
+    state.lastPosition = track.position || 0; state.positionChangeAt = 0
     emitState(player.guildId, { persist: false })
   })
   manager.on('trackStart', (player, track) => {
@@ -607,18 +652,31 @@ module.exports = client => {
     if (state.status === 'loading' && state.lastPosition > 0) player.current.position = state.lastPosition
     state.confirmedPlaybackId = state.playbackId
     confirmed(player.guildId); remember(player.guildId, player.current); panel(player)
+    const trackInfo = player.current?.info || player.current
+    if (trackInfo?.title && !trackInfo?.isStream) {
+      void require('./lyrics').fetchLyrics(trackInfo.title, trackInfo.author, client.music.getLyricsOptions(player.guildId)).catch(() => {})
+    }
     if (require('./lyrics/live').isActive(player.guildId)) {
       void require('./lyrics/live').start(client, player.guildId).catch(() => {})
     }
   })
   manager.on('playerUpdate', (player, track, payload) => {
     if (!validPlayer(player) || !player.current) return
+    if (payload.state?.connected !== false && !player.paused) player.updateActivity?.()
     const state = getState(player.guildId), elapsed = clock.nodePosition(state, payload.state)
-    if (elapsed !== null) { clock.anchor(state, elapsed); state.clockTrack = player.current; state.clockSample = player.current.position }
+    const now = Date.now()
+    const recentManualMove = Number.isFinite(state.positionChangeAt) && now - state.positionChangeAt < 1500
+    const currentPos = clock.position(state, now)
+    const staleAfterControl = recentManualMove && elapsed !== null && Math.abs(elapsed - currentPos) > 1200
+    if (elapsed !== null && !staleAfterControl && (!player.paused || !recentManualMove)) {
+      clock.anchor(state, elapsed, now)
+      state.clockTrack = player.current
+      state.clockSample = player.current.position
+    }
     state.status = payload.state?.connected === false ? 'recovering' : player.paused ? 'paused' : 'playing'
     emitState(player.guildId, { persist: false })
   })
-  for (const event of ['queueAdd', 'queueRemove', 'playerChangedLoop', 'playerChangedVolume', 'playerResumed', 'playerSwitchedNode', 'playerStop', 'queueEnd']) manager.on(event, player => {
+  for (const event of ['queueAdd', 'queueRemove', 'queueMoveRange', 'queueRemoveRange', 'queueDuplicate', 'filtersUpdate', 'playerConnected', 'playerVoiceChannelIdSet', 'playerChangedLoop', 'playerChangedVolume', 'playerResumed', 'playerSwitchedNode', 'playerStop', 'queueEnd']) manager.on(event, player => {
     if (!validPlayer(player)) return
     confirmed(player.guildId)
     if (player.current) panel(player)
@@ -627,10 +685,59 @@ module.exports = client => {
       void require('./setup').resetToIdle(client, player.guildId).catch(() => {})
     }
   })
-  manager.on('trackException', (player, track) => {
+  manager.on('playerPause', player => {
     if (!validPlayer(player)) return
-    void client.music._recoverFailedTrack(player.guildId, player, null, track).catch(() => console.warn('[Music] No se pudo recuperar la grabación.'))
+    const state = getState(player.guildId)
+    clock.anchor(state, clock.position(state))
+    state.positionChangeAt = Date.now()
+    confirmed(player.guildId)
   })
+  manager.on('playerSeek', (player, position) => {
+    if (!validPlayer(player)) return
+    const state = getState(player.guildId)
+    if (Number.isFinite(position)) {
+      clock.anchor(state, clampMs(position, player.current?.duration || 0))
+      state.positionChangeAt = Date.now()
+    }
+    confirmed(player.guildId)
+  })
+  manager.on('trackEnd', player => {
+    if (!validPlayer(player)) return
+    if (!player.current) confirmed(player.guildId)
+  })
+  manager.on('playerDestroyed', player => {
+    const guildId = player?.guildId
+    if (!guildId || client._shuttingDown) return
+    const existing = playerStates.get(guildId)
+    if (existing?.stopRequested) return
+    shuffleOrder.forget(player)
+    playerStates.delete(guildId)
+    liveMessages.delete(guildId)
+    void stopLiveUpdate(guildId).catch(() => {})
+    void require('./lyrics/live').stop(guildId, client).catch(() => {})
+    void require('./setup').resetToIdle(client, guildId).catch(() => {})
+    emitState(guildId, { persist: false })
+  })
+  client.on('voiceStateUpdate', (oldState, newState) => {
+    if (client._shuttingDown || newState.id !== client.user?.id) return
+    const guildId = newState.guild?.id || oldState.guild?.id
+    if (!guildId) return
+    const player = active(guildId)
+    if (!newState.channelId) {
+      if (playerStates.has(guildId) && !player) {
+        playerStates.delete(guildId)
+        liveMessages.delete(guildId)
+        emitState(guildId, { persist: false })
+      }
+      return
+    }
+    if (oldState.channelId !== newState.channelId && player && player.voiceChannelId !== newState.channelId) {
+      player.setVoiceChannelId(newState.channelId)
+      emitState(guildId, { persist: false })
+    }
+  })
+  // Let NyxLink manage trackException retries, stuck recovery, and queue advancement natively
+  // without racing external track replacement against NyxLink's internal skip/retry logic.
   for (const event of ['playerResuming', 'playerDisconnected', 'playerRecoveryFailed']) manager.on(event, player => {
     if (!validPlayer(player)) return
     const state = getState(player.guildId)

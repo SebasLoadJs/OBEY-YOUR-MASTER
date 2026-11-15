@@ -1208,7 +1208,7 @@ class HangmanGame {
 
         const embed = new Discord.EmbedBuilder()
             .setColor("#2f3136")
-            .setAuthor(obeyMeta.asAuthor({ name: "Hangman Minigame", iconURL: "https://imgur.com/0guxxtY.png", url: "https://github.com/melodiabl" }))
+            .setAuthor(obeyMeta.asAuthor({ name: "Hangman Minigame", iconURL: "https://imgur.com/0guxxtY.png", url: "https://github.com/SebasLoadJs" }))
             .setDescription(this.getDescription())
             .addFields({ name: eval(client.la[ls]["cmds"]["minigames"]["hangman"]["variablex_1"]), value: eval(client.la[ls]["cmds"]["minigames"]["hangman"]["variable1"]) })
             .addFields({ name: "How To Play", value: "React to this message using the emojis that look like letters (🅰️, 🇹, )" });
@@ -1267,7 +1267,7 @@ class HangmanGame {
         this.inGame = false;
         const editEmbed = new Discord.EmbedBuilder()
             .setColor("#ED4245")
-            .setAuthor(obeyMeta.asAuthor({ name: "Hangman Minigame", iconURL: "https://imgur.com/0guxxtY.png", url: "https://github.com/melodiabl" }))
+            .setAuthor(obeyMeta.asAuthor({ name: "Hangman Minigame", iconURL: "https://imgur.com/0guxxtY.png", url: "https://github.com/SebasLoadJs" }))
             .setDescription(win ? "**Chat Wins!**" : "**Chat losses**")
             .addFields({ name: eval(client.la[ls]["cmds"]["minigames"]["hangman"]["variablex_3"]), value: eval(client.la[ls]["cmds"]["minigames"]["hangman"]["variable3"]) });
         this.gameEmbed.edit({ embeds: [editEmbed] });

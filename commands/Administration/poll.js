@@ -180,7 +180,7 @@ module.exports = {
                                                                                             : client.user.displayAvatarURL()
                                                                                         : null
                                                                                 )
-                                                                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/fA8VGa4V" }))
+                                                                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/NaNXXUDsTU" }))
                                                                                 .setFooter(obeyMeta.asFooter(client.getFooter(
                                                                                         `by: ${message.author.username}`,
                                                                                         message.author.displayAvatarURL()
@@ -254,7 +254,7 @@ module.exports = {
                                                                                             : client.user.displayAvatarURL()
                                                                                         : null
                                                                                 )
-                                                                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/fA8VGa4V" }))
+                                                                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/NaNXXUDsTU" }))
                                                                                 .setFooter(obeyMeta.asFooter(client.getFooter(
                                                                                         `by: ${message.author.username}`,
                                                                                         message.author.displayAvatarURL()
@@ -401,7 +401,7 @@ module.exports = {
                                                                                     : client.user.displayAvatarURL()
                                                                                 : null
                                                                         )
-                                                                        .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/fA8VGa4V" }))
+                                                                        .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/NaNXXUDsTU" }))
                                                                         .setFooter(obeyMeta.asFooter(client.getFooter(
                                                                                 `by: ${message.author.username}`,
                                                                                 message.author.displayAvatarURL()
@@ -432,7 +432,7 @@ module.exports = {
                                                                             : client.user.displayAvatarURL()
                                                                         : null
                                                                 )
-                                                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/fA8VGa4V" }))
+                                                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/NaNXXUDsTU" }))
                                                                 .setFooter(obeyMeta.asFooter(client.getFooter(
                                                                         `by: ${message.author.username}`,
                                                                         message.author.displayAvatarURL()
@@ -483,7 +483,7 @@ module.exports = {
                                             : client.user.displayAvatarURL()
                                         : null
                                 )
-                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/fA8VGa4V" }))
+                                .setAuthor(obeyMeta.asAuthor({ name: `${message.guild.name} | POLL`, iconURL: "https://images-ext-2.discordapp.net/external/QlX0Eh3_sIiPWIz9Xg_dgN4cwpvne8_ipgDGS43jDGc/https/emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/twitter/281/clipboard_1f4cb?.png", url: "https://discord.gg/NaNXXUDsTU" }))
                                 .setFooter(obeyMeta.asFooter(client.getFooter(
                                         `by: ${message.author.username}`,
                                         message.author.displayAvatarURL()

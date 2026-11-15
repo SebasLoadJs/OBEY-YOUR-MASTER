@@ -70,7 +70,7 @@ module.exports = {
                         .setAuthor(obeyMeta.asAuthor({
                             name: client.la[ls].cmds.info.serverinfo.author + " " + message.guild.name,
                             iconURL: message.guild.iconURL(),
-                            url: "https://discord.com/api/oauth2/authorize?client_id=734513783338434591&permissions=8&scope=bot%20applications.commands"
+                            url: "https://discord.com/api/oauth2/authorize?client_id=1460818547193417931&permissions=8&scope=bot%20applications.commands"
                         }))
                         .setColor(es.color)
                         .setThumbnail(

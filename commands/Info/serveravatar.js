@@ -21,7 +21,7 @@ module.exports = {
             message.reply({
                 embeds: [
                     new Discord.EmbedBuilder()
-                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.serveravatar.author, { servername: message.guild.name }), iconURL: message.guild.iconURL(), url: "https://github.com/melodiabl" }))
+                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.serveravatar.author, { servername: message.guild.name }), iconURL: message.guild.iconURL(), url: "https://github.com/SebasLoadJs" }))
                         .setColor(es.color)
                         .setThumbnail(
                             es.thumb

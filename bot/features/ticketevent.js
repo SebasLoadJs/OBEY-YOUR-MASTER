@@ -1852,7 +1852,7 @@ module.exports = client => {
                             obeyMeta.asAuthor(client.getAuthor(
                                 `Ticket for: ${user.username}`,
                                 user.displayAvatarURL(),
-                                "https://github.com/melodiabl"
+                                "https://github.com/SebasLoadJs"
                             ))
                         )
                         .setDescription(obeyUi.limit(replyMsg.replace(/\{user\}/giu, `${user}`).substring(0, 2000), 4096));
@@ -1873,7 +1873,7 @@ module.exports = client => {
                                 obeyMeta.asAuthor(client.getAuthor(
                                     `A Staff Member will claim the Ticket soon!`,
                                     registry.imageURL('motion.cargando'),
-                                    "https://github.com/melodiabl"
+                                    "https://github.com/SebasLoadJs"
                                 ))
                             )
                             .setDescription(obeyUi.limit(settings.claim.messageOpen.replace(/\{user\}/giu, `${user}`).substring(0, 2000), 4096));

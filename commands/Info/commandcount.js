@@ -24,7 +24,7 @@ module.exports = {
                     new EmbedBuilder()
                         .setColor(es.color)
                         .setFooter(obeyMeta.asFooter({ text: "It could take up to 30 Seconds ...", iconURL: client.user.displayAvatarURL() }))
-                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.commandcount.tempmsg), iconURL: obeyUi.image("motion.cargando"), url: "https://github.com/melodiabl" })),
+                        .setAuthor(obeyMeta.asAuthor({ name: handlemsg(client.la[ls].cmds.info.commandcount.tempmsg), iconURL: obeyUi.image("motion.cargando"), url: "https://github.com/SebasLoadJs" })),
                 ],
             });
             let lines = 0;

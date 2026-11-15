@@ -2,8 +2,8 @@ const { reloadSession, saveSession, invalidateSession } = require('./auth')
 const { stamp } = require('./sessions')
 const fail = code => { throw Object.assign(new Error(code), { code }) }
 
-const DEFAULT_GUILD_TTL_MS = 15000
-const STALE_FALLBACK_MAX_AGE_MS = 120000
+const DEFAULT_GUILD_TTL_MS = 60000
+const STALE_FALLBACK_MAX_AGE_MS = 300000
 const inFlightFetchByToken = new Map()
 const inFlightBySession = new Map()
 
@@ -45,6 +45,10 @@ async function performFreshRead(req, fetchGuilds, { maxAgeMs = DEFAULT_GUILD_TTL
   const hasCachedGuilds = Array.isArray(before.user?.guilds) && before.user.expires_at > Date.now()
 
   if (maxAgeMs > 0 && hasCachedGuilds && ageMs < maxAgeMs) {
+    // Stale-while-revalidate when approaching TTL so Discord REST latency never stalls user clicks.
+    if (ageMs >= Math.floor(maxAgeMs * 0.75) && before.user?.access_token && !inFlightFetchByToken.has(before.user.access_token)) {
+      void performFreshRead(req, fetchGuilds, { maxAgeMs: 0 }).catch(() => {})
+    }
     return req.session.user
   }
 

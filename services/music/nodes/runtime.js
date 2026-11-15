@@ -79,12 +79,14 @@ function initializeNodes(client, config, options = {}) {
     options: {
       database: { type: 'memory' }, resume: true, resumeTimeout: 60000,
       spotify: { enabled: false }, deezer: { enabled: false },
-      node: { selectionStrategy: 'priority', autoMovePlayers: true, avoidUnhealthyNodes: true,
+      node: { selectionStrategy: 'leastLoad', autoMovePlayers: true, avoidUnhealthyNodes: true,
         retryAmount: 20, retryDelay: 5000, failover: { maxAttempts: 3, retryDelayMs: 250, preserveOnFailure: true } },
       search: { defaultPlatform: 'youtubemusic', resultLimit: 50, timeoutMs: 8000, resolver: resolveLavaSrcSearch },
       sources: { disabledSources: ['jiosaavn', 'soundcloud', 'deezer', 'pornhub', 'soundgasm', 'hentai', 'nsfw', 'tts'] },
       defaultPlayer: { selfDeaf: true, autoPlay: false, historySize: 10 },
-      trackHandling: { autoSkipOnError: true, skipStuckTracks: true, retryFailedTracks: false },
+      playerHealth: { checkInterval: 30000, silenceTimeout: 120000, maxStuckCount: 4, maxSilentCount: 3, autoRecover: true, resumeDebounce: 1500 },
+      voiceConnection: { timeout: 15000, autoReconnect: true, maxReconnectAttempts: 3, reconnectDelay: 2500 },
+      trackHandling: { autoSkipOnError: false, skipStuckTracks: false, retryFailedTracks: true, maxRetryAttempts: 3 },
     },
   })
   client.nyxlink = manager
@@ -99,8 +101,17 @@ function initializeNodes(client, config, options = {}) {
     result.tracks = result.tracks.filter(track => require('./config').allowedMusicTrack(viewTrack(track)))
     return result
   }
-  manager.on('nodeReady', node => { pool.recover(node.identifier); console.info('[Audio] Nodo disponible: ' + (entries.find(e => e.id === node.identifier)?.visibility === 'private' ? 'interno' : node.identifier)) })
-  manager.on('nodeError', node => { pool.fail(node.identifier); console.warn('[Audio] Conexión no disponible') })
+  manager.on('nodeReady', node => {
+    pool.recover(node.identifier)
+    const name = entries.find(e => e.id === node.identifier)?.visibility === 'private' ? 'interno' : node.identifier
+    console.info(`${'[Audio]'.cyan.bold} ${'Nodo disponible:'.green} ${String(name).white.bold}`)
+  })
+  manager.on('nodeError', (node, error) => {
+    const id = node?.identifier
+    pool.fail(id)
+    const label = entries.find(e => e.id === id)?.visibility === 'private' ? 'interno' : (id || 'desconocido')
+    console.warn(`${'[Audio]'.yellow.bold} ${`Error en nodo ${label}:`.yellow} ${error?.message || 'Conexión no disponible'}`)
+  })
   manager.on('nodeDisconnect', node => pool.fail(node.identifier))
   manager.use(new Connectors.DiscordJs(), client)
 

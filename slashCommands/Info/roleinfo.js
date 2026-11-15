@@ -40,7 +40,7 @@ module.exports = {
             embeduserinfo.setAuthor(obeyMeta.asAuthor({
                 name: client.la[ls].cmds.info.roleinfo.author + " " + role.name,
                 iconURL: guild.iconURL(),
-                url: "https://github.com/melodiabl"
+                url: "https://github.com/SebasLoadJs"
             }));
             embeduserinfo.addFields(
                 { name: client.la[ls].cmds.info.roleinfo.field1, value: `\`${role.name}\``, inline: true },

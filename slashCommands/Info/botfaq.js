@@ -112,7 +112,7 @@ module.exports = {
                 .setAuthor(obeyMeta.asAuthor({
                     name: client.la[ls].cmds.info.botfaq.menuembed.title,
                     iconURL: client.user.displayAvatarURL(),
-                    url: "https://github.com/melodiabl"
+                    url: "https://github.com/SebasLoadJs"
                 }))
                 .setDescription(obeyUi.limit(client.la[ls].cmds.info.botfaq.menuembed.description, 4096));
             //send the menu msg
@@ -127,7 +127,7 @@ module.exports = {
                             .setAuthor(obeyMeta.asAuthor({
                                 name: client.la[ls].cmds.info.botfaq.menuembed.title,
                                 iconURL: client.user.displayAvatarURL(),
-                                url: "https://github.com/melodiabl"
+                                url: "https://github.com/SebasLoadJs"
                             }))
                             .setDescription(obeyUi.limit(menuoptiondata.replymsg, 4096)),
                     ],

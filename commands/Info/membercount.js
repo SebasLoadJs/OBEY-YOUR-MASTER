@@ -23,7 +23,7 @@ module.exports = {
             message.reply({
                 embeds: [
                     new Discord.EmbedBuilder()
-                        .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.membercount.title + " " + message.guild.name, iconURL: message.guild.iconURL(), url: "https://discord.com/api/oauth2/authorize?client_id=734513783338434591&permissions=8&scope=bot%20applications.commands" }))
+                        .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.membercount.title + " " + message.guild.name, iconURL: message.guild.iconURL(), url: "https://discord.com/api/oauth2/authorize?client_id=1460818547193417931&permissions=8&scope=bot%20applications.commands" }))
                         .setColor(es.color)
                         .addFields({ name: client.la[ls].cmds.info.membercount.field1, value: obeyUi.owned("😀 `") + message.guild.memberCount + "`", inline: true })
                         .addFields({ name: client.la[ls].cmds.info.membercount.field2, value: obeyUi.owned("👤 `") + message.guild.members.cache.filter(member => !member.user.bot).size + "`", inline: true })

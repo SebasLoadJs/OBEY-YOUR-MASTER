@@ -58,7 +58,7 @@ module.exports = {
                                         : null
                                 )
                                 .setFooter(obeyMeta.asFooter(client.getFooter(es)))
-                                .setAuthor(obeyMeta.asAuthor({ name: `Message from: ${message.author.username}`, iconURL: message.author.displayAvatarURL(), url: "https://github.com/melodiabl" }))
+                                .setAuthor(obeyMeta.asAuthor({ name: `Message from: ${message.author.username}`, iconURL: message.author.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }))
                                 .setDescription(args.slice(1).join(" ").substring(0, 2048)),
                         ],
                     });
@@ -130,7 +130,7 @@ module.exports = {
                                     : null
                             )
                             .setFooter(obeyMeta.asFooter(client.getFooter(es)))
-                            .setAuthor(obeyMeta.asAuthor({ name: `Dming ${members.length} Members...`, iconURL: obeyUi.image("motion.cargando"), url: "https://discord.gg/2dKrZQyaC4" }))
+                            .setAuthor(obeyMeta.asAuthor({ name: `Dming ${members.length} Members...`, iconURL: obeyUi.image("motion.cargando"), url: "https://discord.gg/NaNXXUDsTU" }))
                             .setDescription(eval(client.la[ls]["cmds"]["administration"]["dm"]["variable12"])),
                     ],
                 });
@@ -151,7 +151,7 @@ module.exports = {
                                                 : null
                                         )
                                         .setFooter(obeyMeta.asFooter(client.getFooter(es)))
-                                        .setAuthor(obeyMeta.asAuthor({ name: `Message from: ${message.author.username}`, iconURL: message.author.displayAvatarURL(), url: "https://github.com/melodiabl" }))
+                                        .setAuthor(obeyMeta.asAuthor({ name: `Message from: ${message.author.username}`, iconURL: message.author.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }))
                                         .setDescription(args.slice(1).join(" ").substring(0, 2048)),
                                 ],
                             })

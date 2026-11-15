@@ -148,7 +148,18 @@ function registerPublicRoutes(app, client) {
   })
 
   app.get('/api/public/health', (req, res) => {
+    const cfg = loadConfig()
     const guilds = client?.guilds?.cache?.size ?? 0
+    const users = client?.guilds?.cache?.reduce((acc, g) => acc + (g?.memberCount || 0), 0) ?? 0
+    const players = client?.music?.manager?.players?.size ?? client?.manager?.players?.size ?? 0
+    const botId = client?.user?.id || process.env.BOT_CLIENT_ID || null
+    const supportServer = String(process.env.SUPPORT_SERVER || cfg?.info?.supportServer || 'https://discord.gg/NaNXXUDsTU').trim()
+    const githubUrl = String(process.env.PROJECT_REPOSITORY_URL || cfg?.info?.github || 'https://github.com/SebasLoadJs').trim()
+    const inviteUrl = String(
+      process.env.BOT_INVITE_URL
+      || cfg?.info?.invite
+      || (botId ? `https://discord.com/oauth2/authorize?client_id=${botId}&permissions=8&scope=bot%20applications.commands` : '')
+    ).trim() || null
     const ready = Boolean(client?.isReady?.() ?? client?.readyAt)
     const wsPing = Number(client?.ws?.ping)
     const pingMs = Number.isFinite(wsPing) && wsPing >= 0 ? Math.round(wsPing) : null
@@ -164,16 +175,22 @@ function registerPublicRoutes(app, client) {
       ok: true,
       ready,
       guilds,
+      users,
+      players,
       uptimeSeconds: Math.floor(process.uptime()),
+      botId,
       botName: client?.user?.username || 'OBEY YOUR MASTER',
       avatarUrl: typeof client?.user?.displayAvatarURL === 'function'
-        ? client.user.displayAvatarURL({ extension: 'png', size: 128, forceStatic: true })
+        ? client.user.displayAvatarURL({ extension: 'png', size: 256, forceStatic: false })
         : null,
       pingMs,
       database,
       commandsCount,
       slashRootsCount,
       audioNodes,
+      supportServer,
+      githubUrl,
+      inviteUrl,
     })
   })
 

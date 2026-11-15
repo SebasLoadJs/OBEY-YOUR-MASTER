@@ -55,14 +55,14 @@ module.exports = client => {
 
         if (!name || name.length < 1) name = `${client.user.username}`;
         if (!iconURL || iconURL.length < 1) iconURL = `${client.user.displayAvatarURL()}`;
-        if (!url || url.length < 1) url = `https://github.com/melodiabl`;
+        if (!url || url.length < 1) url = `https://github.com/SebasLoadJs`;
 
         //Change the lengths
         iconURL = iconURL.trim();
         name = name.trim().substring(0, 2048);
 
         //verify the iconURL
-        if (!url.startsWith("https://") && !url.startsWith("http://")) url = `https://github.com/melodiabl`;
+        if (!url.startsWith("https://") && !url.startsWith("http://")) url = `https://github.com/SebasLoadJs`;
         if (!iconURL.startsWith("https://") && !iconURL.startsWith("http://")) iconURL = client.user.displayAvatarURL();
         if (![".png", ".jpg", ".wpeg", ".webm", ".gif"].some(d => iconURL.toLowerCase().endsWith(d)))
             iconURL = client.user.displayAvatarURL();
@@ -105,42 +105,15 @@ module.exports = client => {
             }
         }
     });
-    //ALWAYS SERVER DEAF THE BOT WHEN JOING
+    //ALWAYS SERVER DEAF THE BOT WHEN JOINING (only when not already server-deafened)
     client.on("voiceStateUpdate", (oldState, newState) => {
         try {
-            //skip if not the bot
-            if (client.user.id != newState.id) return;
-            if (
-                (!oldState.streaming && newState.streaming) ||
-                (oldState.streaming && !newState.streaming) ||
-                (!oldState.serverDeaf && newState.serverDeaf) ||
-                (oldState.serverDeaf && !newState.serverDeaf) ||
-                (!oldState.serverMute && newState.serverMute) ||
-                (oldState.serverMute && !newState.serverMute) ||
-                (!oldState.selfDeaf && newState.selfDeaf) ||
-                (oldState.selfDeaf && !newState.selfDeaf) ||
-                (!oldState.selfMute && newState.selfMute) ||
-                (oldState.selfMute && !newState.selfMute) ||
-                (!oldState.selfVideo && newState.selfVideo) ||
-                (oldState.selfVideo && !newState.selfVideo)
-            )
-                if ((!oldState.channelId && newState.channelId) || (oldState.channelId && newState.channelId)) {
-                    try {
-                        newState.setDeaf(true);
-                    } catch {}
-                    return;
-                }
-        } catch {}
-    });
-    //ANTI UNMUTE THING
-    client.on("voiceStateUpdate", async (oldState, newState) => {
-        if (newState.id === client.user.id && oldState.serverDeaf === true && newState.serverDeaf === false) {
-            try {
-                newState.setDeaf(true).catch(() => {});
-            } catch (e) {
-                //console.log(e)
+            if (!client?.user?.id || client.user.id !== newState.id) return;
+            if (!newState.channelId || newState.serverDeaf) return;
+            if (!oldState.channelId || oldState.serverDeaf === true) {
+                Promise.resolve(newState.setDeaf(true)).catch(() => {});
             }
-        }
+        } catch {}
     });
 
     return;

@@ -116,7 +116,7 @@ module.exports = {
                                 : null
                         )
                         .setFooter(obeyMeta.asFooter(client.getFooter(es)))
-                        .setAuthor(obeyMeta.asAuthor({ name: `Changing roles for ${members.length} Bots...`, iconURL: obeyUi.image("motion.cargando"), url: "https://discord.gg/2dKrZQyaC4" }))
+                        .setAuthor(obeyMeta.asAuthor({ name: `Changing roles for ${members.length} Bots...`, iconURL: obeyUi.image("motion.cargando"), url: "https://discord.gg/NaNXXUDsTU" }))
                         .setDescription(eval(client.la[ls]["cmds"]["administration"]["addroletoeveryone"]["variable10"])),
                 ],
             });

@@ -105,7 +105,7 @@ module.exports = {
             //define the embed
             let MenuEmbed = new Discord.EmbedBuilder()
                 .setColor(es.color)
-                .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.botfaq.menuembed.title, iconURL: client.user.displayAvatarURL(), url: "https://github.com/melodiabl" }))
+                .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.botfaq.menuembed.title, iconURL: client.user.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }))
                 .setDescription(obeyUi.limit(client.la[ls].cmds.info.botfaq.menuembed.description, 4096));
             //send the menu msg
             let menumsg = await message.reply({ embeds: [MenuEmbed], components: [Selection] });
@@ -116,7 +116,7 @@ module.exports = {
                     embeds: [
                         new Discord.EmbedBuilder()
                             .setColor(es.color)
-                            .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.botfaq.menuembed.title, iconURL: client.user.displayAvatarURL(), url: "https://github.com/melodiabl" }))
+                            .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.botfaq.menuembed.title, iconURL: client.user.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }))
                             .setDescription(obeyUi.limit(menuoptiondata.replymsg, 4096)),
                     ],
                     ephemeral: true,

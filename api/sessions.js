@@ -8,8 +8,41 @@ const fail = code => { throw Object.assign(new Error(code), { code }) }
 function fenceSessionStore(store) {
   const base = Object.fromEntries(['get', 'set', 'destroy', 'touch'].filter(name => typeof store[name] === 'function').map(name => [name, store[name].bind(store)]))
   const pending = new Map(), grants = new Map(), rotations = new Map()
+  const readCache = new Map() // sid -> { value: string, expiresAt: number }
+  const READ_CACHE_TTL_MS = 15000
+  const READ_CACHE_MAX = 512
+  const touchedAt = new Map() // sid -> timestamp of last remote store write/touch
+  const TOUCH_THROTTLE_MS = 60000
+  const TOUCH_CACHE_MAX = 512
   let retiring = null
   const call = (method, ...args) => new Promise((resolve, reject) => base[method](...args, (error, value) => error ? reject(error) : resolve(value)))
+  const markTouched = sid => {
+    if (!sid) return
+    if (touchedAt.has(sid)) touchedAt.delete(sid)
+    else if (touchedAt.size >= TOUCH_CACHE_MAX) touchedAt.delete(touchedAt.keys().next().value)
+    touchedAt.set(sid, Date.now())
+  }
+  const cacheSet = (sid, doc) => {
+    if (!sid || !doc) return
+    try {
+      const value = JSON.stringify(doc)
+      if (readCache.has(sid)) readCache.delete(sid)
+      else if (readCache.size >= READ_CACHE_MAX) readCache.delete(readCache.keys().next().value)
+      readCache.set(sid, { value, expiresAt: Date.now() + READ_CACHE_TTL_MS })
+    } catch {}
+  }
+  const cacheGet = sid => {
+    const entry = readCache.get(sid)
+    if (!entry) return undefined
+    if (Date.now() >= entry.expiresAt) { readCache.delete(sid); return undefined }
+    try { return JSON.parse(entry.value) }
+    catch { readCache.delete(sid); return undefined }
+  }
+  const cacheDel = sid => {
+    if (!sid) return
+    readCache.delete(sid)
+    touchedAt.delete(sid)
+  }
   function ordered(sid, operation, callback = () => {}) {
     const result = (pending.get(sid) || Promise.resolve()).then(operation)
     const tail = result.then(() => {}, () => {})
@@ -52,25 +85,37 @@ function fenceSessionStore(store) {
           if (stamp(current) !== capability.expected || stateStamp(current) !== capability.state || stamp(current) !== stamp(snapshot)) fail('session_changed')
         } else if (stamp(current) !== stamp(snapshot) || stateStamp(current) !== stateStamp(snapshot)) fail('session_changed')
       }
-      return call('set', sid, snapshot)
+      const written = await call('set', sid, snapshot)
+      cacheSet(sid, snapshot)
+      markTouched(sid)
+      return written
     }, callback)
   }
-  store.get = (sid, callback) => ordered(sid, () => call('get', sid), callback)
+  store.get = (sid, callback) => ordered(sid, async () => {
+    const hit = cacheGet(sid)
+    if (hit !== undefined) return hit
+    const doc = await call('get', sid)
+    if (doc) cacheSet(sid, doc)
+    return doc
+  }, callback)
   function destroyOrdered(sid, visited = new Set()) {
     if (visited.has(sid)) return Promise.resolve()
     if (visited.size >= 256) return Promise.reject(Object.assign(new Error('session_unavailable'), { code: 'session_unavailable' }))
     visited.add(sid)
+    cacheDel(sid)
     grants.delete(sid)
     const affected = [...(rotations.get(sid) || [])]
     for (const entry of affected) entry.cancelled = true
     return ordered(sid, async () => {
       const current = await call('get', sid)
       await call('destroy', sid)
+      cacheDel(sid)
       const children = new Set([current?.oauthSuccessor, ...affected.map(entry => entry.nextSid)].filter(Boolean))
       for (const child of children) await destroyOrdered(child, visited)
     })
   }
   store.destroy = (sid, done = () => {}) => {
+    cacheDel(sid)
     // Session.regenerate calls destroy synchronously. Only that call may bypass
     // the SID queue already held by this rotation; other requests cannot enter
     // this synchronous scope and still cancel the rotation normally.
@@ -78,6 +123,7 @@ function fenceSessionStore(store) {
     destroyOrdered(sid).then(() => done(), error => done(error))
   }
   store.beginRotation = sid => {
+    cacheDel(sid)
     const entry = { cancelled: false, nextSid: null }
     let entries = rotations.get(sid)
     if (!entries) { entries = new Set(); rotations.set(sid, entries) }
@@ -107,13 +153,27 @@ function fenceSessionStore(store) {
           // in flight can then revoke the child even after the callback ends.
           // No profile, OAuth token or reusable login state remains in this row.
           await call('set', sid, { cookie: JSON.parse(JSON.stringify(req.session.cookie)), oauthSuccessor: entry.nextSid })
+          cacheDel(sid)
           check()
         })
       },
       close() { entries.delete(entry); if (!entries.size && rotations.get(sid) === entries) rotations.delete(sid) }
     }
   }
-  if (base.touch) store.touch = (sid, document, callback) => ordered(sid, () => call('touch', sid, document), callback)
+  if (base.touch) store.touch = (sid, document, callback = () => {}) => {
+    cacheSet(sid, document)
+    const lastTouched = touchedAt.get(sid) || 0
+    if (Date.now() - lastTouched < TOUCH_THROTTLE_MS) {
+      queueMicrotask(() => callback(null))
+      return Promise.resolve()
+    }
+    return ordered(sid, async () => {
+      cacheSet(sid, document)
+      const result = await call('touch', sid, document)
+      markTouched(sid)
+      return result
+    }, callback)
+  }
   return store
 }
 module.exports = { fenceSessionStore, stamp }

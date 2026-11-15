@@ -61,7 +61,7 @@ module.exports = {
                         usertag: user.username,
                     }),
                     iconURL: customavatar,
-                    url: "https://github.com/melodiabl"
+                    url: "https://github.com/SebasLoadJs"
                 }))
                 .setColor(es.color)
                 .setThumbnail(
@@ -90,7 +90,7 @@ module.exports = {
                         usertag: user.username,
                     }),
                     iconURL: user.displayAvatarURL(),
-                    url: "https://github.com/melodiabl"
+                    url: "https://github.com/SebasLoadJs"
                 }))
                 .setColor(es.color)
                 .setThumbnail(

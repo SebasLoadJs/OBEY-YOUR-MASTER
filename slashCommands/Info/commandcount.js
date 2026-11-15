@@ -36,7 +36,7 @@ module.exports = {
                         .setAuthor(obeyMeta.asAuthor({
                             name: handlemsg(client.la[ls].cmds.info.commandcount.tempmsg),
                             iconURL: obeyUi.image("motion.cargando"),
-                            url: "https://github.com/melodiabl"
+                            url: "https://github.com/SebasLoadJs"
                         })),
                 ],
                 ephemeral: true,

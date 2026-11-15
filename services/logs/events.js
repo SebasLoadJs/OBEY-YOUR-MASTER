@@ -29,28 +29,40 @@ function attachLogEvents(client, service) {
     return true
   }
 
-  async function resolveAudit(guild, types, targetId, { matcher, maxAgeMs = 10000 } = {}) {
+  async function resolveAudit(guild, types, targetId, { matcher, maxAgeMs = 10000, retry = true, includeChanges = false } = {}) {
     if (!guild || !hasAudit(guild) || typeof guild.fetchAuditLogs !== 'function') return {}
     const list = Array.isArray(types) ? types : [types]
-    const cutoff = Date.now() - maxAgeMs
-    for (const type of list) {
-      try {
-        const fetched = await guild.fetchAuditLogs({ type, limit: 5 })
-        const entry = fetched?.entries?.find(item =>
-          Number(item.createdTimestamp || 0) >= cutoff &&
-          (!targetId || item.targetId === targetId || item.target?.id === targetId) &&
-          (!matcher || matcher(item))
-        )
-        if (entry) {
-          return {
-            actorId: validId(entry.executorId) ? entry.executorId : undefined,
-            auditEntryId: validId(entry.id) ? entry.id : undefined,
-            reason: entry.reason || undefined,
+    const findMatch = async () => {
+      const cutoff = Date.now() - maxAgeMs
+      for (const type of list) {
+        try {
+          const fetched = await guild.fetchAuditLogs({ type, limit: 5 })
+          const entry = fetched?.entries?.find(item =>
+            Number(item.createdTimestamp || 0) >= cutoff &&
+            (!targetId || item.targetId === targetId || item.target?.id === targetId) &&
+            (!matcher || matcher(item))
+          )
+          if (entry) {
+            return {
+              actorId: validId(entry.executorId) ? entry.executorId : undefined,
+              auditEntryId: validId(entry.id) ? entry.id : undefined,
+              reason: entry.reason || undefined,
+              ...(includeChanges ? {
+                target: entry.target || undefined,
+                targetId: validId(entry.targetId) ? entry.targetId : entry.target?.id,
+                changes: Array.isArray(entry.changes) ? entry.changes : [],
+              } : {}),
+            }
           }
-        }
-      } catch { /* fallback cleanly without dropping the event */ }
+        } catch { /* fallback cleanly without dropping the event */ }
+      }
+      return null
     }
-    return {}
+    const first = await findMatch()
+    if (first) return first
+    if (!retry) return {}
+    await new Promise(resolve => setTimeout(resolve, 600))
+    return (await findMatch()) || {}
   }
 
   const emit = (guild, category, kind, fields, extra = {}) => {
@@ -208,12 +220,26 @@ function attachLogEvents(client, service) {
 
   on('guildMemberUpdate', async (before, after) => {
     const oldRoles = [...(before.roles?.cache?.keys() || [])], newRoles = [...(after.roles?.cache?.keys() || [])]
-    const added = newRoles.filter(id => !oldRoles.includes(id)), removed = oldRoles.filter(id => !newRoles.includes(id))
-    if (added.length || removed.length) {
-      const audit = await resolveAudit(after.guild, AuditLogEvent.MemberRoleUpdate, after.id)
-      emit(after.guild, 'members', 'memberRolesChanged', [field('user', label(after.user || after)),
-        ...(!before.partial && !after.partial ? [field('rolesAdded', added.slice(0, 20).map(id => `<@&${id}>`).join(', ') || '—'), field('rolesRemoved', removed.slice(0, 20).map(id => `<@&${id}>`).join(', ') || '—')] : [])],
-        { requiresActor: true, ...audit, subject: userSnapshot(after.user, after.id), partial: before.partial || after.partial })
+    let added = newRoles.filter(id => !oldRoles.includes(id)), removed = oldRoles.filter(id => !newRoles.includes(id))
+    if (added.length || removed.length || before.partial) {
+      const rawAudit = await resolveAudit(after.guild, AuditLogEvent.MemberRoleUpdate, after.id, { includeChanges: Boolean(before.partial) })
+      const { changes, target, targetId, ...audit } = rawAudit
+      let hasAuditRoles = false
+      if (before.partial && Array.isArray(changes) && changes.length) {
+        const fromAudit = key => changes.filter(c => c.key === key && Array.isArray(c.new)).flatMap(c => c.new.map(r => r.id).filter(Boolean))
+        const auditAdded = fromAudit('$add'), auditRemoved = fromAudit('$remove')
+        if (auditAdded.length || auditRemoved.length) {
+          added = auditAdded
+          removed = auditRemoved
+          hasAuditRoles = true
+        }
+      }
+      if (added.length || removed.length) {
+        const showDiff = (!before.partial && !after.partial) || hasAuditRoles
+        emit(after.guild, 'members', 'memberRolesChanged', [field('user', label(after.user || after)),
+          ...(showDiff ? [field('rolesAdded', added.slice(0, 20).map(id => `<@&${id}>`).join(', ') || '—'), field('rolesRemoved', removed.slice(0, 20).map(id => `<@&${id}>`).join(', ') || '—')] : [])],
+          { requiresActor: true, ...audit, subject: userSnapshot(after.user, after.id), partial: (before.partial || after.partial) && !hasAuditRoles })
+      }
     }
     if (!before.partial && before.nickname !== after.nickname) {
       const audit = await resolveAudit(after.guild, AuditLogEvent.MemberUpdate, after.id)
@@ -264,15 +290,28 @@ function attachLogEvents(client, service) {
   // ─── Messages ──────────────────────────────────────────────────────────────
   on('messageDelete', async message => {
     if (!message.guild || message.author?.id === client.user?.id) return
-    const audit = message.author?.id
-      ? await resolveAudit(message.guild, AuditLogEvent.MessageDelete, message.author.id, { matcher: e => !e.extra?.channel?.id || e.extra.channel.id === message.channelId, maxAgeMs: 6000 })
-      : {}
+    const rawAudit = await resolveAudit(message.guild, AuditLogEvent.MessageDelete, message.author?.id || null, {
+      matcher: e => !e.extra?.channel?.id || e.extra.channel.id === message.channelId,
+      maxAgeMs: 8000,
+      includeChanges: !message.author,
+    })
+    const { target, targetId, changes, ...audit } = rawAudit
+    const recoveredAuthor = message.author || target || (targetId ? { id: targetId } : null)
+    const fallbackContent = typeof message.content === 'string' && message.content.trim()
+      ? message.content.slice(0, 1000)
+      : [
+          message.embeds?.length ? `[${message.embeds.length} embed(s)${message.embeds[0]?.title ? `: ${message.embeds[0].title}` : ''}]` : '',
+          message.stickers?.size ? `[Sticker: ${[...message.stickers.values()].map(s => s.name).join(', ')}]` : '',
+        ].filter(Boolean).join(' ').slice(0, 1000) || undefined
+    const baseSnapshot = messageSnapshot(message, true)
+    const subject = baseSnapshot.subject || (recoveredAuthor?.id ? userSnapshot(recoveredAuthor.username ? recoveredAuthor : null, recoveredAuthor.id) : undefined)
     emit(message.guild, 'messages', 'messageDeleted',
-      [field('user', label(message.author)), field('channel', `<#${message.channelId}>`), field('id', message.id), field('attachments', message.attachments?.size || 0)],
-      { ...messageSnapshot(message, true), sourceChannelId: message.channelId, message: true, partial: message.partial || !message.author,
+      [field('user', label(recoveredAuthor)), field('channel', `<#${message.channelId}>`), field('id', message.id), field('attachments', message.attachments?.size || 0)],
+      { ...baseSnapshot, ...(subject ? { subject } : {}), sourceChannelId: message.channelId, message: true,
+        partial: (message.partial || !message.author) && !fallbackContent && !recoveredAuthor?.id,
         attachmentsList: formatAttachments(message.attachments),
         ...(audit.actorId ? { actorId: audit.actorId, auditEntryId: audit.auditEntryId } : {}),
-        content: { current: typeof message.content === 'string' ? message.content.slice(0, 1000) : undefined } })
+        content: { current: fallbackContent } })
   })
 
   on('messageDeleteBulk', async messages => {

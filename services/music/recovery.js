@@ -31,7 +31,7 @@ function createRecoveryPolicy({ now = Date.now, maxAttempts = 5 } = {}) {
 // Recording selection is OBEY policy. Queue progression and the actual retry
 // remain native NyxLink operations. Never displace a queued/user-selected song.
 async function recoverRecording(client, id, player, failed = player.current) {
-  if (!failed || !['youtube', 'spotify'].includes(failed.sourceName) || failed.userData?.obeyRecoveryAttempted || player.queue.size || player.autoPlay) return false
+  if (!failed || !['youtube', 'ytmusic', 'youtubemusic', 'spotify'].includes(failed.sourceName) || failed.userData?.obeyRecoveryAttempted || player.queue.size || player.autoPlay) return false
   const state = client.music.getState(id), playbackId = state.playbackId, epoch = state.stopRequestEpoch || 0
   const eligible = () => !client._shuttingDown && client.music.getState(id) === state && !state.stopRequested &&
     (state.stopRequestEpoch || 0) === epoch && state.playbackId === playbackId && client.music.getPlayer(id) === player &&

@@ -74,11 +74,19 @@ module.exports = (app, client, {
     ok(res, require('./playlists').librarySnapshot(userId, guildId, liked, playlists, recent, tracks, users))
   }))
   app.get('/api/music/library/:guildId/playlists/:playlistId', apiAuth, requireFreshGuildPermissions, guildAccess, wrap(async (req, res) => {
+    const { libraryTrack, playlistSummary, NAME } = require('./playlists')
+    if (req.params.playlistId === 'liked') {
+      const liked = await repository.getLikedSongs(uid(req))
+      return ok(res, {
+        userId: uid(req),
+        guildId: req.params.guildId,
+        playlist: { id: 'liked', name: NAME, automatic: true, trackCount: liked.length, tracks: liked.map(libraryTrack) },
+      })
+    }
     if (!/^[a-f0-9]{24}$/i.test(req.params.playlistId)) return bad(res, 400, 'invalid_playlist')
     const playlist = await repository.getPlaylistById(req.params.playlistId, { strict: true })
     if (!playlist) return bad(res, 404, 'not_found')
     if (playlist.userId !== uid(req)) return bad(res, 403, 'forbidden')
-    const { playlistSummary, libraryTrack } = require('./playlists')
     ok(res, { userId: uid(req), guildId: req.params.guildId, playlist: { ...playlistSummary(playlist), tracks: playlist.tracks.map(libraryTrack) } })
   }))
   app.get('/api/music/liked', apiAuth, wrap(async (req, res) => {
@@ -144,9 +152,16 @@ module.exports = (app, client, {
         length: song.length, isStream: song.isStream, sourceName: song.sourceName || '' },
     })).filter(require('./nodes/config').allowedMusicTrack)
     if (!tracks.length) return bad(res, 400, 'empty_collection')
-    const added = await player.playCollection(guildId, voiceId, player.getState(guildId)?.textChannelId || guild.systemChannelId || '',
-      tracks, { id: uid(req), username: req.session.user.username })
-    ok(res, { added })
+    try {
+      const added = await player.playCollection(guildId, voiceId, player.getState(guildId)?.textChannelId || guild.systemChannelId || '',
+        tracks, { id: uid(req), username: req.session.user.username })
+      ok(res, { added, state: player.getPublicState?.(guildId) })
+    } catch (err) {
+      if (err?.code === 'music_search_busy') throw err
+      const msg = String(err?.message || '')
+      if (/no se pudo|source_not_allowed|no_node|empty/i.test(msg)) return bad(res, 400, msg)
+      throw err
+    }
   }))
 
   // ── Playlist (privado, con verificación de propiedad) ────────────────────────
@@ -192,5 +207,5 @@ module.exports = (app, client, {
     ok(res, { deleted: await repository.deletePlaylist(uid(req), id) }) // deletePlaylist filtra por userId
   }))
 
-  console.log('[Music] Endpoints API montados en el dashboard (/api/music, /api/top, /api/playlist)')
+  console.log('[Music] Endpoints API montados en el dashboard (/api/music, /api/top, /api/playlist)'.magenta)
 }

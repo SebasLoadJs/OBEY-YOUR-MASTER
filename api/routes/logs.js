@@ -39,7 +39,24 @@ function registerLogsRoutes(app, client, { requireAuth, requireFreshGuildPermiss
   app.get(
     '/api/guilds/:guildId/logs/config',
     ...guarded,
-    wrap(async (req, res) => res.json(await service(req).read()))
+    wrap(async (req, res) => {
+      const data = await service(req).read()
+      res.json({ ...data, config: data.values })
+    })
+  )
+
+  app.get(
+    '/api/guilds/:guildId/logs/channels',
+    ...guarded,
+    wrap(async (req, res) => {
+      const guild = client.guilds.cache.get(req.params.guildId)
+      if (!guild) return res.status(404).json({ error: 'guild_not_found' })
+      const channels = [...guild.channels.cache.values()]
+        .filter(c => c && c.isTextBased?.() && !c.isThread?.() && !c.isDMBased?.())
+        .sort((a, b) => (a.rawPosition ?? 0) - (b.rawPosition ?? 0))
+        .map(c => ({ id: c.id, name: c.name, type: c.type, parentName: c.parent?.name || null }))
+      res.json({ channels })
+    })
   )
 
   app.put(

@@ -143,7 +143,7 @@ module.exports = {
                     embeds: [
                         new EmbedBuilder()
                             .setColor(es.color)
-                            .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.botfaq.menuembed.title, iconURL: client.user.displayAvatarURL(), url: "https://github.com/melodiabl" }))
+                            .setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.botfaq.menuembed.title, iconURL: client.user.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }))
                             .setDescription(obeyUi.limit(menuoptiondata.replymsg, 4096)),
                     ],
                 });
@@ -201,7 +201,7 @@ module.exports = {
                         message.reply({
                             embeds: [
                                 new EmbedBuilder()
-                                    .setAuthor(obeyMeta.asAuthor({ name: `New Invites of: ${user.username}`, iconURL: user.displayAvatarURL(), url: "https://github.com/melodiabl" }))
+                                    .setAuthor(obeyMeta.asAuthor({ name: `New Invites of: ${user.username}`, iconURL: user.displayAvatarURL(), url: "https://github.com/SebasLoadJs" }))
                                     .setColor(es.color)
                                     .setThumbnail(
                                         es.thumb

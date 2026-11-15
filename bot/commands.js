@@ -6,7 +6,7 @@ const { EmbedBuilder } = require("discord.js");
 const serialize = require("serialize-javascript");
 const { isRestrictedCommand } = require('./runtime/policy');
 const ee = require(`${process.cwd()}/config/embed.json`);
-console.log(`OBEY YOUR MASTER | By: Melodia (github.com/melodiabl)`.cyan);
+console.log(`OBEY YOUR MASTER | By: SebasLoadJs (github.com/SebasLoadJs)`.cyan);
 module.exports = async client => {
     let dateNow = Date.now();
     console.log(`${String("[x] :: ".magenta)}Now loading the Commands ...`.brightGreen);

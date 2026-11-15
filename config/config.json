@@ -6,9 +6,14 @@
   "ownerid": "1087034447825735741",
   "status": {
     "text": "OBEY YOUR MASTER | !help",
-    "text2": "discord.gg/obey",
+    "text2": "discord.gg/NaNXXUDsTU",
     "type": "LISTENING",
     "url": "https://twitch.tv/milratodiscordbot"
+  },
+  "info": {
+    "supportServer": "https://discord.gg/NaNXXUDsTU",
+    "github": "https://github.com/SebasLoadJs",
+    "invite": "https://discord.com/oauth2/authorize?client_id=1460818547193417931&permissions=8&scope=bot%20applications.commands"
   },
   "settings": {
     "leaveOnEmpty_Channel": {

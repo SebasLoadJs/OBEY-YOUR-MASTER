@@ -141,7 +141,7 @@ module.exports = {
                     embeduserinfo.setAuthor(obeyMeta.asAuthor({
                         name: handlemsg(client.la[ls].cmds.info.userinfo.author, { usertag: member.user.username }),
                         iconURL: member.user.displayAvatarURL(),
-                        url: "https://github.com/melodiabl"
+                        url: "https://github.com/SebasLoadJs"
                     }));
                     embeduserinfo.addFields(
                         { name: client.la[ls].cmds.info.userinfo.field1, value: `> <@${member.user.id}>\n\`${member.user.username}\``, inline: true },
@@ -184,7 +184,7 @@ module.exports = {
                     embeduserinfo.setAuthor(obeyMeta.asAuthor({
                         name: handlemsg(client.la[ls].cmds.info.userinfo.author, { usertag: user.username }),
                         iconURL: user.displayAvatarURL(),
-                        url: "https://github.com/melodiabl"
+                        url: "https://github.com/SebasLoadJs"
                     }));
                     embeduserinfo.addFields(
                         { name: client.la[ls].cmds.info.userinfo.field1, value: `<@${user.id}>\n\`${user.username}\``, inline: true },

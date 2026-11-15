@@ -37,7 +37,7 @@ module.exports = {
             //create the EMBED
             const embeduserinfo = new EmbedBuilder();
             embeduserinfo.setThumbnail(message.guild.iconURL({ size: 512 }));
-            embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.roleinfo.author + " " + role.name, iconURL: message.guild.iconURL(), url: "https://github.com/melodiabl" }));
+            embeduserinfo.setAuthor(obeyMeta.asAuthor({ name: client.la[ls].cmds.info.roleinfo.author + " " + role.name, iconURL: message.guild.iconURL(), url: "https://github.com/SebasLoadJs" }));
             embeduserinfo.addFields({ name: client.la[ls].cmds.info.roleinfo.field1, value: `\`${role.name}\``, inline: true });
             embeduserinfo.addFields({ name: client.la[ls].cmds.info.roleinfo.field2, value: `\`${role.id}\``, inline: true });
             embeduserinfo.addFields({ name: client.la[ls].cmds.info.roleinfo.field3, value: `\`${role.hexColor}\``, inline: true });
