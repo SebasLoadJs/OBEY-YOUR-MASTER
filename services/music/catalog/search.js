@@ -10,13 +10,14 @@ const { catalogFailure } = require("./errors")
 const { catalogTelemetry } = require("./telemetry")
 
 const catalogs = new WeakMap()
-const SOURCES = { spotify: 'spsearch', applemusic: 'amsearch', ytmusic: 'ytmsearch', youtube: 'ytsearch' }
+const SOURCES = { spotify: 'spsearch', applemusic: 'amsearch', ytmusic: 'ytmsearch', youtube: 'ytsearch', deezer: 'dzsearch', soundcloud: 'scsearch', qobuz: 'qbsearch' }
+const AUTO_TRACK_SOURCES = ['spotify', 'ytmusic', 'youtube', 'applemusic']
 const KINDS = ['tracks', 'albums', 'artists']
 function searchOptions(query, { kind = 'all', source = 'auto' } = {}) {
   query = assertMusicQuery(query)
   source = source === 'all' ? 'auto' : source
   if (!['all', 'playlists', ...KINDS].includes(kind) || !['auto', ...Object.keys(SOURCES)].includes(source)) throw Object.assign(Error('invalid_search_options'), { code: 'invalid_search_options' })
-  const prefix = query.match(/^(spsearch|amsearch|ytmsearch|ytsearch):/i)
+  const prefix = query.match(/^(spsearch|amsearch|ytmsearch|ytsearch|dzsearch|scsearch|qbsearch):/i)
   if (prefix) {
     const selected = Object.keys(SOURCES).find(key => SOURCES[key] === prefix[1].toLowerCase())
     if (source !== 'auto' && source !== selected) throw Object.assign(Error('conflicting_search_source'), { code: 'invalid_search_options' })
@@ -26,12 +27,12 @@ function searchOptions(query, { kind = 'all', source = 'auto' } = {}) {
   return { query, kind, source }
 }
 async function collect(client, nodes, options, operation) {
-  const deadline = Date.now() + 6500
+  const deadline = Date.now() + 9500
   const result = { loadType: 'search', tracks: [], albums: [], artists: [], playlists: [], statuses: {}, sources: {}, issues: {}, query: options.query, source: options.source, kind: options.kind, playlistName: null }
   const kinds = options.kind === 'all' ? KINDS : [options.kind]
   await Promise.all(kinds.map(async kind => {
-    const supported = kind === 'tracks' ? Object.keys(SOURCES) : kind === 'playlists' ? [] : ['spotify', 'applemusic']
-    const sources = options.source === 'auto' ? supported : supported.includes(options.source) ? [options.source] : []
+    const supported = kind === 'tracks' ? AUTO_TRACK_SOURCES : kind === 'playlists' ? [] : ['spotify', 'applemusic']
+    const sources = options.source === 'auto' ? supported : Object.keys(SOURCES).includes(options.source) && (kind === 'tracks' || supported.includes(options.source)) ? [options.source] : []
     if (!sources.length) { result.statuses[kind] = 'unsupported'; result.issues[kind] = { source: options.source, reason: 'source_unsupported' }; operation.skip(kind, options.source, 'source_unsupported'); return }
     let successful = false, hadFailure = false, lastIssue = null
     for (const source of sources) {
@@ -146,6 +147,6 @@ async function searchCatalogNodes(client, nodes, query, signal, context) {
     }, error => { state.entries.delete(key); throw error }).finally(() => state.active--)
     state.entries.set(key, entry)
   } else telemetry.cache(entry.operationId, context?.entryPoint, entry.expires === Infinity)
-  return lookupWithTimeout(() => entry.promise, 7000, signal)
+  return lookupWithTimeout(() => entry.promise, 10000, signal)
 }
 module.exports = { searchCatalogNodes, searchOptions }

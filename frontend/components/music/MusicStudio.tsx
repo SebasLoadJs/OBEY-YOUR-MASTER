@@ -700,16 +700,18 @@ export function MusicStudio({
                   ariaLabel="Plataforma de búsqueda"
                   value={source}
                   onChange={(val) => setSource(val as SearchSource)}
-                  menuClassName="w-72"
+                  menuClassName="w-52"
                   options={SOURCE_OPTIONS.map((opt) => ({
                     value: opt.id,
                     label: opt.label,
-                    subtitle: opt.subtitle,
-                    triggerIcon: <PlatformIcon source={opt.id} className="h-4 w-4" />,
+                    triggerIcon: <PlatformIcon source={opt.id} className="h-4 w-4 text-zinc-200" />,
                     icon: (
-                      <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#0b0b0f] ring-1 ring-white/10">
-                        <PlatformIcon source={opt.id} className="h-4 w-4" />
-                      </span>
+                      <PlatformIcon
+                        source={opt.id}
+                        className={`h-4 w-4 transition ${
+                          source === opt.id ? 'text-rose-400' : 'text-zinc-400'
+                        }`}
+                      />
                     ),
                   }))}
                 />

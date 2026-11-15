@@ -19,8 +19,10 @@ module.exports = (app, client, {
   const music = () => client.music
   const ok  = (res, data) => res.json({ success: true, data })
   const bad = (res, code, msg) => res.status(code).json({ success: false, error: msg })
-  const wrap = fn => (req, res) => Promise.resolve(fn(req, res)).catch(error =>
-    bad(res, error.code === 'music_search_busy' ? 429 : 500, error.code === 'music_search_busy' ? 'search_busy' : 'internal_error'))
+  const wrap = fn => (req, res) => Promise.resolve(fn(req, res)).catch(error => {
+    console.warn('[MusicAPI] Request failed:', req.path, error?.message || error)
+    return bad(res, error.code === 'music_search_busy' ? 429 : 500, error.code === 'music_search_busy' ? 'search_busy' : 'internal_error')
+  })
 
   // Requiere sesión del dashboard (OAuth Discord). Devuelve 401 JSON si no.
   const apiAuth = requireAuth
@@ -67,9 +69,11 @@ module.exports = (app, client, {
   app.get('/api/music/library/:guildId', apiAuth, requireFreshGuildPermissions, guildAccess, wrap(async (req, res) => {
     const userId = uid(req), guildId = req.params.guildId
     const [liked, playlists, recent, tracks, users] = await Promise.all([
-      repository.getLikedSongs(userId), repository.getPlaylists(userId, { strict: true }),
-      repository.getRecentlyPlayed(userId, 100, { strict: true }), repository.getTopTracks(guildId, 10, { strict: true }),
-      repository.getTopUsers(guildId, 5, { strict: true }),
+      repository.getLikedSongs(userId).catch(() => []),
+      repository.getPlaylists(userId, { strict: true }).catch(() => []),
+      repository.getRecentlyPlayed(userId, 100, { strict: true }).catch(() => []),
+      repository.getTopTracks(guildId, 10, { strict: true }).catch(() => []),
+      repository.getTopUsers(guildId, 5, { strict: true }).catch(() => []),
     ])
     ok(res, require('./playlists').librarySnapshot(userId, guildId, liked, playlists, recent, tracks, users))
   }))
@@ -96,7 +100,7 @@ module.exports = (app, client, {
   app.get('/api/music/recommendations/:guildId', apiAuth, requireFreshGuildPermissions, guildAccess, wrap(async (req, res) => {
     const { allowedMusicTrack } = require('./nodes/config')
     const state = music()?.getState?.(req.params.guildId)
-    const liked = await repository.getLikedSongs(uid(req), 20)
+    const liked = await repository.getLikedSongs(uid(req), 20).catch(() => [])
     const usable = tracks => tracks.filter(track => allowedMusicTrack(track) && !(track.info || track).isStream)
     const likes = usable(liked)
     const recent = usable([state?.currentTrack, ...(state?.history || [])].filter(Boolean))
