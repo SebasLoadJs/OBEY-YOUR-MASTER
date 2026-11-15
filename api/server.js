@@ -63,7 +63,6 @@ module.exports = async client => {
     res.set('Referrer-Policy', 'same-origin')
     next()
   })
-  app.use(express.static(path.join(__dirname, '..', 'frontend', 'public'), { index: false }))
   app.set('trust proxy', 1)
   const secureCookies = /^https:\/\//i.test(BASE_URL)
   const sessionMiddleware = session({
@@ -83,11 +82,7 @@ module.exports = async client => {
   const isPublicStateless = req => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return false
     const p = req.path || ''
-    return p === '/' || p === '/favicon.ico' || p === '/health' || p === '/privacy.html' || p === '/terms.html' ||
-      p.startsWith('/_next/') || p.startsWith('/api/public/') ||
-      p === '/commands' || p.startsWith('/commands/') ||
-      p === '/status' || p.startsWith('/status/') ||
-      /^\/(?:index|__next\.[A-Za-z0-9_.-]+)\.txt$/.test(p)
+    return p === '/health' || p.startsWith('/api/public/')
   }
   app.use((req, res, next) => {
     if (isPublicStateless(req)) return next()
@@ -124,7 +119,7 @@ module.exports = async client => {
     res.set('Cache-Control', 'no-store').status(healthy ? 200 : 503).json({ status: healthy ? 'ok' : 'degraded', database: Boolean(database), music, uptime: Math.floor(process.uptime()) })
   })
 
-  // Root "/" is served by ./routes/frontend from frontend/out/index.html (with fallback to frontend/public/index.html)
+  // Frontend pages and static assets are served by the standalone Next.js server (BASE_URL).
 
   app.get('/login', async (req, res) => {
     res.set('Cache-Control', 'private, no-store').vary('Cookie')

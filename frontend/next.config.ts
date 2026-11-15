@@ -1,19 +1,24 @@
-import type { NextConfig } from 'next'
-const development = process.env.NODE_ENV === 'development'
-const backend = process.env.OBEY_DASHBOARD_ORIGIN || 'http://127.0.0.1:3002'
-const config: NextConfig = {
-  trailingSlash: true,
-  output: development ? undefined : 'export',
-  poweredByHeader: false,
-  turbopack: { root: process.cwd() },
-  images: { unoptimized: true },
-  experimental: { cpus: 2 },
-  ...(development ? {
-    async rewrites() {
-      return ['api', 'socket.io', 'fonts', 'css', 'img', 'obey-icons', 'login', 'auth', 'logout', 'dashboard', 'panel', 'music', 'library', 'configuration', 'help'].map(route => ({
-        source: `/${route}/:path*`, destination: `${backend}/${route}/:path*`, basePath: false as const,
-      })).concat([{ source: '/bot.png', destination: `${backend}/bot.png`, basePath: false as const }])
-    },
-  } : {}),
-}
-export default config
+import path from "node:path";
+import type { NextConfig } from "next";
+
+const BACKEND_ORIGIN = process.env.OBEY_DASHBOARD_ORIGIN || "http://127.0.0.1:3002";
+
+const nextConfig: NextConfig = {
+  outputFileTracingRoot: path.join(__dirname),
+  images: {
+    unoptimized: true,
+  },
+  async rewrites() {
+    return [
+      { source: "/api/:path*", destination: `${BACKEND_ORIGIN}/api/:path*` },
+      { source: "/socket.io/:path*", destination: `${BACKEND_ORIGIN}/socket.io/:path*` },
+      { source: "/login", destination: `${BACKEND_ORIGIN}/login` },
+      { source: "/auth/:path*", destination: `${BACKEND_ORIGIN}/auth/:path*` },
+      { source: "/logout", destination: `${BACKEND_ORIGIN}/logout` },
+      { source: "/dashboard/:path*", destination: `${BACKEND_ORIGIN}/dashboard/:path*` },
+      { source: "/health", destination: `${BACKEND_ORIGIN}/health` },
+    ];
+  },
+};
+
+export default nextConfig;
