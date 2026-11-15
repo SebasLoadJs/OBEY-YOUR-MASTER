@@ -664,7 +664,7 @@ export function MusicStudio({
               </button>
             </div>
 
-            <div ref={searchBoxRef} className="relative min-w-[220px] flex-1">
+            <div ref={searchBoxRef} className="relative min-w-0 flex-1">
               <form
                 onSubmit={handleSearch}
                 className="flex items-center gap-2 rounded-full border border-white/10 bg-[#121216] py-1.5 pl-3.5 pr-1.5 transition focus-within:border-rose-500/60"
@@ -813,7 +813,7 @@ export function MusicStudio({
 
             <div className="flex shrink-0 items-center gap-1.5">
               {voiceChannels.length > 0 ? (
-                <div className="max-w-[125px] sm:max-w-[155px]">
+                <div className="max-w-[115px] 2xl:max-w-[155px]">
                   <CustomSelect
                     variant="pill"
                     align="right"

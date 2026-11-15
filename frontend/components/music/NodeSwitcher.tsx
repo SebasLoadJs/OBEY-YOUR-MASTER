@@ -193,9 +193,9 @@ export function NodeSwitcher({ guildId, csrfToken, state, onNodeChanged }: Props
             : 'border-white/10 bg-[#0b0b0e] text-zinc-200 hover:border-white/25 hover:bg-[#131318]'
         }`}
       >
-        <span className={`h-2 w-2 rounded-full ${activeNode?.status === 'online' ? tone.dot : 'bg-zinc-500'}`} />
-        <Radio className="hidden h-3.5 w-3.5 text-rose-400 sm:block" />
-        <span className="max-w-[110px] truncate font-semibold">
+        <span className={`h-2 w-2 shrink-0 rounded-full ${activeNode?.status === 'online' ? tone.dot : 'bg-zinc-500'}`} />
+        <Radio className="hidden h-3.5 w-3.5 shrink-0 text-rose-400 2xl:block" />
+        <span className="hidden max-w-[100px] truncate font-semibold 2xl:inline">
           {activeNode?.label || (preferenceId === 'auto' ? 'Nodo Auto' : currentId)}
         </span>
         <span className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 font-mono text-[10px] font-bold ${tone.pill}`}>
