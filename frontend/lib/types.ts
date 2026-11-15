@@ -36,6 +36,7 @@ export type Track = {
   identifier?: string | null
   isStream?: boolean
   isSeekable?: boolean
+  canvasUrl?: string | null
 }
 
 export type NodeView = {

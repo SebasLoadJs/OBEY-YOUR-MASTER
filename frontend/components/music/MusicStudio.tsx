@@ -114,6 +114,8 @@ export function MusicStudio({
   const [searchResult, setSearchResult] = useState<SearchResponse | null>(null)
   const [searchFocused, setSearchFocused] = useState(false)
   const [searchHistory, setSearchHistory] = useState<string[]>([])
+  const [instantTracks, setInstantTracks] = useState<Track[]>([])
+  const [instantLoading, setInstantLoading] = useState(false)
   const searchBoxRef = useRef<HTMLDivElement>(null)
   const [banner, setBanner] = useState<string | null>(null)
   const [playlistPickerTrack, setPlaylistPickerTrack] = useState<Track | null>(null)
@@ -373,6 +375,37 @@ export function MusicStudio({
       document.removeEventListener('keydown', onKey)
     }
   }, [searchFocused])
+
+  useEffect(() => {
+    const trimmed = query.trim()
+    if (!searchFocused || trimmed.length < 2 || /^https?:\/\//i.test(trimmed)) {
+      setInstantTracks([])
+      setInstantLoading(false)
+      return
+    }
+    let cancelled = false
+    setInstantLoading(true)
+    const timer = setTimeout(async () => {
+      try {
+        const res = await request<SearchResponse>(`/api/player/${activeGuild.id}/search`, {
+          method: 'POST',
+          csrfToken,
+          body: { query: trimmed, kind: 'tracks', source },
+        })
+        if (!cancelled) {
+          setInstantTracks((res.tracks || res.results || []).slice(0, 5))
+        }
+      } catch {
+        if (!cancelled) setInstantTracks([])
+      } finally {
+        if (!cancelled) setInstantLoading(false)
+      }
+    }, 320)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [query, source, searchFocused, activeGuild.id, csrfToken])
 
   const saveSearchQuery = useCallback((term: string) => {
     setSearchHistory((prev) => {
@@ -687,50 +720,98 @@ export function MusicStudio({
                 </button>
               </form>
 
-              {searchFocused && searchHistory.length > 0 ? (
+              {searchFocused &&
+              (query.trim().length >= 2 || searchHistory.length > 0) ? (
                 <div className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-white/10 bg-[#121218]/98 p-2 shadow-2xl backdrop-blur-xl">
-                  <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                    <span>Búsquedas recientes</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchHistory([])
-                        try {
-                          localStorage.removeItem('obey_music_search_history')
-                        } catch {}
-                      }}
-                      className="text-zinc-500 transition hover:text-rose-400"
-                    >
-                      Limpiar
-                    </button>
-                  </div>
-                  <div className="mt-1 space-y-0.5">
-                    {searchHistory
-                      .filter((item) => !query.trim() || item.toLowerCase().includes(query.trim().toLowerCase()))
-                      .map((item) => (
-                        <div
-                          key={item}
-                          className="group flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 transition hover:bg-white/[0.06]"
-                        >
-                          <button
-                            type="button"
-                            onClick={() => void runSearch(item)}
-                            className="flex min-w-0 flex-1 items-center gap-2 text-left"
-                          >
-                            <Clock className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
-                            <span className="truncate">{item}</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => removeSearchHistoryItem(item)}
-                            aria-label={`Eliminar ${item}`}
-                            className="rounded p-1 text-zinc-500 opacity-0 transition hover:text-white group-hover:opacity-100"
-                          >
-                            <X className="h-3 w-3" />
-                          </button>
+                  {query.trim().length >= 2 ? (
+                    <div>
+                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <span>Sugerencias rápidas</span>
+                        {instantLoading ? <Loader2 className="h-3 w-3 animate-spin text-rose-400" /> : null}
+                      </div>
+                      {instantTracks.length > 0 ? (
+                        <div className="mt-1 space-y-0.5">
+                          {instantTracks.map((t, i) => {
+                            const art = safeImageUrl(t.artworkUrl)
+                            return (
+                              <button
+                                key={`${t.uri || t.title}-${i}`}
+                                type="button"
+                                onClick={() => {
+                                  setSearchFocused(false)
+                                  void playOrAddUri(t.uri, t.title, t)
+                                }}
+                                className="group flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition hover:bg-white/[0.06]"
+                              >
+                                {art ? (
+                                  <img src={art} alt="" className="h-8 w-8 shrink-0 rounded object-cover" />
+                                ) : (
+                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-zinc-800 text-zinc-500">
+                                    <Disc3 className="h-3.5 w-3.5" />
+                                  </div>
+                                )}
+                                <div className="min-w-0 flex-1">
+                                  <p className="truncate text-xs font-medium text-white">{t.title}</p>
+                                  <p className="flex items-center gap-1 truncate text-[11px] text-zinc-400">
+                                    {t.sourceName ? <PlatformIcon source={t.sourceName} className="h-3 w-3 shrink-0" /> : null}
+                                    <span className="truncate">{t.author}</span>
+                                  </p>
+                                </div>
+                                <Play className="h-3.5 w-3.5 shrink-0 fill-current text-rose-400 opacity-0 transition group-hover:opacity-100" />
+                              </button>
+                            )
+                          })}
                         </div>
-                      ))}
-                  </div>
+                      ) : !instantLoading ? (
+                        <p className="px-2 py-2 text-xs text-zinc-500">Presiona Enter para buscar "{query.trim()}"</p>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  {searchHistory.length > 0 && query.trim().length < 2 ? (
+                    <div>
+                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <span>Búsquedas recientes</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSearchHistory([])
+                            try {
+                              localStorage.removeItem('obey_music_search_history')
+                            } catch {}
+                          }}
+                          className="text-zinc-500 transition hover:text-rose-400"
+                        >
+                          Limpiar
+                        </button>
+                      </div>
+                      <div className="mt-1 space-y-0.5">
+                        {searchHistory.map((item) => (
+                          <div
+                            key={item}
+                            className="group flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 transition hover:bg-white/[0.06]"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => void runSearch(item)}
+                              className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                            >
+                              <Clock className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                              <span className="truncate">{item}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeSearchHistoryItem(item)}
+                              aria-label={`Eliminar ${item}`}
+                              className="rounded p-1 text-zinc-500 opacity-0 transition hover:text-white group-hover:opacity-100"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -1507,14 +1588,120 @@ function SearchResultsView({
       ) : null}
 
       {!searching && tab === 'tracks' ? (
-        <TrackRows
-          tracks={tracks}
-          emptyText="No encontramos canciones para esa búsqueda."
-          isLiked={isLiked}
-          onToggleLike={onToggleLike}
-          onPlayUri={onPlayUri}
-          onPickPlaylist={onPickPlaylist}
-        />
+        tracks.length > 0 ? (
+          <div className="mt-5 space-y-6">
+            {/* Spotify-style Top Result + Top Songs grid */}
+            <div className="grid gap-5 lg:grid-cols-[minmax(260px,340px)_1fr]">
+              <div className="flex flex-col">
+                <h2 className="mb-3 text-base font-bold text-white">Mejor resultado</h2>
+                {(() => {
+                  const topArtist = artists[0]
+                  const topTrack = tracks[0]
+                  const useArtist = Boolean(
+                    topArtist &&
+                      query.trim() &&
+                      (topArtist.name || topArtist.title || '').toLowerCase() === query.trim().toLowerCase(),
+                  )
+                  const art = safeImageUrl(useArtist ? topArtist?.artworkUrl : topTrack.artworkUrl)
+                  const title = useArtist ? topArtist?.name || topArtist?.title || '' : topTrack.title
+                  const sub = useArtist ? 'Artista' : `${topTrack.author}`
+                  const sourceName = useArtist ? topArtist?.sourceName : topTrack.sourceName
+                  return (
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() =>
+                        useArtist && topArtist
+                          ? onOpenArtist(topArtist)
+                          : onPlayUri(topTrack.uri, topTrack.title, topTrack)
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          if (useArtist && topArtist) onOpenArtist(topArtist)
+                          else onPlayUri(topTrack.uri, topTrack.title, topTrack)
+                        }
+                      }}
+                      className="group relative flex flex-1 cursor-pointer flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:bg-white/[0.08]"
+                    >
+                      <div>
+                        {art ? (
+                          <img
+                            src={art}
+                            alt={title}
+                            className={`h-24 w-24 object-cover shadow-xl ${useArtist ? 'rounded-full' : 'rounded-xl'}`}
+                          />
+                        ) : (
+                          <div
+                            className={`flex h-24 w-24 items-center justify-center bg-zinc-800 text-zinc-500 ${useArtist ? 'rounded-full' : 'rounded-xl'}`}
+                          >
+                            <Disc3 className="h-10 w-10" />
+                          </div>
+                        )}
+                        <h3 className="mt-4 truncate text-2xl font-extrabold text-white">{title}</h3>
+                        <div className="mt-1.5 flex items-center gap-2 text-xs text-zinc-300">
+                          {sourceName ? <PlatformIcon source={sourceName} className="h-3.5 w-3.5" /> : null}
+                          <span className="truncate">{sub}</span>
+                          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-200">
+                            {useArtist ? 'Artista' : 'Canción'}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onPlayUri(useArtist ? topArtist?.uri : topTrack.uri, title, useArtist ? undefined : topTrack)
+                        }}
+                        aria-label={`Reproducir ${title}`}
+                        className="absolute bottom-5 right-5 flex h-12 w-12 translate-y-2 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-xl shadow-rose-500/30 transition hover:scale-105 hover:bg-rose-400 group-hover:translate-y-0 group-hover:opacity-100"
+                      >
+                        <Play className="h-5 w-5 fill-current" />
+                      </button>
+                    </div>
+                  )
+                })()}
+              </div>
+
+              <div>
+                <h2 className="mb-2 text-base font-bold text-white">Canciones</h2>
+                <TrackRows
+                  tracks={tracks.slice(0, 4)}
+                  emptyText=""
+                  isLiked={isLiked}
+                  onToggleLike={onToggleLike}
+                  onPlayUri={onPlayUri}
+                  onPickPlaylist={onPickPlaylist}
+                />
+              </div>
+            </div>
+
+            {tracks.length > 4 ? (
+              <div>
+                <h2 className="mb-1 text-sm font-semibold uppercase tracking-wider text-zinc-400">
+                  Más resultados
+                </h2>
+                <TrackRows
+                  tracks={tracks.slice(4)}
+                  emptyText=""
+                  isLiked={isLiked}
+                  onToggleLike={onToggleLike}
+                  onPlayUri={onPlayUri}
+                  onPickPlaylist={onPickPlaylist}
+                />
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <TrackRows
+            tracks={tracks}
+            emptyText="No encontramos canciones para esa búsqueda."
+            isLiked={isLiked}
+            onToggleLike={onToggleLike}
+            onPlayUri={onPlayUri}
+            onPickPlaylist={onPickPlaylist}
+          />
+        )
       ) : null}
 
       {!searching && tab === 'albums' ? <AlbumGrid albums={albums} onPreviewAlbum={onPreviewAlbum} /> : null}

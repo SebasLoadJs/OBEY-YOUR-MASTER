@@ -235,13 +235,25 @@ export function NowPlayingPanel({
                 }}
                 className="group relative aspect-square w-full overflow-hidden rounded-2xl bg-zinc-900 ring-1 ring-white/15 transition-shadow duration-700"
               >
-                <img
-                  src={artwork}
-                  alt={track.title}
-                  className={`h-full w-full object-cover transition-transform duration-700 ${
-                    canvasMotion && !state?.paused ? 'animate-ken-burns' : 'scale-100'
-                  }`}
-                />
+                {track.canvasUrl ? (
+                  <video
+                    src={track.canvasUrl}
+                    poster={artwork}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={artwork}
+                    alt={track.title}
+                    className={`h-full w-full object-cover transition-transform duration-700 ${
+                      canvasMotion && !state?.paused ? 'animate-ken-burns' : 'scale-100'
+                    }`}
+                  />
+                )}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                 <button
                   type="button"
