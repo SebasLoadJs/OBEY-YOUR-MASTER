@@ -90,9 +90,14 @@ export function MusicPanel({
         </header>
 
         {error ? (
-          <div className="notice" role="alert">
-            <p>{error}</p>
-            <button onClick={connection === 'denied' ? verify : reconnect}>
+          <div className="studio-banner studio-banner-error" role="alert">
+            <p style={{ margin: 0 }}>{error}</p>
+            <button
+              type="button"
+              className="secondary"
+              style={{ minHeight: 32, padding: '4px 12px', fontSize: 12.5 }}
+              onClick={connection === 'denied' ? verify : reconnect}
+            >
               Volver a {connection === 'denied' ? 'verificar' : 'conectar'}
             </button>
           </div>

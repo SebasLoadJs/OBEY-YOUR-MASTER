@@ -148,6 +148,7 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
   const [logValues, setLogValues] = useState<LogValues | null>(null)
   const [logRev, setLogRev] = useState('')
   const [savingLogs, setSavingLogs] = useState(false)
+  const [tab, setTab] = useState<'general' | 'audio' | 'automod' | 'logs'>('general')
 
   const hydrateOverview = useCallback((data: OverviewData) => {
     setOverview(data)
@@ -391,234 +392,319 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
     )
   }
 
+  const activeShields = [antiSpam, antiLinks, antiCaps, antiDiscord, antiMention, antiSelfbot, autoMeme].filter(Boolean).length
+
   return (
-    <section className="settings-overview" aria-labelledby="settings-title" style={{ display: 'grid', gap: 20 }}>
-      {/* Identidad e Idioma */}
-      <div className="panel-card" style={{ display: 'grid', gap: 18 }}>
+    <section className="settings-overview" aria-labelledby="settings-title" style={{ display: 'grid', gap: 18 }}>
+      <div className="panel-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14, padding: '16px 20px' }}>
         <div>
-          <h2 id="settings-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <h2 id="settings-title" style={{ margin: 0, display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 18 }}>
             <Sliders size={18} style={{ color: 'var(--signal)' }} />
-            Identidad e Idioma
+            Configuración de {guild.name}
           </h2>
-          <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 4 }}>
-            Edita el prefijo de comandos de texto y el idioma de respuestas de OBEY en {guild.name}. Todos los cambios se aplican al instante.
+          <p style={{ margin: '3px 0 0', fontSize: 13, color: 'var(--muted)' }}>
+            Todos los cambios se aplican al instante sin recargar la página.
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
-          <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 10 }}>
-            <label htmlFor="cfg-prefix" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13.5, fontWeight: 600 }}>
-              <Terminal size={14} style={{ color: 'var(--accent)' }} />
-              Prefijo del bot
-            </label>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <input
-                id="cfg-prefix"
-                className="obey-field-input obey-mono"
-                maxLength={5}
-                value={prefix}
-                onChange={e => setPrefix(e.target.value)}
-              />
-              <button type="button" className="primary" style={{ minHeight: 40, flex: 'none' }} disabled={savingPrefix} onClick={savePrefix}>
-                {savingPrefix ? 'Guardando...' : 'Aplicar'}
+        <nav style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }} aria-label="Categorías de configuración">
+          {(
+            [
+              { id: 'general', label: 'Identidad & Canales', icon: Terminal },
+              { id: 'audio', label: `Audio & Roles DJ (${djRoles.length})`, icon: Disc },
+              { id: 'automod', label: `AutoMod (${activeShields}/7)`, icon: Shield },
+              ...(logValues ? [{ id: 'logs' as const, label: 'Registros / Logs', icon: Hash }] : []),
+            ] satisfies Array<{ id: 'general' | 'audio' | 'automod' | 'logs'; label: string; icon: typeof Terminal }>
+          ).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              className={`studio-chip-btn ${tab === id ? 'active' : ''}`}
+              onClick={() => setTab(id)}
+            >
+              <Icon size={14} />
+              {label}
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      {/* Identidad e Idioma + Canales dedicados */}
+      {tab === 'general' && (
+        <div style={{ display: 'grid', gap: 18 }}>
+          <div className="panel-card" style={{ display: 'grid', gap: 18 }}>
+            <div>
+              <h3 style={{ margin: 0, display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+                <Terminal size={17} style={{ color: 'var(--signal)' }} />
+                Identidad e Idioma
+              </h3>
+              <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 4 }}>
+                Prefijo de comandos de texto y lenguaje de respuestas de OBEY en {guild.name}.
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+              <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 10 }}>
+                <label htmlFor="cfg-prefix" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13.5, fontWeight: 600 }}>
+                  <Terminal size={14} style={{ color: 'var(--accent)' }} />
+                  Prefijo del bot
+                </label>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <input
+                    id="cfg-prefix"
+                    className="obey-field-input obey-mono"
+                    maxLength={5}
+                    value={prefix}
+                    onChange={e => setPrefix(e.target.value)}
+                  />
+                  <button type="button" className="primary" style={{ minHeight: 40, flex: 'none' }} disabled={savingPrefix} onClick={savePrefix}>
+                    {savingPrefix ? 'Guardando...' : 'Aplicar'}
+                  </button>
+                </div>
+                <span style={{ fontSize: 12, color: 'var(--muted)' }}>Los slash commands (/) siguen activos siempre.</span>
+              </div>
+
+              <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 10 }}>
+                <label htmlFor="cfg-lang" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13.5, fontWeight: 600 }}>
+                  <Globe size={14} style={{ color: 'var(--action)' }} />
+                  Idioma del servidor
+                </label>
+                <select
+                  id="cfg-lang"
+                  className="obey-field-select"
+                  value={language}
+                  disabled={savingLang}
+                  onChange={e => saveLanguage(e.target.value)}
+                >
+                  {languages.map(lang => (
+                    <option key={lang.code} value={lang.code}>
+                      {lang.label || lang.name || lang.code.toUpperCase()}
+                    </option>
+                  ))}
+                </select>
+                <span style={{ fontSize: 12, color: 'var(--muted)' }}>Se guarda automáticamente al elegir otro idioma.</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="panel-card" style={{ display: 'grid', gap: 16 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              <div>
+                <h3 style={{ margin: 0, display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+                  <Hash size={17} style={{ color: 'var(--action)' }} />
+                  Canales dedicados y despedidas
+                </h3>
+                <p style={{ color: 'var(--muted)', fontSize: 13, marginTop: 4 }}>
+                  Asigna canales automáticos para pedidos de música, cumpleaños, rol mute y mensajes de salida.
+                </p>
+              </div>
+              <button type="button" className="primary" style={{ minHeight: 38 }} disabled={savingGeneral} onClick={saveGeneralAndAutomod}>
+                {savingGeneral ? 'Aplicando...' : 'Guardar canales'}
               </button>
             </div>
-            <span style={{ fontSize: 12, color: 'var(--muted)' }}>Los slash commands (/) siguen activos siempre.</span>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+              <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
+                <span style={{ fontWeight: 600 }}>Canal dedicado de música</span>
+                <select className="obey-field-select" value={musicChannel} onChange={e => setMusicChannel(e.target.value)}>
+                  <option value="">Ninguno</option>
+                  {channels.map(c => (
+                    <option key={c.id} value={c.id}>
+                      #{c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
+                <span style={{ fontWeight: 600 }}>Canal de cumpleaños</span>
+                <select className="obey-field-select" value={birthdayChannel} onChange={e => setBirthdayChannel(e.target.value)}>
+                  <option value="">Ninguno</option>
+                  {channels.map(c => (
+                    <option key={c.id} value={c.id}>
+                      #{c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
+                <span style={{ fontWeight: 600 }}>Rol de silencio (Mute)</span>
+                <select className="obey-field-select" value={muteRole} onChange={e => setMuteRole(e.target.value)}>
+                  <option value="">Automático / Timeout</option>
+                  {roles.map(r => (
+                    <option key={r.id} value={r.id}>
+                      @{r.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
+                <span style={{ fontWeight: 600 }}>Canal de despedidas</span>
+                <select className="obey-field-select" value={leaveChannel} onChange={e => setLeaveChannel(e.target.value)}>
+                  <option value="">Desactivado</option>
+                  {channels.map(c => (
+                    <option key={c.id} value={c.id}>
+                      #{c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            {leaveChannel ? (
+              <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
+                <span style={{ fontWeight: 600 }}>Mensaje de despedida</span>
+                <input
+                  className="obey-field-input"
+                  maxLength={500}
+                  placeholder="Hasta pronto {user}, gracias por pasar por {guild}"
+                  value={leaveMessage}
+                  onChange={e => setLeaveMessage(e.target.value)}
+                />
+              </label>
+            ) : null}
           </div>
 
-          <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 10 }}>
-            <label htmlFor="cfg-lang" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13.5, fontWeight: 600 }}>
-              <Globe size={14} style={{ color: 'var(--action)' }} />
-              Idioma del servidor
-            </label>
-            <select
-              id="cfg-lang"
-              className="obey-field-select"
-              value={language}
-              disabled={savingLang}
-              onChange={e => saveLanguage(e.target.value)}
-            >
-              {languages.map(lang => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.label || lang.name || lang.code.toUpperCase()}
-                </option>
-              ))}
-            </select>
-            <span style={{ fontSize: 12, color: 'var(--muted)' }}>Se guarda automáticamente al elegir otro idioma.</span>
-          </div>
+          <button className="settings-option" onClick={openWelcome}>
+            <Glyph name="profile" />
+            <div>
+              <h3>Editor de Bienvenida</h3>
+              <p>Configura el mensaje de entrada con borrador, vista previa Discord y publicación controlada.</p>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Sparkles size={13} /> Abrir editor de bienvenida →
+              </span>
+            </div>
+          </button>
         </div>
-      </div>
+      )}
 
       {/* Audio por defecto & Roles DJ */}
-      <div className="panel-card" style={{ display: 'grid', gap: 18 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-          <div>
-            <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 18 }}>
-              <Disc size={18} style={{ color: 'var(--action)' }} />
-              Audio por defecto & Roles DJ
-            </h3>
-            <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 4 }}>
-              Define volumen inicial, ecualizador predeterminado, Autoplay y qué roles pueden controlar la cola.
-            </p>
-          </div>
-          <button type="button" className="primary" style={{ minHeight: 40 }} disabled={savingMusic} onClick={saveMusicDefaults}>
-            {savingMusic ? 'Guardando...' : 'Guardar audio por defecto'}
-          </button>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
-          <div style={{ padding: 14, borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 8 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5 }}>
-              <span style={{ fontWeight: 600 }}>Volumen inicial</span>
-              <span className="obey-mono" style={{ color: 'var(--accent)', fontWeight: 700 }}>{defaultVolume}%</span>
+      {tab === 'audio' && (
+        <div className="panel-card" style={{ display: 'grid', gap: 18 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+            <div>
+              <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 18 }}>
+                <Disc size={18} style={{ color: 'var(--action)' }} />
+                Audio por defecto & Roles DJ
+              </h3>
+              <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 4 }}>
+                Define volumen inicial, ecualizador predeterminado, Autoplay y qué roles pueden controlar la cola.
+              </p>
             </div>
-            <input
-              type="range"
-              min={0}
-              max={200}
-              step={5}
-              className="obey-slider"
-              value={defaultVolume}
-              onChange={e => setDefaultVolume(Number(e.target.value))}
-            />
-          </div>
-
-          <label style={{ padding: 14, borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 8, fontSize: 13.5 }}>
-            <span style={{ fontWeight: 600 }}>Ecualizador inicial</span>
-            <select className="obey-field-select" value={defaultEq} onChange={e => setDefaultEq(e.target.value)}>
-              {Object.entries(eqProfiles).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <SwitchRow
-            label="Autoplay automático"
-            hint="Continúa con temas relacionados al terminar la cola"
-            checked={autoplay}
-            onChange={setAutoplay}
-          />
-        </div>
-
-        <div style={{ paddingTop: 14, borderTop: '1px solid var(--border)', display: 'grid', gap: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-            <span style={{ fontWeight: 600, fontSize: 14 }}>Roles con permiso DJ ({djRoles.length} seleccionados)</span>
-            <button type="button" className="secondary" style={{ minHeight: 38, padding: '6px 14px' }} disabled={savingDj} onClick={saveDjRoles}>
-              {savingDj ? 'Guardando...' : 'Guardar roles DJ'}
+            <button type="button" className="primary" style={{ minHeight: 40 }} disabled={savingMusic} onClick={saveMusicDefaults}>
+              {savingMusic ? 'Guardando...' : 'Guardar audio por defecto'}
             </button>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {roles.map(role => {
-              const active = djRoles.includes(role.id)
-              return (
-                <button
-                  key={role.id}
-                  type="button"
-                  onClick={() => toggleDjRole(role.id)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    padding: '6px 12px',
-                    borderRadius: 999,
-                    fontSize: 12.5,
-                    fontWeight: 600,
-                    background: active ? 'rgba(255,59,78,0.16)' : 'var(--surface)',
-                    border: `1px solid ${active ? 'rgba(255,59,78,0.5)' : 'var(--border)'}`,
-                    color: active ? '#fff' : 'var(--muted)',
-                  }}
-                >
-                  {active ? <Check size={12} style={{ color: 'var(--signal)' }} /> : null}
-                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: role.color && role.color !== '#000000' ? role.color : '#8b92a5' }} />
-                  @{role.name}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </div>
 
-      {/* Canales y Automoderación */}
-      <div className="panel-card" style={{ display: 'grid', gap: 18 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-          <div>
-            <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 18 }}>
-              <Shield size={18} style={{ color: 'var(--success)' }} />
-              Canales dedicados & Automoderación
-            </h3>
-            <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 4 }}>
-              Activa filtros automáticos, canal de pedidos musicales, cumpleaños y despedidas sin reiniciar el panel.
-            </p>
-          </div>
-          <button type="button" className="primary" style={{ minHeight: 40 }} disabled={savingGeneral} onClick={saveGeneralAndAutomod}>
-            {savingGeneral ? 'Aplicando...' : 'Guardar ajustes y AutoMod'}
-          </button>
-        </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
+            <div style={{ padding: 14, borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5 }}>
+                <span style={{ fontWeight: 600 }}>Volumen inicial</span>
+                <span className="obey-mono" style={{ color: 'var(--accent)', fontWeight: 700 }}>{defaultVolume}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={200}
+                step={5}
+                className="obey-slider"
+                value={defaultVolume}
+                onChange={e => setDefaultVolume(Number(e.target.value))}
+              />
+            </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
-              <Hash size={13} /> Canal dedicado de música
-            </span>
-            <select className="obey-field-select" value={musicChannel} onChange={e => setMusicChannel(e.target.value)}>
-              <option value="">Ninguno</option>
-              {channels.map(c => <option key={c.id} value={c.id}>#{c.name}</option>)}
-            </select>
-          </label>
+            <label style={{ padding: 14, borderRadius: 12, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 8, fontSize: 13.5 }}>
+              <span style={{ fontWeight: 600 }}>Ecualizador inicial</span>
+              <select className="obey-field-select" value={defaultEq} onChange={e => setDefaultEq(e.target.value)}>
+                {Object.entries(eqProfiles).map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
-            <span style={{ fontWeight: 600 }}>Canal de cumpleaños</span>
-            <select className="obey-field-select" value={birthdayChannel} onChange={e => setBirthdayChannel(e.target.value)}>
-              <option value="">Ninguno</option>
-              {channels.map(c => <option key={c.id} value={c.id}>#{c.name}</option>)}
-            </select>
-          </label>
-
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
-            <span style={{ fontWeight: 600 }}>Rol de silencio (Mute)</span>
-            <select className="obey-field-select" value={muteRole} onChange={e => setMuteRole(e.target.value)}>
-              <option value="">Automático / Timeout</option>
-              {roles.map(r => <option key={r.id} value={r.id}>@{r.name}</option>)}
-            </select>
-          </label>
-
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
-            <span style={{ fontWeight: 600 }}>Canal de despedidas</span>
-            <select className="obey-field-select" value={leaveChannel} onChange={e => setLeaveChannel(e.target.value)}>
-              <option value="">Desactivado</option>
-              {channels.map(c => <option key={c.id} value={c.id}>#{c.name}</option>)}
-            </select>
-          </label>
-        </div>
-
-        {leaveChannel ? (
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>
-            <span style={{ fontWeight: 600 }}>Mensaje de despedida</span>
-            <input
-              className="obey-field-input"
-              maxLength={500}
-              placeholder="Hasta pronto {user}, gracias por pasar por {guild}"
-              value={leaveMessage}
-              onChange={e => setLeaveMessage(e.target.value)}
+            <SwitchRow
+              label="Autoplay automático"
+              hint="Continúa con temas relacionados al terminar la cola"
+              checked={autoplay}
+              onChange={setAutoplay}
             />
-          </label>
-        ) : null}
+          </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 10 }}>
-          <SwitchRow label="Anti-Spam" hint="Detecta ráfagas repetitivas de mensajes" checked={antiSpam} onChange={setAntiSpam} />
-          <SwitchRow label="Anti-Links" hint="Bloquea enlaces externos no autorizados" checked={antiLinks} onChange={setAntiLinks} />
-          <SwitchRow label="Anti-Mayúsculas" hint="Controla mensajes en exceso de mayúsculas" checked={antiCaps} onChange={setAntiCaps} />
-          <SwitchRow label="Anti-Invitaciones Discord" hint={`Silencia tras ${antiDiscordMute} avisos`} checked={antiDiscord} onChange={setAntiDiscord} />
-          <SwitchRow label="Anti-Menciones Masivas" hint={`Máximo ${antiMentionLimit} menciones por mensaje`} checked={antiMention} onChange={setAntiMention} />
-          <SwitchRow label="Anti-Selfbot" hint="Protección contra cuentas automatizadas" checked={antiSelfbot} onChange={setAntiSelfbot} />
-          <SwitchRow label="Auto-Meme" hint="Contenido automático de humor comunitario" checked={autoMeme} onChange={setAutoMeme} />
+          <div style={{ paddingTop: 14, borderTop: '1px solid var(--border)', display: 'grid', gap: 12 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+              <span style={{ fontWeight: 600, fontSize: 14 }}>Roles con permiso DJ ({djRoles.length} seleccionados)</span>
+              <button type="button" className="secondary" style={{ minHeight: 38, padding: '6px 14px' }} disabled={savingDj} onClick={saveDjRoles}>
+                {savingDj ? 'Guardando...' : 'Guardar roles DJ'}
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              {roles.map(role => {
+                const active = djRoles.includes(role.id)
+                return (
+                  <button
+                    key={role.id}
+                    type="button"
+                    onClick={() => toggleDjRole(role.id)}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      padding: '6px 12px',
+                      borderRadius: 999,
+                      fontSize: 12.5,
+                      fontWeight: 600,
+                      background: active ? 'rgba(255,59,78,0.16)' : 'var(--surface)',
+                      border: `1px solid ${active ? 'rgba(255,59,78,0.5)' : 'var(--border)'}`,
+                      color: active ? '#fff' : 'var(--muted)',
+                    }}
+                  >
+                    {active ? <Check size={12} style={{ color: 'var(--signal)' }} /> : null}
+                    <span style={{ width: 8, height: 8, borderRadius: '50%', background: role.color && role.color !== '#000000' ? role.color : '#8b92a5' }} />
+                    @{role.name}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Automoderación */}
+      {tab === 'automod' && (
+        <div className="panel-card" style={{ display: 'grid', gap: 18 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+            <div>
+              <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 18 }}>
+                <Shield size={18} style={{ color: 'var(--success)' }} />
+                Escudos AutoMod ({activeShields}/7 activos)
+              </h3>
+              <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 4 }}>
+                Activa o desactiva protecciones automáticas y aplica los cambios al instante.
+              </p>
+            </div>
+            <button type="button" className="primary" style={{ minHeight: 40 }} disabled={savingGeneral} onClick={saveGeneralAndAutomod}>
+              {savingGeneral ? 'Aplicando...' : 'Aplicar filtros AutoMod'}
+            </button>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 10 }}>
+            <SwitchRow label="Anti-Spam" hint="Detecta ráfagas repetitivas de mensajes" checked={antiSpam} onChange={setAntiSpam} />
+            <SwitchRow label="Anti-Links" hint="Bloquea enlaces externos no autorizados" checked={antiLinks} onChange={setAntiLinks} />
+            <SwitchRow label="Anti-Mayúsculas" hint="Controla mensajes en exceso de mayúsculas" checked={antiCaps} onChange={setAntiCaps} />
+            <SwitchRow label="Anti-Invitaciones Discord" hint={`Silencia tras ${antiDiscordMute} avisos`} checked={antiDiscord} onChange={setAntiDiscord} />
+            <SwitchRow label="Anti-Menciones Masivas" hint={`Máximo ${antiMentionLimit} menciones por mensaje`} checked={antiMention} onChange={setAntiMention} />
+            <SwitchRow label="Anti-Selfbot" hint="Protección contra cuentas automatizadas" checked={antiSelfbot} onChange={setAntiSelfbot} />
+            <SwitchRow label="Auto-Meme" hint="Contenido automático de humor comunitario" checked={autoMeme} onChange={setAutoMeme} />
+          </div>
+        </div>
+      )}
 
       {/* Logs */}
-      {logValues && (
+      {tab === 'logs' && logValues && (
         <div className="panel-card" style={{ display: 'grid', gap: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <div>
@@ -669,19 +755,6 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
           />
         </div>
       )}
-
-      <div className="settings-options">
-        <button className="settings-option" onClick={openWelcome}>
-          <Glyph name="profile" />
-          <div>
-            <h3>Bienvenida</h3>
-            <p>Elige el canal, escribe el mensaje y revisa cómo lo recibirán los nuevos miembros.</p>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <Sparkles size={13} /> Abrir editor de bienvenida →
-            </span>
-          </div>
-        </button>
-      </div>
     </section>
   )
 }

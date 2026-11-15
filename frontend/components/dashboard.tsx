@@ -1,25 +1,35 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  Activity,
+  ArrowUpRight,
   BarChart3,
   Blocks,
+  Check,
+  ChevronDown,
+  Globe,
   HelpCircle,
   Image as ImageIcon,
   LayoutDashboard,
   Library,
   LogOut,
+  Menu,
   Music2,
   Radio,
   Search,
+  Shield,
   Sliders,
   Sparkles,
+  Terminal,
   UserPlus,
+  Users,
+  X,
 } from 'lucide-react'
 import { ApiError, request } from '../lib/api'
 import { imageURL, type Guild, type PanelContext } from '../lib/player-state'
-import { Glyph, MusicPanel } from './music'
+import { MusicPanel } from './music'
 import { WelcomeEditor } from './welcome'
 import { SettingsPanel } from './settings'
 import { NavigationConfirm } from './navigation-confirm'
@@ -44,32 +54,67 @@ type PanelView =
   | 'stats'
   | 'help'
 
-const PANEL_TABS: Array<{ id: PanelView; label: string; icon: typeof LayoutDashboard }> = [
-  { id: 'overview', label: 'Resumen', icon: LayoutDashboard },
-  { id: 'music', label: 'Música', icon: Music2 },
-  { id: 'nodes', label: 'Nodos', icon: Radio },
-  { id: 'configuration', label: 'Configuración', icon: Sliders },
-  { id: 'welcome', label: 'Bienvenida', icon: UserPlus },
-  { id: 'cards', label: 'Tarjetas', icon: ImageIcon },
-  { id: 'builder', label: 'Builder', icon: Blocks },
-  { id: 'stats', label: 'Estadísticas', icon: BarChart3 },
-  { id: 'library', label: 'Biblioteca', icon: Library },
-  { id: 'help', label: 'Ayuda', icon: HelpCircle },
+type NavGroup = {
+  title: string
+  items: Array<{ id: PanelView; label: string; icon: typeof LayoutDashboard }>
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: 'General',
+    items: [
+      { id: 'overview', label: 'Resumen', icon: LayoutDashboard },
+      { id: 'stats', label: 'Estadísticas', icon: BarChart3 },
+      { id: 'help', label: 'Ayuda y comandos', icon: HelpCircle },
+    ],
+  },
+  {
+    title: 'Audio & Música',
+    items: [
+      { id: 'music', label: 'Reproductor y cola', icon: Music2 },
+      { id: 'nodes', label: 'Nodos NyxLink', icon: Radio },
+      { id: 'library', label: 'Mi biblioteca', icon: Library },
+    ],
+  },
+  {
+    title: 'Servidor & Seguridad',
+    items: [
+      { id: 'configuration', label: 'Ajustes & AutoMod', icon: Sliders },
+      { id: 'welcome', label: 'Bienvenida', icon: UserPlus },
+      { id: 'cards', label: 'Tarjetas Canvas', icon: ImageIcon },
+      { id: 'builder', label: 'Server Builder', icon: Blocks },
+    ],
+  },
 ]
 
-const VALID_VIEWS = new Set<string>(PANEL_TABS.map(t => t.id))
+const ALL_TABS = NAV_GROUPS.flatMap(g => g.items)
+const VALID_VIEWS = new Set<string>(ALL_TABS.map(t => t.id))
+
+type QuickSnapshot = {
+  prefix: string
+  language: string
+  defaultVolume: number
+  automodActive: number
+  activeNode: string | null
+  onlineMembers: number | null
+  memberCount: number | null
+  warnCount: number | null
+}
 
 export function Dashboard() {
   const [context, setContext] = useState<PanelContext | null>(null)
   const [health, setHealth] = useState<PublicHealthSnapshot | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [guildQuery, setGuildQuery] = useState('')
+  const [guildMenuOpen, setGuildMenuOpen] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [failure, setFailure] = useState<'session' | 'network' | null>(null)
   const [unavailable, setUnavailable] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [view, setView] = useState<PanelView>('overview')
   const [editorState, setEditorState] = useState({ dirty: false, pending: false })
   const [intent, setIntent] = useState<{ id: string; view: PanelView } | null>(null)
+  const switcherRef = useRef<HTMLDivElement>(null)
 
   const editingChanged = useCallback(
     (dirty: boolean, pending: boolean) =>
@@ -83,6 +128,24 @@ export function Dashboard() {
       .then(d => d && setHealth(d))
       .catch(() => {})
   }, [])
+
+  useEffect(() => {
+    if (!guildMenuOpen) return
+    const onDown = (event: MouseEvent) => {
+      if (switcherRef.current && !switcherRef.current.contains(event.target as Node)) {
+        setGuildMenuOpen(false)
+      }
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setGuildMenuOpen(false)
+    }
+    window.addEventListener('mousedown', onDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('mousedown', onDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [guildMenuOpen])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -118,6 +181,8 @@ export function Dashboard() {
     setSelected(id)
     setView(page)
     setUnavailable(false)
+    setGuildMenuOpen(false)
+    setMobileNavOpen(false)
     setEditorState({ dirty: false, pending: false })
     setIntent(null)
     const query = new URLSearchParams({ server: id })
@@ -126,6 +191,8 @@ export function Dashboard() {
   }
 
   const choose = (id: string, page = view) => {
+    setMobileNavOpen(false)
+    setGuildMenuOpen(false)
     if (!context?.guilds.some(guild => guild.id === id) || editorState.pending || (id === selected && page === view)) return
     if (editorState.dirty) setIntent({ id, view: page })
     else navigate(id, page)
@@ -177,214 +244,279 @@ export function Dashboard() {
   }
 
   const guild = context.guilds.find(item => item.id === selected)
+  const activeTab = ALL_TABS.find(t => t.id === view) || ALL_TABS[0]
+  const ActiveIcon = activeTab.icon
 
   return (
-    <div className="app-shell">
+    <div className="studio-shell">
       <a className="skip-link" href="#main-content">
         Ir al contenido
       </a>
-      <aside className="sidebar" aria-label="Tus servidores">
-        <a href="/" className="brand">
-          <ObeyMark avatarUrl={health?.avatarUrl} />
-          <span>
-            <strong style={{ fontFamily: "var(--font-display,'Genta',sans-serif)", letterSpacing: '0.06em' }}>OBEY</strong>
-            <small style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <span className={health?.ready !== false ? 'obey-dot-live' : 'obey-dot-warn'} />
-              Consola Studio
-            </small>
-          </span>
-        </a>
 
-        <div className="sidebar-heading">
-          <h2>Tus servidores</h2>
-          <span>{context.guilds.length}</span>
+      {mobileNavOpen ? (
+        <div
+          className="studio-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileNavOpen(false)}
+        />
+      ) : null}
+
+      <aside
+        className={`studio-sidebar ${mobileNavOpen ? 'open' : ''}`}
+        aria-label="Navegación del estudio"
+      >
+        <div className="studio-sidebar-top">
+          <a href="/" className="studio-brand">
+            <ObeyMark avatarUrl={health?.avatarUrl} />
+            <div style={{ minWidth: 0 }}>
+              <strong style={{ fontFamily: "var(--font-display,'Genta',sans-serif)", letterSpacing: '0.07em', fontSize: 15 }}>
+                OBEY
+              </strong>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, color: 'var(--muted)' }}>
+                <span className={health?.ready !== false ? 'obey-dot-live' : 'obey-dot-warn'} />
+                Consola Studio
+              </span>
+            </div>
+          </a>
+          <button
+            type="button"
+            className="studio-close-btn"
+            aria-label="Cerrar menú"
+            onClick={() => setMobileNavOpen(false)}
+          >
+            <X size={18} />
+          </button>
         </div>
 
-        {context.guilds.length > 4 ? (
-          <div style={{ position: 'relative', marginBottom: 4 }}>
-            <Search size={13} style={{ position: 'absolute', left: 10, top: 12, color: 'var(--muted)' }} />
-            <input
-              type="search"
-              className="sidebar-search"
-              style={{ paddingLeft: 30 }}
-              placeholder="Filtrar servidor..."
-              value={guildQuery}
-              onChange={e => setGuildQuery(e.target.value)}
-            />
+        {/* Interactive Server Switcher Dropdown */}
+        {context.guilds.length > 0 ? (
+          <div className="studio-switcher-wrap" ref={switcherRef}>
+            <button
+              type="button"
+              className="studio-switcher-btn"
+              aria-expanded={guildMenuOpen}
+              onClick={() => setGuildMenuOpen(prev => !prev)}
+            >
+              {guild ? <ServerAvatar guild={guild} /> : <span className="server-avatar">?</span>}
+              <div style={{ minWidth: 0, flex: 1, textAlign: 'left' }}>
+                <strong style={{ display: 'block', fontSize: 13.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {guild ? guild.name : 'Elegir servidor'}
+                </strong>
+                <span style={{ display: 'block', fontSize: 11.5, color: 'var(--muted)' }}>
+                  {guild?.memberCount != null
+                    ? `${new Intl.NumberFormat('es').format(guild.memberCount)} miembros`
+                    : `${context.guilds.length} servidores`}
+                </span>
+              </div>
+              <ChevronDown
+                size={15}
+                style={{
+                  color: 'var(--muted)',
+                  transform: guildMenuOpen ? 'rotate(180deg)' : 'none',
+                  transition: 'transform .15s ease',
+                  flex: 'none',
+                }}
+              />
+            </button>
+
+            <AnimatePresence>
+              {guildMenuOpen ? (
+                <motion.div
+                  initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                  transition={{ duration: 0.14 }}
+                  className="studio-switcher-menu"
+                  role="listbox"
+                  aria-label="Cambiar servidor"
+                >
+                  {context.guilds.length > 3 ? (
+                    <div style={{ position: 'relative', marginBottom: 6 }}>
+                      <Search size={13} style={{ position: 'absolute', left: 10, top: 11, color: 'var(--muted)' }} />
+                      <input
+                        type="search"
+                        className="sidebar-search"
+                        style={{ paddingLeft: 30, marginBottom: 0 }}
+                        placeholder="Buscar servidor..."
+                        value={guildQuery}
+                        onChange={e => setGuildQuery(e.target.value)}
+                      />
+                    </div>
+                  ) : null}
+                  <div className="studio-switcher-list">
+                    {filteredGuilds.map(item => {
+                      const isSel = item.id === selected
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isSel}
+                          disabled={editorState.pending}
+                          className={isSel ? 'selected' : ''}
+                          onClick={() => choose(item.id)}
+                        >
+                          <ServerAvatar guild={item} />
+                          <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {item.name}
+                          </span>
+                          {isSel ? <Check size={14} style={{ color: 'var(--signal)', flex: 'none' }} /> : null}
+                        </button>
+                      )
+                    })}
+                    {filteredGuilds.length === 0 ? (
+                      <p style={{ padding: '10px 12px', fontSize: 12.5, color: 'var(--muted)', margin: 0 }}>
+                        Sin coincidencias.
+                      </p>
+                    ) : null}
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
           </div>
         ) : null}
 
-        <nav className="server-list" aria-label="Elegir servidor">
-          {filteredGuilds.map(item => (
-            <button
-              key={item.id}
-              className={selected === item.id ? 'selected' : ''}
-              aria-pressed={selected === item.id}
-              disabled={editorState.pending}
-              onClick={() => choose(item.id)}
-            >
-              <ServerAvatar guild={item} />
-              <span>{item.name}</span>
-            </button>
+        {/* Grouped Section Navigation */}
+        <nav className="studio-nav" aria-label="Secciones del panel">
+          {NAV_GROUPS.map(group => (
+            <div key={group.title} className="studio-nav-group">
+              <div className="studio-nav-label">{group.title}</div>
+              <div className="studio-nav-items">
+                {group.items.map(item => {
+                  const Icon = item.icon
+                  const isActive = view === item.id
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      disabled={!guild || editorState.pending}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`studio-nav-item ${isActive ? 'active' : ''}`}
+                      onClick={() => guild && choose(guild.id, item.id)}
+                    >
+                      <Icon size={16} />
+                      <span>{item.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
           ))}
         </nav>
 
-        <div className="sidebar-bottom">
-          <div className="account" style={{ marginTop: 6 }}>
-            {imageURL(context.user.avatarUrl) ? (
-              <img src={context.user.avatarUrl!} alt="" width={36} height={36} />
-            ) : (
-              <span className="account-avatar">{context.user.name.slice(0, 1)}</span>
-            )}
-            <div>
-              <strong>{context.user.name}</strong>
-              <span>Sesión Discord verificada</span>
-            </div>
-          </div>
-          <form action="/logout" method="post" style={{ marginTop: 10 }}>
-            <input type="hidden" name="_csrf" value={context.csrfToken} />
-            <button
-              type="submit"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                color: 'var(--muted)',
-              }}
-            >
-              <LogOut size={13} />
-              Cerrar sesión
-            </button>
-          </form>
-        </div>
-      </aside>
-
-      <main id="main-content" className="workspace" tabIndex={-1}>
-        <div className="workspace-bar">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--text)', fontWeight: 600 }}>
-            <Sparkles size={14} style={{ color: 'var(--signal)' }} />
-            Panel de control OBEY
-          </span>
-          <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+        {/* Bottom Account + Public Links */}
+        <div className="studio-sidebar-foot">
+          <div className="studio-public-pills">
             <a href="/">Inicio</a>
             <a href="/commands/">Comandos</a>
             <a href="/status/">Estado</a>
           </div>
+          <div className="studio-account-card">
+            {imageURL(context.user.avatarUrl) ? (
+              <img src={context.user.avatarUrl!} alt="" width={34} height={34} />
+            ) : (
+              <span className="account-avatar">{context.user.name.slice(0, 1).toUpperCase()}</span>
+            )}
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <strong style={{ display: 'block', fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {context.user.name}
+              </strong>
+              <span style={{ display: 'block', fontSize: 11, color: 'var(--success)' }}>Sesión Discord</span>
+            </div>
+            <form action="/logout" method="post" style={{ margin: 0 }}>
+              <input type="hidden" name="_csrf" value={context.csrfToken} />
+              <button type="submit" className="studio-logout-icon" title="Cerrar sesión" aria-label="Cerrar sesión">
+                <LogOut size={15} />
+              </button>
+            </form>
+          </div>
         </div>
+      </aside>
 
-        <div className="mobile-server">
-          <label htmlFor="server-select">Servidor</label>
-          <select
-            id="server-select"
-            disabled={editorState.pending}
-            value={selected || ''}
-            onChange={event => choose(event.target.value)}
-          >
-            <option value="" disabled>
-              Elige un servidor
-            </option>
-            {context.guilds.map(item => (
-              <option value={item.id} key={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {!context.guilds.length ? (
-          <section className="empty-workspace">
-            <h1>Tu comunidad empieza aquí</h1>
-            <p>No hay servidores con OBEY que puedas administrar con esta cuenta.</p>
-            <a className="primary" href="/">
-              Volver al inicio
-            </a>
-          </section>
-        ) : !guild ? (
-          <section className="empty-workspace">
-            <h1>{unavailable ? 'Este servidor no está disponible' : 'Elige tu servidor'}</h1>
-            <p>Selecciona uno de tus servidores en la barra lateral para gestionar música y configuración.</p>
-          </section>
-        ) : (
-          <>
-            <header className="workspace-heading-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0 }}>
-                <ServerAvatar guild={guild} large />
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                    <h1 style={{ fontSize: 'clamp(22px, 2.5vw, 30px)', margin: 0 }}>{guild.name}</h1>
-                    <span className="obey-pill obey-pill-ok" style={{ fontSize: 11.5 }}>
-                      <span className="obey-dot-live" />
-                      Sincronizado en vivo
-                    </span>
-                  </div>
-                  <p style={{ marginTop: 6, color: 'var(--muted)', fontSize: 13.5 }}>
-                    {guild.memberCount === null
-                      ? 'Tu espacio de comunidad'
-                      : `${new Intl.NumberFormat('es').format(guild.memberCount)} miembros`}
-                    {' · '}Cambios instantáneos sin recargar la página
-                  </p>
-                </div>
+      <div className="studio-main-wrap">
+        <header className="studio-topbar">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <button
+              type="button"
+              className="studio-menu-btn"
+              aria-label="Abrir navegación"
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <Menu size={18} />
+            </button>
+            {guild ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                <span className="studio-crumb-guild">{guild.name}</span>
+                <span style={{ color: 'var(--muted)' }}>/</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, fontSize: 14 }}>
+                  <ActiveIcon size={15} style={{ color: 'var(--signal)' }} />
+                  {activeTab.label}
+                </span>
               </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="secondary"
-                  style={{ minHeight: 38, padding: '6px 12px', fontSize: 13 }}
-                  onClick={() => choose(guild.id, 'music')}
-                >
-                  <Music2 size={14} style={{ marginRight: 6 }} />
-                  Cola y música
-                </button>
-                <button
-                  type="button"
-                  className="primary"
-                  style={{ minHeight: 38, padding: '6px 12px', fontSize: 13 }}
-                  onClick={() => choose(guild.id, 'configuration')}
-                >
-                  <Sliders size={14} style={{ marginRight: 6 }} />
-                  Ajustes y AutoMod
-                </button>
-              </div>
-            </header>
+            ) : (
+              <span style={{ fontWeight: 600, fontSize: 14 }}>Panel de control OBEY</span>
+            )}
+          </div>
 
-            <nav className="page-navigation" aria-label="Secciones del panel">
-              {PANEL_TABS.map(page => {
-                const Icon = page.icon
-                const isActive = view === page.id
-                return (
-                  <button
-                    key={page.id}
-                    aria-current={isActive ? 'page' : undefined}
-                    disabled={editorState.pending}
-                    onClick={() => choose(guild.id, page.id)}
-                  >
-                    <Icon size={15} style={{ color: isActive ? 'var(--accent)' : 'var(--muted)' }} />
-                    {page.label}
-                  </button>
-                )
-              })}
-            </nav>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span className="obey-pill obey-pill-ok studio-live-badge" style={{ padding: '4px 10px', fontSize: 11.5 }}>
+              <span className="obey-dot-live" />
+              Sin recargas
+            </span>
+            {guild ? (
+              <button
+                type="button"
+                className="secondary studio-top-cta"
+                onClick={() => choose(guild.id, view === 'music' ? 'configuration' : 'music')}
+              >
+                {view === 'music' ? (
+                  <>
+                    <Sliders size={14} /> Ajustes
+                  </>
+                ) : (
+                  <>
+                    <Music2 size={14} /> Reproductor
+                  </>
+                )}
+              </button>
+            ) : null}
+          </div>
+        </header>
 
+        <main id="main-content" className="studio-content" tabIndex={-1}>
+          {!context.guilds.length ? (
+            <section className="panel-card" style={{ maxWidth: 560, margin: '40px auto', textAlign: 'center' }}>
+              <h1>Tu comunidad empieza aquí</h1>
+              <p style={{ color: 'var(--muted)', margin: '12px 0 22px' }}>
+                No hay servidores con OBEY que puedas administrar con esta cuenta.
+              </p>
+              <a className="primary" href="/">
+                Volver al inicio
+              </a>
+            </section>
+          ) : !guild ? (
+            <section className="panel-card" style={{ maxWidth: 560, margin: '40px auto', textAlign: 'center' }}>
+              <h1>{unavailable ? 'Este servidor no está disponible' : 'Elige tu servidor'}</h1>
+              <p style={{ color: 'var(--muted)', marginTop: 10 }}>
+                Selecciona un servidor en el selector lateral para gestionar música y configuración.
+              </p>
+            </section>
+          ) : (
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${guild.id}:${view}`}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
+                exit={{ opacity: 0, y: -5 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
               >
                 {view === 'overview' ? (
-                  <div className="workspace-grid">
-                    <MusicPanel
-                      key={guild.id}
-                      guild={guild}
-                      csrfToken={context.csrfToken}
-                      verify={verify}
-                      openLibrary={() => choose(guild.id, 'library')}
-                      openMusic={() => choose(guild.id, 'music')}
-                    />
-                    <Tools guild={guild} open={page => choose(guild.id, page)} />
-                  </div>
+                  <OverviewHub
+                    guild={guild}
+                    csrfToken={context.csrfToken}
+                    verify={verify}
+                    open={page => choose(guild.id, page)}
+                  />
                 ) : view === 'music' ? (
                   <MusicWorkspace
                     key={guild.id}
@@ -430,34 +562,272 @@ export function Dashboard() {
                 )}
               </motion.div>
             </AnimatePresence>
-          </>
-        )}
-
-        <footer className="workspace-footer">
-          <span>OBEY YOUR MASTER · Consola Web en tiempo real</span>
-          <div style={{ display: 'flex', gap: 16 }}>
-            {guild ? (
-              <button
-                type="button"
-                className="text-button"
-                style={{ padding: 0, minHeight: 'auto', fontSize: 13 }}
-                onClick={() => choose(guild.id, 'help')}
-              >
-                Ayuda y comandos de {guild.name}
-              </button>
-            ) : null}
-            <a href="/commands/">Catálogo público</a>
-          </div>
-        </footer>
-      </main>
+          )}
+        </main>
+      </div>
 
       {intent && <NavigationConfirm cancel={() => setIntent(null)} proceed={() => navigate(intent.id, intent.view)} />}
     </div>
   )
 }
 
+function OverviewHub({
+  guild,
+  csrfToken,
+  verify,
+  open,
+}: {
+  guild: Guild
+  csrfToken: string
+  verify: () => void
+  open: (page: PanelView) => void
+}) {
+  const [snap, setSnap] = useState<QuickSnapshot | null>(null)
+
+  useEffect(() => {
+    let active = true
+    Promise.all([
+      request<{ settings?: Record<string, unknown> }>(`/api/guild/${guild.id}/overview`).catch(() => null),
+      request<{ activeNodeId?: string | null; selectedNodeId?: string | null; nodes?: Array<{ id: string; name?: string; active?: boolean }> }>(`/api/player/${guild.id}/nodes`).catch(() => null),
+      request<{ guild?: { memberCount?: number; onlineCount?: number; warnCount?: number } }>(`/api/guild/${guild.id}/stats`).catch(() => null),
+    ]).then(([ov, nd, st]) => {
+      if (!active) return
+      const s = (ov?.settings || {}) as Record<string, unknown>
+      const isEnabled = (val: unknown) => {
+        if (typeof val === 'object' && val !== null) return Boolean((val as { enabled?: unknown }).enabled)
+        return Boolean(val)
+      }
+      const automodCount = [
+        isEnabled(s.antispam),
+        isEnabled(s.antilink),
+        isEnabled(s.anticaps),
+        isEnabled(s.antidiscord),
+        isEnabled(s.antimention),
+        isEnabled(s.antiselfbot),
+        Boolean(s.automeme),
+      ].filter(Boolean).length
+
+      const activeId = nd?.selectedNodeId || nd?.activeNodeId
+      const matchedNode = nd?.nodes?.find(n => n.active || n.id === activeId)
+
+      setSnap({
+        prefix: typeof s.prefix === 'string' && s.prefix ? s.prefix : '!',
+        language: typeof s.language === 'string' && s.language ? s.language.toUpperCase() : 'ES',
+        defaultVolume: typeof s.defaultVolume === 'number' ? s.defaultVolume : 100,
+        automodActive: automodCount,
+        activeNode: matchedNode?.name || matchedNode?.id || null,
+        onlineMembers: typeof st?.guild?.onlineCount === 'number' ? st.guild.onlineCount : null,
+        memberCount: typeof st?.guild?.memberCount === 'number' ? st.guild.memberCount : guild.memberCount,
+        warnCount: typeof st?.guild?.warnCount === 'number' ? st.guild.warnCount : null,
+      })
+    })
+    return () => {
+      active = false
+    }
+  }, [guild.id, guild.memberCount])
+
+  const quickModules: Array<{
+    view: PanelView
+    title: string
+    desc: string
+    icon: typeof Sliders
+    accent: string
+    tint: string
+  }> = [
+    {
+      view: 'configuration',
+      title: 'Ajustes & AutoMod',
+      desc: 'Prefijo, idioma, canales y 7 filtros de seguridad.',
+      icon: Sliders,
+      accent: '#ff5c6c',
+      tint: 'rgba(255,59,78,0.14)',
+    },
+    {
+      view: 'welcome',
+      title: 'Bienvenida',
+      desc: 'Edita borradores y vista previa en Discord.',
+      icon: UserPlus,
+      accent: '#34d399',
+      tint: 'rgba(52,211,153,0.14)',
+    },
+    {
+      view: 'cards',
+      title: 'Tarjetas Canvas',
+      desc: 'Fondos propios y render en alta resolución.',
+      icon: ImageIcon,
+      accent: '#818cf8',
+      tint: 'rgba(88,101,242,0.16)',
+    },
+    {
+      view: 'builder',
+      title: 'Server Builder',
+      desc: 'Snapshots, roles y arquitectura de canales.',
+      icon: Blocks,
+      accent: '#fbbf24',
+      tint: 'rgba(245,158,11,0.14)',
+    },
+    {
+      view: 'nodes',
+      title: 'Nodos NyxLink',
+      desc: 'Conmutación de servidor de audio en caliente.',
+      icon: Radio,
+      accent: '#38bdf8',
+      tint: 'rgba(56,189,248,0.14)',
+    },
+    {
+      view: 'stats',
+      title: 'Estadísticas',
+      desc: 'Presencia en vivo, roles e invitaciones.',
+      icon: BarChart3,
+      accent: '#c084fc',
+      tint: 'rgba(192,132,252,0.14)',
+    },
+  ]
+
+  return (
+    <div style={{ display: 'grid', gap: 20 }}>
+      {/* Server Hero Banner */}
+      <section className="studio-hero-banner">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0 }}>
+          <ServerAvatar guild={guild} large />
+          <div style={{ minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <h1 style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', margin: 0 }}>{guild.name}</h1>
+              <span className="obey-pill obey-pill-signal" style={{ padding: '3px 10px', fontSize: 11.5 }}>
+                <Sparkles size={12} /> Estudio en vivo
+              </span>
+            </div>
+            <p style={{ marginTop: 4, color: 'var(--muted)', fontSize: 13.5 }}>
+              Gestiona audio NyxLink, seguridad AutoMod, tarjetas Canvas y arquitectura sin recargar la página.
+            </p>
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="secondary" style={{ minHeight: 38, fontSize: 13 }} onClick={() => open('help')}>
+            <HelpCircle size={14} style={{ marginRight: 6 }} />
+            Comandos ({snap?.prefix || '!'})
+          </button>
+          <button type="button" className="primary" style={{ minHeight: 38, fontSize: 13 }} onClick={() => open('music')}>
+            <Music2 size={14} style={{ marginRight: 6 }} />
+            Abrir reproductor
+          </button>
+        </div>
+      </section>
+
+      {/* 4 Live KPI Cards */}
+      <section className="studio-kpi-grid" aria-label="Indicadores del servidor">
+        <button type="button" className="studio-kpi-card" onClick={() => open('configuration')}>
+          <span className="studio-kpi-head">
+            <Terminal size={14} style={{ color: 'var(--signal)' }} />
+            Prefijo & Idioma
+          </span>
+          <strong className="studio-kpi-val">
+            <code className="obey-mono">{snap?.prefix || '!'}</code> · {snap?.language || 'ES'}
+          </strong>
+          <span className="studio-kpi-sub">Volumen base {snap?.defaultVolume ?? 100}%</span>
+        </button>
+
+        <button type="button" className="studio-kpi-card" onClick={() => open('configuration')}>
+          <span className="studio-kpi-head">
+            <Shield size={14} style={{ color: 'var(--success)' }} />
+            Escudos AutoMod
+          </span>
+          <strong className="studio-kpi-val">{snap ? `${snap.automodActive} / 7` : '—'}</strong>
+          <span className="studio-kpi-sub">Protecciones en tiempo real</span>
+        </button>
+
+        <button type="button" className="studio-kpi-card" onClick={() => open('nodes')}>
+          <span className="studio-kpi-head">
+            <Activity size={14} style={{ color: '#38bdf8' }} />
+            Nodo NyxLink
+          </span>
+          <strong className="studio-kpi-val" style={{ fontSize: 17 }}>
+            {snap?.activeNode || 'Automático'}
+          </strong>
+          <span className="studio-kpi-sub">Failover audio Hi-Fi</span>
+        </button>
+
+        <button type="button" className="studio-kpi-card" onClick={() => open('stats')}>
+          <span className="studio-kpi-head">
+            <Users size={14} style={{ color: 'var(--action)' }} />
+            Comunidad
+          </span>
+          <strong className="studio-kpi-val">
+            {snap?.memberCount != null ? new Intl.NumberFormat('es').format(snap.memberCount) : '—'}
+          </strong>
+          <span className="studio-kpi-sub">
+            {snap?.onlineMembers != null ? `${snap.onlineMembers} en línea` : 'Ver analítica'}
+            {snap?.warnCount != null ? ` · ${snap.warnCount} avisos` : ''}
+          </span>
+        </button>
+      </section>
+
+      {/* Main Split: Player Deck + Quick Action Bento Grid */}
+      <div className="workspace-grid">
+        <MusicPanel
+          key={guild.id}
+          guild={guild}
+          csrfToken={csrfToken}
+          verify={verify}
+          openLibrary={() => open('library')}
+          openMusic={() => open('music')}
+        />
+
+        <section className="panel-card" style={{ display: 'grid', gap: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <div>
+              <h2 style={{ fontSize: 17, margin: 0 }}>Módulos del servidor</h2>
+              <p style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 2 }}>
+                Cambios instantáneos sin recargar la pestaña.
+              </p>
+            </div>
+            <Globe size={16} style={{ color: 'var(--muted)' }} />
+          </div>
+
+          <div className="studio-bento-grid">
+            {quickModules.map(mod => {
+              const Icon = mod.icon
+              return (
+                <motion.button
+                  key={mod.view}
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.99 }}
+                  className="studio-bento-item"
+                  onClick={() => open(mod.view)}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                    <span
+                      style={{
+                        width: 34,
+                        height: 34,
+                        borderRadius: 10,
+                        display: 'grid',
+                        placeItems: 'center',
+                        background: mod.tint,
+                        color: mod.accent,
+                      }}
+                    >
+                      <Icon size={17} />
+                    </span>
+                    <ArrowUpRight size={15} style={{ color: 'var(--muted)' }} />
+                  </div>
+                  <div style={{ textAlign: 'left' }}>
+                    <strong style={{ display: 'block', fontSize: 14 }}>{mod.title}</strong>
+                    <span style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{mod.desc}</span>
+                  </div>
+                </motion.button>
+              )
+            })}
+          </div>
+        </section>
+      </div>
+    </div>
+  )
+}
+
 function ServerAvatar({ guild, large = false }: { guild: Guild; large?: boolean }) {
-  const size = large ? 58 : 40
+  const size = large ? 54 : 34
   return imageURL(guild.iconUrl) ? (
     <img
       className="server-avatar"
@@ -465,56 +835,16 @@ function ServerAvatar({ guild, large = false }: { guild: Guild; large?: boolean 
       alt=""
       width={size}
       height={size}
-      style={large ? { width: 58, height: 58, borderRadius: 15 } : undefined}
+      style={{ width: size, height: size, borderRadius: large ? 14 : 9 }}
       referrerPolicy="no-referrer"
     />
   ) : (
     <span
       className="server-avatar"
       aria-hidden="true"
-      style={large ? { width: 58, height: 58, borderRadius: 15, fontSize: 24 } : undefined}
+      style={{ width: size, height: size, borderRadius: large ? 14 : 9, fontSize: large ? 22 : 14 }}
     >
       {guild.name.slice(0, 1).toUpperCase()}
     </span>
-  )
-}
-
-function Tools({ guild, open }: { guild: Guild; open: (page: PanelView) => void }) {
-  const links = [
-    { name: 'Música', text: 'Buscar, reproducir y ordenar la cola.', icon: 'play', url: `/panel/?server=${guild.id}&view=music`, view: 'music' as const },
-    { name: 'Configuración & AutoMod', text: 'Prefijo, idioma, canales y filtros.', icon: 'settings', url: `/panel/?server=${guild.id}&view=configuration`, view: 'configuration' as const },
-    { name: 'Bienvenida', text: 'Mensaje, canal y vista previa.', icon: 'profile', url: `/panel/?server=${guild.id}&view=welcome`, view: 'welcome' as const },
-    { name: 'Tarjetas Canvas', text: 'Sube y activa fondos propios.', icon: 'palette', url: `/panel/?server=${guild.id}&view=cards`, view: 'cards' as const },
-    { name: 'Builder', text: 'Estructura y plantillas del servidor.', icon: 'blueprint', url: `/panel/?server=${guild.id}&view=builder`, view: 'builder' as const },
-    { name: 'Nodos NyxLink', text: 'Selector de servidor de audio.', icon: 'radio', url: `/panel/?server=${guild.id}&view=nodes`, view: 'nodes' as const },
-    { name: 'Estadísticas', text: 'Actividad, roles e invitaciones.', icon: 'chart', url: `/panel/?server=${guild.id}&view=stats`, view: 'stats' as const },
-    { name: 'Biblioteca', text: 'Tus listas y canciones favoritas.', icon: 'like', url: `/panel/?server=${guild.id}&view=library`, view: 'library' as const },
-  ]
-  return (
-    <aside className="tools" aria-labelledby="tools-title">
-      <h2 id="tools-title">Accesos del servidor</h2>
-      <p>Todo se actualiza al instante sin recargar la pestaña.</p>
-      <div className="tool-list">
-        {links.map(link => (
-          <a
-            href={link.url}
-            key={link.name}
-            onClick={event => {
-              if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-                event.preventDefault()
-                open(link.view)
-              }
-            }}
-          >
-            <Glyph name={link.icon} />
-            <div>
-              <strong>{link.name}</strong>
-              <span>{link.text}</span>
-            </div>
-            <span aria-hidden="true">›</span>
-          </a>
-        ))}
-      </div>
-    </aside>
   )
 }
