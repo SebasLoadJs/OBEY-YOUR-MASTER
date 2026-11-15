@@ -138,7 +138,7 @@ export default function StatusPage() {
 
           <div className="obey-card" style={{ padding: 20, display: 'grid', gap: 8 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--muted)', fontSize: 13 }}>
-              <Clock size={15} style={{ color: '#848efa' }} />
+              <Clock size={15} style={{ color: 'var(--accent)' }} />
               Tiempo activo
             </div>
             <div style={{ fontSize: 24, fontWeight: 700 }}>{health ? formatUptime(health.uptimeSeconds) : '—'}</div>

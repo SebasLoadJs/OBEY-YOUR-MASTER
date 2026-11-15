@@ -80,15 +80,27 @@ module.exports = async client => {
     },
     store: fenceSessionStore(MongoStore.create({ mongoUrl: MONGO_URL, collectionName: 'dashboard_sessions' })),
   })
-  app.use((req, res, next) => sessionMiddleware(req, res, error => {
-    if (!error) return next()
-    if (res.headersSent) return next(error)
-    res.set('Cache-Control', 'private, no-store').vary('Cookie')
-    return req.path.startsWith('/api/') ? res.status(503).json({ error: 'session_unavailable' })
-      : res.status(503).send('No se pudo verificar la sesión. Inténtalo de nuevo.')
-  }))
-  app.use(trackSessionIssuance)
-  app.use(require('./security').csrfProtection(BASE_URL))
+  const isPublicStateless = req => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return false
+    const p = req.path || ''
+    return p === '/' || p === '/favicon.ico' || p === '/health' || p === '/privacy.html' || p === '/terms.html' ||
+      p.startsWith('/_next/') || p.startsWith('/api/public/') ||
+      p === '/commands' || p.startsWith('/commands/') ||
+      p === '/status' || p.startsWith('/status/') ||
+      /^\/(?:index|__next\.[A-Za-z0-9_.-]+)\.txt$/.test(p)
+  }
+  app.use((req, res, next) => {
+    if (isPublicStateless(req)) return next()
+    return sessionMiddleware(req, res, error => {
+      if (!error) return next()
+      if (res.headersSent) return next(error)
+      res.set('Cache-Control', 'private, no-store').vary('Cookie')
+      return req.path.startsWith('/api/') ? res.status(503).json({ error: 'session_unavailable' })
+        : res.status(503).send('No se pudo verificar la sesión. Inténtalo de nuevo.')
+    })
+  })
+  app.use((req, res, next) => (isPublicStateless(req) ? next() : trackSessionIssuance(req, res, next)))
+  app.use((req, res, next) => (isPublicStateless(req) ? next() : require('./security').csrfProtection(BASE_URL)(req, res, next)))
 
   // ─── OAuth2 helpers ───────────────────────────────────────────────────────
 
@@ -172,7 +184,7 @@ module.exports = async client => {
 
   app.post('/api/refresh-guilds', requireAuth, async (req, res) => {
     try {
-      const user = await readFreshGuilds(req, fetchDiscordGuilds)
+      const user = await readFreshGuilds(req, fetchDiscordGuilds, { maxAgeMs: 0 })
       return res.json({ ok: true, count: user.guilds.length })
     } catch (error) { return res.status(error.code === 'not_authenticated' ? 401 : 503).json({ ok: false, error: error.code === 'not_authenticated' ? 'not_authenticated' : 'permissions_unavailable' }) }
   })
@@ -257,25 +269,40 @@ module.exports = async client => {
     if (!guild) return res.status(404).json({ error: 'guild_not_found' })
     if (!canManageGuild(req.session.user, req.params.guildId)) return res.status(403).json({ error: 'no_permission' })
 
-    let welcome
-    try { welcome=await client.welcomeConfiguration.readPublished({guildId:guild.id,actorId:req.session.user.id}) }
-    catch(error){if(error.code==='configuration_permissions')return res.status(403).json({error:'no_permission'});throw error}
-    let logsConfiguration
-    try { logsConfiguration = await require('../services/logs/configuration').createLogConfiguration(client,
-      { guildId: guild.id, actorId: req.session.user.id }, require('../bot/setup/logs').logSetupDefinition().fields).read() }
-    catch (error) { return res.status(error.code === 'setup_denied' ? 403 : 503).json({ error: error.code === 'setup_denied' ? 'setup_denied' : 'setup_storage' }) }
-    let language
-    try { language = await createLanguageSettings(client.settings, () => Boolean(client._shuttingDown)).read(guild.id) }
-    catch { return res.status(503).json({ error: 'language_storage' }) }
-    let prefix
-    try { prefix = await createPrefixSettings(client).read(guild.id) }
-    catch { return res.status(503).json({ error: 'setup_storage' }) }
-    let djRoles
-    try { djRoles = await readDjRoles(client, { guildId: guild.id, actorId: req.session.user.id, transport: 'web' }) }
-    catch (error) { return res.status(error.code === 'setup_denied' ? 403 : 503).json({ error: error.code === 'setup_denied' ? 'setup_denied' : 'setup_storage' }) }
-    let musicDefaults
-    try { musicDefaults = await readMusicDefaults(client, { guildId: guild.id, actorId: req.session.user.id, transport: 'web' }) }
-    catch (error) { return res.status(error.code === 'setup_denied' ? 403 : 503).json({ error: error.code === 'setup_denied' ? 'setup_denied' : 'setup_storage' }) }
+    const actorId = req.session.user.id
+    const [welcomeRes, logsRes, langRes, prefixRes, djRes, musicRes] = await Promise.allSettled([
+      client.welcomeConfiguration.readPublished({ guildId: guild.id, actorId }),
+      require('../services/logs/configuration').createLogConfiguration(client,
+        { guildId: guild.id, actorId }, require('../bot/setup/logs').logSetupDefinition().fields).read(),
+      createLanguageSettings(client.settings, () => Boolean(client._shuttingDown)).read(guild.id),
+      createPrefixSettings(client).read(guild.id),
+      readDjRoles(client, { guildId: guild.id, actorId, transport: 'web' }),
+      readMusicDefaults(client, { guildId: guild.id, actorId, transport: 'web' }),
+    ])
+    if (welcomeRes.status === 'rejected') {
+      if (welcomeRes.reason?.code === 'configuration_permissions') return res.status(403).json({ error: 'no_permission' })
+      throw welcomeRes.reason
+    }
+    if (logsRes.status === 'rejected') {
+      const denied = logsRes.reason?.code === 'setup_denied'
+      return res.status(denied ? 403 : 503).json({ error: denied ? 'setup_denied' : 'setup_storage' })
+    }
+    if (langRes.status === 'rejected') return res.status(503).json({ error: 'language_storage' })
+    if (prefixRes.status === 'rejected') return res.status(503).json({ error: 'setup_storage' })
+    if (djRes.status === 'rejected') {
+      const denied = djRes.reason?.code === 'setup_denied'
+      return res.status(denied ? 403 : 503).json({ error: denied ? 'setup_denied' : 'setup_storage' })
+    }
+    if (musicRes.status === 'rejected') {
+      const denied = musicRes.reason?.code === 'setup_denied'
+      return res.status(denied ? 403 : 503).json({ error: denied ? 'setup_denied' : 'setup_storage' })
+    }
+    const welcome = welcomeRes.value
+    const logsConfiguration = logsRes.value
+    const language = langRes.value
+    const prefix = prefixRes.value
+    const djRoles = djRes.value
+    const musicDefaults = musicRes.value
     const settings = { ...(client.settings.get(guild.id) || {}), defaultVolume: musicDefaults.values.volume, autoplay: musicDefaults.values.autoplay, defaultEqualizer: musicDefaults.values.equalizer,
       musicDefaultsRevision: musicDefaults.revision, prefix: prefix.values.prefix || client.config?.prefix || '!', prefixRevision: prefix.revision,
       djroles: djRoles.values.roles, djRolesRevision: djRoles.revision,

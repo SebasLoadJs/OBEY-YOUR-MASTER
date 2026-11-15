@@ -1,6 +1,12 @@
 const { reloadSession, saveSession, invalidateSession } = require('./auth')
 const { stamp } = require('./sessions')
 const fail = code => { throw Object.assign(new Error(code), { code }) }
+
+const DEFAULT_GUILD_TTL_MS = 15000
+const STALE_FALLBACK_MAX_AGE_MS = 120000
+const inFlightFetchByToken = new Map()
+const inFlightBySession = new Map()
+
 function sanitizeGuilds(guilds) {
   if (!Array.isArray(guilds) || guilds.length > 2000) fail('permissions_unavailable')
   const seen = new Set()
@@ -20,25 +26,84 @@ function sanitizeGuilds(guilds) {
       icon: typeof guild.icon === 'string' && /^(?:a_)?[a-f0-9]{32}$/.test(guild.icon) ? guild.icon : null }
   })
 }
-async function readFreshGuilds(req, fetchGuilds) {
+
+async function coalesceTokenFetch(token, fetchGuilds) {
+  const existing = inFlightFetchByToken.get(token)
+  if (existing) return existing
+  const pending = (async () => sanitizeGuilds(await fetchGuilds(token)))()
+  inFlightFetchByToken.set(token, pending)
+  try { return await pending }
+  finally {
+    if (inFlightFetchByToken.get(token) === pending) inFlightFetchByToken.delete(token)
+  }
+}
+
+async function performFreshRead(req, fetchGuilds, { maxAgeMs = DEFAULT_GUILD_TTL_MS } = {}) {
   const before = { authVersion: req.session?.authVersion, user: { ...req.session?.user } }
+  const fetchedAt = Number(before.user?.guilds_fetched_at)
+  const ageMs = Number.isFinite(fetchedAt) ? Math.max(0, Date.now() - fetchedAt) : Infinity
+  const hasCachedGuilds = Array.isArray(before.user?.guilds) && before.user.expires_at > Date.now()
+
+  if (maxAgeMs > 0 && hasCachedGuilds && ageMs < maxAgeMs) {
+    return req.session.user
+  }
+
   let guilds
-  try { guilds = sanitizeGuilds(await fetchGuilds(before.user.access_token)) }
-  catch (error) {
+  try {
+    guilds = await coalesceTokenFetch(before.user.access_token, fetchGuilds)
+  } catch (error) {
     await reloadSession(req)
     if (stamp(req.session) !== stamp(before)) fail('not_authenticated')
     if (error?.response?.status === 401) { await invalidateSession(req); fail('not_authenticated') }
+    if (maxAgeMs > 0 && hasCachedGuilds && ageMs < STALE_FALLBACK_MAX_AGE_MS && req.session.user.expires_at > Date.now()) {
+      return req.session.user
+    }
     fail('permissions_unavailable')
   }
+
   await reloadSession(req)
   if (stamp(req.session) !== stamp(before) || req.session.user.expires_at <= Date.now()) fail('not_authenticated')
   req.session.user = { ...req.session.user, guilds, guilds_fetched_at: Date.now() }
-  await saveSession(req)
+  try {
+    await saveSession(req, before)
+  } catch (error) {
+    if (error?.code === 'session_changed') {
+      await reloadSession(req)
+      if (stamp(req.session) !== stamp(before) || req.session.user.expires_at <= Date.now()) fail('not_authenticated')
+      if (Array.isArray(req.session.user?.guilds)) return req.session.user
+    }
+    throw error
+  }
   return req.session.user
 }
-function freshGuildPermissions(fetchGuilds) {
+
+async function readFreshGuilds(req, fetchGuilds, options = {}) {
+  const sid = req.sessionID
+  if (!sid) return performFreshRead(req, fetchGuilds, options)
+  const maxAgeMs = options?.maxAgeMs ?? DEFAULT_GUILD_TTL_MS
+  if (maxAgeMs > 0 && Array.isArray(req.session?.user?.guilds) && Number.isFinite(req.session.user.guilds_fetched_at) &&
+      req.session.user.expires_at > Date.now() && Date.now() - req.session.user.guilds_fetched_at < maxAgeMs) {
+    return req.session.user
+  }
+  const active = inFlightBySession.get(sid)
+  if (active && maxAgeMs > 0) {
+    const user = await active
+    if (req.session?.user && user && req.session.user.id === user.id) {
+      req.session.user = { ...req.session.user, guilds: user.guilds, guilds_fetched_at: user.guilds_fetched_at }
+    }
+    return user
+  }
+  const operation = performFreshRead(req, fetchGuilds, options)
+  inFlightBySession.set(sid, operation)
+  try { return await operation }
+  finally {
+    if (inFlightBySession.get(sid) === operation) inFlightBySession.delete(sid)
+  }
+}
+
+function freshGuildPermissions(fetchGuilds, options = {}) {
   return async (req, res, next) => {
-    try { await readFreshGuilds(req, fetchGuilds); return next() }
+    try { await readFreshGuilds(req, fetchGuilds, options); return next() }
     catch (error) {
       const unauthenticated = error?.code === 'not_authenticated'
       res.status(unauthenticated ? 401 : 503)
@@ -48,4 +113,5 @@ function freshGuildPermissions(fetchGuilds) {
     }
   }
 }
+
 module.exports = { freshGuildPermissions, readFreshGuilds, sanitizeGuilds }

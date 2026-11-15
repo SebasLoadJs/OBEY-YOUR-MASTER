@@ -21,17 +21,11 @@ export type PublicHealthSnapshot = {
 const INVITE_URL =
   'https://discord.com/oauth2/authorize?client_id=1460818547193417931&scope=bot+applications.commands&permissions=8'
 
-export function ObeyMark({ avatarUrl }: { avatarUrl?: string | null }) {
+export function ObeyMark({ avatarUrl, size = 36 }: { avatarUrl?: string | null; size?: number }) {
+  const src = avatarUrl || '/wild-joker.png'
   return (
-    <span className="obey-emblem" aria-hidden="true">
-      {avatarUrl ? (
-        <img src={avatarUrl} alt="" width={36} height={36} />
-      ) : (
-        <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
-          <circle cx="18" cy="18" r="10.5" stroke="#fff" strokeWidth="2.8" />
-          <path d="M18 11.5v13M13 18h10" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-      )}
+    <span className="obey-emblem" style={{ width: size, height: size }} aria-hidden="true">
+      <img src={src} alt="" width={size} height={size} />
     </span>
   )
 }

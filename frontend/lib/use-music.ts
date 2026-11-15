@@ -14,6 +14,13 @@ export function useMusic(guildId: string, csrfToken: string) {
   const accessDenied = useRef(false)
   const receive = useRef<(value: unknown, live?: boolean) => void>(() => {})
   useEffect(() => {
+    if (!guildId) {
+      latest.current = null
+      setState(null)
+      setConnection('offline')
+      setError('')
+      return
+    }
     const epoch = ++generation.current, controller = new AbortController()
     let disconnected = false
     latest.current = null; busy.current = false; accessDenied.current = false; setPending(false); setState(null); setConnection('loading'); setError('')

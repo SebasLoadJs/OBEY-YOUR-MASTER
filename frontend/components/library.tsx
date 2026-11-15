@@ -242,8 +242,8 @@ export function LibraryPanel({
                           borderRadius: 10,
                           display: 'grid',
                           placeItems: 'center',
-                          background: item.automatic ? 'rgba(255,59,78,0.16)' : 'rgba(88,101,242,0.16)',
-                          color: item.automatic ? 'var(--accent)' : 'var(--action)',
+                          background: item.automatic ? 'rgba(225,29,72,0.16)' : 'rgba(255,255,255,0.06)',
+                          color: item.automatic ? 'var(--accent)' : 'var(--text)',
                         }}
                       >
                         {item.automatic ? <Heart size={16} /> : <ListMusic size={16} />}
@@ -287,7 +287,7 @@ export function LibraryPanel({
             </ol>
           ) : (
             <div className="studio-empty-deck">
-              {collection === 'liked' ? <Heart size={28} style={{ color: 'var(--signal)' }} /> : <ListMusic size={28} style={{ color: 'var(--action)' }} />}
+              {collection === 'liked' ? <Heart size={28} style={{ color: 'var(--signal)' }} /> : <ListMusic size={28} style={{ color: 'var(--accent)' }} />}
               <strong>
                 {query.trim()
                   ? 'Sin resultados para tu filtro'

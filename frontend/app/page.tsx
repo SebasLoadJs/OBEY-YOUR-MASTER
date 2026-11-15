@@ -12,7 +12,9 @@ import {
   Cpu,
   Disc3,
   ExternalLink,
+  FolderTree,
   Hammer,
+  Hash,
   LayoutDashboard,
   Pause,
   Play,
@@ -21,7 +23,9 @@ import {
   Sparkles,
   Terminal,
   Trophy,
+  Volume2,
   Vote,
+  Zap,
 } from 'lucide-react'
 import { PublicShell, type PublicHealthSnapshot } from '../components/public-shell'
 
@@ -40,31 +44,52 @@ type CommandItem = { name: string; description: string; category: string; option
 const INVITE_URL =
   'https://discord.com/oauth2/authorize?client_id=1460818547193417931&scope=bot+applications.commands&permissions=8'
 
+const CANVAS_SHOWCASE = [
+  { id: 'rank', label: 'Tarjeta de Rango', src: '/rankcard.png', caption: 'Renderizado dinámico de XP, nivel y ranking en HD.' },
+  { id: 'welcome', label: 'Bienvenida Canvas', src: '/base.png', caption: 'Fondos personalizados y avatar con recorte automático.' },
+  { id: 'levelup', label: 'Subida de Nivel', src: '/levelup.png', caption: 'Notificación visual instantánea al subir de nivel.' },
+  { id: 'lb', label: 'Top Comunidad', src: '/first_leaderboard.png', caption: 'Tabla de clasificación visual de actividad y voz.' },
+] as const
+
 const SYSTEM_MODULES = [
   {
     id: 'audio',
     title: 'Audio NyxLink Hi-Fi',
     tag: 'Streaming multi-nodo',
     summary:
-      'Motor de reproducción distribuido con failover automático entre nodos, modo 24/7 persistente, autoplay por similitud, letras sincronizadas y 14 filtros de audio.',
+      'Motor de reproducción distribuido con failover automático entre nodos, modo 24/7 persistente, autoplay por similitud, letras sincronizadas y 14 filtros en tiempo real.',
     highlights: [
       'Conmutación transparente entre nodos NyxLink sin cortar la cola',
       'Cola sincronizada en tiempo real entre Discord y el reproductor web',
-      'Playlists personales, favoritos y búsqueda directa desde panel',
+      'Playlists personales, favoritos y filtros desde el navegador',
     ],
-    commands: ['/music play', '/247', '/autoplay', '/music filter', '/playlist create'],
+    commands: ['/music play', '/247', '/autoplay', '/music filter'],
     icon: AudioLines,
   },
   {
-    id: 'panel',
-    title: 'Panel Web Unificado',
-    tag: 'Control en navegador',
+    id: 'cards',
+    title: 'Niveles & Tarjetas Canvas',
+    tag: 'Visuales HD incluidos',
     summary:
-      'Gestiona música, nodos dedicados, bienvenida, registros de auditoría, fondos de tarjetas y plantillas de servidor con permisos verificados vía Discord OAuth.',
+      'A diferencia de otros bots que cobran por personalización visual, OBEY renderiza tarjetas Canvas de bienvenida, perfil, subida de nivel y rankings sin paywalls.',
     highlights: [
-      '9 vistas sincronizadas por servidor sin recargar la sesión',
-      'Control en vivo de volumen, seek, cola, letras y favoritos',
-      'Cambios guardados en MongoDB reflejados al instante en Discord',
+      'Fondos subidos por servidor en la vista Tarjetas Canvas',
+      'Previsualización real desde el panel antes de publicar en Discord',
+      'Rankings separados por texto y minutos en canal de voz',
+    ],
+    commands: ['/rank profile', '/rank leaderboard', '/welcome setup'],
+    icon: Trophy,
+  },
+  {
+    id: 'panel',
+    title: 'Panel de Control Unificado',
+    tag: 'Gestión en directo',
+    summary:
+      'Activa módulos AutoMod, cambia el prefijo, configura logs o controla la música en directo desde un único panel autenticado con Discord.',
+    highlights: [
+      'Control directo de protecciones AutoMod y ajustes de servidor',
+      'Edición en vivo de bienvenida con vista previa exacta de Discord',
+      'Cambios guardados en MongoDB reflejados al instante en el bot',
     ],
     commands: ['/panel', '/config view', '/logs setup'],
     icon: LayoutDashboard,
@@ -72,41 +97,27 @@ const SYSTEM_MODULES = [
   {
     id: 'moderation',
     title: 'Moderación & Anti-Raid',
-    tag: 'Seguridad de comunidad',
+    tag: '7 escudos en tiempo real',
     summary:
-      'Protección activa ante raids y evasión de sanciones: historial de casos, advertencias escalables, silencio persistente y auditoría detallada por categorías.',
+      'Protege tu comunidad contra spam, enlaces no autorizados, menciones masivas, mayúsculas, selfbots e invitaciones externas con registros por categoría.',
     highlights: [
-      'Registro configurable de voz, mensajes, roles, canales e ingresos',
-      'Historial trazable de sanciones por usuario y moderador',
-      'Controles automáticos de permisos y protección anti-nuke',
+      'AutoMod configurable por canal y límite sin tocar JSON ni prefijos complejos',
+      'Historial de sanciones por usuario, advertencias y mute persistente',
+      'Logs separados para mensajes, miembros, voz, servidor y moderación',
     ],
     commands: ['/moderation warn', '/moderation mute', '/moderation ban', '/logs'],
     icon: ShieldCheck,
-  },
-  {
-    id: 'cards',
-    title: 'Niveles, XP & Tarjetas Canvas',
-    tag: 'Renderizado en servidor',
-    summary:
-      'Progresión por actividad de texto y voz con recompensas automáticas de rol, rankings dedicados y tarjetas visuales personalizables desde la web.',
-    highlights: [
-      'Tarjetas Canvas V6 de bienvenida, perfil, rango y subida de nivel',
-      'Marcos y fondos editables por servidor desde la vista Tarjetas',
-      'Clasificaciones independientes de XP y tiempo en canal de voz',
-    ],
-    commands: ['/rank profile', '/rank leaderboard', '/welcome setup'],
-    icon: Trophy,
   },
   {
     id: 'economy',
     title: 'Economía, Tienda & Sorteos',
     tag: 'Retención activa',
     summary:
-      'Ciclo económico completo con cartera, banco, tienda configurable por servidor, misiones y sorteos automáticos con validación de requisitos.',
+      'Sistema económico completo con cartera, banco, recompensas diarias, tienda de roles por servidor y sorteos automatizados con re-sorteo al instante.',
     highlights: [
-      'Balances separados en efectivo y banco con transferencias seguras',
-      'Tienda de roles e inventario integrada con el progreso del servidor',
-      'Sorteos automatizados con historial y re-sorteo al instante',
+      'Balances separados en efectivo y banco con historial limpio',
+      'Tienda configurable para desbloquear roles con actividad real',
+      'Sorteos con requisitos de rol, duración flexible y validación',
     ],
     commands: ['/economy balance', '/economy daily', '/giveaway start'],
     icon: Coins,
@@ -116,11 +127,11 @@ const SYSTEM_MODULES = [
     title: 'Server Builder & Plantillas',
     tag: 'Arquitectura asistida',
     summary:
-      'Analiza la estructura actual de canales y roles del servidor para proponer mejoras, aplicar plantillas ordenadas y verificar permisos antes de ejecutar cambios.',
+      'Inspecciona la jerarquía exacta de categorías, canales y roles de tu servidor para guardar snapshots reutilizables y verificar permisos antes de aplicar cambios.',
     highlights: [
-      'Diagnóstico de canales, categorías y jerarquía de roles',
-      'Vista previa de cambios antes de aplicar en Discord',
-      'Sincronizado con el módulo Builder dentro del panel web',
+      'Lectura en vivo de categorías, canales de texto/voz y roles',
+      'Captura de plantillas y puntos de restauración por servidor',
+      'Sincronizado entre Discord y el módulo Server Builder del panel',
     ],
     commands: ['/architect', '/admin setup'],
     icon: Hammer,
@@ -132,6 +143,264 @@ const DEMO_TRACKS = [
   { title: 'Audio Filter Studio · Bass + EQ', author: 'Procesamiento en nodo activo', duration: '04:15', tag: '14 FILTROS' },
   { title: 'Sync Queue · Discord ↔ Web', author: 'Control directo desde /panel/', duration: '02:58', tag: 'EN VIVO' },
 ]
+
+function InteractiveModuleStage({ moduleId }: { moduleId: string }) {
+  const [audioFilter, setAudioFilter] = useState<'Natural' | 'BassBoost' | 'Nightcore' | '8D'>('BassBoost')
+  const [canvasSlide, setCanvasSlide] = useState<(typeof CANVAS_SHOWCASE)[number]['id']>('rank')
+  const [demoSwitches, setDemoSwitches] = useState({
+    antispam: true,
+    antiinvites: true,
+    welcome: true,
+    logs: false,
+  })
+
+  if (moduleId === 'audio') {
+    return (
+      <div className="obey-stage" aria-label="Vista previa del reproductor NyxLink">
+        <div className="obey-discord-mock">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <img src="/wild-joker.png" alt="" width={24} height={24} style={{ borderRadius: 999, objectFit: 'cover' }} />
+              <strong style={{ fontSize: 13.5 }}>OBEY YOUR MASTER</strong>
+              <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 4, background: '#5865f2', color: '#fff' }}>APP</span>
+            </div>
+            <span className="obey-mono" style={{ fontSize: 11.5, color: 'var(--success)' }}>NyxLink · 48kHz</span>
+          </div>
+          <div className="obey-discord-embed">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <div>
+                <div style={{ fontSize: 11.5, color: 'var(--accent)', fontWeight: 700 }}>REPRODUCIENDO AHORA</div>
+                <div style={{ fontWeight: 700, fontSize: 15 }}>Midnight Drive · Synthwave Session</div>
+                <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>Cola en directo · Filtro activo: {audioFilter}</div>
+              </div>
+              <span className="obey-pill obey-pill-ok" style={{ fontSize: 11 }}>24/7 Activo</span>
+            </div>
+            <div style={{ height: 5, borderRadius: 999, background: 'rgba(255,255,255,0.1)', overflow: 'hidden', marginTop: 4 }}>
+              <div style={{ width: '64%', height: '100%', background: 'linear-gradient(90deg, var(--signal), var(--accent))' }} />
+            </div>
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+          <span style={{ fontSize: 12.5, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Volume2 size={14} style={{ color: 'var(--signal)' }} /> Prueba filtros al instante:
+          </span>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {(['Natural', 'BassBoost', 'Nightcore', '8D'] as const).map(preset => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => setAudioFilter(preset)}
+                className="studio-chip-btn"
+                style={audioFilter === preset ? { background: 'rgba(255,59,78,0.18)', borderColor: 'rgba(255,92,108,0.55)', color: '#fff' } : undefined}
+              >
+                {preset}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (moduleId === 'cards') {
+    const active = CANVAS_SHOWCASE.find(c => c.id === canvasSlide) || CANVAS_SHOWCASE[0]
+    return (
+      <div className="obey-stage" aria-label="Galería de tarjetas Canvas OBEY">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          {CANVAS_SHOWCASE.map(item => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setCanvasSlide(item.id)}
+              className={`studio-chip-btn ${canvasSlide === item.id ? 'active' : ''}`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div
+          style={{
+            position: 'relative',
+            borderRadius: 10,
+            overflow: 'hidden',
+            border: '1px solid var(--border-strong)',
+            background: 'linear-gradient(135deg, #13151d 0%, #090a0f 100%)',
+            padding: 18,
+            display: 'grid',
+            gap: 14,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <img
+                src="/wild-joker.png"
+                alt="Wild Joker"
+                width={58}
+                height={58}
+                style={{ width: 58, height: 58, borderRadius: 14, objectFit: 'cover', border: '2px solid var(--signal)' }}
+              />
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <strong style={{ fontSize: 16 }}>Wild Joker</strong>
+                  <span className="obey-mono" style={{ fontSize: 11.5, color: 'var(--gold)' }}>LVL 24</span>
+                </div>
+                <span style={{ fontSize: 12.5, color: 'var(--muted)' }}>
+                  {active.id === 'lb'
+                    ? '#1 en actividad semanal · 14.820 XP'
+                    : active.id === 'levelup'
+                      ? 'Subió de Nivel 23 a Nivel 24'
+                      : active.id === 'welcome'
+                        ? 'Bienvenido a OBEY Community · Miembro #428'
+                        : 'Rango #1 · 14.820 / 20.000 XP'}
+                </span>
+              </div>
+            </div>
+            <img
+              src={active.src}
+              alt={active.label}
+              style={{ width: 148, height: 74, borderRadius: 8, objectFit: 'cover', border: '1px solid var(--border)' }}
+            />
+          </div>
+          <div style={{ height: 7, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+            <div style={{ width: '74%', height: '100%', background: 'linear-gradient(90deg, var(--signal), var(--gold))' }} />
+          </div>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, fontSize: 12.5, color: 'var(--muted)' }}>
+          <span>{active.caption}</span>
+          <span className="obey-pill obey-pill-signal" style={{ fontSize: 11 }}>Canvas V6</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (moduleId === 'panel') {
+    const rows = [
+      ['antispam', 'Escudo Anti-Spam', 'Limita ráfagas de mensajes automáticamente'] as const,
+      ['antiinvites', 'Bloqueo de Invitaciones', 'Detecta links externos de Discord'] as const,
+      ['welcome', 'Bienvenida Visual', 'Canal #bienvenidas con tarjeta Canvas'] as const,
+      ['logs', 'Logs de Auditoría', 'Mensajes, sanciones, roles y voz'] as const,
+    ]
+    return (
+      <div className="obey-stage" aria-label="Vista previa del panel web OBEY">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12.5, color: 'var(--muted)' }}>
+          <span>Control rápido de módulos</span>
+          <span className="obey-pill obey-pill-ok" style={{ fontSize: 11 }}>Sincronizado</span>
+        </div>
+        <div style={{ display: 'grid', gap: 8 }}>
+          {rows.map(([key, title, hint]) => {
+            const on = demoSwitches[key]
+            return (
+              <div
+                key={key}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  padding: '10px 12px',
+                  borderRadius: 9,
+                  background: 'var(--surface)',
+                  border: `1px solid ${on ? 'rgba(225,29,72,0.34)' : 'var(--border)'}`,
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
+                  <strong style={{ display: 'block', fontSize: 13.5 }}>{title}</strong>
+                  <span style={{ display: 'block', fontSize: 12, color: 'var(--muted)' }}>{hint}</span>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={on}
+                  aria-label={title}
+                  className="studio-mini-switch"
+                  data-on={on ? 'true' : 'false'}
+                  onClick={() => setDemoSwitches(curr => ({ ...curr, [key]: !curr[key] }))}
+                >
+                  <span className="studio-mini-switch-thumb" />
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
+  if (moduleId === 'moderation') {
+    return (
+      <div className="obey-stage" aria-label="Vista previa de registros AutoMod">
+        <div className="obey-discord-mock">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <span className="obey-mono" style={{ fontSize: 12, color: 'var(--muted)' }}>#mod-logs</span>
+            <span className="obey-pill obey-pill-signal" style={{ fontSize: 11 }}>Caso #104</span>
+          </div>
+          <div className="obey-discord-embed" style={{ borderLeftColor: '#f59e0b' }}>
+            <strong style={{ fontSize: 14 }}>AutoMod · Enlace de invitación bloqueado</strong>
+            <p style={{ fontSize: 13, color: 'var(--muted)' }}>
+              Usuario <code className="obey-mono">@miembro</code> acumuló 2 avisos en <code className="obey-mono">#general</code>. Acción automática aplicada y registrada sin latencia.
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: 11.5, color: 'var(--muted)' }}>
+              <span>• Anti-Spam: Activo</span>
+              <span>• Anti-Invites: Activo</span>
+              <span>• Anti-Mention: Límite 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (moduleId === 'economy') {
+    return (
+      <div className="obey-stage" aria-label="Vista previa de economía y sorteos">
+        <div className="obey-discord-mock">
+          <div className="obey-discord-embed" style={{ borderLeftColor: '#34d399' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <strong style={{ fontSize: 14 }}>Banco & Tienda de Comunidad</strong>
+              <span className="obey-mono" style={{ fontSize: 12, color: 'var(--success)' }}>+$1,250 diarios</span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, marginTop: 4 }}>
+              <div style={{ padding: 9, borderRadius: 8, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+                <div style={{ fontSize: 11, color: 'var(--muted)' }}>Cartera</div>
+                <strong style={{ fontSize: 15 }}>8,420</strong>
+              </div>
+              <div style={{ padding: 9, borderRadius: 8, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+                <div style={{ fontSize: 11, color: 'var(--muted)' }}>Banco</div>
+                <strong style={{ fontSize: 15 }}>24,900</strong>
+              </div>
+              <div style={{ padding: 9, borderRadius: 8, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+                <div style={{ fontSize: 11, color: 'var(--muted)' }}>Sorteos</div>
+                <strong style={{ fontSize: 15 }}>2 activos</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="obey-stage" aria-label="Vista previa de Server Builder">
+      <div className="studio-tree">
+        <div className="studio-tree-group">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12.5 }}>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <FolderTree size={14} style={{ color: 'var(--warning)' }} /> CATEGORÍA · COMUNIDAD
+            </strong>
+            <span className="obey-mono" style={{ color: 'var(--muted)', fontSize: 11 }}>Snapshot verificado</span>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {['bienvenida', 'anuncios', 'general', 'soporte'].map(ch => (
+              <span key={ch} className="obey-mono" style={{ fontSize: 12, padding: '4px 9px', borderRadius: 7, background: 'var(--raised)', border: '1px solid var(--border)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <Hash size={12} style={{ color: 'var(--muted)' }} /> {ch}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function HomePage() {
   const [health, setHealth] = useState<PublicHealthSnapshot | null>(null)
@@ -218,12 +487,12 @@ export default function HomePage() {
               </div>
 
               <h1 className="obey-hero-title">
-                Audio multi-nodo y consola total para tu comunidad Discord.
+                Todo lo que tu Discord necesita en una consola ultrarrápida.
               </h1>
 
               <p className="obey-hero-lead">
-                OBEY YOUR MASTER unifica reproducción de música NyxLink 24/7, moderación con historial, economía,
-                tarjetas Canvas en tiempo real y un panel web sincronizado directamente con tu servidor.
+                Centraliza tu comunidad con OBEY YOUR MASTER: audio multi-nodo 24/7, tarjetas Canvas HD,
+                AutoMod en tiempo real, economía, logs detallados y panel web autenticado con Discord.
               </p>
 
               <div className="obey-hero-actions">
@@ -416,14 +685,48 @@ export default function HomePage() {
 
         <section className="obey-section">
           <div className="obey-container">
+            <div className="obey-compare-grid">
+              <div className="obey-card" style={{ padding: 22, display: 'grid', gap: 8 }}>
+                <span className="obey-pill obey-pill-ok" style={{ width: 'fit-content' }}>
+                  <Zap size={12} /> Respuesta instantánea
+                </span>
+                <h2 style={{ fontSize: 17 }}>Cambios sincronizados en vivo</h2>
+                <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>
+                  Activa escudos AutoMod, guarda mensajes de bienvenida o conmuta nodos de audio desde el panel web en tiempo real.
+                </p>
+              </div>
+              <div className="obey-card" style={{ padding: 22, display: 'grid', gap: 8 }}>
+                <span className="obey-pill obey-pill-signal" style={{ width: 'fit-content' }}>
+                  <Trophy size={12} /> Tarjetas Canvas HD
+                </span>
+                <h2 style={{ fontSize: 17 }}>Personalización visual real</h2>
+                <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>
+                  Tarjetas de rango, subida de nivel, bienvenidas y leaderboards renderizados en el servidor con fondos propios.
+                </p>
+              </div>
+              <div className="obey-card" style={{ padding: 22, display: 'grid', gap: 8 }}>
+                <span className="obey-pill" style={{ width: 'fit-content' }}>
+                  <Radio size={12} /> Clúster multi-nodo
+                </span>
+                <h2 style={{ fontSize: 17 }}>Cero cortes en tu canal de voz</h2>
+                <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>
+                  Balanceo entre múltiples nodos NyxLink con failover transparente, autoplay inteligente y modo 24/7.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="obey-section">
+          <div className="obey-container">
             <div style={{ marginBottom: 28, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16 }}>
               <div>
                 <span className="obey-pill obey-pill-signal">
                   <Sparkles size={13} />
-                  Arquitectura modular
+                  Demostración interactiva
                 </span>
                 <h2 style={{ marginTop: 12, fontSize: 'clamp(24px, 3vw, 34px)', letterSpacing: '-0.03em' }}>
-                  Sistemas diseñados para comunidades exigentes
+                  Explora lo que OBEY construye dentro de tu Discord
                 </h2>
               </div>
               <a href="/panel/" className="obey-btn">
@@ -463,65 +766,67 @@ export default function HomePage() {
                   transition={{ duration: 0.18 }}
                   className="obey-card"
                   role="tabpanel"
-                  style={{ padding: 28, display: 'grid', gap: 22 }}
+                  style={{ padding: 24, display: 'grid', gap: 18 }}
                 >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 12,
-                      display: 'grid',
-                      placeItems: 'center',
-                      background: 'rgba(255,59,78,0.12)',
-                      border: '1px solid rgba(255,59,78,0.32)',
-                      color: 'var(--signal)',
-                    }}
-                  >
-                    <SelectedIcon size={20} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div
+                      style={{
+                        width: 44,
+                        height: 44,
+                        borderRadius: 12,
+                        display: 'grid',
+                        placeItems: 'center',
+                        background: 'rgba(255,59,78,0.12)',
+                        border: '1px solid rgba(255,59,78,0.32)',
+                        color: 'var(--signal)',
+                      }}
+                    >
+                      <SelectedIcon size={20} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 12, color: 'var(--muted)' }}>{selectedModule.tag}</div>
+                      <h3 style={{ fontSize: 21, letterSpacing: '-0.02em' }}>{selectedModule.title}</h3>
+                    </div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: 12, color: 'var(--muted)' }}>{selectedModule.tag}</div>
-                    <h3 style={{ fontSize: 22, letterSpacing: '-0.02em' }}>{selectedModule.title}</h3>
-                  </div>
-                </div>
 
-                <p style={{ color: 'var(--muted)', fontSize: 15.5, lineHeight: 1.65 }}>
-                  {selectedModule.summary}
-                </p>
+                  <p style={{ color: 'var(--muted)', fontSize: 14.5, lineHeight: 1.6 }}>
+                    {selectedModule.summary}
+                  </p>
 
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
-                  {selectedModule.highlights.map(line => (
-                    <li key={line} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14.5 }}>
-                      <Check size={16} style={{ color: 'var(--success)', marginTop: 3, flex: 'none' }} />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <InteractiveModuleStage moduleId={selectedModule.id} />
 
-                <div style={{ paddingTop: 16, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {selectedModule.commands.map(cmd => (
-                      <code
-                        key={cmd}
-                        className="obey-mono"
-                        style={{
-                          padding: '5px 10px',
-                          borderRadius: 8,
-                          background: 'var(--raised)',
-                          border: '1px solid var(--border)',
-                          fontSize: 12.5,
-                          color: 'var(--text)',
-                        }}
-                      >
-                        {cmd}
-                      </code>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
+                    {selectedModule.highlights.map(line => (
+                      <li key={line} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14 }}>
+                        <Check size={15} style={{ color: 'var(--success)', marginTop: 3, flex: 'none' }} />
+                        <span>{line}</span>
+                      </li>
                     ))}
+                  </ul>
+
+                  <div style={{ paddingTop: 14, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                      {selectedModule.commands.map(cmd => (
+                        <code
+                          key={cmd}
+                          className="obey-mono"
+                          style={{
+                            padding: '5px 10px',
+                            borderRadius: 8,
+                            background: 'var(--raised)',
+                            border: '1px solid var(--border)',
+                            fontSize: 12,
+                            color: 'var(--text)',
+                          }}
+                        >
+                          {cmd}
+                        </code>
+                      ))}
+                    </div>
+                    <Link href="/commands/" style={{ color: 'var(--accent)', fontSize: 14, fontWeight: 600 }}>
+                      Ver catálogo completo
+                    </Link>
                   </div>
-                  <Link href="/commands/" style={{ color: 'var(--accent)', fontSize: 14, fontWeight: 600 }}>
-                    Ver parámetros en el catálogo
-                  </Link>
-                </div>
                 </motion.div>
               </AnimatePresence>
             </div>

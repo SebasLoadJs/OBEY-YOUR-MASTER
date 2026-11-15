@@ -227,20 +227,44 @@ export function WelcomeEditor({
               )}
             </div>
 
-            {/* Published Bubble Card */}
-            <aside style={{ padding: 18, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 12 }} aria-labelledby="welcome-published-title">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <h3 id="welcome-published-title" style={{ margin: 0, fontSize: 15 }}>
-                  {t('published')}
-                </h3>
-                <span className="obey-pill obey-pill-ok" style={{ padding: '3px 9px', fontSize: 11.5 }}>
-                  <Hash size={12} /> {channelName(source.published.config.channelId)}
-                </span>
+            {/* Published + Instant WYSIWYG Discord Preview */}
+            <aside style={{ padding: 18, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 14, alignContent: 'start' }} aria-labelledby="welcome-published-title">
+              <div style={{ display: 'grid', gap: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <h3 style={{ margin: 0, fontSize: 15 }}>Vista previa en directo</h3>
+                  <span className="obey-pill obey-pill-signal" style={{ padding: '3px 9px', fontSize: 11.5 }}>
+                    <Hash size={12} /> {channelName(local.channelId)}
+                  </span>
+                </div>
+                <div className="studio-discord-bubble">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                    <img src="/bot.png" alt="" width={20} height={20} style={{ borderRadius: 999 }} />
+                    <strong style={{ fontSize: 13, color: '#fff' }}>OBEY YOUR MASTER</strong>
+                    <span style={{ padding: '1px 6px', borderRadius: 4, fontSize: 10, fontWeight: 700, background: 'var(--action)', color: '#fff' }}>APP</span>
+                  </div>
+                  <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13.5, color: 'var(--text)' }}>
+                    {(local.message || t('emptyMessage'))
+                      .replace(/\{user\}/gi, '@NuevoMiembro')
+                      .replace(/\{guild\}|\{server\}/gi, 'Tu Servidor')
+                      .replace(/\{memberCount\}/gi, '128')}
+                  </pre>
+                </div>
               </div>
-              <div className="studio-discord-bubble">
-                <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13.5, color: 'var(--text)' }}>
-                  {source.published.config.message || t('emptyMessage')}
-                </pre>
+
+              <div style={{ borderTop: '1px solid var(--border)', paddingTop: 12, display: 'grid', gap: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <h3 id="welcome-published-title" style={{ margin: 0, fontSize: 14.5 }}>
+                    {t('published')}
+                  </h3>
+                  <span className="obey-pill obey-pill-ok" style={{ padding: '3px 9px', fontSize: 11.5 }}>
+                    <Hash size={12} /> {channelName(source.published.config.channelId)}
+                  </span>
+                </div>
+                <div className="studio-discord-bubble" style={{ borderLeftColor: 'var(--success)' }}>
+                  <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13, color: 'var(--text)' }}>
+                    {source.published.config.message || t('emptyMessage')}
+                  </pre>
+                </div>
               </div>
               <p className="field-help" style={{ margin: 0 }}>
                 {source.published.updatedAt

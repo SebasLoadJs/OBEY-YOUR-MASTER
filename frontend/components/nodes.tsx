@@ -5,6 +5,7 @@ import { Server, RefreshCw, CheckCircle2, Radio } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
 import { request } from '../lib/api'
+import { cachedRequest, setPanelCache } from '../lib/panel-cache'
 import type { Guild } from '../lib/player-state'
 
 type NodeItem = {
@@ -28,12 +29,12 @@ export function NodesPanel({ guild, csrfToken }: { guild: Guild; csrfToken: stri
   const [loading, setLoading] = useState(true)
   const [savingId, setSavingId] = useState<string | null>(null)
 
-  const load = useCallback(async (manual = false) => {
+  const load = useCallback(async (force = false) => {
     setLoading(true)
     try {
-      const res = await request<NodesResponse>(`/api/player/${guild.id}/nodes`)
+      const res = await cachedRequest<NodesResponse>(`nodes:${guild.id}`, `/api/player/${guild.id}/nodes`, { force })
       setData(res)
-      if (manual) toast.success('Estado de nodos actualizado')
+      if (force) toast.success('Estado de nodos actualizado')
     } catch {
       toast.error('No se pudieron consultar los nodos de audio.')
     } finally {
@@ -54,7 +55,8 @@ export function NodesPanel({ guild, csrfToken }: { guild: Guild; csrfToken: stri
         body: { nodeId: node.id },
       })
       setData(res)
-      toast.success(`Nodo cambiado a ${node.name || node.id} sin recargar`)
+      setPanelCache(`nodes:${guild.id}`, res)
+      toast.success(`Nodo activo: ${node.name || node.id}`)
     } catch {
       toast.error('No se pudo cambiar el nodo de audio.')
     } finally {
@@ -101,9 +103,9 @@ export function NodesPanel({ guild, csrfToken }: { guild: Guild; csrfToken: stri
                 whileHover={{ y: -2 }}
                 style={{
                   padding: 16,
-                  borderRadius: 14,
-                  background: isSelected ? 'linear-gradient(155deg, rgba(255,59,78,0.12), rgba(22,25,34,0.96))' : 'var(--surface)',
-                  border: `1px solid ${isSelected ? 'rgba(255,92,108,0.55)' : 'var(--border)'}`,
+                  borderRadius: 10,
+                  background: isSelected ? 'rgba(225,29,72,0.08)' : 'var(--raised)',
+                  border: `1px solid ${isSelected ? 'rgba(225,29,72,0.42)' : 'var(--border)'}`,
                   display: 'grid',
                   gap: 12,
                 }}

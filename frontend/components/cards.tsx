@@ -5,6 +5,7 @@ import { CheckCircle2, Eye, Image as ImageIcon, RefreshCw, Trash2, Upload } from
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
 import { ApiError, request } from '../lib/api'
+import { cachedRequest, setPanelCache } from '../lib/panel-cache'
 import type { Guild } from '../lib/player-state'
 
 type CardAsset = {
@@ -40,12 +41,12 @@ export function CardsPanel({ guild, csrfToken }: { guild: Guild; csrfToken: stri
   const [preview, setPreview] = useState<{ image: string | null; text: string } | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
-  const load = useCallback(async (manual = false) => {
+  const load = useCallback(async (force = false) => {
     setLoading(true)
     try {
-      const res = await request<CardsResponse>(`/api/cards/${guild.id}`)
+      const res = await cachedRequest<CardsResponse>(`cards:${guild.id}`, `/api/cards/${guild.id}`, { force, maxAgeMs: 45000 })
       setData(res)
-      if (manual) toast.success('Galería de tarjetas actualizada')
+      if (force) toast.success('Galería de tarjetas actualizada')
     } catch {
       toast.error('No se pudieron cargar las tarjetas del servidor.')
     } finally {

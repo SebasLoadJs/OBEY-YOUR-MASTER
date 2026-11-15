@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Check, Disc, Globe, Hash, Shield, Sliders, Sparkles, Terminal } from 'lucide-react'
 import { toast } from 'sonner'
 import { ApiError, request } from '../lib/api'
+import { cachedRequest, getPanelCache, invalidatePanelCache } from '../lib/panel-cache'
 import type { Guild } from '../lib/player-state'
 import { Glyph } from './music'
 
@@ -180,12 +181,23 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
     setAutoMeme(s.automeme === 'enabled')
   }, [])
 
-  const loadAll = useCallback(async () => {
-    setLoading(true)
+  const loadAll = useCallback(async (force = false) => {
+    const cachedOv = force ? null : getPanelCache<OverviewData>(`overview:${guild.id}`)
+    const cachedLogs = force ? null : getPanelCache<LogConfigResponse>(`logs:${guild.id}`)
+    if (cachedOv) {
+      hydrateOverview(cachedOv)
+      if (cachedLogs) {
+        setLogValues(cachedLogs.values)
+        setLogRev(cachedLogs.revision)
+      }
+      setLoading(false)
+    } else {
+      setLoading(true)
+    }
     try {
       const [ov, logs] = await Promise.all([
-        request<OverviewData>(`/api/guild/${guild.id}/overview`),
-        request<LogConfigResponse>(`/api/guilds/${guild.id}/logs/config`).catch(() => null),
+        cachedRequest<OverviewData>(`overview:${guild.id}`, `/api/guild/${guild.id}/overview`, { force }),
+        cachedRequest<LogConfigResponse>(`logs:${guild.id}`, `/api/guilds/${guild.id}/logs/config`, { force }).catch(() => null),
       ])
       hydrateOverview(ov)
       if (logs) {
@@ -214,10 +226,11 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
       })
       setPrefix(res.prefix)
       setPrefixRev(res.prefixRevision)
-      toast.success(`Prefijo actualizado a "${res.prefix}" sin recargar`)
+      invalidatePanelCache(`overview:${guild.id}`)
+      toast.success(`Prefijo actualizado a "${res.prefix}"`)
     } catch (error) {
       if (error instanceof ApiError && error.code === 'setup_conflict') {
-        await loadAll()
+        await loadAll(true)
         toast.warning('El prefijo cambió en otro lugar. Datos sincronizados.')
       } else {
         toast.error('Prefijo inválido (máx. 5 caracteres sin espacios).')
@@ -239,9 +252,10 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
       })
       setLanguage(res.language)
       setLangRev(res.languageRevision)
+      invalidatePanelCache(`overview:${guild.id}`)
       toast.success(`Idioma cambiado a ${res.language.toUpperCase()} al instante`)
     } catch (error) {
-      await loadAll()
+      await loadAll(true)
       toast.error(error instanceof ApiError && error.code === 'language_conflict' ? 'El idioma había cambiado; se recargó el valor actual.' : 'No se pudo guardar el idioma.')
     } finally {
       setSavingLang(false)
@@ -270,9 +284,10 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
       setAutoplay(res.autoplay)
       setDefaultEq(res.defaultEqualizer)
       setMusicRev(res.musicDefaultsRevision)
+      invalidatePanelCache(`overview:${guild.id}`)
       toast.success('Ajustes de audio por defecto guardados en vivo')
     } catch (error) {
-      if (error instanceof ApiError && error.code === 'setup_conflict') await loadAll()
+      if (error instanceof ApiError && error.code === 'setup_conflict') await loadAll(true)
       toast.error(error instanceof ApiError ? error.message : 'No se pudieron guardar los ajustes de audio.')
     } finally {
       setSavingMusic(false)
@@ -294,9 +309,10 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
       })
       setDjRoles(res.djroles)
       setDjRev(res.djRolesRevision)
+      invalidatePanelCache(`overview:${guild.id}`)
       toast.success(`Roles DJ actualizados (${res.djroles.length} activos)`)
     } catch (error) {
-      if (error instanceof ApiError && error.code === 'setup_conflict') await loadAll()
+      if (error instanceof ApiError && error.code === 'setup_conflict') await loadAll(true)
       toast.error(error instanceof ApiError ? error.message : 'No se pudieron actualizar los roles DJ.')
     } finally {
       setSavingDj(false)
@@ -327,7 +343,8 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
           autoMeme,
         },
       })
-      toast.success('Canales y filtros AutoMod aplicados sin recargar')
+      invalidatePanelCache(`overview:${guild.id}`)
+      toast.success('Canales y filtros AutoMod actualizados')
     } catch {
       toast.error('No se pudieron guardar los ajustes generales.')
     } finally {
@@ -403,7 +420,7 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
             Configuración de {guild.name}
           </h2>
           <p style={{ margin: '3px 0 0', fontSize: 13, color: 'var(--muted)' }}>
-            Todos los cambios se aplican al instante sin recargar la página.
+            Personaliza el prefijo, idioma, roles DJ, AutoMod y canales de auditoría del servidor.
           </p>
         </div>
 
@@ -466,7 +483,7 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
 
               <div style={{ padding: 16, borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)', display: 'grid', gap: 10 }}>
                 <label htmlFor="cfg-lang" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13.5, fontWeight: 600 }}>
-                  <Globe size={14} style={{ color: 'var(--action)' }} />
+                  <Globe size={14} style={{ color: 'var(--accent)' }} />
                   Idioma del servidor
                 </label>
                 <select
@@ -491,7 +508,7 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
               <div>
                 <h3 style={{ margin: 0, display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
-                  <Hash size={17} style={{ color: 'var(--action)' }} />
+                  <Hash size={17} style={{ color: 'var(--accent)' }} />
                   Canales dedicados y despedidas
                 </h3>
                 <p style={{ color: 'var(--muted)', fontSize: 13, marginTop: 4 }}>
@@ -586,7 +603,7 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
             <div>
               <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 18 }}>
-                <Disc size={18} style={{ color: 'var(--action)' }} />
+                <Disc size={18} style={{ color: 'var(--accent)' }} />
                 Audio por defecto & Roles DJ
               </h3>
               <p style={{ color: 'var(--muted)', fontSize: 13.5, marginTop: 4 }}>
@@ -686,9 +703,26 @@ export function SettingsPanel({ guild, csrfToken, openWelcome }: { guild: Guild;
                 Activa o desactiva protecciones automáticas y aplica los cambios al instante.
               </p>
             </div>
-            <button type="button" className="primary" style={{ minHeight: 40 }} disabled={savingGeneral} onClick={saveGeneralAndAutomod}>
-              {savingGeneral ? 'Aplicando...' : 'Aplicar filtros AutoMod'}
-            </button>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="secondary"
+                style={{ minHeight: 40, fontSize: 13 }}
+                onClick={() => {
+                  setAntiSpam(true)
+                  setAntiLinks(true)
+                  setAntiDiscord(true)
+                  setAntiMention(true)
+                  setAntiSelfbot(true)
+                  toast.info('Perfil recomendado cargado. Pulsa "Aplicar filtros AutoMod" para guardarlo.')
+                }}
+              >
+                <Sparkles size={14} style={{ marginRight: 5 }} /> Perfil recomendado
+              </button>
+              <button type="button" className="primary" style={{ minHeight: 40 }} disabled={savingGeneral} onClick={saveGeneralAndAutomod}>
+                {savingGeneral ? 'Aplicando...' : 'Aplicar filtros AutoMod'}
+              </button>
+            </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 10 }}>

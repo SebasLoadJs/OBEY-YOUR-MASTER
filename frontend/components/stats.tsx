@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { BarChart3, Hash, RefreshCw, ShieldAlert, Ticket, Users } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
-import { request } from '../lib/api'
+import { cachedRequest } from '../lib/panel-cache'
 import type { Guild } from '../lib/player-state'
 
 type GuildStats = {
@@ -30,12 +30,12 @@ export function StatsPanel({ guild }: { guild: Guild }) {
   const [data, setData] = useState<GuildStats | null>(null)
   const [loading, setLoading] = useState(true)
 
-  const load = useCallback(async (manual = false) => {
+  const load = useCallback(async (force = false) => {
     setLoading(true)
     try {
-      const res = await request<GuildStats>(`/api/guild/${guild.id}/stats`)
+      const res = await cachedRequest<GuildStats>(`stats:${guild.id}`, `/api/guild/${guild.id}/stats`, { force })
       setData(res)
-      if (manual) toast.success('Estadísticas actualizadas')
+      if (force) toast.success('Estadísticas actualizadas')
     } catch {
       toast.error('No se pudieron cargar las estadísticas del servidor.')
     } finally {
@@ -53,10 +53,10 @@ export function StatsPanel({ guild }: { guild: Guild }) {
 
   const cards = g
     ? [
-        { icon: Users, color: 'var(--success)', label: 'Miembros', value: g.memberCount, sub: `${g.onlineCount} en línea` },
-        { icon: Hash, color: 'var(--action)', label: 'Canales', value: g.channelCount, sub: `${g.textChannels} texto · ${g.voiceChannels} voz` },
+        { icon: Users, color: 'var(--text)', label: 'Miembros', value: g.memberCount, sub: `${g.onlineCount} en línea` },
+        { icon: Hash, color: 'var(--text-secondary)', label: 'Canales', value: g.channelCount, sub: `${g.textChannels} texto · ${g.voiceChannels} voz` },
         { icon: ShieldAlert, color: 'var(--signal)', label: 'Advertencias', value: g.warnCount, sub: `${g.roleCount} roles totales` },
-        { icon: Ticket, color: 'var(--warning)', label: 'Tickets', value: g.ticketCount, sub: `${g.categories} categorías` },
+        { icon: Ticket, color: 'var(--gold)', label: 'Tickets', value: g.ticketCount, sub: `${g.categories} categorías` },
       ]
     : []
 
