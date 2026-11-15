@@ -43,6 +43,43 @@ export function AppleMusicIcon({ className = 'h-4 w-4' }: { className?: string }
   )
 }
 
+export function DeezerIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none">
+      <rect x="2" y="2" width="20" height="20" rx="5.2" fill="#A238FF" />
+      <path
+        d="M6.5 14.8v1.6M9.2 12.2v4.2M12 9.4v7M14.8 11.4v5M17.5 13.4v3"
+        stroke="#FFFFFF"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function SoundCloudIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none">
+      <rect x="2" y="2" width="20" height="20" rx="5.2" fill="#FF5500" />
+      <path
+        d="M11.6 15.8h4.9a2.1 2.1 0 0 0 .25-4.18 3.25 3.25 0 0 0-6.25-.72 1.9 1.9 0 0 0-1.15-.38c-.98 0-1.78.8-1.78 1.78v3.5h4.03Z"
+        fill="#FFFFFF"
+      />
+      <path d="M5.6 12.4v3.4M7.3 11.2v4.6" stroke="#FFFFFF" strokeWidth="1.35" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function QobuzIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none">
+      <circle cx="12" cy="12" r="10.2" fill="#18181B" stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="1.2" />
+      <circle cx="12" cy="12" r="5.2" stroke="#FFFFFF" strokeWidth="2" />
+      <path d="m14.8 14.8 3.1 3.1" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 export function AllPlatformsIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none">
@@ -61,16 +98,23 @@ export function PlatformIcon({
   source: SearchSource | string
   className?: string
 }) {
-  switch (source) {
+  switch (source?.toLowerCase()) {
     case 'spotify':
       return <SpotifyIcon className={className} />
     case 'ytmusic':
     case 'youtubemusic':
       return <YouTubeMusicIcon className={className} />
     case 'youtube':
+    case 'ytdlp':
       return <YouTubeIcon className={className} />
     case 'applemusic':
       return <AppleMusicIcon className={className} />
+    case 'deezer':
+      return <DeezerIcon className={className} />
+    case 'soundcloud':
+      return <SoundCloudIcon className={className} />
+    case 'qobuz':
+      return <QobuzIcon className={className} />
     default:
       return <AllPlatformsIcon className={className} />
   }

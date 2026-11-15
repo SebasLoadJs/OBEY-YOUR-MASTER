@@ -111,6 +111,9 @@ export function MusicStudio({
   const [searchTab, setSearchTab] = useState<SearchTab>('tracks')
   const [searching, setSearching] = useState(false)
   const [searchResult, setSearchResult] = useState<SearchResponse | null>(null)
+  const [searchFocused, setSearchFocused] = useState(false)
+  const [searchHistory, setSearchHistory] = useState<string[]>([])
+  const searchBoxRef = useRef<HTMLDivElement>(null)
   const [banner, setBanner] = useState<string | null>(null)
   const [playlistPickerTrack, setPlaylistPickerTrack] = useState<Track | null>(null)
   const [albumPreview, setAlbumPreview] = useState<{ title: string; tracks: Track[] } | null>(null)
@@ -334,10 +337,60 @@ export function MusicStudio({
     }
   }
 
-  const handleSearch = async (e: FormEvent) => {
-    e.preventDefault()
-    const trimmed = query.trim()
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('obey_music_search_history')
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed)) setSearchHistory(parsed.filter((x) => typeof x === 'string').slice(0, 6))
+      }
+    } catch {}
+  }, [])
+
+  useEffect(() => {
+    if (!searchFocused) return
+    const onDown = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchFocused(false)
+      }
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSearchFocused(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [searchFocused])
+
+  const saveSearchQuery = useCallback((term: string) => {
+    setSearchHistory((prev) => {
+      const next = [term, ...prev.filter((item) => item.toLowerCase() !== term.toLowerCase())].slice(0, 6)
+      try {
+        localStorage.setItem('obey_music_search_history', JSON.stringify(next))
+      } catch {}
+      return next
+    })
+  }, [])
+
+  const removeSearchHistoryItem = (term: string) => {
+    setSearchHistory((prev) => {
+      const next = prev.filter((item) => item !== term)
+      try {
+        localStorage.setItem('obey_music_search_history', JSON.stringify(next))
+      } catch {}
+      return next
+    })
+  }
+
+  const runSearch = async (rawTerm: string) => {
+    const trimmed = rawTerm.trim()
     if (!trimmed) return
+    setQuery(trimmed)
+    setSearchFocused(false)
+    saveSearchQuery(trimmed)
     setSearching(true)
     setBanner(null)
     if (activeView !== 'search') navigate('search')
@@ -356,6 +409,11 @@ export function MusicStudio({
     } finally {
       setSearching(false)
     }
+  }
+
+  const handleSearch = async (e: FormEvent) => {
+    e.preventDefault()
+    await runSearch(query)
   }
 
   const handlePreviewAlbum = async (album: SearchAlbum) => {
@@ -513,48 +571,109 @@ export function MusicStudio({
               </button>
             </div>
 
-            <form
-              onSubmit={handleSearch}
-              className="flex min-w-[180px] flex-1 items-center gap-1.5 rounded-full border border-white/10 bg-[#0a0a0c] py-1 pl-3 pr-1.5 focus-within:border-rose-500/60"
-            >
-              <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="¿Qué quieres escuchar?"
-                className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-zinc-500 focus:outline-none sm:text-sm"
-              />
-              <CustomSelect
-                variant="pill"
-                align="right"
-                searchable={false}
-                ariaLabel="Plataforma de búsqueda"
-                value={source}
-                onChange={(val) => setSource(val as SearchSource)}
-                menuClassName="w-72"
-                options={SOURCE_OPTIONS.map((opt) => ({
-                  value: opt.id,
-                  label: opt.label,
-                  subtitle: opt.subtitle,
-                  triggerIcon: <PlatformIcon source={opt.id} className="h-4 w-4" />,
-                  icon: (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#0b0b0f] ring-1 ring-white/10">
-                      <PlatformIcon source={opt.id} className="h-4 w-4" />
-                    </span>
-                  ),
-                }))}
-              />
-              <button
-                type="submit"
-                disabled={searching}
-                aria-label="Buscar"
-                title="Buscar"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white transition hover:bg-rose-400 disabled:opacity-50"
+            <div ref={searchBoxRef} className="relative min-w-[180px] flex-1">
+              <form
+                onSubmit={handleSearch}
+                className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0a0a0c] py-1 pl-3 pr-1.5 focus-within:border-rose-500/60"
               >
-                {searching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
-              </button>
-            </form>
+                <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                <input
+                  type="text"
+                  value={query}
+                  onFocus={() => setSearchFocused(true)}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="¿Qué quieres escuchar?"
+                  className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-zinc-500 focus:outline-none sm:text-sm"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    onClick={() => setQuery('')}
+                    aria-label="Limpiar búsqueda"
+                    className="rounded-full p-1 text-zinc-500 transition hover:text-white"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                ) : null}
+                <CustomSelect
+                  variant="pill"
+                  align="right"
+                  iconOnly
+                  searchable={false}
+                  ariaLabel="Plataforma de búsqueda"
+                  value={source}
+                  onChange={(val) => setSource(val as SearchSource)}
+                  menuClassName="w-72"
+                  options={SOURCE_OPTIONS.map((opt) => ({
+                    value: opt.id,
+                    label: opt.label,
+                    subtitle: opt.subtitle,
+                    triggerIcon: <PlatformIcon source={opt.id} className="h-4 w-4" />,
+                    icon: (
+                      <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#0b0b0f] ring-1 ring-white/10">
+                        <PlatformIcon source={opt.id} className="h-4 w-4" />
+                      </span>
+                    ),
+                  }))}
+                />
+                <button
+                  type="submit"
+                  disabled={searching}
+                  aria-label="Buscar"
+                  title="Buscar"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white transition hover:bg-rose-400 disabled:opacity-50"
+                >
+                  {searching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
+                </button>
+              </form>
+
+              {searchFocused && searchHistory.length > 0 ? (
+                <div className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-2xl border border-white/10 bg-[#121218]/98 p-2 shadow-2xl backdrop-blur-xl">
+                  <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                    <span>Búsquedas recientes</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchHistory([])
+                        try {
+                          localStorage.removeItem('obey_music_search_history')
+                        } catch {}
+                      }}
+                      className="text-zinc-500 transition hover:text-rose-400"
+                    >
+                      Limpiar
+                    </button>
+                  </div>
+                  <div className="mt-1 space-y-0.5">
+                    {searchHistory
+                      .filter((item) => !query.trim() || item.toLowerCase().includes(query.trim().toLowerCase()))
+                      .map((item) => (
+                        <div
+                          key={item}
+                          className="group flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 transition hover:bg-white/[0.06]"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => void runSearch(item)}
+                            className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                          >
+                            <Clock className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                            <span className="truncate">{item}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeSearchHistoryItem(item)}
+                            aria-label={`Eliminar ${item}`}
+                            className="rounded p-1 text-zinc-500 opacity-0 transition hover:text-white group-hover:opacity-100"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
 
             <div className="flex shrink-0 items-center gap-1.5">
               {voiceChannels.length > 0 ? (
@@ -1505,9 +1624,12 @@ function TrackRows({
               </button>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-white">{track.title}</p>
-                <p className="truncate text-xs text-zinc-400">
-                  {track.author}
-                  {track.sourceName ? ` · ${formatSourceName(track.sourceName)}` : ''}
+                <p className="flex items-center gap-1.5 truncate text-xs text-zinc-400">
+                  {track.sourceName ? <PlatformIcon source={track.sourceName} className="h-3.5 w-3.5 shrink-0" /> : null}
+                  <span className="truncate">
+                    {track.author}
+                    {track.sourceName ? ` · ${formatSourceName(track.sourceName)}` : ''}
+                  </span>
                 </p>
               </div>
             </div>
@@ -1577,13 +1699,18 @@ function AlbumGrid({
             onClick={() => onPreviewAlbum(album)}
             className="group rounded-xl border border-white/5 bg-white/[0.03] p-3 text-left transition hover:bg-white/[0.08]"
           >
-            {art ? (
-              <img src={art} alt={album.title} className="aspect-square w-full rounded-lg object-cover" />
-            ) : (
-              <div className="flex aspect-square w-full items-center justify-center rounded-lg bg-zinc-800 text-zinc-500">
-                <Disc3 className="h-8 w-8" />
-              </div>
-            )}
+            <div className="relative overflow-hidden rounded-lg">
+              {art ? (
+                <img src={art} alt={album.title} className="aspect-square w-full object-cover transition duration-300 group-hover:scale-105" />
+              ) : (
+                <div className="flex aspect-square w-full items-center justify-center bg-zinc-800 text-zinc-500">
+                  <Disc3 className="h-8 w-8" />
+                </div>
+              )}
+              <span className="absolute bottom-2 right-2 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100">
+                <Play className="h-4 w-4 fill-current" />
+              </span>
+            </div>
             <p className="mt-2.5 truncate text-sm font-semibold text-white">{album.title}</p>
             <p className="truncate text-xs text-zinc-400">{album.author || 'Álbum'}</p>
           </button>
@@ -1617,15 +1744,20 @@ function ArtistGrid({
             key={`${artist.uri || name}-${idx}`}
             type="button"
             onClick={() => onPlayUri(artist.uri, name)}
-            className="rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition hover:bg-white/[0.08]"
+            className="group rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition hover:bg-white/[0.08]"
           >
-            {art ? (
-              <img src={art} alt={name} className="mx-auto aspect-square w-28 rounded-full object-cover" />
-            ) : (
-              <div className="mx-auto flex aspect-square w-28 items-center justify-center rounded-full bg-zinc-800 text-zinc-500">
-                <Disc3 className="h-8 w-8" />
-              </div>
-            )}
+            <div className="relative mx-auto w-28">
+              {art ? (
+                <img src={art} alt={name} className="aspect-square w-28 rounded-full object-cover transition duration-300 group-hover:scale-105" />
+              ) : (
+                <div className="flex aspect-square w-28 items-center justify-center rounded-full bg-zinc-800 text-zinc-500">
+                  <Disc3 className="h-8 w-8" />
+                </div>
+              )}
+              <span className="absolute bottom-0 right-0 flex h-8 w-8 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100">
+                <Play className="h-3.5 w-3.5 fill-current" />
+              </span>
+            </div>
             <p className="mt-3 truncate text-sm font-semibold text-white">{name}</p>
             <p className="text-xs text-zinc-400">Artista</p>
           </button>

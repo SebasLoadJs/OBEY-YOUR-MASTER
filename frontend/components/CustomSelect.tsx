@@ -30,6 +30,7 @@ type Props = {
   className?: string
   menuClassName?: string
   leadingIcon?: ReactNode
+  iconOnly?: boolean
   emptyMessage?: string
 }
 
@@ -47,6 +48,7 @@ export function CustomSelect({
   className = '',
   menuClassName = '',
   leadingIcon,
+  iconOnly = false,
   emptyMessage = 'Sin coincidencias.',
 }: Props) {
   const [open, setOpen] = useState(false)
@@ -109,6 +111,7 @@ export function CustomSelect({
         type="button"
         disabled={disabled}
         aria-label={ariaLabel}
+        title={selected ? selected.label : placeholder}
         aria-expanded={open}
         aria-haspopup="listbox"
         onClick={() => !disabled && setOpen((prev) => !prev)}
@@ -128,9 +131,11 @@ export function CustomSelect({
               style={{ backgroundColor: selected.dotColor }}
             />
           ) : null}
-          <span className={`truncate ${selected ? 'text-white' : 'text-zinc-400'}`}>
-            {selected ? selected.label : placeholder}
-          </span>
+          {!iconOnly ? (
+            <span className={`truncate ${selected ? 'text-white' : 'text-zinc-400'}`}>
+              {selected ? selected.label : placeholder}
+            </span>
+          ) : null}
           {selected?.badge ? (
             <span
               className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
