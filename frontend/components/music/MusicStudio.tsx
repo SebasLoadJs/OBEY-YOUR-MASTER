@@ -117,6 +117,12 @@ export function MusicStudio({
   const [banner, setBanner] = useState<string | null>(null)
   const [playlistPickerTrack, setPlaylistPickerTrack] = useState<Track | null>(null)
   const [albumPreview, setAlbumPreview] = useState<{ title: string; tracks: Track[] } | null>(null)
+  const [artistLoading, setArtistLoading] = useState(false)
+  const [artistProfile, setArtistProfile] = useState<{
+    artist: SearchArtist
+    tracks: Track[]
+    albums: SearchAlbum[]
+  } | null>(null)
   const [activityOpen, setActivityOpen] = useState(false)
   const [activityFeed, setActivityFeed] = useState<SessionActivityEntry[]>([])
   const prevStateRef = useRef<{
@@ -433,6 +439,41 @@ export function MusicStudio({
       }
     } catch {
       void playOrAddUri(album.uri, album.title)
+    }
+  }
+
+  const handleOpenArtist = async (artist: SearchArtist) => {
+    const uri = artist.uri
+    if (!uri) {
+      toast.error('Este artista no tiene enlace de catálogo disponible.')
+      return
+    }
+    setArtistProfile({ artist, tracks: [], albums: [] })
+    setArtistLoading(true)
+    navigate('artist')
+    try {
+      const res = await request<{
+        artist?: SearchArtist
+        tracks?: Track[]
+        albums?: SearchAlbum[]
+        error?: string
+      }>(`/api/player/${activeGuild.id}/search`, {
+        method: 'POST',
+        csrfToken,
+        body: { query: uri, kind: 'artist' },
+      })
+      if (res.error && (!res.tracks || res.tracks.length === 0)) {
+        toast.error('No se pudo cargar el perfil completo del artista.')
+      }
+      setArtistProfile({
+        artist: res.artist || artist,
+        tracks: res.tracks || [],
+        albums: res.albums || [],
+      })
+    } catch {
+      toast.error('No se pudo cargar el perfil del artista.')
+    } finally {
+      setArtistLoading(false)
     }
   }
 
@@ -809,6 +850,19 @@ export function MusicStudio({
                 result={searchResult}
                 tab={searchTab}
                 onTabChange={setSearchTab}
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={playOrAddUri}
+                onPreviewAlbum={handlePreviewAlbum}
+                onOpenArtist={handleOpenArtist}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+
+            {activeView === 'artist' && artistProfile ? (
+              <ArtistDetailView
+                profile={artistProfile}
+                loading={artistLoading}
                 isLiked={isTrackLiked}
                 onToggleLike={toggleLike}
                 onPlayUri={playOrAddUri}
@@ -1354,6 +1408,7 @@ function SearchResultsView({
   onToggleLike,
   onPlayUri,
   onPreviewAlbum,
+  onOpenArtist,
   onPickPlaylist,
 }: {
   query: string
@@ -1365,6 +1420,7 @@ function SearchResultsView({
   onToggleLike: (t: Track) => void
   onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
   onPreviewAlbum: (album: SearchAlbum) => void
+  onOpenArtist: (artist: SearchArtist) => void
   onPickPlaylist: (t: Track) => void
 }) {
   const tracks = result?.tracks || result?.results || []
@@ -1420,7 +1476,9 @@ function SearchResultsView({
 
       {!searching && tab === 'albums' ? <AlbumGrid albums={albums} onPreviewAlbum={onPreviewAlbum} /> : null}
 
-      {!searching && tab === 'artists' ? <ArtistGrid artists={artists} onPlayUri={onPlayUri} /> : null}
+      {!searching && tab === 'artists' ? (
+        <ArtistGrid artists={artists} onOpenArtist={onOpenArtist} onPlayUri={onPlayUri} />
+      ) : null}
     </div>
   )
 }
@@ -1722,9 +1780,11 @@ function AlbumGrid({
 
 function ArtistGrid({
   artists,
+  onOpenArtist,
   onPlayUri,
 }: {
   artists: SearchArtist[]
+  onOpenArtist: (artist: SearchArtist) => void
   onPlayUri: (uri: string | null | undefined, label?: string) => void
 }) {
   if (artists.length === 0) {
@@ -1740,11 +1800,18 @@ function ArtistGrid({
         const art = safeImageUrl(artist.artworkUrl)
         const name = artist.name || artist.title || 'Artista'
         return (
-          <button
+          <div
             key={`${artist.uri || name}-${idx}`}
-            type="button"
-            onClick={() => onPlayUri(artist.uri, name)}
-            className="group rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition hover:bg-white/[0.08]"
+            role="button"
+            tabIndex={0}
+            onClick={() => onOpenArtist(artist)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                onOpenArtist(artist)
+              }
+            }}
+            className="group cursor-pointer rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition hover:bg-white/[0.08]"
           >
             <div className="relative mx-auto w-28">
               {art ? (
@@ -1754,15 +1821,129 @@ function ArtistGrid({
                   <Disc3 className="h-8 w-8" />
                 </div>
               )}
-              <span className="absolute bottom-0 right-0 flex h-8 w-8 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onPlayUri(artist.uri, name)
+                }}
+                aria-label={`Reproducir ${name}`}
+                title={`Reproducir ${name}`}
+                className="absolute bottom-0 right-0 flex h-8 w-8 translate-y-1 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition hover:bg-rose-400 group-hover:translate-y-0 group-hover:opacity-100"
+              >
                 <Play className="h-3.5 w-3.5 fill-current" />
-              </span>
+              </button>
             </div>
             <p className="mt-3 truncate text-sm font-semibold text-white">{name}</p>
             <p className="text-xs text-zinc-400">Artista</p>
-          </button>
+          </div>
         )
       })}
+    </div>
+  )
+}
+
+function ArtistDetailView({
+  profile,
+  loading,
+  isLiked,
+  onToggleLike,
+  onPlayUri,
+  onPreviewAlbum,
+  onPickPlaylist,
+}: {
+  profile: { artist: SearchArtist; tracks: Track[]; albums: SearchAlbum[] }
+  loading: boolean
+  isLiked: (t?: Track | null) => boolean
+  onToggleLike: (t: Track) => void
+  onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
+  onPreviewAlbum: (album: SearchAlbum) => void
+  onPickPlaylist: (t: Track) => void
+}) {
+  const { artist, tracks, albums } = profile
+  const name = artist.name || artist.title || 'Artista'
+  const art = safeImageUrl(artist.artworkUrl)
+
+  return (
+    <div className="space-y-8">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#14141b] p-6 sm:p-8">
+        {art ? (
+          <img
+            src={art}
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
+          />
+        ) : null}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d12] via-[#0d0d12]/60 to-transparent" />
+
+        <div className="relative flex flex-col items-center gap-5 sm:flex-row sm:items-end">
+          {art ? (
+            <img
+              src={art}
+              alt={name}
+              className="h-28 w-28 shrink-0 rounded-full object-cover shadow-2xl ring-2 ring-white/15 sm:h-36 sm:w-36"
+            />
+          ) : (
+            <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-500 ring-2 ring-white/10 sm:h-36 sm:w-36">
+              <Disc3 className="h-12 w-12" />
+            </div>
+          )}
+
+          <div className="min-w-0 flex-1 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-zinc-300">
+              {artist.sourceName ? <PlatformIcon source={artist.sourceName} className="h-3.5 w-3.5" /> : null}
+              <span>Artista</span>
+            </div>
+            <h1 className="mt-2 truncate text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {name}
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+              <button
+                type="button"
+                onClick={() => onPlayUri(artist.uri, name)}
+                className="inline-flex items-center gap-2 rounded-full bg-rose-500 px-5 py-2 text-xs font-semibold text-white shadow-lg shadow-rose-500/25 transition hover:bg-rose-400"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Reproducir Top Tracks
+              </button>
+              {tracks.length > 0 ? (
+                <span className="text-xs text-zinc-400">
+                  {tracks.length} {tracks.length === 1 ? 'pista popular' : 'pistas populares'}
+                </span>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="flex items-center gap-2 py-8 text-sm text-zinc-400">
+          <Loader2 className="h-4 w-4 animate-spin text-rose-400" />
+          Cargando canciones populares y álbumes de {name}…
+        </div>
+      ) : (
+        <>
+          <section>
+            <h2 className="mb-2 text-lg font-bold text-white">Canciones populares</h2>
+            <TrackRows
+              tracks={tracks}
+              emptyText="No encontramos canciones populares disponibles para este artista."
+              isLiked={isLiked}
+              onToggleLike={onToggleLike}
+              onPlayUri={onPlayUri}
+              onPickPlaylist={onPickPlaylist}
+            />
+          </section>
+
+          {albums.length > 0 ? (
+            <section>
+              <h2 className="mb-2 text-lg font-bold text-white">Álbumes</h2>
+              <AlbumGrid albums={albums} onPreviewAlbum={onPreviewAlbum} />
+            </section>
+          ) : null}
+        </>
+      )}
     </div>
   )
 }
