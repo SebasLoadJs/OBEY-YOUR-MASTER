@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noEmit": true,
+    "types": ["node"],
+    "maxNodeModuleJsDepth": 0
+  },
+  "include": [
+    "bot/core/*.js",
+    "bot/stores/*.js",
+    "bot/pipeline/*.js",
+    "bot/preconditions/*.js",
+    "bot/resolvers/*.js"
+  ]
+}

@@ -1,4 +1,4 @@
-const { sameOverwrites, syncedChildren } = require('../../frontend/public/js/architect-sync')
+const { sameOverwrites, syncedChildren } = require('./sync')
 function categoryCascade(source, blueprint, change) {
   const category = source.channels.find(channel => channel.id === change.id)
   const children = syncedChildren(source, category)
