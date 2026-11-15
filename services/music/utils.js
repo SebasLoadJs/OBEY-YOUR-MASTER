@@ -12,6 +12,17 @@ function cleanText(value, fallback = '') {
   return text || fallback
 }
 
+function safeUrl(value) {
+  const text = cleanText(value)
+  if (!text || !/^https?:\/\//i.test(text)) return null
+  try {
+    const parsed = new URL(text)
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null
+  } catch {
+    return null
+  }
+}
+
 function clampMs(value, total = 0) {
   const ms = Math.max(0, Number(value || 0))
   return total > 0 ? Math.min(total, ms) : ms
