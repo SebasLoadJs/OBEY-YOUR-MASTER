@@ -44,6 +44,7 @@ import type {
 } from '../../lib/types'
 import { useElapsed, useMusic, type PlayerActionName } from '../../lib/use-music'
 import { useLyrics } from '../../lib/use-lyrics'
+import { useArtworkColor } from '../../lib/use-artwork-color'
 import { MusicSidebar, type StudioView } from './MusicSidebar'
 import { NowPlayingPanel } from './NowPlayingPanel'
 import { PlayerDock } from './PlayerDock'
@@ -557,6 +558,7 @@ export function MusicStudio({
     [library?.playlists]
   )
   const activeLibrary = library
+  const accentRgb = useArtworkColor(safeImageUrl(state?.active ? state.current?.artworkUrl : null))
 
   return (
     <div className="flex h-screen w-full flex-col overflow-hidden bg-[#0a0a0c] text-zinc-100">
@@ -581,7 +583,14 @@ export function MusicStudio({
           onLogout={onLogout}
         />
 
-        <div className="flex min-w-0 flex-1 flex-col bg-gradient-to-b from-[#171219] via-[#101014] to-[#0a0a0c]">
+        <div
+          style={{
+            backgroundImage: state?.active
+              ? `radial-gradient(ellipse at 18% 0%, rgba(${accentRgb}, 0.17) 0%, rgba(16, 16, 20, 0) 58%)`
+              : undefined,
+          }}
+          className="flex min-w-0 flex-1 flex-col bg-[#0a0a0c] transition-[background-image] duration-700"
+        >
           <header className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-2.5 sm:px-5 xl:flex-nowrap">
             <div className="flex shrink-0 items-center gap-1">
               <button
@@ -1453,13 +1462,18 @@ function SearchResultsView({
             key={id}
             type="button"
             onClick={() => onTabChange(id)}
-            className={`border-b-2 pb-2.5 font-medium transition ${
-              tab === id
-                ? 'border-rose-500 text-white'
-                : 'border-transparent text-zinc-400 hover:text-zinc-200'
+            className={`relative pb-2.5 font-medium transition ${
+              tab === id ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             {label}
+            {tab === id ? (
+              <motion.span
+                layoutId="search-tab-underline"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-rose-500"
+              />
+            ) : null}
           </button>
         ))}
       </div>
@@ -1666,8 +1680,11 @@ function TrackRows({
         const art = safeImageUrl(track.artworkUrl)
         const liked = isLiked(track)
         return (
-          <div
+          <motion.div
             key={`${track.uri || track.title}-${idx}`}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18, delay: Math.min(idx * 0.02, 0.24), ease: 'easeOut' }}
             className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2 transition hover:bg-white/[0.05]"
           >
             <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -1733,7 +1750,7 @@ function TrackRows({
                 <Plus className="h-4 w-4" />
               </button>
             </div>
-          </div>
+          </motion.div>
         )
       })}
     </div>

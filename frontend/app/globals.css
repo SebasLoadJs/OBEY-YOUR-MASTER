@@ -73,6 +73,31 @@ input[type="range"].obey-range::-webkit-slider-thumb {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
+@keyframes obeyKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes obeyEqBar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: obeyKenBurns 14s ease-in-out infinite;
+}
+
 input[type="range"].obey-range:hover:not(:disabled)::-webkit-slider-thumb {
   transform: scale(1.12);
   box-shadow: 0 0 14px rgba(244, 63, 94, 0.75);
@@ -91,4 +116,29 @@ input[type="range"].obey-range::-moz-range-thumb {
   background: var(--accent);
   box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@keyframes obeyKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes obeyEqBar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: obeyKenBurns 14s ease-in-out infinite;
 }

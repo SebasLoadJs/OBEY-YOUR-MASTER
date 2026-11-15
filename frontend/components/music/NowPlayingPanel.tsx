@@ -1,9 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Disc3, Heart, ListMusic, Maximize2, Minimize2, Mic2, Play, RotateCcw, User2, X } from 'lucide-react'
 import { formatDuration, formatSourceName, safeImageUrl } from '../../lib/api'
 import type { LyricsResponse, PlayerState } from '../../lib/types'
+import { useArtworkColor } from '../../lib/use-artwork-color'
 import {
   computeLineTiming,
   findActiveLyricIndex,
@@ -43,6 +45,7 @@ export function NowPlayingPanel({
 }) {
   const track = state?.active ? state.current : null
   const artwork = safeImageUrl(track?.artworkUrl)
+  const accentRgb = useArtworkColor(artwork)
 
   const ownLyrics = useLyrics(externalLyrics !== undefined ? null : guildId, state)
   const lyrics = externalLyrics !== undefined ? externalLyrics : ownLyrics.lyrics
@@ -144,7 +147,12 @@ export function NowPlayingPanel({
     <aside
       ref={railRef}
       onScroll={(e) => setRailScrolled(e.currentTarget.scrollTop > 160)}
-      className="relative flex h-full w-full flex-col overflow-y-auto border-l border-white/10 bg-[#101014] lg:w-[320px] xl:w-[360px]"
+      style={{
+        backgroundImage: track
+          ? `linear-gradient(180deg, rgba(${accentRgb}, 0.28) 0%, rgba(${accentRgb}, 0.11) 42%, #101014 100%)`
+          : undefined,
+      }}
+      className="relative flex h-full w-full flex-col overflow-y-auto border-l border-white/10 bg-[#101014] transition-[background-image] duration-700 lg:w-[320px] xl:w-[360px]"
     >
       {artwork ? (
         <div className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden">
@@ -152,24 +160,39 @@ export function NowPlayingPanel({
             src={artwork}
             alt=""
             aria-hidden
-            className="h-full w-full scale-150 object-cover opacity-25 blur-3xl saturate-150"
+            className="h-full w-full scale-150 object-cover opacity-20 blur-3xl saturate-150"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-[#101014]/70 to-[#101014]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-[#101014]/80" />
         </div>
       ) : null}
 
       {/* Sticky mini-header (Kennyy media-rail-mini) */}
       <div
-        className={`sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 backdrop-blur-xl transition-colors ${
-          railScrolled ? 'bg-[#101014]/90' : 'border-transparent bg-transparent'
+        style={{
+          backgroundColor: railScrolled ? `rgba(16, 16, 20, 0.88)` : 'transparent',
+        }}
+        className={`sticky top-0 z-20 flex items-center justify-between gap-2 border-b px-4 py-2.5 backdrop-blur-xl transition-all duration-300 ${
+          railScrolled ? 'border-white/10 shadow-lg' : 'border-transparent'
         }`}
       >
         {railScrolled && track ? (
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <motion.div
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="flex min-w-0 flex-1 items-center gap-2.5"
+          >
             {artwork ? (
-              <img src={artwork} alt={track.title} className="h-8 w-8 shrink-0 rounded-md object-cover shadow" />
+              <motion.img
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                src={artwork}
+                alt={track.title}
+                className="h-9 w-9 shrink-0 rounded-md object-cover shadow"
+              />
             ) : (
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-zinc-800 text-zinc-500">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-zinc-800 text-zinc-500">
                 <Disc3 className="h-4 w-4" />
               </div>
             )}
@@ -177,9 +200,9 @@ export function NowPlayingPanel({
               <p className="truncate text-xs font-bold text-white">{track.title}</p>
               <p className="truncate text-[11px] text-zinc-400">{track.author}</p>
             </div>
-          </div>
+          </motion.div>
         ) : (
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Ahora suena</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-300/80">Ahora suena</h2>
         )}
         <button
           type="button"
@@ -206,24 +229,35 @@ export function NowPlayingPanel({
           {/* Immersive Canvas / Cover + Title */}
           <div>
             {artwork ? (
-              <div className="group relative aspect-square w-full overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl ring-1 ring-white/10">
+              <div
+                style={{
+                  boxShadow: `0 20px 50px -12px rgba(${accentRgb}, 0.35)`,
+                }}
+                className="group relative aspect-square w-full overflow-hidden rounded-2xl bg-zinc-900 ring-1 ring-white/15 transition-shadow duration-700"
+              >
                 <img
                   src={artwork}
                   alt={track.title}
-                  className={`h-full w-full object-cover transition-transform duration-[4000ms] ease-in-out ${
-                    canvasMotion && !state?.paused
-                      ? 'scale-[1.06] animate-[pulse_6s_ease-in-out_infinite]'
-                      : 'scale-100'
+                  className={`h-full w-full object-cover transition-transform duration-700 ${
+                    canvasMotion && !state?.paused ? 'animate-ken-burns' : 'scale-100'
                   }`}
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                 <button
                   type="button"
                   onClick={() => setCanvasMotion((v) => !v)}
                   title={canvasMotion ? 'Desactivar efecto Canvas' : 'Activar efecto Canvas'}
-                  className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-200 opacity-0 backdrop-blur-md transition hover:bg-black/80 group-hover:opacity-100"
+                  className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-100 opacity-0 backdrop-blur-md transition hover:bg-black/85 group-hover:opacity-100"
                 >
-                  <span className={`h-1.5 w-1.5 rounded-full ${canvasMotion ? 'bg-rose-400' : 'bg-zinc-500'}`} />
+                  {canvasMotion && !state?.paused ? (
+                    <span className="flex h-2.5 items-end gap-[2px]">
+                      <span className="h-full w-[2px] origin-bottom animate-[obeyEqBar_0.8s_ease-in-out_infinite] rounded-full bg-rose-400" />
+                      <span className="h-full w-[2px] origin-bottom animate-[obeyEqBar_0.6s_ease-in-out_0.15s_infinite] rounded-full bg-rose-400" />
+                      <span className="h-full w-[2px] origin-bottom animate-[obeyEqBar_0.9s_ease-in-out_0.3s_infinite] rounded-full bg-rose-400" />
+                    </span>
+                  ) : (
+                    <span className={`h-1.5 w-1.5 rounded-full ${canvasMotion ? 'bg-rose-400' : 'bg-zinc-500'}`} />
+                  )}
                   Canvas
                 </button>
               </div>
