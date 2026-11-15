@@ -52,7 +52,10 @@ export function NowPlayingPanel({
   const [activeLineIndex, setActiveLineIndex] = useState(-1)
   const [lyricsExpanded, setLyricsExpanded] = useState(false)
   const [userScrolling, setUserScrolling] = useState(false)
+  const [railScrolled, setRailScrolled] = useState(false)
+  const [canvasMotion, setCanvasMotion] = useState(true)
 
+  const railRef = useRef<HTMLElement | null>(null)
   const scrollBoxRef = useRef<HTMLDivElement | null>(null)
   const lineRefs = useRef<Array<HTMLButtonElement | null>>([])
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -136,18 +139,57 @@ export function NowPlayingPanel({
   }, [lyrics])
 
   return (
-    <aside className="flex h-full w-full flex-col overflow-y-auto border-l border-white/10 bg-[#101014] p-4 lg:w-[320px] xl:w-[360px]">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Ahora suena</h2>
+    <aside
+      ref={railRef}
+      onScroll={(e) => setRailScrolled(e.currentTarget.scrollTop > 160)}
+      className="relative flex h-full w-full flex-col overflow-y-auto border-l border-white/10 bg-[#101014] lg:w-[320px] xl:w-[360px]"
+    >
+      {artwork ? (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-80 overflow-hidden">
+          <img
+            src={artwork}
+            alt=""
+            aria-hidden
+            className="h-full w-full scale-150 object-cover opacity-25 blur-3xl saturate-150"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-[#101014]/70 to-[#101014]" />
+        </div>
+      ) : null}
+
+      {/* Sticky mini-header (Kennyy media-rail-mini) */}
+      <div
+        className={`sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5 backdrop-blur-xl transition-colors ${
+          railScrolled ? 'bg-[#101014]/90' : 'border-transparent bg-transparent'
+        }`}
+      >
+        {railScrolled && track ? (
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            {artwork ? (
+              <img src={artwork} alt={track.title} className="h-8 w-8 shrink-0 rounded-md object-cover shadow" />
+            ) : (
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-zinc-800 text-zinc-500">
+                <Disc3 className="h-4 w-4" />
+              </div>
+            )}
+            <div className="min-w-0">
+              <p className="truncate text-xs font-bold text-white">{track.title}</p>
+              <p className="truncate text-[11px] text-zinc-400">{track.author}</p>
+            </div>
+          </div>
+        ) : (
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Ahora suena</h2>
+        )}
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar panel derecho"
-          className="rounded-md p-1 text-zinc-400 transition hover:bg-white/5 hover:text-white"
+          className="rounded-md p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
+
+      <div className="relative z-10 flex flex-1 flex-col px-4 pb-4">
 
       {!track ? (
         <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-white/10 bg-white/[0.02] p-6 text-center">
@@ -159,16 +201,32 @@ export function NowPlayingPanel({
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          {/* Cover + Title */}
+          {/* Immersive Canvas / Cover + Title */}
           <div>
             {artwork ? (
-              <img
-                src={artwork}
-                alt={track.title}
-                className="aspect-square w-full rounded-xl object-cover shadow-xl"
-              />
+              <div className="group relative aspect-square w-full overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl ring-1 ring-white/10">
+                <img
+                  src={artwork}
+                  alt={track.title}
+                  className={`h-full w-full object-cover transition-transform duration-[4000ms] ease-in-out ${
+                    canvasMotion && !state?.paused
+                      ? 'scale-[1.06] animate-[pulse_6s_ease-in-out_infinite]'
+                      : 'scale-100'
+                  }`}
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <button
+                  type="button"
+                  onClick={() => setCanvasMotion((v) => !v)}
+                  title={canvasMotion ? 'Desactivar efecto Canvas' : 'Activar efecto Canvas'}
+                  className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-200 opacity-0 backdrop-blur-md transition hover:bg-black/80 group-hover:opacity-100"
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${canvasMotion ? 'bg-rose-400' : 'bg-zinc-500'}`} />
+                  Canvas
+                </button>
+              </div>
             ) : (
-              <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-zinc-800/80 text-zinc-500">
+              <div className="flex aspect-square w-full items-center justify-center rounded-2xl bg-zinc-800/80 text-zinc-500">
                 <Disc3 className="h-14 w-14" />
               </div>
             )}
@@ -461,6 +519,7 @@ export function NowPlayingPanel({
           })()}
         </div>
       )}
+      </div>
     </aside>
   )
 }
