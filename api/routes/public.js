@@ -181,6 +181,66 @@ function registerPublicRoutes(app, client) {
     const entries = collectCommands(client).filter(item => item.category !== 'Owner')
     res.json({ total: entries.length, commands: entries })
   })
+
+  app.get('/api/public/leaderboard/:guildId', async (req, res) => {
+    const guildId = req.params.guildId
+    if (!/^\d{17,20}$/.test(String(guildId || ''))) {
+      return res.status(400).json({ error: 'invalid_guild' })
+    }
+    const guild = client?.guilds?.cache?.get(guildId)
+    if (!guild) return res.status(404).json({ error: 'guild_not_found' })
+
+    const Ranking = require('../../database/schemas/RankingSchema')
+    const Economy = require('../../database/schemas/EconomySchema')
+
+    const resolveMember = userId => {
+      const member = guild.members?.cache?.get(userId)
+      return {
+        userId,
+        name: member?.displayName || member?.user?.username || `Usuario ${String(userId).slice(-4)}`,
+        avatarUrl: typeof member?.user?.displayAvatarURL === 'function'
+          ? member.user.displayAvatarURL({ extension: 'png', size: 64, forceStatic: true })
+          : null,
+      }
+    }
+
+    const [rankDocs, econDocs] = client._dbReady
+      ? await Promise.all([
+          Ranking.find({ recordKey: new RegExp(`^${guildId}-\\d{17,20}$`) }).lean().catch(() => []),
+          Economy.find({ guildId }).lean().catch(() => []),
+        ])
+      : [[], []]
+
+    const ranking = rankDocs
+      .map(doc => {
+        const userId = String(doc.recordKey).split('-')[1]
+        const level = Number(doc.level || 0)
+        const points = Number(doc.points || doc.xp || 0)
+        return { ...resolveMember(userId), level, points }
+      })
+      .sort((a, b) => (b.level - a.level) || (b.points - a.points))
+      .slice(0, 25)
+
+    const economy = econDocs
+      .map(doc => {
+        const coins = Number(doc.coins || 0)
+        const bank = Number(doc.bank || 0)
+        return { ...resolveMember(doc.userId), coins, bank, total: coins + bank }
+      })
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 25)
+
+    res.json({
+      ok: true,
+      guild: {
+        id: guild.id,
+        name: guild.name,
+        iconUrl: typeof guild.iconURL === 'function' ? guild.iconURL({ extension: 'png', size: 128, forceStatic: true }) : null,
+      },
+      ranking,
+      economy,
+    })
+  })
 }
 
 module.exports = { registerPublicRoutes, collectCommands, unwrapCommandOption }

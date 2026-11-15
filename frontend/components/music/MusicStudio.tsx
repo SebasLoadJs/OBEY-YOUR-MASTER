@@ -1,0 +1,1298 @@
+'use client'
+
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { toast } from 'sonner'
+import {
+  Activity,
+  ArrowDown,
+  ArrowUp,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Disc3,
+  Heart,
+  Home,
+  ListMusic,
+  ListPlus,
+  Loader2,
+  Play,
+  Plus,
+  Radio,
+  Search,
+  Sparkles,
+  Trash2,
+  Volume2,
+  X,
+} from 'lucide-react'
+import { formatDuration, formatSourceName, request, safeImageUrl } from '../../lib/api'
+import type {
+  AuthUser,
+  GuildSummary,
+  LibrarySnapshot,
+  PlayerState,
+  SearchAlbum,
+  SearchArtist,
+  SearchResponse,
+  SearchSource,
+  Track,
+  UserPlaylist,
+  VoiceChannel,
+} from '../../lib/types'
+import { useElapsed, useMusic, type PlayerActionName } from '../../lib/use-music'
+import { MusicSidebar, type StudioView } from './MusicSidebar'
+import { NowPlayingPanel } from './NowPlayingPanel'
+import { PlayerDock } from './PlayerDock'
+
+type SearchTab = 'tracks' | 'albums' | 'artists'
+
+const SOURCE_OPTIONS: Array<{ id: SearchSource; label: string }> = [
+  { id: 'auto', label: 'Todo' },
+  { id: 'spotify', label: 'Spotify' },
+  { id: 'ytmusic', label: 'YT Music' },
+  { id: 'youtube', label: 'YouTube' },
+  { id: 'applemusic', label: 'Apple Music' },
+]
+
+export function MusicStudio({
+  user,
+  guilds,
+  activeGuild,
+  csrfToken,
+  onSelectGuild,
+  onBackToPanel,
+  onLogout,
+  musicSession,
+}: {
+  user: AuthUser
+  guilds: GuildSummary[]
+  activeGuild: GuildSummary
+  csrfToken: string
+  onSelectGuild: (guildId: string) => void
+  onBackToPanel?: () => void
+  onLogout: () => void
+  musicSession?: ReturnType<typeof useMusic>
+}) {
+  const internalSession = useMusic(musicSession ? null : activeGuild.id, csrfToken)
+  const realMusic = musicSession || internalSession
+
+  const state = realMusic.state
+  const connection = realMusic.connection
+  const pending = realMusic.pending
+  const elapsed = useElapsed(state)
+
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [rightPanelOpen, setRightPanelOpen] = useState(true)
+  const [viewHistory, setViewHistory] = useState<StudioView[]>(['queue'])
+  const [historyIdx, setHistoryIdx] = useState(0)
+  const activeView = viewHistory[historyIdx] || 'queue'
+
+  const [voiceChannels, setVoiceChannels] = useState<VoiceChannel[]>([])
+  const [selectedVoiceId, setSelectedVoiceId] = useState<string>('')
+
+  const [library, setLibrary] = useState<LibrarySnapshot | null>(null)
+  const [recommendations, setRecommendations] = useState<Track[]>([])
+  const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(null)
+  const [selectedPlaylist, setSelectedPlaylist] = useState<UserPlaylist | null>(null)
+
+  const [query, setQuery] = useState('')
+  const [source, setSource] = useState<SearchSource>('auto')
+  const [searchTab, setSearchTab] = useState<SearchTab>('tracks')
+  const [searching, setSearching] = useState(false)
+  const [searchResult, setSearchResult] = useState<SearchResponse | null>(null)
+  const [banner, setBanner] = useState<string | null>(null)
+  const [playlistPickerTrack, setPlaylistPickerTrack] = useState<Track | null>(null)
+  const [albumPreview, setAlbumPreview] = useState<{ title: string; tracks: Track[] } | null>(null)
+
+  const navigate = useCallback(
+    (nextView: StudioView) => {
+      setViewHistory((prev) => {
+        const sliced = prev.slice(0, historyIdx + 1)
+        if (sliced[sliced.length - 1] === nextView) return sliced
+        return [...sliced, nextView]
+      })
+      setHistoryIdx((prev) => prev + 1)
+    },
+    [historyIdx],
+  )
+
+  const canGoBack = historyIdx > 0
+  const canGoForward = historyIdx < viewHistory.length - 1
+
+  const loadLibrary = useCallback(async () => {
+    try {
+      const res = await request<{ success: boolean; data?: LibrarySnapshot }>(
+        `/api/music/library/${activeGuild.id}`,
+      )
+      if (res?.data) setLibrary(res.data)
+    } catch {
+      // Ignore transient errors
+    }
+  }, [activeGuild.id])
+
+  useEffect(() => {
+    setBanner(null)
+    setSearchResult(null)
+    setSelectedPlaylist(null)
+    void loadLibrary()
+
+    request<{ channels?: VoiceChannel[] }>(`/api/player/${activeGuild.id}/voice-channels`)
+      .then((res) => {
+        const list = res.channels || []
+        setVoiceChannels(list)
+        if (!selectedVoiceId && list.length > 0) setSelectedVoiceId(list[0].id)
+      })
+      .catch(() => setVoiceChannels([]))
+
+    request<{ success: boolean; data?: { tracks?: Track[] } }>(
+      `/api/music/recommendations/${activeGuild.id}`,
+    )
+      .then((res) => setRecommendations(res?.data?.tracks || []))
+      .catch(() => setRecommendations([]))
+  }, [activeGuild.id, loadLibrary])
+
+  useEffect(() => {
+    if (state?.voiceChannelId) {
+      setSelectedVoiceId(state.voiceChannelId)
+    }
+  }, [state?.voiceChannelId])
+
+  const handleAction = useCallback(
+    async (name: PlayerActionName, value?: unknown) => realMusic.action(name, value),
+    [realMusic],
+  )
+
+  const likedUris = useMemo(() => {
+    const set = new Set<string>()
+    for (const track of library?.liked || []) {
+      if (track.uri) set.add(track.uri)
+    }
+    return set
+  }, [library?.liked])
+
+  const isTrackLiked = useCallback(
+    (track?: Track | null) => Boolean(track?.uri && likedUris.has(track.uri)),
+    [likedUris],
+  )
+
+  const toggleLike = async (track: Track) => {
+    if (!track.uri) return
+    const liked = !isTrackLiked(track)
+    try {
+      await request('/api/music/like', {
+        method: 'POST',
+        csrfToken,
+        body: {
+          trackId: track.identifier || track.uri,
+          title: track.title,
+          author: track.author,
+          uri: track.uri,
+          artwork: track.artworkUrl,
+          length: track.length,
+          isStream: Boolean(track.isStream),
+          sourceName: track.sourceName,
+          liked,
+        },
+      })
+      await loadLibrary()
+    } catch {
+      setBanner('No pude actualizar tus favoritos en este momento.')
+    }
+  }
+
+  const playOrAddUri = async (uri: string | null | undefined, label?: string, _trackObj?: Track) => {
+    if (!uri) return
+    const targetVoice = state?.voiceChannelId || selectedVoiceId
+    if (!targetVoice) {
+      setBanner('Selecciona un canal de voz arriba antes de reproducir música.')
+      return
+    }
+    setBanner(null)
+    try {
+      const res = await request<{ ok: boolean; error?: string; added?: number; nowPlaying?: boolean }>(
+        `/api/player/${activeGuild.id}/add`,
+        {
+          method: 'POST',
+          csrfToken,
+          body: { uri, voiceChannelId: targetVoice },
+        },
+      )
+      if (!res.ok) {
+        const msg = `No se pudo añadir${label ? ` "${label}"` : ''}: ${res.error || 'error_desconocido'}`
+        setBanner(msg)
+        toast.error(msg)
+        return
+      }
+      const okMsg = res.nowPlaying ? `Reproduciendo ahora: ${label || 'pista'}` : `Añadido a la cola (${res.added || 1})`
+      setBanner(okMsg)
+      toast.success(okMsg)
+      void realMusic.refresh()
+    } catch {
+      setBanner('No pude añadir la pista a la cola.')
+      toast.error('No pude añadir la pista a la cola.')
+    }
+  }
+
+  const handleSearch = async (e: FormEvent) => {
+    e.preventDefault()
+    const trimmed = query.trim()
+    if (!trimmed) return
+    setSearching(true)
+    setBanner(null)
+    if (activeView !== 'search') navigate('search')
+    try {
+      const res = await request<SearchResponse>(`/api/player/${activeGuild.id}/search`, {
+        method: 'POST',
+        csrfToken,
+        body: { query: trimmed, kind: 'all', source },
+      })
+      setSearchResult(res)
+      if (res.preferredTab && ['tracks', 'albums', 'artists'].includes(res.preferredTab)) {
+        setSearchTab(res.preferredTab)
+      }
+    } catch {
+      setBanner('La búsqueda no respondió. Inténtalo de nuevo.')
+    } finally {
+      setSearching(false)
+    }
+  }
+
+  const handlePreviewAlbum = async (album: SearchAlbum) => {
+    try {
+      const res = await request<{ ok: boolean; title?: string; tracks?: Track[] }>(
+        `/api/player/${activeGuild.id}/preview`,
+        {
+          method: 'POST',
+          csrfToken,
+          body: { uri: album.uri },
+        },
+      )
+      if (res.ok && res.tracks) {
+        setAlbumPreview({ title: res.title || album.title, tracks: res.tracks })
+      } else {
+        void playOrAddUri(album.uri, album.title)
+      }
+    } catch {
+      void playOrAddUri(album.uri, album.title)
+    }
+  }
+
+  const handleSelectPlaylist = async (playlistId: string) => {
+    setSelectedPlaylistId(playlistId)
+    navigate('playlist')
+    try {
+      const res = await request<{ success: boolean; data?: { playlist?: UserPlaylist } }>(
+        `/api/music/library/${activeGuild.id}/playlists/${playlistId}`,
+      )
+      if (res?.data?.playlist) setSelectedPlaylist(res.data.playlist)
+    } catch {
+      setBanner('No pude cargar esa playlist.')
+    }
+  }
+
+  const handleCreatePlaylist = async (name: string) => {
+    try {
+      await request('/api/playlist/create', {
+        method: 'POST',
+        csrfToken,
+        body: { name },
+      })
+      toast.success(`Playlist "${name}" creada`)
+      await loadLibrary()
+    } catch {
+      setBanner('No pude crear la playlist.')
+      toast.error('No pude crear la playlist.')
+    }
+  }
+
+  const handleAddToPlaylist = async (playlistId: string, track: Track) => {
+    setPlaylistPickerTrack(null)
+    try {
+      await request('/api/playlist/add', {
+        method: 'POST',
+        csrfToken,
+        body: { playlistId, tracks: [track] },
+      })
+      setBanner(`"${track.title}" añadida a la playlist.`)
+      await loadLibrary()
+    } catch {
+      setBanner('No se pudo añadir la canción a la playlist.')
+    }
+  }
+
+  const handlePlayLiked = async () => {
+    const targetVoice = state?.voiceChannelId || selectedVoiceId
+    if (!targetVoice) {
+      setBanner('Selecciona un canal de voz para reproducir tus favoritos.')
+      return
+    }
+    try {
+      await request(`/api/music/liked/play/${activeGuild.id}`, {
+        method: 'POST',
+        csrfToken,
+        body: { voiceChannelId: targetVoice },
+      })
+      void realMusic.refresh()
+      navigate('queue')
+    } catch {
+      setBanner('No se pudieron reproducir tus favoritos.')
+    }
+  }
+
+  const upcomingQueue = useMemo(() => {
+    const rows = state?.queue || []
+    return rows.filter((row) => (row.pos ?? 0) > 0)
+  }, [state?.queue])
+
+  const activePlaylists = library?.playlists || []
+  const activeLibrary = library
+
+  return (
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#0a0a0c] text-zinc-100">
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        <MusicSidebar
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+          user={user}
+          guilds={guilds}
+          activeGuild={activeGuild}
+          onSelectGuild={onSelectGuild}
+          voiceChannels={voiceChannels}
+          activeVoiceId={state?.voiceChannelId || selectedVoiceId}
+          activeView={activeView}
+          selectedPlaylistId={selectedPlaylistId}
+          queueCount={state?.queueTotal ?? upcomingQueue.length}
+          playlists={activePlaylists}
+          onNavigate={navigate}
+          onSelectPlaylist={handleSelectPlaylist}
+          onCreatePlaylist={handleCreatePlaylist}
+          onBackToPanel={onBackToPanel}
+          onLogout={onLogout}
+        />
+
+        <div className="flex min-w-0 flex-1 flex-col bg-gradient-to-b from-[#171219] via-[#101014] to-[#0a0a0c]">
+          <header className="flex flex-wrap items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={!canGoBack}
+                onClick={() => setHistoryIdx((i) => Math.max(0, i - 1))}
+                aria-label="Atrás"
+                className="rounded-full bg-black/40 p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white disabled:opacity-30"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                disabled={!canGoForward}
+                onClick={() => setHistoryIdx((i) => Math.min(viewHistory.length - 1, i + 1))}
+                aria-label="Adelante"
+                className="rounded-full bg-black/40 p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white disabled:opacity-30"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('home')}
+                aria-label="Inicio musical"
+                className="ml-1 rounded-full bg-black/40 p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <Home className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={handleSearch}
+              className="flex min-w-[220px] flex-1 items-center gap-2 rounded-full border border-white/10 bg-[#181820] px-3.5 py-1.5 focus-within:border-rose-500/60"
+            >
+              <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="¿Qué quieres escuchar? Busca o pega un enlace…"
+                className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+              />
+              <select
+                aria-label="Fuente de búsqueda"
+                value={source}
+                onChange={(e) => setSource(e.target.value as SearchSource)}
+                className="cursor-pointer rounded-full bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300 focus:outline-none"
+              >
+                {SOURCE_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id} className="bg-[#16161c] text-white">
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="submit"
+                disabled={searching}
+                className="rounded-full bg-rose-500 px-3 py-1 text-xs font-semibold text-white transition hover:bg-rose-400 disabled:opacity-50"
+              >
+                {searching ? 'Buscando…' : 'Buscar'}
+              </button>
+            </form>
+
+            <div className="flex items-center gap-2">
+              {voiceChannels.length > 0 ? (
+                <div className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-zinc-300 xl:flex">
+                  <Volume2 className="h-3.5 w-3.5 text-rose-400" />
+                  <select
+                    aria-label="Canal de voz"
+                    value={selectedVoiceId}
+                    onChange={(e) => setSelectedVoiceId(e.target.value)}
+                    className="cursor-pointer bg-transparent text-xs text-zinc-200 focus:outline-none"
+                  >
+                    {voiceChannels.map((ch) => (
+                      <option key={ch.id} value={ch.id} className="bg-[#16161c] text-white">
+                        {ch.name} ({ch.members})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : null}
+
+              <button
+                type="button"
+                onClick={() => realMusic.reconnect()}
+                title="Estado de conexión en tiempo real"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:bg-white/10"
+              >
+                <Activity
+                  className={`h-3.5 w-3.5 ${
+                    connection === 'live'
+                      ? 'text-emerald-400'
+                      : connection === 'ready'
+                        ? 'text-sky-400'
+                        : connection === 'loading'
+                          ? 'text-amber-400'
+                          : 'text-rose-400'
+                  }`}
+                />
+                <span className="hidden sm:inline">
+                  {connection === 'live' ? 'En vivo' : 'Reconectar'}
+                </span>
+              </button>
+            </div>
+          </header>
+
+          {banner ? (
+            <div className="mx-4 mt-3 flex items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs text-rose-200 sm:mx-6">
+              <span>{banner}</span>
+              <button type="button" onClick={() => setBanner(null)} className="font-semibold hover:text-white">
+                Cerrar
+              </button>
+            </div>
+          ) : null}
+
+          <main className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+            <motion.div
+              key={activeView}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+            >
+            {activeView === 'queue' ? (
+              <QueueView
+                state={state}
+                upcoming={upcomingQueue}
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onJump={(pos) => void handleAction('jump', pos)}
+                onMove={(from, to) => void handleAction('move', { from, to })}
+                onRemove={(pos) => void handleAction('remove', pos)}
+                onClear={() => void handleAction('clearqueue')}
+                onExplore={() => navigate('home')}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+
+            {activeView === 'search' ? (
+              <SearchResultsView
+                query={query}
+                searching={searching}
+                result={searchResult}
+                tab={searchTab}
+                onTabChange={setSearchTab}
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={playOrAddUri}
+                onPreviewAlbum={handlePreviewAlbum}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+
+            {activeView === 'home' ? (
+              <HomeDiscoveryView
+                recent={activeLibrary?.recent || state?.history || []}
+                recommendations={recommendations}
+                topTracks={activeLibrary?.topTracks || []}
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={playOrAddUri}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+
+            {activeView === 'history' ? (
+              <TrackCollectionView
+                title="Escuchado recientemente"
+                subtitle="Tus últimas pistas reproducidas en OBEY"
+                tracks={activeLibrary?.recent || state?.history || []}
+                emptyText="Todavía no hay historial de reproducción."
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={playOrAddUri}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+
+            {activeView === 'liked' ? (
+              <TrackCollectionView
+                title="Canciones que te gustan"
+                subtitle={`${activeLibrary?.liked.length || 0} pistas guardadas`}
+                tracks={activeLibrary?.liked || []}
+                emptyText="Marca canciones con ❤️ para guardarlas aquí."
+                primaryAction={
+                  (activeLibrary?.liked.length || 0) > 0
+                    ? { label: 'Reproducir favoritos', onClick: () => void handlePlayLiked() }
+                    : undefined
+                }
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={playOrAddUri}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+
+            {activeView === 'playlist' ? (
+              <TrackCollectionView
+                title={selectedPlaylist?.name || 'Playlist'}
+                subtitle={`${selectedPlaylist?.tracks?.length || 0} canciones`}
+                tracks={selectedPlaylist?.tracks || []}
+                emptyText="Esta playlist está vacía."
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={playOrAddUri}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            ) : null}
+            </motion.div>
+          </main>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {rightPanelOpen ? (
+            <motion.div
+              key="now-playing-panel"
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 24 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="flex h-full"
+            >
+              <NowPlayingPanel
+                guildId={activeGuild.id}
+                state={state}
+                elapsed={elapsed}
+                isLiked={isTrackLiked(state?.current)}
+                onToggleLike={() => {
+                  if (state?.current) void toggleLike(state.current)
+                }}
+                onClose={() => setRightPanelOpen(false)}
+              />
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </div>
+
+      {/* Add to playlist modal */}
+      <AnimatePresence>
+        {playlistPickerTrack ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.15 }}
+              className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#15151c] p-5 shadow-2xl"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white">Añadir a playlist</h3>
+                <button
+                  type="button"
+                  onClick={() => setPlaylistPickerTrack(null)}
+                  className="rounded p-1 text-zinc-400 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <p className="mt-1 truncate text-xs text-zinc-400">{playlistPickerTrack.title}</p>
+              <div className="mt-4 space-y-1.5">
+                {activePlaylists.length === 0 ? (
+                  <p className="text-xs text-zinc-500">Crea primero una playlist con el botón + de la barra izquierda.</p>
+                ) : (
+                  activePlaylists.map((pl) => {
+                    const id = pl.id || pl._id || pl.name
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => void handleAddToPlaylist(id, playlistPickerTrack)}
+                        className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-left text-xs font-medium text-white hover:bg-white/10"
+                      >
+                        <span>{pl.name}</span>
+                        <Plus className="h-3.5 w-3.5 text-rose-400" />
+                      </button>
+                    )
+                  })
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      {/* Album preview modal */}
+      <AnimatePresence>
+        {albumPreview ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.15 }}
+              className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[#15151c] p-5 shadow-2xl"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold text-white">{albumPreview.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => setAlbumPreview(null)}
+                  className="rounded p-1 text-zinc-400 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <TrackRows
+                tracks={albumPreview.tracks}
+                emptyText="Sin pistas en este álbum."
+                isLiked={isTrackLiked}
+                onToggleLike={toggleLike}
+                onPlayUri={(u, l, t) => {
+                  void playOrAddUri(u, l, t)
+                  setAlbumPreview(null)
+                }}
+                onPickPlaylist={setPlaylistPickerTrack}
+              />
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      <PlayerDock
+        state={state}
+        elapsed={elapsed}
+        pending={pending}
+        isLiked={isTrackLiked(state?.current)}
+        rightPanelOpen={rightPanelOpen}
+        onToggleRightPanel={() => setRightPanelOpen((prev) => !prev)}
+        onOpenQueue={() => navigate('queue')}
+        onToggleLike={() => {
+          if (state?.current) void toggleLike(state.current)
+        }}
+        onAction={handleAction}
+      />
+    </div>
+  )
+}
+
+function QueueView({
+  state,
+  upcoming,
+  isLiked,
+  onToggleLike,
+  onJump,
+  onMove,
+  onRemove,
+  onClear,
+  onExplore,
+  onPickPlaylist,
+}: {
+  state: PlayerState | null
+  upcoming: Track[]
+  isLiked: (t?: Track | null) => boolean
+  onToggleLike: (t: Track) => void
+  onJump: (pos: number) => void
+  onMove: (from: number, to: number) => void
+  onRemove: (pos: number) => void
+  onClear: () => void
+  onExplore: () => void
+  onPickPlaylist: (t: Track) => void
+}) {
+  return (
+    <div>
+      <div className="mb-4 flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-bold text-white">Cola de reproducción</h1>
+          <p className="text-xs text-zinc-400">
+            {upcoming.length > 0
+              ? `${upcoming.length} ${upcoming.length === 1 ? 'pista en espera' : 'pistas en espera'}`
+              : 'No hay canciones en espera'}
+          </p>
+        </div>
+        {upcoming.length > 0 ? (
+          <button
+            type="button"
+            onClick={onClear}
+            className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:bg-rose-500/15 hover:text-rose-300"
+          >
+            Vaciar cola
+          </button>
+        ) : null}
+      </div>
+
+      {upcoming.length === 0 && !state?.active ? (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.02] py-20 text-center">
+          <ListMusic className="mb-3 h-10 w-10 text-zinc-600" />
+          <p className="text-sm font-semibold text-zinc-200">La cola está vacía</p>
+          <p className="mt-1 max-w-sm text-xs text-zinc-500">
+            Usa el buscador de arriba o explora tus favoritos para empezar a reproducir música en Discord.
+          </p>
+          <button
+            type="button"
+            onClick={onExplore}
+            className="mt-4 rounded-full bg-rose-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-rose-400"
+          >
+            Explorar música
+          </button>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-xl border border-white/10 bg-black/20">
+          <div className="grid grid-cols-[40px_1fr_130px_65px_124px] items-center gap-3 border-b border-white/10 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 max-sm:grid-cols-[32px_1fr_96px]">
+            <span>#</span>
+            <span>Título</span>
+            <span className="max-sm:hidden">Añadido por</span>
+            <span className="text-right max-sm:hidden">Duración</span>
+            <span className="text-right">Acciones</span>
+          </div>
+
+          {upcoming.length === 0 ? (
+            <div className="px-4 py-10 text-center text-xs text-zinc-500">
+              Solo está sonando la canción actual. Busca otra arriba para añadirla a la cola.
+            </div>
+          ) : (
+            upcoming.map((track, idx) => {
+              const pos = track.pos || idx + 1
+              const art = safeImageUrl(track.artworkUrl)
+              const liked = isLiked(track)
+              return (
+                <div
+                  key={`${track.uri || track.title}-${pos}`}
+                  className="group grid grid-cols-[40px_1fr_130px_65px_124px] items-center gap-3 border-b border-white/5 px-4 py-2.5 text-sm transition last:border-0 hover:bg-white/[0.04] max-sm:grid-cols-[32px_1fr_96px]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => onJump(pos)}
+                    title="Saltar a esta canción"
+                    className="text-left text-xs tabular-nums text-zinc-500 group-hover:text-rose-400"
+                  >
+                    {pos}
+                  </button>
+                  <div className="flex min-w-0 items-center gap-3">
+                    {art ? (
+                      <img src={art} alt={track.title} className="h-9 w-9 shrink-0 rounded object-cover" />
+                    ) : (
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-zinc-800 text-zinc-500">
+                        <Disc3 className="h-4 w-4" />
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-zinc-100">{track.title}</p>
+                      <p className="truncate text-xs text-zinc-400">{track.author}</p>
+                    </div>
+                  </div>
+                  <span className="truncate text-xs text-zinc-400 max-sm:hidden">
+                    {track.requester || 'Web'}
+                  </span>
+                  <span className="text-right text-xs tabular-nums text-zinc-400 max-sm:hidden">
+                    {formatDuration(track.length, track.isStream)}
+                  </span>
+                  <div className="flex items-center justify-end gap-0.5">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => onMove(pos, pos - 1)}
+                      title="Subir en la cola"
+                      aria-label="Subir en la cola"
+                      className="rounded p-1 text-zinc-500 hover:text-white disabled:opacity-25"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === upcoming.length - 1}
+                      onClick={() => onMove(pos, pos + 1)}
+                      title="Bajar en la cola"
+                      aria-label="Bajar en la cola"
+                      className="rounded p-1 text-zinc-500 hover:text-white disabled:opacity-25"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onPickPlaylist(track)}
+                      title="Añadir a playlist"
+                      aria-label="Añadir a playlist"
+                      className="rounded p-1 text-zinc-500 hover:text-white"
+                    >
+                      <ListPlus className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onToggleLike(track)}
+                      aria-label="Favorito"
+                      className={`rounded p-1 ${liked ? 'text-rose-500' : 'text-zinc-500 hover:text-white'}`}
+                    >
+                      <Heart className={`h-3.5 w-3.5 ${liked ? 'fill-current' : ''}`} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onRemove(pos)}
+                      title="Quitar de la cola"
+                      aria-label="Quitar de la cola"
+                      className="rounded p-1 text-zinc-500 hover:text-rose-400"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )
+            })
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function SearchResultsView({
+  query,
+  searching,
+  result,
+  tab,
+  onTabChange,
+  isLiked,
+  onToggleLike,
+  onPlayUri,
+  onPreviewAlbum,
+  onPickPlaylist,
+}: {
+  query: string
+  searching: boolean
+  result: SearchResponse | null
+  tab: SearchTab
+  onTabChange: (t: SearchTab) => void
+  isLiked: (t?: Track | null) => boolean
+  onToggleLike: (t: Track) => void
+  onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
+  onPreviewAlbum: (album: SearchAlbum) => void
+  onPickPlaylist: (t: Track) => void
+}) {
+  const tracks = result?.tracks || result?.results || []
+  const albums = result?.albums || []
+  const artists = result?.artists || []
+
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-white">
+        {query ? `Resultados para "${query}"` : 'Explorar música'}
+      </h1>
+
+      <div className="mt-4 flex gap-6 border-b border-white/10 text-sm">
+        {(
+          [
+            ['tracks', `Canciones (${tracks.length})`],
+            ['albums', `Álbumes (${albums.length})`],
+            ['artists', `Artistas (${artists.length})`],
+          ] as Array<[SearchTab, string]>
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => onTabChange(id)}
+            className={`border-b-2 pb-2.5 font-medium transition ${
+              tab === id
+                ? 'border-rose-500 text-white'
+                : 'border-transparent text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {searching ? (
+        <div className="flex items-center gap-2 py-12 text-sm text-zinc-400">
+          <Loader2 className="h-4 w-4 animate-spin text-rose-400" />
+          Buscando en los proveedores…
+        </div>
+      ) : null}
+
+      {!searching && tab === 'tracks' ? (
+        <TrackRows
+          tracks={tracks}
+          emptyText="No encontramos canciones para esa búsqueda."
+          isLiked={isLiked}
+          onToggleLike={onToggleLike}
+          onPlayUri={onPlayUri}
+          onPickPlaylist={onPickPlaylist}
+        />
+      ) : null}
+
+      {!searching && tab === 'albums' ? <AlbumGrid albums={albums} onPreviewAlbum={onPreviewAlbum} /> : null}
+
+      {!searching && tab === 'artists' ? <ArtistGrid artists={artists} onPlayUri={onPlayUri} /> : null}
+    </div>
+  )
+}
+
+function HomeDiscoveryView({
+  recent,
+  recommendations,
+  topTracks,
+  isLiked,
+  onToggleLike,
+  onPlayUri,
+  onPickPlaylist,
+}: {
+  recent: Track[]
+  recommendations: Track[]
+  topTracks: Track[]
+  isLiked: (t?: Track | null) => boolean
+  onToggleLike: (t: Track) => void
+  onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
+  onPickPlaylist: (t: Track) => void
+}) {
+  return (
+    <div className="space-y-8">
+      <section>
+        <div className="mb-3 flex items-center gap-2">
+          <Clock className="h-4 w-4 text-rose-400" />
+          <h2 className="text-lg font-bold text-white">Escuchado recientemente</h2>
+        </div>
+        {recent.length === 0 ? (
+          <p className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-xs text-zinc-500">
+            Aún no hay historial reciente. Busca una canción arriba para empezar.
+          </p>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            {recent.slice(0, 8).map((track, idx) => {
+              const art = safeImageUrl(track.artworkUrl)
+              return (
+                <button
+                  key={`${track.uri || track.title}-${idx}`}
+                  type="button"
+                  onClick={() => onPlayUri(track.uri, track.title, track)}
+                  className="group flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.04] p-2.5 text-left transition hover:bg-white/[0.08]"
+                >
+                  {art ? (
+                    <img src={art} alt={track.title} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                  ) : (
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-zinc-500">
+                      <Disc3 className="h-5 w-5" />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-semibold text-white">{track.title}</p>
+                    <p className="truncate text-[11px] text-zinc-400">{track.author}</p>
+                  </div>
+                  <Play className="h-4 w-4 shrink-0 text-rose-400 opacity-0 transition group-hover:opacity-100" />
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      {recommendations.length > 0 ? (
+        <section>
+          <div className="mb-3 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-rose-400" />
+            <h2 className="text-lg font-bold text-white">Recomendaciones para ti</h2>
+          </div>
+          <TrackRows
+            tracks={recommendations}
+            emptyText=""
+            isLiked={isLiked}
+            onToggleLike={onToggleLike}
+            onPlayUri={onPlayUri}
+            onPickPlaylist={onPickPlaylist}
+          />
+        </section>
+      ) : null}
+
+      {topTracks.length > 0 ? (
+        <section>
+          <div className="mb-3 flex items-center gap-2">
+            <Radio className="h-4 w-4 text-rose-400" />
+            <h2 className="text-lg font-bold text-white">Lo más sonado en el servidor</h2>
+          </div>
+          <TrackRows
+            tracks={topTracks}
+            emptyText=""
+            isLiked={isLiked}
+            onToggleLike={onToggleLike}
+            onPlayUri={onPlayUri}
+            onPickPlaylist={onPickPlaylist}
+          />
+        </section>
+      ) : null}
+    </div>
+  )
+}
+
+function TrackCollectionView({
+  title,
+  subtitle,
+  tracks,
+  emptyText,
+  primaryAction,
+  isLiked,
+  onToggleLike,
+  onPlayUri,
+  onPickPlaylist,
+}: {
+  title: string
+  subtitle: string
+  tracks: Track[]
+  emptyText: string
+  primaryAction?: { label: string; onClick: () => void }
+  isLiked: (t?: Track | null) => boolean
+  onToggleLike: (t: Track) => void
+  onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
+  onPickPlaylist: (t: Track) => void
+}) {
+  return (
+    <div>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-white">{title}</h1>
+          <p className="mt-1 text-xs text-zinc-400">{subtitle}</p>
+        </div>
+        {primaryAction ? (
+          <button
+            type="button"
+            onClick={primaryAction.onClick}
+            className="inline-flex items-center gap-2 rounded-full bg-rose-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-rose-400"
+          >
+            <Play className="h-3.5 w-3.5 fill-current" />
+            {primaryAction.label}
+          </button>
+        ) : null}
+      </div>
+      <TrackRows
+        tracks={tracks}
+        emptyText={emptyText}
+        isLiked={isLiked}
+        onToggleLike={onToggleLike}
+        onPlayUri={onPlayUri}
+        onPickPlaylist={onPickPlaylist}
+      />
+    </div>
+  )
+}
+
+function TrackRows({
+  tracks,
+  emptyText,
+  isLiked,
+  onToggleLike,
+  onPlayUri,
+  onPickPlaylist,
+}: {
+  tracks: Track[]
+  emptyText: string
+  isLiked: (t?: Track | null) => boolean
+  onToggleLike: (t: Track) => void
+  onPlayUri: (uri: string | null | undefined, label?: string, trackObj?: Track) => void
+  onPickPlaylist: (t: Track) => void
+}) {
+  if (tracks.length === 0) {
+    return (
+      <div className="rounded-xl border border-white/10 bg-white/[0.02] py-12 text-center text-xs text-zinc-500">
+        {emptyText}
+      </div>
+    )
+  }
+
+  return (
+    <div className="mt-3 space-y-1">
+      {tracks.map((track, idx) => {
+        const art = safeImageUrl(track.artworkUrl)
+        const liked = isLiked(track)
+        return (
+          <div
+            key={`${track.uri || track.title}-${idx}`}
+            className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2 transition hover:bg-white/[0.05]"
+          >
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onPlayUri(track.uri, track.title, track)}
+                aria-label={`Reproducir ${track.title}`}
+                className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-zinc-800"
+              >
+                {art ? (
+                  <img src={art} alt={track.title} className="h-full w-full object-cover" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-zinc-500">
+                    <Disc3 className="h-4 w-4" />
+                  </div>
+                )}
+                <span className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition group-hover:opacity-100">
+                  <Play className="h-4 w-4 fill-current text-white" />
+                </span>
+              </button>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-white">{track.title}</p>
+                <p className="truncate text-xs text-zinc-400">
+                  {track.author}
+                  {track.sourceName ? ` · ${formatSourceName(track.sourceName)}` : ''}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="hidden text-xs tabular-nums text-zinc-400 sm:inline">
+                {formatDuration(track.length, track.isStream)}
+              </span>
+              <button
+                type="button"
+                onClick={() => onPickPlaylist(track)}
+                title="Guardar en playlist"
+                aria-label={`Guardar ${track.title} en playlist`}
+                className="rounded-full p-1.5 text-zinc-500 transition hover:text-white"
+              >
+                <ListPlus className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleLike(track)}
+                aria-label={liked ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+                className={`rounded-full p-1.5 transition ${
+                  liked ? 'text-rose-500' : 'text-zinc-500 hover:text-white'
+                }`}
+              >
+                <Heart className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />
+              </button>
+              <button
+                type="button"
+                onClick={() => onPlayUri(track.uri, track.title, track)}
+                title="Añadir a la cola"
+                aria-label={`Añadir ${track.title} a la cola`}
+                className="rounded-full bg-white/5 p-1.5 text-zinc-300 transition hover:bg-rose-500 hover:text-white"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function AlbumGrid({
+  albums,
+  onPreviewAlbum,
+}: {
+  albums: SearchAlbum[]
+  onPreviewAlbum: (album: SearchAlbum) => void
+}) {
+  if (albums.length === 0) {
+    return (
+      <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.02] py-12 text-center text-xs text-zinc-500">
+        No encontramos álbumes para esta búsqueda.
+      </div>
+    )
+  }
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {albums.map((album, idx) => {
+        const art = safeImageUrl(album.artworkUrl)
+        return (
+          <button
+            key={`${album.uri}-${idx}`}
+            type="button"
+            onClick={() => onPreviewAlbum(album)}
+            className="group rounded-xl border border-white/5 bg-white/[0.03] p-3 text-left transition hover:bg-white/[0.08]"
+          >
+            {art ? (
+              <img src={art} alt={album.title} className="aspect-square w-full rounded-lg object-cover" />
+            ) : (
+              <div className="flex aspect-square w-full items-center justify-center rounded-lg bg-zinc-800 text-zinc-500">
+                <Disc3 className="h-8 w-8" />
+              </div>
+            )}
+            <p className="mt-2.5 truncate text-sm font-semibold text-white">{album.title}</p>
+            <p className="truncate text-xs text-zinc-400">{album.author || 'Álbum'}</p>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function ArtistGrid({
+  artists,
+  onPlayUri,
+}: {
+  artists: SearchArtist[]
+  onPlayUri: (uri: string | null | undefined, label?: string) => void
+}) {
+  if (artists.length === 0) {
+    return (
+      <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.02] py-12 text-center text-xs text-zinc-500">
+        No encontramos artistas para esta búsqueda.
+      </div>
+    )
+  }
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {artists.map((artist, idx) => {
+        const art = safeImageUrl(artist.artworkUrl)
+        const name = artist.name || artist.title || 'Artista'
+        return (
+          <button
+            key={`${artist.uri || name}-${idx}`}
+            type="button"
+            onClick={() => onPlayUri(artist.uri, name)}
+            className="rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition hover:bg-white/[0.08]"
+          >
+            {art ? (
+              <img src={art} alt={name} className="mx-auto aspect-square w-28 rounded-full object-cover" />
+            ) : (
+              <div className="mx-auto flex aspect-square w-28 items-center justify-center rounded-full bg-zinc-800 text-zinc-500">
+                <Disc3 className="h-8 w-8" />
+              </div>
+            )}
+            <p className="mt-3 truncate text-sm font-semibold text-white">{name}</p>
+            <p className="text-xs text-zinc-400">Artista</p>
+          </button>
+        )
+      })}
+    </div>
+  )
+}

@@ -8,6 +8,9 @@ const { registerWelcomeRoutes } = require('./routes/welcome')
 const { registerConfigRoutes } = require('./routes/config')
 const { registerCardsRoutes } = require('./routes/cards')
 const registerBuilderRoutes = require('./routes/builder')
+const { registerModerationRoutes } = require('./routes/moderation')
+const { registerTicketsRoutes } = require('./routes/tickets')
+const { registerEmbedsRoutes } = require('./routes/embeds')
 
 /**
  * Single entry point to mount all modular API middlewares and route groups.
@@ -30,6 +33,9 @@ function registerApi(app, client, deps = {}) {
     registerConfigRoutes(app, client, deps)
     registerCardsRoutes(app, client, deps)
     registerBuilderRoutes(app, client, deps)
+    registerModerationRoutes(app, client, deps)
+    registerTicketsRoutes(app, client, deps)
+    registerEmbedsRoutes(app, client, deps)
   }
 
   app.use(errorHandler)

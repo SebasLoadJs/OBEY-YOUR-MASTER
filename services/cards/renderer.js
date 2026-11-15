@@ -8,8 +8,6 @@ for (const [file, family] of [['DMSans-Bold.ttf', 'DM Sans'], ['Genta.ttf', 'Gen
 }
 const Fonts = 'Genta, UbuntuMono, "DM Sans", STIXGeneral, Arial'
 const wideFonts = '"DM Sans", STIXGeneral, Arial'
-const WELCOME_ASSETS = path.join(__dirname, '../../assets/welcome')
-const FRAME_COLORS = ['#030303', '#25FA6C', '#3A98F0', '#8525FA', '#FA2525', '#FA9E25', '#FAFA25', '#FFFFF9', 'WHITE']
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
 function fitCardText(ctx, raw, width, { maxSize, minSize, family }) {
@@ -155,73 +153,15 @@ async function renderLeaveCard({ data, meta, avatarBuffer, backgroundBuffer, acc
   return canvas.encode('png');
 }
 
-function _resolveFrameColor(raw) {
-  if (typeof raw !== 'string' || !raw) return null;
-  const up = raw.toUpperCase().trim();
-  if (up === 'WHITE' || up === '#FFFFFF') return 'WHITE';
-  if (FRAME_COLORS.includes(up)) return up;
-  return null;
-}
-
-async function renderWelcomeCard({ data, meta, avatarBuffer, backgroundBuffer, accentColor, showAvatar, showDiscriminator, showMemberCount, showServerName, isLeave, frameColor }) {
+async function renderWelcomeCard({ data, meta, avatarBuffer, backgroundBuffer, accentColor, showAvatar, showDiscriminator, showMemberCount, showServerName, isLeave }) {
   data = normalizedCardData(data)
   if (!safeRasterBuffer(backgroundBuffer)) {
     return renderV6WelcomeCard({ data, meta, avatarBuffer, showAvatar, showMemberCount, showServerName })
   }
   const ACCENT = accentColor || "#5865F2";
-  const resolvedFrame = _resolveFrameColor(frameColor);
 
   // \u2500\u2500 FRAME-BASED MODE (uses welcome PNG overlay assets) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-  if (resolvedFrame) {
-    const W = 1772, H = 633;
-    const canvas = Canvas.createCanvas(W, H), ctx = canvas.getContext("2d");
-
-    // Background
-    clipRounded(ctx, W, H, 28)
-    await drawCardBg(ctx, W, H, { fc: ACCENT, customBg: safeRasterBuffer(backgroundBuffer), texture: false, fit: 'cover' })
-
-    // Avatar BEFORE frame overlay (frame has transparent avatar slot)
-    if (showAvatar) {
-      try {
-        const av = await Canvas.loadImage(safeRasterBuffer(avatarBuffer));
-        // Subtle glow behind avatar
-        ctx.save(); ctx.shadowColor = ACCENT + "80"; ctx.shadowBlur = 45;
-        ctx.beginPath(); ctx.arc(65 + 250, 66 + 250, 252, 0, Math.PI * 2); ctx.closePath();
-        ctx.fillStyle = "transparent"; ctx.fill(); ctx.restore();
-        drawCircularAvatar(ctx, av, 65, 66, 500);
-      } catch {}
-    }
-
-    // Frame PNG overlay (defines chrome/frame around content)
-    const hasD = showDiscriminator && data.discriminator && data.discriminator !== "0";
-    const hasS = showServerName;
-    const fpName = hasD && hasS ? 'welcome3frame' : hasD ? 'welcome2frame_unten' : hasS ? 'welcome2frame_oben' : 'welcome1frame';
-    try {
-      ctx.drawImage(await Canvas.loadImage(path.join(WELCOME_ASSETS, resolvedFrame, `${fpName}.png`)), 0, 0, W, H);
-      if (showAvatar) ctx.drawImage(await Canvas.loadImage(path.join(WELCOME_ASSETS, resolvedFrame, 'welcome1framepb.png')), 0, 0, W, H);
-    } catch {}
-
-    // Text (using accent/frame color so it matches the frame theme)
-    ctx.fillStyle = resolvedFrame === 'WHITE' ? '#FFFFF9' : resolvedFrame.toLowerCase();
-    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    const uname = fitCardText(ctx, data.username, 1000, { maxSize: 150, minSize: 46, family: Fonts });
-    ctx.fillText(uname.text, 720, 336);
-    if (hasD) {
-      ctx.font = `bold 40px ${wideFonts}`; ctx.fillStyle = "#999";
-      ctx.fillText(`#${data.discriminator}`, 720, 390);
-    }
-    if (hasS) {
-      const gname = fitCardText(ctx, data.guildName, 1000, { maxSize: 50, minSize: 24, family: wideFonts });
-      ctx.fillStyle = resolvedFrame === 'WHITE' ? '#FFFFF9' : resolvedFrame.toLowerCase();
-      ctx.fillText(gname.text, 700, 166);
-    }
-    if (showMemberCount) {
-      ctx.font = `bold 46px ${wideFonts}`; ctx.fillStyle = resolvedFrame === 'WHITE' ? '#FFFFF9' : resolvedFrame.toLowerCase();
-      ctx.fillText(`Miembros actuales: ${data.memberCount}`, 750, 516);
-    }
-
-    return canvas.encode('png');
-  }
+  // Programmatic OBEY card when a custom backgroundBuffer is provided
 
   // \u2500\u2500 PROGRAMMATIC MODE (no frame, fully designed background) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
   const W = 1772, H = 720;
