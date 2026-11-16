@@ -11,8 +11,8 @@ export type Logger = pino.Logger;
 const LEVELS: Record<number, LogLevel> = { 10: "trace", 20: "debug", 30: "info", 40: "warn", 50: "error", 60: "fatal" };
 
 function prettyTransport(): string {
-	const built = resolve(__dirname, "../assets/obey-pretty.cjs");
-	return existsSync(built) ? built : resolve(__dirname, "../../assets/obey-pretty.cjs");
+	const built = resolve(__dirname, "../assets/terminal-pretty.cjs");
+	return existsSync(built) ? built : resolve(__dirname, "../../assets/terminal-pretty.cjs");
 }
 
 /** pino takes either `(message)` or `(context, message)`, and the ring wants them apart. */

@@ -25,10 +25,10 @@ it("redacts secrets in the terminal line and the owner log", () => {
 	expect(ring.recent().lines[0]?.context).toMatchObject({ token: "[redacted]", nested: { password: "[redacted]" } });
 });
 
-it("prints OBEY's level badge and service tag in the terminal", () => {
+it("prints the level badge and service tag in the terminal", () => {
 	const script = [
 		'const pino = require("pino");',
-		'const target = require("node:path").resolve("assets/obey-pretty.cjs");',
+		'const target = require("node:path").resolve("assets/terminal-pretty.cjs");',
 		'pino({ transport: { target, options: { colorize: false, translateTime: "HH:MM:ss", ignore: "pid,hostname" } } }).info({ guildId: "123" }, "[Music] Cola actualizada");',
 		"setTimeout(() => process.exit(0), 300);",
 	].join("\n");

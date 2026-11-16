@@ -20,7 +20,7 @@ export const ACCENTS = [
 export type PresetAccent = (typeof ACCENTS)[number];
 type Accent = PresetAccent | "custom";
 
-/** OBEY's rose is the base palette in `index.css`; it needs no attribute. */
+/** Rose is the base palette in `index.css`; it needs no attribute. */
 export const ACCENT: Preference<Accent> = {
 	attribute: "data-accent",
 	storageKey: "testify:accent",
@@ -50,7 +50,7 @@ export function applyCustomColour(hex: string | null): void {
 	}
 }
 
-/** Custom with no colour behind it uses the OBEY base palette. */
+/** Custom with no colour behind it uses the base palette. */
 export function storedAccent(): Accent {
 	const accent = storedPreference(ACCENT);
 	return accent === "custom" && storedCustomColour() === null ? ACCENT.fallback : accent;

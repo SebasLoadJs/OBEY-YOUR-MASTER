@@ -176,7 +176,7 @@
 }
 
 @layer base {
-	/* OBEY opens in dark mode before JavaScript runs. */
+	/* Open in dark mode before JavaScript runs. */
 	:root {
 		color-scheme: dark;
 	}
@@ -287,7 +287,7 @@
 		--color-ring: light-dark(#475569, #cbd5e1);
 	}
 
-	/* Somebody's own colour, written onto the root by `customAccent`, with OBEY's shades as the fallback. */
+	/* Custom colour is written onto the root; the base shades are the fallback. */
 	[data-accent="custom"] {
 		--color-primary: light-dark(var(--custom-primary-light, #be123c), var(--custom-primary-dark, #be123c));
 		--color-accent: light-dark(var(--custom-accent-light, #a10f34), var(--custom-accent-dark, #fb7185));

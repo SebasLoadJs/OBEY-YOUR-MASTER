@@ -3,7 +3,7 @@ import { type Preference, useRootPreference } from "@/hooks/rootPreference";
 export const THEMES = ["system", "light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
 
-/** Dark is the OBEY default; system mode follows the browser when explicitly selected. */
+/** Dark is the default; system mode follows the browser when explicitly selected. */
 export const THEME: Preference<Theme> = {
 	attribute: "data-theme",
 	storageKey: "testify:theme",

@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 
 describe("choosing a theme", () => {
-	/** OBEY defaults to dark; system is an explicit request to follow the browser. */
+	/** Dark is the default; system is an explicit request to follow the browser. */
 	it("marks system explicitly, and unmarks the page for dark", async () => {
 		const user = userEvent.setup();
 		render();

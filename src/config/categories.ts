@@ -1,4 +1,4 @@
-/** OBEY uses one brand colour; the names and icons identify the categories. */
+/** One brand colour; the names and icons identify the categories. */
 export const CATEGORIES = {
 	community: { label: "Community", emoji: "👥", colour: "#be123c" },
 	economy: { label: "Economy", emoji: "💰", colour: "#be123c" },

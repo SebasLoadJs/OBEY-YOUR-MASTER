@@ -157,7 +157,7 @@ it("keeps every accent's dark fill out of reach as a text colour", () => {
 	expect(legible).toEqual([]);
 });
 
-/** The default rose swatch has to match the OBEY base tokens. */
+/** The default rose swatch has to match the base tokens. */
 it("keeps the rose block equal to the base tokens", () => {
 	for (const scheme of SCHEMES) {
 		for (const name of ["primary", "accent", "accent-wash", "ring"])
