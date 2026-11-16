@@ -1,4 +1,11 @@
-import { AUDIT_EVENTS, AUDIT_GROUPS, type AuditLogPut, auditLogChanged } from "@testify/shared";
+import {
+	AUDIT_CATEGORIES,
+	AUDIT_EVENTS,
+	AUDIT_GROUPS,
+	type AuditCategory,
+	type AuditLogPut,
+	auditLogChanged,
+} from "@testify/shared";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router";
@@ -23,6 +30,7 @@ import {
 	setGroup,
 	toggleEvent,
 } from "@/features/audit-log/auditLog.utils";
+import { CategoryRoutePicker } from "@/features/audit-log/components/CategoryRoutePicker";
 import { EventGroup } from "@/features/audit-log/components/EventGroup";
 import { useAuditLog, useSaveAuditLog } from "@/features/audit-log/useAuditLog";
 import { useGuildOverview } from "@/features/guild-overview/useGuildOverview";
@@ -57,6 +65,16 @@ export function AuditLogPage(): React.JSX.Element {
 
 	function edit(change: Partial<AuditLogPut>): void {
 		setDraft((current) => (current === null ? current : { ...current, ...change }));
+	}
+
+	function route(category: AuditCategory, channelId: string | null | undefined): void {
+		setDraft((current) => {
+			if (current === null) return current;
+			const channelIds = { ...current.channelIds };
+			if (channelId === undefined) delete channelIds[category];
+			else channelIds[category] = channelId;
+			return { ...current, channelIds };
+		});
 	}
 
 	return (
@@ -115,6 +133,20 @@ export function AuditLogPage(): React.JSX.Element {
 						edit({ channelId });
 					}}
 				/>
+			</SettingRows>
+
+			<SettingRows title={t("auditLog.routesTitle")} description={t("auditLog.routesBody")}>
+				<div className="grid gap-4 sm:grid-cols-2">
+					{AUDIT_CATEGORIES.map((category) => (
+						<CategoryRoutePicker
+							key={category}
+							category={category}
+							channels={channels.data ?? []}
+							value={draft.channelIds?.[category]}
+							onChange={(channelId) => route(category, channelId)}
+						/>
+					))}
+				</div>
 			</SettingRows>
 
 			<SettingRows

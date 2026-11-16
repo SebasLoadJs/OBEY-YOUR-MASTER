@@ -36,7 +36,7 @@ describe("saveBlocked", () => {
 describe("draftFrom", () => {
 	/** An unconfigured guild arrives with every event pre-ticked, so the first save is one click. */
 	it("keeps the pre-ticked selection an unconfigured guild arrives with", () => {
-		const draft = draftFrom({ enabled: false, channelId: null, events: [...AUDIT_EVENTS], all: true });
+		const draft = draftFrom({ enabled: false, channelId: null, channelIds: {}, events: [...AUDIT_EVENTS], all: true });
 
 		expect(draft.events).toHaveLength(AUDIT_EVENTS.length);
 	});
@@ -53,5 +53,9 @@ describe("auditSummary", () => {
 		expect(auditSummary({ ...saved, events: [...AUDIT_EVENTS] }, "#logs", t)).toBe(
 			"Every kind of server event is posted to #logs, including ones added later.",
 		);
+	});
+
+	it("does not claim every event goes to the default channel when routes are configured", () => {
+		expect(auditSummary({ ...saved, channelIds: { moderation: "2" } }, "#logs", t)).toMatch(/category/i);
 	});
 });

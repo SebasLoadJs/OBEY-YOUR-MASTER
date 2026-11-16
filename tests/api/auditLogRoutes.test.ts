@@ -80,6 +80,17 @@ describe("reading the configuration", () => {
 		expect(config.events).toEqual([...AUDIT_EVENTS]);
 	});
 
+	it("returns category routes while older records inherit the default channel", async () => {
+		stored.mockResolvedValue({
+			guildId: GUILD,
+			channelId: CHANNEL,
+			channelIds: { messages: null, moderation: CHANNEL },
+			enabledLogs: ["all"],
+		} as never);
+
+		expect((await bodyOf(await send("GET"))).channelIds).toEqual({ messages: null, moderation: CHANNEL });
+	});
+
 	/** A stored event the bot no longer has does not reach the browser. */
 	it("drops an event the bot no longer has", async () => {
 		configured(["banAdd", "somethingRemoved"]);
@@ -89,6 +100,29 @@ describe("reading the configuration", () => {
 });
 
 describe("saving the configuration", () => {
+	it("saves category routes with the event selection", async () => {
+		await send("PUT", {
+			enabled: true,
+			channelId: CHANNEL,
+			channelIds: { messages: null, moderation: CHANNEL },
+			events: ["banAdd"],
+		});
+
+		expect(saved).toHaveBeenCalledWith(GUILD, CHANNEL, ["banAdd"], { messages: null, moderation: CHANNEL });
+	});
+
+	it("rejects an unknown category", async () => {
+		const response = await send("PUT", {
+			enabled: true,
+			channelId: CHANNEL,
+			channelIds: { fake: CHANNEL },
+			events: ["banAdd"],
+		});
+
+		expect(response.status).toBe(400);
+		expect(saved).not.toHaveBeenCalled();
+	});
+
 	/** Storing every name would freeze the guild at today's list; `all` keeps it opted in to later ones. */
 	it("collapses a full selection back to the all shorthand", async () => {
 		await send("PUT", { enabled: true, channelId: CHANNEL, events: [...AUDIT_EVENTS] });

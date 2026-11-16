@@ -1,10 +1,17 @@
-import { type APIEmbedField, type ColorResolvable, type Guild } from "discord.js";
+import {
+	type APIEmbedField,
+	type ColorResolvable,
+	type Guild,
+	type GuildBasedChannel,
+	type GuildChannel,
+} from "discord.js";
 import { theme } from "@config/theme";
 import { type TestifyClient } from "@core/client";
 import { toError } from "@core/errors";
 import { getAuditLogConfig } from "@database/repositories/auditLogRepository";
 import { embed } from "@lib/discord/embeds.util";
-import { AUDIT_EVENTS, type AuditEvent } from "@testify/shared";
+import { auditAudienceFits } from "@lib/moderation/auditAudience.util";
+import { AUDIT_EVENTS, AUDIT_EVENT_CATEGORY, type AuditEvent } from "@testify/shared";
 
 /** The event list lives in `@testify/shared`, so the dashboard's checklist and this dispatch cannot drift. */
 export { AUDIT_EVENTS, type AuditEvent };
@@ -28,6 +35,7 @@ interface AuditEntry {
 	fields?: APIEmbedField[];
 	tone?: AuditTone;
 	thumbnail?: string;
+	sourceChannel?: GuildBasedChannel | GuildChannel;
 }
 
 function isEnabled(enabled: string[], event: AuditEvent): boolean {
@@ -39,11 +47,19 @@ export async function writeAuditLog(client: TestifyClient, guild: Guild, entry: 
 	try {
 		const config = await getAuditLogConfig(guild.id);
 		if (!config || !isEnabled(config.enabledLogs, entry.event)) return;
+		const category = AUDIT_EVENT_CATEGORY[entry.event];
+		const route = config.channelIds?.[category];
+		if (route === null || (category === "messages" && entry.sourceChannel === undefined)) return;
 
-		const channel = await client.channels.fetch(config.channelId).catch(() => null);
-		if (!channel?.isTextBased() || !channel.isSendable()) return;
+		const channel = await client.channels.fetch(route ?? config.channelId).catch(() => null);
+		if (!channel?.isTextBased() || !channel.isSendable() || !("guildId" in channel) || channel.guildId !== guild.id)
+			return;
+		const source = entry.sourceChannel?.isThread() ? entry.sourceChannel.parent : entry.sourceChannel;
+		if (source && "nsfw" in source && source.nsfw && (!("nsfw" in channel) || !channel.nsfw)) return;
+		if (entry.sourceChannel !== undefined && !auditAudienceFits(entry.sourceChannel, channel, guild)) return;
 
 		await channel.send({
+			allowedMentions: { parse: [] },
 			embeds: [
 				embed({
 					colour: entry.tone === undefined ? theme.colours.audit : TONES[entry.tone],

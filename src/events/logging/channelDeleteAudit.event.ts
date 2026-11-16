@@ -10,6 +10,7 @@ export default defineEvent({
 
 		await writeAuditLog(client, channel.guild, {
 			event: "channelDelete",
+			sourceChannel: channel,
 			title: "Channel deleted",
 			tone: "deleted",
 			fields: [

@@ -8,6 +8,7 @@ export default defineEvent({
 	async run(client: TestifyClient, channel: NonThreadGuildBasedChannel) {
 		await writeAuditLog(client, channel.guild, {
 			event: "channelCreate",
+			sourceChannel: channel,
 			title: "Channel created",
 			tone: "created",
 			fields: [

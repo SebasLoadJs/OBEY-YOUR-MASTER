@@ -1,6 +1,7 @@
 import { AUDIT_EVENT_LABELS } from "@lib/moderation/auditLabels.util";
 import {
 	AUDIT_EVENT_GROUP,
+	AUDIT_EVENT_CATEGORY,
 	AUDIT_EVENTS,
 	AUDIT_GROUPS,
 	type AuditLogConfigResponse,
@@ -14,6 +15,7 @@ import {
 const saved: AuditLogConfigResponse = {
 	enabled: true,
 	channelId: "400000000000000001",
+	channelIds: {},
 	events: ["banAdd", "roleCreate"],
 	all: false,
 };
@@ -24,6 +26,7 @@ describe("the event list", () => {
 		for (const event of AUDIT_EVENTS) {
 			expect(AUDIT_EVENT_LABELS[event].label).not.toBe("");
 			expect(AUDIT_GROUPS).toContain(AUDIT_EVENT_GROUP[event]);
+			expect(["server", "members", "moderation", "messages", "voice"]).toContain(AUDIT_EVENT_CATEGORY[event]);
 		}
 	});
 

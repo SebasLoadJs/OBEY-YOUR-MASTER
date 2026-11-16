@@ -1,6 +1,6 @@
 import { type TestifyClient } from "@core/client";
 import { AUDIT_EVENTS, writeAuditLog } from "@lib/moderation/auditLog.util";
-import { createMockClient, createMockGuild } from "@tests/helpers/mocks";
+import { createMockClient, createMockGuild, GUILD_ID } from "@tests/helpers/mocks";
 
 jest.mock("@database/repositories/auditLogRepository", () => ({ getAuditLogConfig: jest.fn() }));
 
@@ -12,12 +12,14 @@ function clientWith(send: SendMock, channel: Record<string, unknown> | null = nu
 	return createMockClient({
 		logger: { warn: jest.fn() },
 		channels: {
-			fetch: jest.fn(() => Promise.resolve(channel ?? { isTextBased: () => true, isSendable: () => true, send })),
+			fetch: jest.fn(() =>
+				Promise.resolve(channel ?? { guildId: GUILD_ID, isTextBased: () => true, isSendable: () => true, send }),
+			),
 		},
 	} as never);
 }
 
-const entry = { event: "messageDelete", title: "Message deleted" } as const;
+const entry = { event: "banAdd", title: "Member banned" } as const;
 
 describe("AUDIT_EVENTS", () => {
 	/** The list feeds a Discord choice list, which caps at 25. */
@@ -27,6 +29,49 @@ describe("AUDIT_EVENTS", () => {
 });
 
 describe("writeAuditLog", () => {
+	it("routes a moderation event to its category channel", async () => {
+		const send: SendMock = jest.fn((_payload) => Promise.resolve({}));
+		getAuditLogConfig.mockResolvedValue({ channelId: "1", channelIds: { moderation: "2" }, enabledLogs: ["all"] });
+		const client = clientWith(send);
+
+		await writeAuditLog(client, createMockGuild(), entry);
+
+		expect(client.channels.fetch).toHaveBeenCalledWith("2");
+		expect(send).toHaveBeenCalledTimes(1);
+	});
+
+	it("respects an explicitly disabled category", async () => {
+		const send: SendMock = jest.fn();
+		getAuditLogConfig.mockResolvedValue({ channelId: "1", channelIds: { moderation: null }, enabledLogs: ["all"] });
+		const client = clientWith(send);
+
+		await writeAuditLog(client, createMockGuild(), entry);
+
+		expect(client.channels.fetch).not.toHaveBeenCalled();
+	});
+
+	it("refuses message content without a source channel", async () => {
+		const send: SendMock = jest.fn();
+		getAuditLogConfig.mockResolvedValue({ channelId: "1", enabledLogs: ["all"] });
+
+		await writeAuditLog(clientWith(send), createMockGuild(), { event: "messageDelete", title: "Message deleted" });
+
+		expect(send).not.toHaveBeenCalled();
+	});
+
+	it("does not post NSFW source content to a non-NSFW log channel", async () => {
+		const send: SendMock = jest.fn();
+		getAuditLogConfig.mockResolvedValue({ channelId: "1", enabledLogs: ["all"] });
+
+		await writeAuditLog(clientWith(send), createMockGuild(), {
+			event: "messageDelete",
+			title: "Message deleted",
+			sourceChannel: { guildId: GUILD_ID, nsfw: true, isThread: () => false } as never,
+		});
+
+		expect(send).not.toHaveBeenCalled();
+	});
+
 	it("passes description, fields and thumbnail through when given", async () => {
 		const send: SendMock = jest.fn((_payload) => Promise.resolve({}));
 		getAuditLogConfig.mockResolvedValue({ channelId: "1", enabledLogs: ["all"] });
@@ -50,7 +95,7 @@ describe("writeAuditLog", () => {
 		getAuditLogConfig.mockResolvedValue({ channelId: "1", enabledLogs: ["all"] });
 
 		await writeAuditLog(
-			clientWith(send, { isTextBased: () => true, isSendable: () => false, send }),
+			clientWith(send, { guildId: GUILD_ID, isTextBased: () => true, isSendable: () => false, send }),
 			createMockGuild(),
 			entry,
 		);

@@ -618,6 +618,16 @@
 		"title": "ログイン"
 	},
 	"auditLog": {
+		"summaryRouted": "イベントはカテゴリー別のチャンネルへ送信され、未設定のカテゴリーは {{channel}} を使います。",
+		"routesTitle": "カテゴリー別の送信先",
+		"routesBody": "イベントの種類ごとにチャンネルを選択します。既定では上のチャンネルを使い、オフではその種類を記録しません。",
+		"routeServer": "サーバー",
+		"routeMembers": "メンバー",
+		"routeModeration": "モデレーション",
+		"routeMessages": "メッセージ",
+		"routeVoice": "ボイス",
+		"routeDefault": "既定のチャンネルを使う",
+		"routeOff": "このカテゴリーをオフ",
 		"summarySome_other": "{{count, number}} 種類のサーバーイベントが {{channel}} に投稿されます。",
 		"summaryAll": "あとから追加されるものも含め、すべての種類のサーバーイベントが {{channel}} に投稿されます。",
 		"summaryOff": "ログチャンネルには何も記録されていません。",

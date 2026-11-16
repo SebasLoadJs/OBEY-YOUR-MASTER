@@ -11,7 +11,7 @@ import { type TFunction } from "i18next";
 export type GroupState = "none" | "some" | "all";
 
 export function draftFrom(config: AuditLogConfigResponse): AuditLogPut {
-	return { enabled: config.enabled, channelId: config.channelId, events: config.events };
+	return { enabled: config.enabled, channelId: config.channelId, channelIds: config.channelIds, events: config.events };
 }
 
 function ordered(events: Iterable<AuditEvent>): AuditEvent[] {
@@ -46,11 +46,13 @@ export function saveBlocked(draft: AuditLogPut, t: TFunction): string | null {
 }
 
 export function auditSummary(
-	saved: Pick<AuditLogPut, "enabled" | "channelId" | "events">,
+	saved: Pick<AuditLogPut, "enabled" | "channelId" | "channelIds" | "events">,
 	channel: string,
 	t: TFunction,
 ): string {
 	if (!saved.enabled || saved.channelId === null || saved.events.length === 0) return t("auditLog.summaryOff");
+	if (saved.channelIds !== undefined && Object.keys(saved.channelIds).length > 0)
+		return t("auditLog.summaryRouted", { channel });
 	return saved.events.length === AUDIT_EVENTS.length
 		? t("auditLog.summaryAll", { channel })
 		: t("auditLog.summarySome", { count: saved.events.length, channel });

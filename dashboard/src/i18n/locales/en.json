@@ -638,6 +638,16 @@
 		"title": "Sign in"
 	},
 	"auditLog": {
+		"summaryRouted": "Events use the channels selected by category; unassigned categories use {{channel}}.",
+		"routesTitle": "Routes by category",
+		"routesBody": "Choose a channel for each kind of event. Default uses the channel above; Off skips that category.",
+		"routeServer": "Server",
+		"routeMembers": "Members",
+		"routeModeration": "Moderation",
+		"routeMessages": "Messages",
+		"routeVoice": "Voice",
+		"routeDefault": "Use default channel",
+		"routeOff": "Off for this category",
 		"summarySome_other": "{{count, number}} kinds of server event are posted to {{channel}}.",
 		"summarySome_one": "{{count, number}} kind of server event is posted to {{channel}}.",
 		"summaryAll": "Every kind of server event is posted to {{channel}}, including ones added later.",

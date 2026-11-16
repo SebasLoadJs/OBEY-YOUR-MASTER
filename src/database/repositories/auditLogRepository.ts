@@ -1,4 +1,5 @@
 import { AuditLogConfig, type AuditLogSettings } from "@database/models/auditLog.schema";
+import { type AuditChannelRoutes } from "@testify/shared";
 
 const UPSERT = { upsert: true as const, new: true as const, lean: true as const, setDefaultsOnInsert: true as const };
 
@@ -10,10 +11,11 @@ export async function setAuditLogConfig(
 	guildId: string,
 	channelId: string,
 	enabledLogs: string[],
+	channelIds?: AuditChannelRoutes,
 ): Promise<AuditLogSettings> {
 	return AuditLogConfig.findOneAndUpdate(
 		{ guildId },
-		{ $set: { channelId, enabledLogs } },
+		{ $set: { channelId, enabledLogs, ...(channelIds === undefined ? {} : { channelIds }) } },
 		UPSERT,
 	).exec() as Promise<AuditLogSettings>;
 }

@@ -22,11 +22,12 @@ auditLog.use("*", requireGuild);
 async function configOf(guildId: string): Promise<AuditLogConfigResponse> {
 	const stored = await getAuditLogConfig(guildId);
 
-	if (stored === null) return { enabled: false, channelId: null, events: [...AUDIT_EVENTS], all: true };
+	if (stored === null) return { enabled: false, channelId: null, channelIds: {}, events: [...AUDIT_EVENTS], all: true };
 
 	return {
 		enabled: true,
 		channelId: stored.channelId,
+		channelIds: stored.channelIds ?? {},
 		events: resolveEnabled(stored.enabledLogs),
 		all: stored.enabledLogs.includes("all"),
 	};
@@ -43,7 +44,9 @@ auditLog.put("/", async (context) => {
 		// There is nowhere to post without one, and the stored record requires it.
 		if (next.channelId === null) throw badRequest("Choose a channel for the log before turning it on.");
 
-		await setAuditLogConfig(guildId, next.channelId, collapseEnabled(next.events));
+		const enabled = collapseEnabled(next.events);
+		if (next.channelIds === undefined) await setAuditLogConfig(guildId, next.channelId, enabled);
+		else await setAuditLogConfig(guildId, next.channelId, enabled, next.channelIds);
 	} else {
 		await disableAuditLog(guildId);
 	}

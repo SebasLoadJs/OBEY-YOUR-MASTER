@@ -678,6 +678,16 @@
 		"title": "Вход"
 	},
 	"auditLog": {
+		"summaryRouted": "События отправляются в каналы по категориям; остальные категории используют {{channel}}.",
+		"routesTitle": "Каналы по категориям",
+		"routesBody": "Выберите канал для каждого типа событий. По умолчанию используется канал выше; Выкл. пропускает категорию.",
+		"routeServer": "Сервер",
+		"routeMembers": "Участники",
+		"routeModeration": "Модерация",
+		"routeMessages": "Сообщения",
+		"routeVoice": "Голос",
+		"routeDefault": "Использовать основной канал",
+		"routeOff": "Отключить эту категорию",
 		"summarySome_other": "{{count, number}} вида событий сервера публикуются в {{channel}}.",
 		"summarySome_many": "{{count, number}} видов событий сервера публикуются в {{channel}}.",
 		"summarySome_few": "{{count, number}} вида событий сервера публикуются в {{channel}}.",

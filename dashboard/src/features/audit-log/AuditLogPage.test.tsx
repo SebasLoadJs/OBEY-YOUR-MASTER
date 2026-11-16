@@ -61,6 +61,21 @@ describe("the audit log page", () => {
 		expect(sent.events).toContain("messageUpdate");
 	});
 
+	it("saves a disabled message route without changing the other categories", async () => {
+		const user = userEvent.setup();
+		const captured = capturePut();
+		renderPage();
+
+		const picker = await screen.findByRole("combobox", { name: "Messages" });
+		await user.selectOptions(picker, "__off__");
+		await user.click(save());
+
+		await waitFor(() => {
+			expect(captured.body).toBeDefined();
+		});
+		expect((captured.body as AuditLogPut).channelIds).toEqual({ messages: null });
+	});
+
 	/** The draft is held until Save, so leaving with it unsaved has to be asked about. */
 	it("asks before leaving with changes unsaved, and not once they are discarded", async () => {
 		const user = userEvent.setup();

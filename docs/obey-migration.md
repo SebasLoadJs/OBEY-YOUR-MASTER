@@ -7,9 +7,12 @@ versión `2.4.4`). El reproductor, la cola, el catálogo, las letras, la
 biblioteca y el estudio musical deben proceder de OBEY. La rama de trabajo es
 `feature/obey-v2-base`; el bot OBEY actual sigue atendiendo producción.
 
-La primera integración cambia la identidad visual y el terminal.
-Ninguna ruta de música nueva está conectada todavía y este árbol **no está
-listo para desplegar**.
+La primera integración cambia la identidad visual y el terminal. La segunda
+añade los cinco destinos de logs por categoría y una comprobación de audiencia
+para mensajes y canales, con herencia de la configuración antigua. Testify
+declara 18 tipos de auditoría pero este punto de partida emite 10; ampliar la
+cobertura sigue pendiente. Ninguna ruta de música nueva está conectada todavía
+y este árbol **no está listo para desplegar**.
 
 ## Inventario de contratos
 

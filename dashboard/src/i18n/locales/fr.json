@@ -658,6 +658,16 @@
 		"title": "Connexion"
 	},
 	"auditLog": {
+		"summaryRouted": "Les événements utilisent les canaux choisis par catégorie ; les autres utilisent {{channel}}.",
+		"routesTitle": "Canaux par catégorie",
+		"routesBody": "Choisissez un canal pour chaque type d’événement. Par défaut utilise le canal ci-dessus ; Désactivé ignore cette catégorie.",
+		"routeServer": "Serveur",
+		"routeMembers": "Membres",
+		"routeModeration": "Modération",
+		"routeMessages": "Messages",
+		"routeVoice": "Vocal",
+		"routeDefault": "Utiliser le canal par défaut",
+		"routeOff": "Désactiver cette catégorie",
 		"summarySome_other": "{{count, number}} types d’événements du serveur sont publiés dans {{channel}}.",
 		"summarySome_many": "{{count, number}} de types d’événements du serveur sont publiés dans {{channel}}.",
 		"summarySome_one": "{{count, number}} type d’événement du serveur est publié dans {{channel}}.",

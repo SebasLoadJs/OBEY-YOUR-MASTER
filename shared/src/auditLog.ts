@@ -24,6 +24,32 @@ export const AUDIT_EVENTS = [
 
 export type AuditEvent = (typeof AUDIT_EVENTS)[number];
 
+export const AUDIT_CATEGORIES = ["server", "members", "moderation", "messages", "voice"] as const;
+export type AuditCategory = (typeof AUDIT_CATEGORIES)[number];
+
+export const AUDIT_EVENT_CATEGORY: Record<AuditEvent, AuditCategory> = {
+	messageDelete: "messages",
+	messageUpdate: "messages",
+	channelCreate: "server",
+	channelDelete: "server",
+	channelUpdate: "server",
+	roleCreate: "server",
+	roleDelete: "server",
+	roleUpdate: "server",
+	memberJoin: "members",
+	memberLeave: "members",
+	memberUpdate: "members",
+	banAdd: "moderation",
+	banRemove: "moderation",
+	emojiUpdate: "server",
+	guildUpdate: "server",
+	inviteUpdate: "server",
+	threadUpdate: "server",
+	voiceUpdate: "voice",
+};
+
+export type AuditChannelRoutes = Partial<Record<AuditCategory, string | null>>;
+
 export const AUDIT_GROUPS = ["Messages", "Channels", "Roles", "Members", "Server"] as const;
 
 export type AuditGroup = (typeof AUDIT_GROUPS)[number];
@@ -73,6 +99,8 @@ export interface AuditLogConfigResponse {
 	/** False when no record exists at all, which is how the bot stores "off". */
 	enabled: boolean;
 	channelId: string | null;
+	/** Missing means use channelId; null turns that category off. */
+	channelIds: AuditChannelRoutes;
 	events: AuditEvent[];
 	/** True when the guild is on the `all` shorthand, and so opted in to events added later. */
 	all: boolean;
@@ -81,6 +109,7 @@ export interface AuditLogConfigResponse {
 export const auditLogPutSchema = z.object({
 	enabled: z.boolean(),
 	channelId: snowflake.nullable(),
+	channelIds: z.partialRecord(z.enum(AUDIT_CATEGORIES), snowflake.nullable()).optional(),
 	events: z.array(z.enum(AUDIT_EVENTS)).max(AUDIT_EVENTS.length),
 });
 
@@ -88,6 +117,7 @@ export type AuditLogPut = z.infer<typeof auditLogPutSchema>;
 
 export function auditLogChanged(saved: AuditLogConfigResponse, draft: AuditLogPut): boolean {
 	if (saved.enabled !== draft.enabled || saved.channelId !== draft.channelId) return true;
+	if (AUDIT_CATEGORIES.some((category) => saved.channelIds[category] !== draft.channelIds?.[category])) return true;
 
 	return saved.events.length !== draft.events.length || draft.events.some((event) => !saved.events.includes(event));
 }

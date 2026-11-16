@@ -638,6 +638,16 @@
 		"title": "Inloggen"
 	},
 	"auditLog": {
+		"summaryRouted": "Gebeurtenissen gebruiken kanalen per categorie; overige categorieën gebruiken {{channel}}.",
+		"routesTitle": "Kanalen per categorie",
+		"routesBody": "Kies een kanaal per soort gebeurtenis. Standaard gebruikt het kanaal hierboven; Uit slaat de categorie over.",
+		"routeServer": "Server",
+		"routeMembers": "Leden",
+		"routeModeration": "Moderatie",
+		"routeMessages": "Berichten",
+		"routeVoice": "Spraak",
+		"routeDefault": "Standaardkanaal gebruiken",
+		"routeOff": "Deze categorie uitschakelen",
 		"summarySome_other": "{{count, number}} soorten servergebeurtenissen worden in {{channel}} geplaatst.",
 		"summarySome_one": "{{count, number}} soort servergebeurtenis wordt in {{channel}} geplaatst.",
 		"summaryAll": "Elke soort servergebeurtenis wordt in {{channel}} geplaatst, ook soorten die later worden toegevoegd.",

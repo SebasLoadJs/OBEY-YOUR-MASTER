@@ -658,6 +658,16 @@
 		"title": "Accesso"
 	},
 	"auditLog": {
+		"summaryRouted": "Gli eventi usano i canali scelti per categoria; le altre categorie usano {{channel}}.",
+		"routesTitle": "Canali per categoria",
+		"routesBody": "Scegli un canale per ogni tipo di evento. Predefinito usa il canale sopra; Disattivato ignora la categoria.",
+		"routeServer": "Server",
+		"routeMembers": "Membri",
+		"routeModeration": "Moderazione",
+		"routeMessages": "Messaggi",
+		"routeVoice": "Voce",
+		"routeDefault": "Usa il canale predefinito",
+		"routeOff": "Disattiva questa categoria",
 		"summarySome_other": "{{count, number}} tipi di eventi del server vengono pubblicati in {{channel}}.",
 		"summarySome_many": "{{count, number}} di tipi di eventi del server vengono pubblicati in {{channel}}.",
 		"summarySome_one": "{{count, number}} tipo di evento del server viene pubblicato in {{channel}}.",

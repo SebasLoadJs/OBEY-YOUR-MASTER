@@ -1,5 +1,6 @@
 export * from "./announcements.util";
 export * from "./antiLinkPanel.util";
+export * from "./auditAudience.util";
 export * from "./auditLabels.util";
 export * from "./auditLog.util";
 export * from "./auditPanel.util";

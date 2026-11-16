@@ -638,6 +638,16 @@
 		"title": "Anmelden"
 	},
 	"auditLog": {
+		"summaryRouted": "Ereignisse nutzen die Kanäle ihrer Kategorie; Kategorien ohne eigenen Kanal nutzen {{channel}}.",
+		"routesTitle": "Kanäle nach Kategorie",
+		"routesBody": "Wähle einen Kanal für jede Ereignisart. Standard nutzt den Kanal oben; Aus überspringt die Kategorie.",
+		"routeServer": "Server",
+		"routeMembers": "Mitglieder",
+		"routeModeration": "Moderation",
+		"routeMessages": "Nachrichten",
+		"routeVoice": "Sprache",
+		"routeDefault": "Standardkanal verwenden",
+		"routeOff": "Für diese Kategorie aus",
 		"summarySome_other": "{{count, number}} Arten von Server-Ereignissen werden in {{channel}} gepostet.",
 		"summarySome_one": "{{count, number}} Art von Server-Ereignis wird in {{channel}} gepostet.",
 		"summaryAll": "Jede Art von Server-Ereignis wird in {{channel}} gepostet, auch später hinzugefügte.",

@@ -8,9 +8,11 @@ export default defineEvent({
 	name: Events.MessageDelete,
 	async run(client: TestifyClient, message: Message | PartialMessage) {
 		if (!message.guild || message.author?.bot === true) return;
+		if (message.channel.isDMBased()) return;
 
 		await writeAuditLog(client, message.guild, {
 			event: "messageDelete",
+			sourceChannel: message.channel,
 			title: "Message deleted",
 			tone: "deleted",
 			fields: [

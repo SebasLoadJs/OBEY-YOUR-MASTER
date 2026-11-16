@@ -26,6 +26,7 @@ import {
 export const auditLogConfig: AuditLogConfigResponse = {
 	enabled: true,
 	channelId: "400000000000000001",
+	channelIds: {},
 	events: ["messageDelete", "banAdd"],
 	all: false,
 };

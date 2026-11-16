@@ -8,10 +8,12 @@ export default defineEvent({
 	name: Events.MessageUpdate,
 	async run(client: TestifyClient, before: Message | PartialMessage, after: Message | PartialMessage) {
 		if (!after.guild || after.author?.bot === true) return;
+		if (after.channel.isDMBased()) return;
 		if (before.content === after.content) return;
 
 		await writeAuditLog(client, after.guild, {
 			event: "messageUpdate",
+			sourceChannel: after.channel,
 			title: "Message edited",
 			tone: "updated",
 			fields: [
