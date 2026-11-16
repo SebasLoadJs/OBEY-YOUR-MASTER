@@ -15,3 +15,5 @@ export * from "./musicSource.util";
 export * from "./musicSources.util";
 export * from "./musicSystemPanel.util";
 export * from "./musicTypeahead.util";
+export * from "./musicNodes.util";
+export * from "./musicSnapshot.util";

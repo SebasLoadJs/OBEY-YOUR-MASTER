@@ -38,6 +38,7 @@ export * from "./memberDetail";
 export * from "./members";
 export * from "./modmail";
 export * from "./music";
+export * from "./musicPlayer";
 export * from "./notices";
 export * from "./places";
 export * from "./problems";

@@ -14,6 +14,14 @@ declara 18 tipos de auditoría pero este punto de partida emite 10; ampliar la
 cobertura sigue pendiente. Ninguna ruta de música nueva está conectada todavía
 y este árbol **no está listo para desplegar**.
 
+El puerto musical comienza con un contrato de estados y revisiones compartido,
+un adaptador para la respuesta pública de OBEY, la configuración validada de
+nodos NyxLink y lectura compatible de `MusicGuild` y `MusicSession`. El gestor
+aún no arranca en Testify: siguen pendientes los comandos, la escritura y
+recuperación de sesiones, el catálogo, la biblioteca y el canal WebSocket
+autenticado. Las credenciales de los nodos deben llegar por secretos del
+entorno, nunca desde el registro antiguo incluido en el código.
+
 ## Inventario de contratos
 
 | Capacidad             | OBEY actual                                               | Testify v2                                   | Trabajo necesario                                                                                      |
@@ -87,3 +95,5 @@ son conceptos sin aprobar; solo identifica al personaje V6 como aprobado.
 
 Fuente base: <https://github.com/Kkkermit/Testify>. Su licencia MIT exige
 conservar su aviso de copyright y permiso en las copias sustanciales.
+NyxLink `0.1.0-dev.2` declara licencia OSL-3.0; conservar su licencia y revisar
+las obligaciones de redistribución antes de publicar la nueva base.

@@ -1,0 +1,89 @@
+import { isIP } from "node:net";
+import { type Client } from "discord.js";
+import { Connectors, Manager, type IManagerNodeConfig } from "nyxlink";
+import { z } from "zod";
+
+const nodeSchema = z.object({
+	id: z.string().regex(/^[a-z][a-z0-9-]{1,40}$/),
+	host: z.string().min(1).max(253),
+	port: z.number().int().min(1).max(65_535),
+	password: z.string().min(1).max(2_048),
+	secure: z.boolean(),
+	visibility: z.enum(["private", "public"]),
+	priority: z.number().min(0).max(1_000).optional(),
+	enabled: z.boolean().optional(),
+});
+
+export type MusicNodeConfig = z.infer<typeof nodeSchema>;
+
+function validHost(host: string): boolean {
+	return isIP(host) !== 0 || /^[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*$/.test(host);
+}
+
+/** Reads node credentials from runtime configuration without copying a private registry into source control. */
+export function parseMusicNodes(value: string): MusicNodeConfig[] {
+	let parsed: unknown;
+	try {
+		parsed = JSON.parse(value) as unknown;
+	} catch {
+		throw new Error("invalid_music_nodes");
+	}
+	const result = z.array(nodeSchema).min(1).max(20).safeParse(parsed);
+	if (!result.success) throw new Error("invalid_music_nodes");
+	const ids = new Set<string>();
+	for (const node of result.data) {
+		if (!validHost(node.host) || (node.visibility === "public" && !node.secure) || ids.has(node.id))
+			throw new Error("invalid_music_nodes");
+		ids.add(node.id);
+	}
+	if (result.data.every((node) => node.enabled === false)) throw new Error("no_audio_nodes_configured");
+	return result.data;
+}
+
+export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Manager {
+	const configured: IManagerNodeConfig[] = nodes
+		.filter((node) => node.enabled !== false)
+		.map((node) => ({
+			identifier: node.id,
+			host: node.host,
+			port: node.port,
+			password: node.password,
+			secure: node.secure,
+			...(node.priority === undefined ? {} : { priority: node.priority }),
+		}));
+	const manager = new Manager({
+		nodes: configured,
+		options: {
+			database: { type: "memory" },
+			resume: true,
+			resumeTimeout: 60_000,
+			spotify: { enabled: false },
+			deezer: { enabled: false },
+			node: {
+				selectionStrategy: "leastLoad",
+				autoMovePlayers: true,
+				avoidUnhealthyNodes: true,
+				retryAmount: 20,
+				retryDelay: 5_000,
+				failover: { maxAttempts: 3, retryDelayMs: 250, preserveOnFailure: true },
+			},
+			search: { defaultPlatform: "youtubemusic", resultLimit: 50, timeoutMs: 8_000 },
+			sources: {
+				disabledSources: ["jiosaavn", "soundcloud", "deezer", "pornhub", "soundgasm", "hentai", "nsfw", "tts"],
+			},
+			defaultPlayer: { selfDeaf: true, autoPlay: false, historySize: 10 },
+			playerHealth: {
+				checkInterval: 30_000,
+				silenceTimeout: 120_000,
+				maxStuckCount: 4,
+				maxSilentCount: 3,
+				autoRecover: true,
+				resumeDebounce: 1_500,
+			},
+			voiceConnection: { timeout: 15_000, autoReconnect: true, maxReconnectAttempts: 3, reconnectDelay: 2_500 },
+			trackHandling: { autoSkipOnError: false, skipStuckTracks: false, retryFailedTracks: true, maxRetryAttempts: 3 },
+		},
+	});
+	manager.use(new Connectors.DiscordJs(), client);
+	return manager;
+}
