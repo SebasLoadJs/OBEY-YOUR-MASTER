@@ -6,6 +6,9 @@ const CONFIG_DIR = __dirname
 
 const nodeSchema = z.object({
   identifier: z.string().min(1),
+  id: z.string().optional(),
+  label: z.string().optional(),
+  visibility: z.enum(['private', 'public']).optional(),
   host: z.string().min(1),
   port: z.number().int().positive(),
   password: z.string().default(''),
@@ -80,15 +83,17 @@ function applyNodeEnvOverrides(nodes, env) {
   const host = env.LAVALINK_HOST
   const port = env.LAVALINK_PORT ? Number(env.LAVALINK_PORT) : null
   const password = env.LAVALINK_PASSWORD
-  return nodes.map((node, index) => {
+  return nodes.map(node => {
+    const isLocal = ['127.0.0.1', 'localhost', '::1'].includes(node.host.toLowerCase())
     const resolvedPassword =
-      node.password || (index === 0 && password ? password : '')
-    if (index === 0 && (host || port || password)) {
+      node.password || (isLocal && password ? password : '')
+    if (isLocal && (host || port || password)) {
       return {
         ...node,
         host: host || node.host,
         port: Number.isFinite(port) && port > 0 ? port : node.port,
         password: resolvedPassword,
+        visibility: node.visibility || 'private',
       }
     }
     return { ...node, password: resolvedPassword }

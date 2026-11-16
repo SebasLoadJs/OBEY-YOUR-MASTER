@@ -90,7 +90,7 @@ function initializeNodes(client, config, options = {}) {
     },
   })
   client.nyxlink = manager
-  const pool = createNodePool(entries, { defaultNodeId: env.LAVALINK_DEFAULT_NODE || 'auto',
+  const pool = createNodePool(entries, { defaultNodeId: env.LAVALINK_DEFAULT_NODE || config.clientsettings?.defaultNodeId || 'auto',
     preferenceFor: guildId => (guildId ? client.music?.getState(guildId)?.nodePreference : null) || 'auto' })
   client.nodePool = pool
   pool.attach(manager)

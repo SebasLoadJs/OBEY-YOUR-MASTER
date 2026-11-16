@@ -11,8 +11,8 @@ module.exports = async function nodesCommand(client, context, nodeId) {
     const labels = { online: 'Disponible', offline: 'Sin conexión', connecting: 'Conectando', disabled: 'Desactivada' }
     const preference = view.nodes.find(node => node.id === view.preferenceId)?.label || 'Automático'
     const current = view.nodes.find(node => node.id === view.currentId)?.label || 'Automático'
-    const rows = view.nodes.map(node => `**${node.label}** · ${labels[node.status] || 'Sin conexión'} · \`${node.id}\``)
+    const rows = view.nodes.map(node => `**${node.label}**${node.visibility === 'private' ? ' (interno)' : ''} · ${labels[node.status] || 'Sin conexión'} · \`${node.id}\``)
     return reply({ embeds: [new EmbedBuilder().setColor(0x98a3ff).setTitle('Conexiones de música')
-      .setDescription(`Preferencia: **${preference}**\nConexión actual: **${current}**\n\n${rows.join('\n') || 'Aún no hay conexiones públicas configuradas.'}\n\nUsa \`nodes auto\` o \`nodes ID\` para guardar una preferencia.`)] })
+      .setDescription(`Preferencia: **${preference}**\nConexión actual: **${current}**\n\n${rows.join('\n') || 'Aún no hay conexiones configuradas.'}\n\nUsa \`nodes auto\` o \`nodes ID\` para guardar una preferencia pública. Los nodos internos se eligen automáticamente.`)] })
   } catch { return reply({ content: 'No se pudo aplicar la selección. Consulta las conexiones disponibles y vuelve a intentarlo.' }) }
 }

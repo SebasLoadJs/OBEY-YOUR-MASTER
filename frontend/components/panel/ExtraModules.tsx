@@ -21,6 +21,7 @@ import { OBEY_INPUT_CLASS } from '../ui/Controls'
 interface AudioNodeItem {
   id: string
   label: string
+  visibility?: 'public' | 'private'
   status: 'online' | 'disabled' | 'connecting' | 'offline' | string
   version: string | null
   ping?: number | null
@@ -190,6 +191,11 @@ export function NodesModule({ guildId, csrfToken }: { guildId: string; csrfToken
                       }`}
                     />
                     <span className="truncate text-sm font-bold text-white">{node.label || node.id}</span>
+                    {node.visibility === 'private' && (
+                      <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-zinc-300">
+                        Interno
+                      </span>
+                    )}
                     {isActive && (
                       <span className="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-200">
                         Activo ahora
@@ -231,11 +237,11 @@ export function NodesModule({ guildId, csrfToken }: { guildId: string; csrfToken
                 </div>
                 <button
                   type="button"
-                  disabled={!isOnline || isPreferred || switchingId !== null}
+                  disabled={node.visibility === 'private' || !isOnline || isPreferred || switchingId !== null}
                   onClick={() => void selectNode(node.id)}
                   className="shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-500 hover:border-rose-500 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {switchingId === node.id ? 'Cambiando…' : isPreferred ? 'Seleccionado' : 'Usar nodo'}
+                  {node.visibility === 'private' ? 'Modo automático' : switchingId === node.id ? 'Cambiando…' : isPreferred ? 'Seleccionado' : 'Usar nodo'}
                 </button>
               </div>
             )

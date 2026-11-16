@@ -101,32 +101,22 @@ module.exports = (app, client, {
     wrap(async (req, res) => ok(res, await require('./catalog/discover').fetchChart(req.query.genreId || '0'))))
 
   app.get('/api/music/recommendations/:guildId', apiAuth, requireFreshGuildPermissions, guildAccess, wrap(async (req, res) => {
-    const { allowedMusicTrack } = require('./nodes/config')
+    const { chooseSeeds, mergeRecommendations } = require('./recommendationFeed')
     const state = music()?.getState?.(req.params.guildId)
-    const liked = await repository.getLikedSongs(uid(req), 20).catch(() => [])
-    const usable = tracks => tracks.filter(track => allowedMusicTrack(track) && !(track.info || track).isStream)
-    const likes = usable(liked)
-    const recent = usable([state?.currentTrack, ...(state?.history || [])].filter(Boolean))
-    const seeds = [], artists = new Set()
-    for (const track of likes.length ? likes : recent) {
-      const author = String((track.info || track).author || '').toLowerCase()
-      if (!author || artists.has(author)) continue
-      artists.add(author); seeds.push(track)
-      if (seeds.length === 2) break
-    }
+    const [liked, userRecent, persistedGuildRecent] = await Promise.all([
+      repository.getLikedSongs(uid(req)).catch(() => []),
+      repository.getRecentlyPlayed(uid(req), 30).catch(() => []),
+      repository.getGuildRecentlyPlayed(req.params.guildId, 30).catch(() => []),
+    ])
+    const guildRecent = [state?.currentTrack, ...(state?.history || []), ...persistedGuildRecent].filter(Boolean)
+    const personalSeeds = chooseSeeds([...liked, ...userRecent])
+    const seeds = personalSeeds.length ? personalSeeds : chooseSeeds(guildRecent)
     const signal = AbortSignal.timeout(10000)
     const pools = await Promise.all(seeds.map(seed => music()?.recommend?.(seed, req.session.user, { guildId: req.params.guildId, signal })
       .then(result => result?.tracks || []).catch(() => []) || []))
-    const seen = new Set(), tracks = []
-    for (let index = 0; index < 20 && tracks.length < 10; index++) {
-      for (const pool of pools) {
-        const track = pool[index], key = track?.info?.uri
-        if (!key || seen.has(key)) continue
-        seen.add(key); tracks.push(require('./utils').normalizePublicTrack(track))
-        if (tracks.length === 10) break
-      }
-    }
-    ok(res, { basis: likes.length ? 'likes' : seeds.length ? 'guild_history' : 'none', tracks })
+    const tracks = mergeRecommendations(pools, [...liked, ...userRecent, ...guildRecent])
+      .map(require('./utils').normalizePublicTrack)
+    ok(res, { basis: personalSeeds.length ? 'personal' : seeds.length ? 'guild_history' : 'none', tracks })
   }))
   app.get('/api/music/recent', apiAuth, wrap(async (req, res) => ok(res, await repository.getRecentlyPlayed(uid(req), Math.max(1, Math.min(100, Number(req.query.limit) || 20))))))
 

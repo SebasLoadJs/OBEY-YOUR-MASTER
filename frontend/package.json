@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "rm -rf .next/server/route-cache && next build && rm -rf .next/server/route-cache",
+    "build": "node scripts/clean-route-cache.js && next build && node scripts/clean-route-cache.js",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit"
   },
@@ -22,6 +22,8 @@
     "@types/node": "^22.15.29",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4.1.10",
     "typescript": "^5.9.3"
   }

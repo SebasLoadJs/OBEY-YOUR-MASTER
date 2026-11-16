@@ -108,6 +108,7 @@ export function MusicStudio({
 
   const [library, setLibrary] = useState<LibrarySnapshot | null>(null)
   const [recommendations, setRecommendations] = useState<Track[]>([])
+  const [recommendationBasis, setRecommendationBasis] = useState<'personal' | 'guild_history' | 'none'>('none')
   const [discover, setDiscover] = useState<DiscoverCatalog | null>(null)
   const [discoverLoading, setDiscoverLoading] = useState(false)
   const [discoverGenreId, setDiscoverGenreId] = useState('0')
@@ -257,14 +258,20 @@ export function MusicStudio({
         if (!cancelled) setVoiceChannels([])
       })
 
-    request<{ success: boolean; data?: { tracks?: Track[] } }>(
+    request<{ success: boolean; data?: { tracks?: Track[]; basis?: 'personal' | 'guild_history' | 'none' } }>(
       `/api/music/recommendations/${activeGuild.id}`,
     )
       .then((res) => {
-        if (!cancelled) setRecommendations(res?.data?.tracks || [])
+        if (!cancelled) {
+          setRecommendations(res?.data?.tracks || [])
+          setRecommendationBasis(res?.data?.basis || 'none')
+        }
       })
       .catch(() => {
-        if (!cancelled) setRecommendations([])
+        if (!cancelled) {
+          setRecommendations([])
+          setRecommendationBasis('none')
+        }
       })
 
     setDiscoverGenreId('0')
@@ -805,7 +812,7 @@ export function MusicStudio({
                           })}
                         </div>
                       ) : !instantLoading ? (
-                        <p className="px-2 py-2 text-xs text-zinc-500">Presiona Enter para buscar "{query.trim()}"</p>
+                        <p className="px-2 py-2 text-xs text-zinc-500">Presiona Enter para buscar «{query.trim()}»</p>
                       ) : null}
                     </div>
                   ) : null}
@@ -1024,6 +1031,7 @@ export function MusicStudio({
               <HomeDiscoveryView
                 recent={activeLibrary?.recent || state?.history || []}
                 recommendations={recommendations}
+                recommendationBasis={recommendationBasis}
                 discover={discover}
                 discoverLoading={discoverLoading}
                 activeGenreId={discoverGenreId}
@@ -1768,6 +1776,7 @@ function SearchResultsView({
 function HomeDiscoveryView({
   recent,
   recommendations,
+  recommendationBasis,
   discover,
   discoverLoading,
   activeGenreId,
@@ -1782,6 +1791,7 @@ function HomeDiscoveryView({
 }: {
   recent: Track[]
   recommendations: Track[]
+  recommendationBasis: 'personal' | 'guild_history' | 'none'
   discover: DiscoverCatalog | null
   discoverLoading: boolean
   activeGenreId: string
@@ -1801,6 +1811,7 @@ function HomeDiscoveryView({
   const liveAlbums = discover?.albums || []
   const liveArtists = discover?.artists || []
   const liveGenres = discover?.genres || []
+  const moreRecommendations = recommendations.slice(3)
 
   return (
     <div className="space-y-8">
@@ -1853,23 +1864,28 @@ function HomeDiscoveryView({
         ) : null}
       </section>
 
-      {recent.length > 0 && recommendations.length > 0 ? (
+      {recommendations.length > 0 ? (
         <section>
           <div className="mb-3">
-            <h2 className="text-lg font-bold text-white">Basado en lo que escuchaste</h2>
+            <h2 className="text-lg font-bold text-white">Para seguir escuchando</h2>
             <p className="mt-0.5 text-xs text-zinc-400">
-              Escuchaste recientemente a <span className="font-semibold text-zinc-200">{recent[0].author}</span>
+              {recommendationBasis === 'personal' ? 'Inspirado en tus Me gusta y escuchas recientes' : 'Inspirado en lo que escucha este servidor'}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {recommendations.slice(0, 3).map((track, idx) => {
               const art = safeImageUrl(track.artworkUrl)
               return (
-                <button
+                <motion.button
                   key={`${track.uri || track.title}-rythm-${idx}`}
                   type="button"
                   onClick={() => onPlayUri(track.uri, track.title, track)}
-                  className="group relative aspect-[16/11] overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 text-left shadow-lg transition hover:border-white/25"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, delay: idx * 0.06 }}
+                  whileHover={{ y: -4 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group relative aspect-[16/11] overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 text-left shadow-lg transition-colors hover:border-rose-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400"
                 >
                   {art ? (
                     <img
@@ -1882,8 +1898,8 @@ function HomeDiscoveryView({
                       <Disc3 className="h-10 w-10" />
                     </div>
                   )}
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-black/55 px-4 py-3 backdrop-blur-xl">
-                    <div className="min-w-0 flex-1 text-center">
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black via-black/80 to-transparent px-4 pb-4 pt-12">
+                    <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-white">{track.title}</p>
                       <p className="truncate text-xs text-zinc-300">{track.author}</p>
                     </div>
@@ -1891,24 +1907,24 @@ function HomeDiscoveryView({
                   <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white opacity-0 shadow-lg transition group-hover:opacity-100">
                     <Play className="h-4 w-4 fill-current" />
                   </span>
-                </button>
+                </motion.button>
               )
             })}
           </div>
         </section>
       ) : null}
 
-      {recommendations.length > 0 ? (
+      {moreRecommendations.length > 0 ? (
         <section>
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-rose-400" />
-              <h2 className="text-lg font-bold text-white">Recomendaciones para ti</h2>
+              <h2 className="text-lg font-bold text-white">{recommendationBasis === 'personal' ? 'Descubrimientos para ti' : 'Descubrimientos para este servidor'}</h2>
             </div>
-            <span className="text-[11px] text-zinc-500">{recommendations.length} pistas</span>
+            <span className="text-[11px] text-zinc-500">{moreRecommendations.length} pistas</span>
           </div>
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            {recommendations.slice(0, 10).map((track, idx) => {
+            {moreRecommendations.slice(0, 10).map((track, idx) => {
               const art = safeImageUrl(track.artworkUrl)
               const liked = isLiked(track)
               return (
@@ -2119,7 +2135,7 @@ function HomeDiscoveryView({
         <section>
           <div className="mb-3 flex items-center gap-2">
             <Disc3 className="h-4 w-4 text-rose-400" />
-            <h2 className="text-lg font-bold text-white">Álbumes populares</h2>
+            <h2 className="text-lg font-bold text-white">Álbumes populares en Deezer</h2>
           </div>
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {liveAlbums.slice(0, 10).map((album, idx) => {
@@ -2160,7 +2176,7 @@ function HomeDiscoveryView({
         <section>
           <div className="mb-3 flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-rose-400" />
-            <h2 className="text-lg font-bold text-white">Artistas destacados</h2>
+            <h2 className="text-lg font-bold text-white">Artistas populares en Deezer</h2>
           </div>
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
             {liveArtists.slice(0, 10).map((artist, idx) => {

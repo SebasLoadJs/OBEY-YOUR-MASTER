@@ -138,16 +138,17 @@ function createNodePool(entries, { preferenceFor = () => 'auto', now = Date.now,
     readInfo(node.identifier)
     pingNode(node.identifier).catch(() => {})
   }
-  function view(guildId) {
+  function view(guildId, { includePrivate = false } = {}) {
     const active = manager?.players.get(guildId)?.node || candidates(guildId)[0]
     return {
       preferenceId: publicId(preferenceFor(guildId)),
-      currentId: publicId(nodeId(active)),
-      nodes: entries.filter(entry => entry.visibility === 'public').map(entry => {
+      currentId: includePrivate ? nodeId(active) : publicId(nodeId(active)),
+      nodes: entries.filter(entry => includePrivate || entry.visibility === 'public').map(entry => {
         const node = manager?.nodes.nodes.get(entry.id)
         return {
           id: entry.id,
           label: entry.label,
+          visibility: entry.visibility,
           status: !entry.enabled ? 'disabled' : available(entry.id) ? 'online' : node && !node.destroyed ? 'connecting' : 'offline',
           version: currentInfo(entry.id)?.version?.semver || null,
           ...formatNodeStats(entry.id, node),

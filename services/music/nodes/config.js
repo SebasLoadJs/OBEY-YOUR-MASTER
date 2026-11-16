@@ -52,16 +52,22 @@ function loadNodeConfig({ env = process.env, legacyNodes = [], readFile = file =
   const privateEnabled = String(env.LAVALINK_PRIVATE_ENABLED ?? 'true').toLowerCase()
   if (!['true', 'false', 'auto'].includes(privateEnabled)) throw new Error('invalid_private_node_setting')
   const allowPrivate = privateEnabled !== 'false'
-  const hasAutoCredentials = Boolean(env.LAVALINK_HOST && String(env.LAVALINK_PASSWORD || '').trim())
-  if ((privateEnabled === 'true' && env.LAVALINK_HOST) || (privateEnabled === 'auto' && hasAutoCredentials)) {
+  const configured = legacyNodes.map((node, index) => {
+    const local = ['127.0.0.1', 'localhost', '::1'].includes(String(node.host || '').toLowerCase())
+    const visibility = node.visibility || (local || !node.secure ? 'private' : 'public')
+    const slug = String(node.identifier || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    return { id: node.id || (/^[a-z][a-z0-9-]{1,40}$/.test(slug) ? slug : `node-${index + 1}`),
+      label: node.label || node.identifier, host: node.host, port: node.port, password: node.password,
+      secure: typeof node.secure === 'string' ? node.secure.toLowerCase() === 'true' : Boolean(node.secure),
+      visibility, priority: node.priority ?? index + 10, enabled: node.enabled }
+  })
+  values.push(...configured)
+  const hasLocalNode = configured.some(node => node.visibility === 'private')
+  const hasEnvCredentials = Boolean(env.LAVALINK_HOST && String(env.LAVALINK_PASSWORD || '').trim())
+  if (allowPrivate && !hasLocalNode && configured.length === 0 && hasEnvCredentials) {
     values.push({ id: 'private-primary', label: 'Principal interno', host: env.LAVALINK_HOST, port: Number(env.LAVALINK_PORT || 2333), password: env.LAVALINK_PASSWORD,
       secure: String(env.LAVALINK_SECURE || 'false').toLowerCase() === 'true', visibility: 'private', priority: 0 })
-  } else if (allowPrivate) {
-    for (const [index, node] of legacyNodes.entries()) {
-      if (privateEnabled === 'auto' && (!node?.host || !String(node?.password || '').trim())) continue
-      values.push({ id: 'private-' + index, label: 'Interno', host: node.host, port: Number(node.port || 2333), password: node.password,
-        secure: typeof node.secure === 'string' ? node.secure.toLowerCase() === 'true' : Boolean(node.secure), visibility: 'private', priority: index })
-    }
   }
   if (env.LAVALINK_NODES_FILE) {
     const text = readFile(env.LAVALINK_NODES_FILE)

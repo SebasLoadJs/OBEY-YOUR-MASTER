@@ -147,7 +147,7 @@ module.exports = client => {
     getState, getPublicState: publicState, playerStates, liveMessages,
     getPlayer: active,
     getNode(id) { const node = active(id)?.node; return isNodeReady(node) ? node : client.nodePool ? client.nodePool.choose(id) : manager.nodes.findNode() },
-    getNodes(id) { return client.nodePool?.view(id) },
+    getNodes(id) { return client.nodePool?.view(id, { includePrivate: true }) },
     getCatalogMetrics() { return require('./catalog/telemetry').catalogTelemetry(client).snapshot() },
     getLyricsOptions(id) {
       const state = getState(id), node = active(id)?.node
@@ -455,7 +455,7 @@ module.exports = client => {
           await sessions.save(id, { ...state, nodePreference: selectedNodeId })
           state.nodePreference = selectedNodeId
         } finally { state.nodeTransition = false; confirmed(id) }
-        return client.nodePool.view(id)
+        return client.nodePool.view(id, { includePrivate: true })
       })
     },
     async sendNowPlaying(guildId, track) {

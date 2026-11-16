@@ -9,6 +9,7 @@ const UserStats   = require('../../database/schemas/UserStatsSchema')
 const UserVote    = require('../../database/schemas/UserVoteSchema')
 const Playlist    = require('../../database/schemas/PlaylistSchema')
 const LikedSongs  = require('../../database/schemas/LikedSongsSchema')
+const MusicHistory = require('../../database/schemas/MusicHistorySchema')
 
 const DEFAULT_LOCALE = process.env.LANGUAGE || 'es-ES'
 const VOTE_HOURS = 12
@@ -162,6 +163,11 @@ class MusicDatabase {
 
   async getRecentlyPlayed(userId, limit = 10, options = {}) {
     return TrackStats.find({ userId }).sort({ lastPlayed: -1 }).limit(limit).lean().catch(error => { if (options.strict) throw error; return [] })
+  }
+
+  async getGuildRecentlyPlayed(guildId, limit = 30, options = {}) {
+    return MusicHistory.find({ guildId }).sort({ lastPlayed: -1 }).limit(limit).lean()
+      .catch(error => { if (options.strict) throw error; return [] })
   }
 
   async clearRecentlyPlayed(userId) {
