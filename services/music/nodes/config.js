@@ -1,5 +1,6 @@
 const fs = require('node:fs')
 const net = require('node:net')
+const path = require('node:path')
 const { isYouTubeShort, isYouTubeChannel } = require('../recordings')
 const ADULT_SOURCES = new Set(['pornhub', 'soundgasm', 'hentai', 'nsfw'])
 // HTTP is the transport for radio; ytdlp is the existing YouTube audio adapter.
@@ -49,7 +50,7 @@ function validateNodes(values) {
 }
 function loadNodeConfig({ env = process.env, legacyNodes = [], readFile = file => fs.readFileSync(file, 'utf8') } = {}) {
   const values = []
-  const privateEnabled = String(env.LAVALINK_PRIVATE_ENABLED ?? 'true').toLowerCase()
+  const privateEnabled = String(env.LAVALINK_PRIVATE_ENABLED ?? 'auto').toLowerCase()
   if (!['true', 'false', 'auto'].includes(privateEnabled)) throw new Error('invalid_private_node_setting')
   const allowPrivate = privateEnabled !== 'false'
   const configured = legacyNodes.map((node, index) => {
@@ -70,13 +71,13 @@ function loadNodeConfig({ env = process.env, legacyNodes = [], readFile = file =
     values.push({ id: 'private-primary', label: 'Principal interno', host: env.LAVALINK_HOST, port: Number(env.LAVALINK_PORT || 2333), password: env.LAVALINK_PASSWORD,
       secure: String(env.LAVALINK_SECURE || 'false').toLowerCase() === 'true', visibility: 'private', priority: 0 })
   }
-  if (env.LAVALINK_NODES_FILE) {
-    const text = readFile(env.LAVALINK_NODES_FILE)
-    if (Buffer.byteLength(text) > 100000) throw new Error('node_registry_too_large')
-    const registry = JSON.parse(text)
-    if (registry.version !== 1 || !Array.isArray(registry.nodes)) throw new Error('invalid_node_registry_version')
-    values.push(...registry.nodes)
-  }
-  return validateNodes(allowPrivate ? values : values.filter(node => node.visibility === 'public'))
+  const text = readFile(path.join(__dirname, 'registry.json'))
+  if (Buffer.byteLength(text) > 100000) throw new Error('node_registry_too_large')
+  const registry = JSON.parse(text)
+  if (registry.version !== 1 || !Array.isArray(registry.nodes)) throw new Error('invalid_node_registry_version')
+  const registryIds = new Set(registry.nodes.map(node => node.id))
+  const registryHosts = new Set(registry.nodes.map(node => `${String(node.host).toLowerCase()}:${node.port}`))
+  const merged = [...values.filter(node => !registryIds.has(node.id) && !registryHosts.has(`${String(node.host).toLowerCase()}:${node.port}`)), ...registry.nodes]
+  return validateNodes(allowPrivate ? merged : merged.filter(node => node.visibility === 'public'))
 }
 module.exports = { validateNodes, loadNodeConfig, assertMusicQuery, allowedMusicTrack }

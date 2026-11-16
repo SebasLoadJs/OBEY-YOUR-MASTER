@@ -65,7 +65,7 @@ function scheduleAutoPrivateProbes({ manager, privateEntries, probeNode, delaysM
 
 function initializeNodes(client, config, options = {}) {
   const env = options.env || process.env
-  const privateMode = String(env.LAVALINK_PRIVATE_ENABLED ?? 'true').toLowerCase()
+  const privateMode = String(env.LAVALINK_PRIVATE_ENABLED ?? 'auto').toLowerCase()
   const entries = loadNodeConfig({ env, legacyNodes: config.clientsettings?.nodes || [] })
   const enabledEntries = entries.filter(entry => entry.enabled)
   if (!enabledEntries.length) throw Error('no_audio_nodes_configured')
@@ -90,7 +90,11 @@ function initializeNodes(client, config, options = {}) {
     },
   })
   client.nyxlink = manager
-  const pool = createNodePool(entries, { defaultNodeId: env.LAVALINK_DEFAULT_NODE || config.clientsettings?.defaultNodeId || 'auto',
+  const requestedDefault = env.LAVALINK_DEFAULT_NODE || config.clientsettings?.defaultNodeId || 'auto'
+  const defaultNodeId = requestedDefault === 'auto' || entries.some(entry => entry.id === requestedDefault && entry.enabled && entry.visibility === 'public')
+    ? requestedDefault : 'auto'
+  if (defaultNodeId !== requestedDefault) console.warn(`[Audio] Nodo predeterminado ${requestedDefault} no disponible; se usará Auto.`)
+  const pool = createNodePool(entries, { defaultNodeId,
     preferenceFor: guildId => (guildId ? client.music?.getState(guildId)?.nodePreference : null) || 'auto' })
   client.nodePool = pool
   pool.attach(manager)
