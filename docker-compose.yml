@@ -13,7 +13,7 @@ services:
       retries: 3
       start_period: 20s
 
-  # Opcional: Lavalink local desactivado por defecto (el bot carga config/nodes.json).
+  # Opcional: Lavalink local desactivado por defecto; los nodos públicos vienen del registro de runtime.
   # Para activarlo por defecto: descomenta este servicio (y "- obey-audio-lavalink" en depends_on).
   # obey-audio-lavalink:
   #   build: ./lavalink
@@ -81,10 +81,12 @@ services:
       LAVALINK_HOST: ${LAVALINK_HOST:-127.0.0.1}
       LAVALINK_PORT: ${LAVALINK_PORT:-2333}
       LAVALINK_DEFAULT_NODE: ${LAVALINK_DEFAULT_NODE:-auto}
+      LAVALINK_NODES_FILE: /app/runtime-nodes/nodes.json
       OBEY_EMOJI_MAP_FILE: /app/runtime-emojis/application-emojis.json
       OBEY_GLOBAL_CONFIG_DIR: /app/runtime-configuration
       OBEY_OWNER_RESTART_ENABLED: "true"
     volumes:
+      - ./.runtime/nodes:/app/runtime-nodes:ro
       - ./.runtime/emojis:/app/runtime-emojis:ro
       - ./.runtime/global-configuration:/app/runtime-configuration:rw
     mem_limit: 1200m

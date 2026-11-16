@@ -19,3 +19,15 @@ test('disabling local Lavalink retains configured remote nodes', () => {
   const loaded = loadNodeConfig({ env: { LAVALINK_PRIVATE_ENABLED: 'false' }, legacyNodes: nodes })
   assert.deepEqual(loaded.map(node => node.id), ['music-europa'])
 })
+
+test('runtime public registry loads when the optional local node lacks credentials', () => {
+  const loaded = loadNodeConfig({
+    env: { LAVALINK_PRIVATE_ENABLED: 'auto', LAVALINK_NODES_FILE: '/app/runtime-nodes/nodes.json' },
+    legacyNodes: [{ ...nodes[0], password: '' }],
+    readFile: () => JSON.stringify({ version: 1, nodes: [{
+      id: 'public-primary', label: 'Primary', host: 'music.example.org', port: 443,
+      password: 'provider-password', secure: true, visibility: 'public',
+    }] }),
+  })
+  assert.deepEqual(loaded.map(node => node.id), ['public-primary'])
+})

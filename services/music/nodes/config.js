@@ -62,8 +62,9 @@ function loadNodeConfig({ env = process.env, legacyNodes = [], readFile = file =
       secure: typeof node.secure === 'string' ? node.secure.toLowerCase() === 'true' : Boolean(node.secure),
       visibility, priority: node.priority ?? index + 10, enabled: node.enabled }
   })
-  values.push(...configured)
-  const hasLocalNode = configured.some(node => node.visibility === 'private')
+  const activeConfigured = configured.filter(node => privateEnabled !== 'auto' || node.visibility !== 'private' || String(node.password || '').trim())
+  values.push(...activeConfigured)
+  const hasLocalNode = activeConfigured.some(node => node.visibility === 'private')
   const hasEnvCredentials = Boolean(env.LAVALINK_HOST && String(env.LAVALINK_PASSWORD || '').trim())
   if (allowPrivate && !hasLocalNode && configured.length === 0 && hasEnvCredentials) {
     values.push({ id: 'private-primary', label: 'Principal interno', host: env.LAVALINK_HOST, port: Number(env.LAVALINK_PORT || 2333), password: env.LAVALINK_PASSWORD,
