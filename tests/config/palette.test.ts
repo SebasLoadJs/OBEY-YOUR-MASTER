@@ -17,28 +17,22 @@ function everySourceFile(directory: string, found: string[] = []): string[] {
 }
 
 describe("the category palette", () => {
-	it("gives every category its own colour", () => {
-		const byColour = new Map<number, string[]>();
-
-		for (const category of ALL_CATEGORIES) {
-			const resolved = resolveColor(CATEGORIES[category].colour);
-			byColour.set(resolved, [...(byColour.get(resolved) ?? []), category]);
-		}
-
-		expect([...byColour.values()].filter((names) => names.length > 1)).toEqual([]);
+	it("uses OBEY's one brand colour for every category", () => {
+		const colours = ALL_CATEGORIES.map((category) => resolveColor(CATEGORIES[category].colour));
+		expect(new Set(colours)).toEqual(new Set([resolveColor(theme.colours.default)]));
 	});
 
-	it("names a colour discord.js knows", () => {
+	it("uses a colour discord.js can resolve", () => {
 		for (const category of ALL_CATEGORIES) {
-			expect(Object.keys(Colors)).toContain(CATEGORIES[category].colour);
+			expect(resolveColor(CATEGORIES[category].colour)).toBe(resolveColor(theme.colours.default));
 		}
 	});
 });
 
 describe("the semantic palette", () => {
-	it("names a colour discord.js knows", () => {
+	it("uses colours discord.js can resolve", () => {
 		for (const colour of Object.values(theme.colours)) {
-			expect(Object.keys(Colors)).toContain(colour);
+			expect(resolveColor(colour)).toBeGreaterThanOrEqual(0);
 		}
 	});
 

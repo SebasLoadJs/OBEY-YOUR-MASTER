@@ -1,3 +1,6 @@
+import { render } from "cfonts";
+import chalk from "chalk";
+import { consola } from "consola";
 import { type Client } from "discord.js";
 import { theme } from "@config/theme";
 import { botName } from "@core/brand";
@@ -9,7 +12,6 @@ import { formatNumber } from "@lib/format/format.util";
 const ansi = {
 	reset: "\u001b[0m",
 	bold: "\u001b[1m",
-	pink: "\u001b[38;5;213m",
 	cyan: "\u001b[38;5;51m",
 	green: "\u001b[38;5;84m",
 	yellow: "\u001b[38;5;221m",
@@ -98,10 +100,11 @@ interface BannerFacts {
 	dashboardUrl: string | null;
 }
 
-export function bannerLines(facts: BannerFacts, colour: boolean): string[] {
+export function bannerLines(facts: BannerFacts, colour: boolean, artLines = bigText(facts.name)): string[] {
 	const paint = (code: string, text: string): string => (colour ? `${code}${text}${ansi.reset}` : text);
+	const accent = new chalk.Instance({ level: colour ? 3 : 0 }).hex("#f43f5e");
 
-	const art = bigText(facts.name);
+	const art = artLines;
 	const width = Math.max(64, ...art.map((line) => [...line].length));
 	const rule = "═".repeat(width);
 
@@ -112,9 +115,9 @@ export function bannerLines(facts: BannerFacts, colour: boolean): string[] {
 
 	return [
 		"",
-		paint(ansi.pink, rule),
-		...art.map((line) => paint(ansi.pink, line)),
-		paint(ansi.pink, rule),
+		accent(rule),
+		...art.map(accent),
+		accent(rule),
 		"",
 		`  ${paint(ansi.green, "✓")} ${paint(ansi.bold, "Online and ready")}`,
 		"",
@@ -140,6 +143,18 @@ export function bannerLines(facts: BannerFacts, colour: boolean): string[] {
 	];
 }
 
+/** cfonts draws the live banner; the small built-in alphabet remains a fallback for unsupported names. */
+function cfontsArt(name: string): string[] {
+	const result = render(name, { font: "block", colors: ["white"], space: false, letterSpacing: 1, lineHeight: 1 });
+	if (result === false) return bigText(name);
+	// cfonts includes padding and may include colour codes if the host forces colour.
+	// eslint-disable-next-line no-control-regex -- cfonts can return ANSI when colour is forced.
+	const plainArt = result.string.replace(/\u001b\[[0-9;]*m/g, "");
+	const lines = plainArt.trim().split("\n");
+	const width = Math.max(0, ...lines.map((line) => [...line].length));
+	return lines.map((line) => line.padEnd(width));
+}
+
 export function printBanner(
 	client: TestifyClient,
 	ready: Client<true>,
@@ -147,9 +162,10 @@ export function printBanner(
 	scope: string,
 	loaded: BannerFacts["loaded"],
 ): void {
+	const name = botName();
 	const lines = bannerLines(
 		{
-			name: botName(),
+			name,
 			servers: ready.guilds.cache.size,
 			members: ready.guilds.cache.reduce((total, guild) => total + guild.memberCount, 0),
 			commands: client.commands.size,
@@ -161,6 +177,7 @@ export function printBanner(
 			dashboardUrl: dashboardUrl(client.env),
 		},
 		colourEnabled(),
+		cfontsArt(name),
 	);
 
 	process.stdout.write(`${lines.join("\n")}\n`);
@@ -168,6 +185,6 @@ export function printBanner(
 
 /** Printed when tsx tears the process down to restart it. */
 export function printReloading(): void {
-	const glyph = colourEnabled() ? `${ansi.yellow}${RELOAD_GLYPH}${ansi.reset}` : RELOAD_GLYPH;
-	process.stdout.write(`\n  ${glyph} Change detected \u2014 reloading\u2026\n\n`);
+	const glyph = new chalk.Instance({ level: colourEnabled() ? 3 : 0 }).hex("#f43f5e")(RELOAD_GLYPH);
+	consola.info(`${glyph} Change detected \u2014 reloading\u2026`);
 }

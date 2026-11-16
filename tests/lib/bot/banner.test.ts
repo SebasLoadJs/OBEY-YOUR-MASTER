@@ -1,3 +1,4 @@
+import { consola } from "consola";
 import { type TestifyClient } from "@core/client";
 import { bannerLines, bigText, ICONS, printBanner, printReloading } from "@lib/bot/banner.util";
 import { createMockClient } from "@tests/helpers/mocks";
@@ -163,7 +164,7 @@ describe("printBanner", () => {
 	it("reports the facts it was handed", () => {
 		printBanner(clientFor(), ready, "t?", "every server", loaded);
 
-		expect(written).toContain("Testify");
+		expect(written).toContain("OBEY");
 		expect(written).toContain("t?");
 		expect(written).toContain("every server");
 		expect(written).toContain("87 loaded");
@@ -212,16 +213,11 @@ describe("printBanner", () => {
 
 describe("printReloading", () => {
 	it("says a change was detected, so a restart is not mistaken for a crash", () => {
-		let written = "";
-		const spy = jest.spyOn(process.stdout, "write").mockImplementation((chunk: unknown) => {
-			written += String(chunk);
-			return true;
-		});
+		const spy = jest.spyOn(consola, "info").mockImplementation(() => undefined);
 
 		printReloading();
+		expect(spy).toHaveBeenCalledWith(expect.stringContaining("Change detected"));
+		expect(spy).toHaveBeenCalledWith(expect.stringContaining("reloading"));
 		spy.mockRestore();
-
-		expect(written).toContain("Change detected");
-		expect(written).toContain("reloading");
 	});
 });

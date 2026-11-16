@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import pino from "pino";
-import { type LogRecord, type LogRing, logRing } from "@core/logRing";
+import { type LogRecord, type LogRing, logRing, redact } from "@core/logRing";
 import { colourEnabled } from "@core/terminal";
 
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal";
@@ -7,6 +9,11 @@ export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal";
 export type Logger = pino.Logger;
 
 const LEVELS: Record<number, LogLevel> = { 10: "trace", 20: "debug", 30: "info", 40: "warn", 50: "error", 60: "fatal" };
+
+function prettyTransport(): string {
+	const built = resolve(__dirname, "../assets/obey-pretty.cjs");
+	return existsSync(built) ? built : resolve(__dirname, "../../assets/obey-pretty.cjs");
+}
 
 /** pino takes either `(message)` or `(context, message)`, and the ring wants them apart. */
 function splitLogArgs(args: unknown[]): Pick<LogRecord, "message" | "context"> {
@@ -29,10 +36,12 @@ export function createLogger(
 		level,
 		hooks: {
 			logMethod(args, method, methodLevel) {
+				// Redact before both the terminal and the log archive consume the payload.
+				const safeArgs = args.map((arg) => redact(arg)) as typeof args;
 				// Every level is captured, so the console can filter after the fact.
-				ring.push({ at: Date.now(), level: LEVELS[methodLevel] ?? "info", ...splitLogArgs([...args]) });
+				ring.push({ at: Date.now(), level: LEVELS[methodLevel] ?? "info", ...splitLogArgs([...safeArgs]) });
 
-				return method.apply(this, args);
+				return method.apply(this, safeArgs);
 			},
 		},
 	};
@@ -42,7 +51,7 @@ export function createLogger(
 	return pino({
 		...options,
 		transport: {
-			target: "pino-pretty",
+			target: prettyTransport(),
 			options: { colorize: colourEnabled(), translateTime: "HH:MM:ss", ignore: "pid,hostname" },
 		},
 	});

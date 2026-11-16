@@ -1,19 +1,19 @@
-/** One colour each, and no two the same: the stripe down an embed is how a reader tells them apart. */
+/** OBEY uses one brand colour; the names and icons identify the categories. */
 export const CATEGORIES = {
-	community: { label: "Community", emoji: "👥", colour: "Green" },
-	economy: { label: "Economy", emoji: "💰", colour: "Gold" },
-	casino: { label: "Casino", emoji: "🎰", colour: "DarkGreen" },
-	fun: { label: "Fun", emoji: "🎮", colour: "Yellow" },
-	games: { label: "Games", emoji: "🎯", colour: "Orange" },
-	info: { label: "Info", emoji: "📚", colour: "Blurple" },
-	levelling: { label: "Levelling", emoji: "📈", colour: "Fuchsia" },
-	moderation: { label: "Moderation", emoji: "🛡️", colour: "DarkRed" },
-	music: { label: "Music", emoji: "🎵", colour: "LuminousVividPink" },
-	settings: { label: "Settings", emoji: "⚙️", colour: "Blue" },
-	tickets: { label: "Tickets", emoji: "🎫", colour: "DarkAqua" },
-	giveaway: { label: "Giveaways", emoji: "🎁", colour: "Aqua" },
-	developer: { label: "Feedback", emoji: "💬", colour: "Purple" },
-	owner: { label: "Owner", emoji: "👑", colour: "DarkGrey" },
+	community: { label: "Community", emoji: "👥", colour: "#be123c" },
+	economy: { label: "Economy", emoji: "💰", colour: "#be123c" },
+	casino: { label: "Casino", emoji: "🎰", colour: "#be123c" },
+	fun: { label: "Fun", emoji: "🎮", colour: "#be123c" },
+	games: { label: "Games", emoji: "🎯", colour: "#be123c" },
+	info: { label: "Info", emoji: "📚", colour: "#be123c" },
+	levelling: { label: "Levelling", emoji: "📈", colour: "#be123c" },
+	moderation: { label: "Moderation", emoji: "🛡️", colour: "#be123c" },
+	music: { label: "Music", emoji: "🎵", colour: "#be123c" },
+	settings: { label: "Settings", emoji: "⚙️", colour: "#be123c" },
+	tickets: { label: "Tickets", emoji: "🎫", colour: "#be123c" },
+	giveaway: { label: "Giveaways", emoji: "🎁", colour: "#be123c" },
+	developer: { label: "Feedback", emoji: "💬", colour: "#be123c" },
+	owner: { label: "Owner", emoji: "👑", colour: "#be123c" },
 } as const;
 
 export type Category = keyof typeof CATEGORIES;

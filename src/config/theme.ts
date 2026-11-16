@@ -2,22 +2,22 @@ import { type ColorResolvable } from "discord.js";
 import { CATEGORIES, type Category } from "@config/categories";
 
 export const theme = {
-	author: "Kkermit",
-	repository: "https://github.com/Kkkermit/Testify",
-	supportServer: "https://discord.gg/xcMVwAVjSD",
+	author: "OBEY",
+	repository: "https://github.com/melodiabl/OBEY-YOUR-MASTER",
+	supportServer: "https://discord.gg/NaNXXUDsTU",
 
 	/** The only place a colour is written. Everything else names one of these. */
 	colours: {
-		default: "Blurple",
+		default: "#be123c",
 		error: "Red",
 		success: "Green",
 		warning: "Yellow",
-		info: "Blue",
-		audit: "DarkPurple",
+		info: "#be123c",
+		audit: "#be123c",
 		/** A moderator acted, rather than something merely changing. */
 		severe: "DarkRed",
 		/** Something left or ran out, which is neither a success nor a failure. */
-		notice: "Orange",
+		notice: "#be123c",
 	} satisfies Record<string, ColorResolvable>,
 
 	/** Plain Unicode only. */

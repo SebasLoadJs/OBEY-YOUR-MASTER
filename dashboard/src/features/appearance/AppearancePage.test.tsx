@@ -23,8 +23,8 @@ beforeEach(() => {
 });
 
 describe("choosing a theme", () => {
-	/** `system` removes the attribute, because any value overrides `color-scheme: light dark`. */
-	it("marks the page with an explicit choice, and unmarks it for system", async () => {
+	/** OBEY defaults to dark; system is an explicit request to follow the browser. */
+	it("marks system explicitly, and unmarks the page for dark", async () => {
 		const user = userEvent.setup();
 		render();
 
@@ -34,6 +34,9 @@ describe("choosing a theme", () => {
 		expect(document.documentElement).toHaveAttribute("data-theme", "light");
 
 		await user.click(theme.getByRole("button", { name: "System" }));
+		expect(document.documentElement).toHaveAttribute("data-theme", "system");
+
+		await user.click(theme.getByRole("button", { name: "Dark" }));
 		expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
 	});
 

@@ -52,7 +52,7 @@ describe("applying stored preferences before the app mounts", () => {
 	});
 
 	/** Storage holds whatever was last written to it, and a value reaching a style property must be a colour. */
-	it("ignores a remembered colour that is not one, and falls back to plum", () => {
+	it("ignores a remembered colour that is not one, and falls back to rose", () => {
 		window.localStorage.setItem("testify:accent", "custom");
 		window.localStorage.setItem("testify:accent-colour", "red; background: url(x)");
 

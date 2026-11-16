@@ -25,7 +25,7 @@ describe("the automod page", () => {
 		renderPage();
 		await screen.findByRole("heading", { name: "Block spam" });
 
-		expect(screen.getAllByText("Added by Testify")).toHaveLength(1);
+		expect(screen.getAllByText("Added by OBEY")).toHaveLength(1);
 	});
 
 	/** Without Manage Server the fetch throws, so the page has to explain rather than show an empty list. */

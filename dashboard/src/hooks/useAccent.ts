@@ -20,12 +20,12 @@ export const ACCENTS = [
 export type PresetAccent = (typeof ACCENTS)[number];
 type Accent = PresetAccent | "custom";
 
-/** Plum is the base palette in `index.css`, so choosing it removes the attribute rather than restating it. */
+/** OBEY's rose is the base palette in `index.css`; it needs no attribute. */
 export const ACCENT: Preference<Accent> = {
 	attribute: "data-accent",
 	storageKey: "testify:accent",
 	options: [...ACCENTS, "custom"],
-	fallback: "plum",
+	fallback: "rose",
 };
 
 const CUSTOM_COLOUR_KEY = "testify:accent-colour";
@@ -50,7 +50,7 @@ export function applyCustomColour(hex: string | null): void {
 	}
 }
 
-/** Custom with no colour behind it is plum, which is also what the stylesheet falls back to. */
+/** Custom with no colour behind it uses the OBEY base palette. */
 export function storedAccent(): Accent {
 	const accent = storedPreference(ACCENT);
 	return accent === "custom" && storedCustomColour() === null ? ACCENT.fallback : accent;

@@ -88,22 +88,22 @@
 /** The palette, measured against WCAG by `src/test/contrast.test.ts`: `primary` is a fill under white, `accent` the text colour. */
 @theme {
 	/* Every colour is `light-dark(light, dark)`, so one line holds both themes. */
-	--color-background: light-dark(#f2f3f6, #1f2125);
-	--color-foreground: light-dark(#1b1e24, #eceef1);
-	--color-muted: light-dark(#e7e9ee, #33363c);
-	--color-muted-foreground: light-dark(#565d6b, #a2a7b0);
-	--color-card: light-dark(#ffffff, #282b30);
-	--color-popover: light-dark(#ffffff, #2e3137);
-	--color-border: light-dark(#d9dde4, #383c43);
-	--color-input: light-dark(#767d8a, #7d838e);
+	--color-background: light-dark(#f7f7f8, #0a0a0c);
+	--color-foreground: light-dark(#1b1b20, #f4f4f6);
+	--color-muted: light-dark(#eeeef0, #1e1e26);
+	--color-muted-foreground: light-dark(#575761, #a6a6b0);
+	--color-card: light-dark(#ffffff, #16161b);
+	--color-popover: light-dark(#ffffff, #1e1e26);
+	--color-border: light-dark(#dedee3, #31313a);
+	--color-input: light-dark(#777781, #80808a);
 	/* The sidebar, a step back from the page as Discord's own column is. */
-	--color-sidebar: light-dark(#e7e9ee, #191b1f);
-	--color-primary: light-dark(#8a2a6b, #bf3a94);
+	--color-sidebar: light-dark(#eeeef0, #101014);
+	--color-primary: light-dark(#be123c, #be123c);
 	--color-primary-foreground: #ffffff;
-	--color-accent: light-dark(#7a2260, #e08ac4);
+	--color-accent: light-dark(#a10f34, #fb7185);
 	/* Behind the selected row or chip, under accent text. */
-	--color-accent-wash: light-dark(#f6e9f2, #3a2433);
-	--color-ring: light-dark(#8a2a6b, #e08ac4);
+	--color-accent-wash: light-dark(#fae9ee, #3b2029);
+	--color-ring: light-dark(#be123c, #fb7185);
 	--color-success: light-dark(#047857, #3ddc97);
 	--color-warning: light-dark(#a16207, #fbbf24);
 	--color-destructive: light-dark(#b91c1c, #dc2626);
@@ -111,12 +111,12 @@
 	--color-destructive-text: light-dark(#b91c1c, #f87171);
 
 	/* Category hues, at AA as text on the card, worn on icons. */
-	--color-hue-violet: light-dark(#6d28d9, #a78bfa);
-	--color-hue-amber: light-dark(#a16207, #fbbf24);
-	--color-hue-red: light-dark(#b91c1c, #f87171);
-	--color-hue-green: light-dark(#047857, #3ddc97);
-	--color-hue-blue: light-dark(#1d4ed8, #60a5fa);
-	--color-hue-pink: light-dark(#be185d, #f472b6);
+	--color-hue-violet: light-dark(#a10f34, #fb7185);
+	--color-hue-amber: light-dark(#a10f34, #fb7185);
+	--color-hue-red: light-dark(#a10f34, #fb7185);
+	--color-hue-green: light-dark(#a10f34, #fb7185);
+	--color-hue-blue: light-dark(#a10f34, #fb7185);
+	--color-hue-pink: light-dark(#a10f34, #fb7185);
 
 	/* One scale, so nothing is left to Tailwind's defaults and nothing reads as a corner that was missed. */
 	--radius-chip: 0.375rem;
@@ -176,8 +176,12 @@
 }
 
 @layer base {
-	/* `color-scheme` is all the theme switch moves, so the system default needs no script. */
+	/* OBEY opens in dark mode before JavaScript runs. */
 	:root {
+		color-scheme: dark;
+	}
+
+	:root[data-theme="system"] {
 		color-scheme: light dark;
 	}
 
@@ -198,7 +202,7 @@
 		color-scheme: dark;
 	}
 
-	/** Only the accent tokens move; the attribute is not pinned to `:root` so a swatch can paint itself, and plum restates the base for its swatch. */
+	/** Only the accent tokens move; the attribute is not pinned to `:root` so a swatch can paint itself. */
 	[data-accent="plum"] {
 		--color-primary: light-dark(#8a2a6b, #bf3a94);
 		--color-accent: light-dark(#7a2260, #e08ac4);
@@ -263,10 +267,10 @@
 	}
 
 	[data-accent="rose"] {
-		--color-primary: light-dark(#be123c, #dc1546);
-		--color-accent: light-dark(#9f1239, #fda4af);
-		--color-accent-wash: light-dark(#faedf0, #41232a);
-		--color-ring: light-dark(#be123c, #fda4af);
+		--color-primary: light-dark(#be123c, #be123c);
+		--color-accent: light-dark(#a10f34, #fb7185);
+		--color-accent-wash: light-dark(#fae9ee, #3b2029);
+		--color-ring: light-dark(#be123c, #fb7185);
 	}
 
 	[data-accent="pink"] {
@@ -283,12 +287,12 @@
 		--color-ring: light-dark(#475569, #cbd5e1);
 	}
 
-	/* Somebody's own colour, written onto the root by `customAccent`, with plum's shades as the fallback. */
+	/* Somebody's own colour, written onto the root by `customAccent`, with OBEY's shades as the fallback. */
 	[data-accent="custom"] {
-		--color-primary: light-dark(var(--custom-primary-light, #8a2a6b), var(--custom-primary-dark, #bf3a94));
-		--color-accent: light-dark(var(--custom-accent-light, #7a2260), var(--custom-accent-dark, #e08ac4));
-		--color-accent-wash: light-dark(var(--custom-wash-light, #f6e9f2), var(--custom-wash-dark, #3a2433));
-		--color-ring: light-dark(var(--custom-primary-light, #8a2a6b), var(--custom-accent-dark, #e08ac4));
+		--color-primary: light-dark(var(--custom-primary-light, #be123c), var(--custom-primary-dark, #be123c));
+		--color-accent: light-dark(var(--custom-accent-light, #a10f34), var(--custom-accent-dark, #fb7185));
+		--color-accent-wash: light-dark(var(--custom-wash-light, #fae9ee), var(--custom-wash-dark, #3b2029));
+		--color-ring: light-dark(var(--custom-primary-light, #be123c), var(--custom-accent-dark, #fb7185));
 	}
 
 	/* A name with no spaces in it wraps at the edge of its box rather than pushing the page sideways. */

@@ -40,7 +40,7 @@ function renderApp() {
 describe("pageTitle", () => {
 	/** Two tabs on the same screen in different servers are otherwise indistinguishable. */
 	it("puts the server between them when there is one", () => {
-		expect(pageTitle("Levelling", "Testify HQ")).toBe("Levelling · Testify HQ · Testify");
+		expect(pageTitle("Levelling", "Testify HQ")).toBe("Levelling · Testify HQ · OBEY");
 	});
 });
 
