@@ -22,6 +22,11 @@ recuperación de sesiones, el catálogo, la biblioteca y el canal WebSocket
 autenticado. Las credenciales de los nodos deben llegar por secretos del
 entorno, nunca desde el registro antiguo incluido en el código.
 
+El servicio `MusicEngine` ya opera sobre una única cola nativa de NyxLink y
+limpia los intentos que fallan al conectar o iniciar una canción. Todavía no se
+ha conectado al inicio del bot ni a los comandos; el reproductor anterior sigue
+siendo el activo en esta rama.
+
 ## Inventario de contratos
 
 | Capacidad             | OBEY actual                                               | Testify v2                                   | Trabajo necesario                                                                                      |

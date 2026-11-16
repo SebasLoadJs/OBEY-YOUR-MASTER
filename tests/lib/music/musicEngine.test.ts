@@ -1,0 +1,190 @@
+import { EventEmitter } from "node:events";
+import { type Manager, Track } from "nyxlink";
+import { MusicEngine } from "@lib/music/musicEngine.util";
+
+const GUILD = "900000000000000001";
+const VOICE = "400000000000000001";
+const TEXT = "400000000000000002";
+
+function track(title: string): Track {
+	return new Track({
+		encoded: `encoded-${title}`,
+		info: {
+			title,
+			author: "Artist",
+			length: 120_000,
+			identifier: title,
+			isSeekable: true,
+			isStream: false,
+			uri: `https://example.com/${title}`,
+			artworkUrl: null,
+			sourceName: "youtube",
+			position: 0,
+		},
+		pluginInfo: {},
+		userData: {},
+	});
+}
+
+function fixture(
+	search: () => Promise<{ tracks: Track[] }> = () => Promise.resolve({ tracks: [track("First")] }),
+	options: { connectFails?: boolean; playFails?: boolean } = {},
+) {
+	const players = new Map<string, Record<string, unknown>>();
+	const events = new EventEmitter();
+	const manager = Object.assign(events, {
+		search,
+		players: {
+			get: (guildId: string) => players.get(guildId),
+			create: (config: { guildId: string; voiceChannelId: string; textChannelId: string }) => {
+				const queue = {
+					tracks: [] as Track[],
+					add(rows: Track[]) {
+						this.tracks.push(...rows);
+					},
+					insert(index: number, rows: Track[]) {
+						this.tracks.splice(index, 0, ...rows);
+					},
+					remove(index: number) {
+						return this.tracks.splice(index, 1)[0];
+					},
+					clear() {
+						this.tracks = [];
+					},
+					shuffle() {
+						this.tracks.reverse();
+					},
+					get size() {
+						return this.tracks.length;
+					},
+					get all() {
+						return this.tracks;
+					},
+				};
+				const player = {
+					...config,
+					queue,
+					current: null as Track | null,
+					connected: false,
+					playing: false,
+					paused: false,
+					volume: 100,
+					loop: "off",
+					lastPosition: 0,
+					lastPositionTime: 0,
+					setTextChannelId(value: string) {
+						this.textChannelId = value;
+					},
+					connect() {
+						if (options.connectFails === true) return Promise.reject(new Error("node_unavailable"));
+						this.connected = true;
+						return Promise.resolve();
+					},
+					play() {
+						if (options.playFails === true) return Promise.resolve(false);
+						this.current = queue.tracks.shift() ?? null;
+						this.playing = this.current !== null;
+						if (this.current !== null) events.emit("trackStart", this, this.current);
+						return Promise.resolve(this.playing);
+					},
+					pause() {
+						this.paused = true;
+						events.emit("playerPause", this, true);
+						return Promise.resolve();
+					},
+					resume() {
+						this.paused = false;
+						events.emit("playerPause", this, false);
+						return Promise.resolve();
+					},
+					skip() {
+						this.current = queue.tracks.shift() ?? null;
+						if (this.current !== null) events.emit("trackStart", this, this.current);
+						return Promise.resolve(true);
+					},
+					destroy() {
+						players.delete(config.guildId);
+						return Promise.resolve();
+					},
+				};
+				players.set(config.guildId, player);
+				return player;
+			},
+		},
+	}) as unknown as Manager;
+	return { manager, players };
+}
+
+it("starts one native queue and publishes its current track", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	const revisions: number[] = [];
+	engine.subscribe((state) => revisions.push(state.revision));
+
+	const state = await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	expect(players.size).toBe(1);
+	expect(state).toMatchObject({ status: "playing", current: { title: "First" }, queue: [], queueTotal: 0 });
+	expect(state.playbackId).toEqual(expect.any(String));
+	expect(revisions.length).toBeGreaterThan(0);
+});
+
+it("cancels a search when Stop runs before the result arrives", async () => {
+	let answer: ((value: { tracks: Track[] }) => void) | undefined;
+	const { manager, players } = fixture(() => new Promise((resolve) => (answer = resolve)));
+	const engine = new MusicEngine(manager);
+	const pending = engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	await engine.stop(GUILD);
+	answer?.({ tracks: [track("First")] });
+
+	await expect(pending).rejects.toThrow("music_request_cancelled");
+	expect(players.size).toBe(0);
+	expect(engine.snapshot(GUILD)).toMatchObject({ status: "disconnected", current: null, queueTotal: 0 });
+});
+
+it("edits the native queue and keeps playback state consistent", async () => {
+	const { manager } = fixture(() => Promise.resolve({ tracks: [track("First"), track("Second"), track("Third")] }));
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "Playlist",
+		requesterId: "1",
+	});
+
+	expect(engine.snapshot(GUILD)).toMatchObject({ current: { title: "First" }, queueTotal: 2 });
+	await engine.pause(GUILD);
+	expect(engine.snapshot(GUILD).status).toBe("paused");
+	await engine.resume(GUILD);
+	expect(engine.snapshot(GUILD).status).toBe("playing");
+	await expect(engine.remove(GUILD, 3)).rejects.toThrow("music_queue_invalid");
+	await engine.remove(GUILD, 1);
+	expect(engine.snapshot(GUILD).queue.map((row) => row.title)).toEqual(["Third"]);
+	await engine.skip(GUILD);
+	expect(engine.snapshot(GUILD)).toMatchObject({ current: { title: "Third" }, queueTotal: 0 });
+});
+
+it.each(["connectFails", "playFails"] as const)("does not leave a ghost queue when %s", async (failure) => {
+	const { manager, players } = fixture(undefined, { [failure]: true });
+	const engine = new MusicEngine(manager);
+
+	await expect(
+		engine.enqueue({ guildId: GUILD, voiceChannelId: VOICE, textChannelId: TEXT, query: "First", requesterId: "1" }),
+	).rejects.toThrow();
+	expect(players.size).toBe(0);
+	expect(engine.snapshot(GUILD)).toMatchObject({ status: "error", current: null, queueTotal: 0 });
+});

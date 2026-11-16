@@ -3,6 +3,7 @@ export * from "./music.types";
 export * from "./musicActions.util";
 export * from "./musicBinaries.util";
 export * from "./musicControls.util";
+export * from "./musicEngine.util";
 export * from "./musicFormat.util";
 export * from "./musicPanel.util";
 export * from "./musicProblem.util";
