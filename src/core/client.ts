@@ -1,4 +1,5 @@
 import { Client, Collection, GatewayIntentBits, Partials } from "discord.js";
+import { type Manager } from "nyxlink";
 import { type Env } from "@config/env";
 import { nameBot } from "@core/brand";
 import { type Button } from "@core/button";
@@ -7,6 +8,7 @@ import { type ContextMenu } from "@core/contextMenu";
 import { type Logger } from "@core/logger";
 import { type MessageHandler } from "@core/message";
 import { ErrorThrottle, reportSurvivable } from "@core/resilience";
+import { type MusicEngine } from "@lib/music/musicEngine.util";
 import { type BotFeature, switchedOff } from "@testify/shared";
 
 const intents = [
@@ -51,6 +53,9 @@ export class TestifyClient extends Client {
 
 	/** The dashboard listener once `startApi()` opens one; typed structurally because `src/api` imports this file. */
 	api: { close(): Promise<void> } | null = null;
+	/** Set before login when the native audio nodes are configured. */
+	musicEngine: MusicEngine | null = null;
+	musicManager: Manager | null = null;
 
 	/**
 	 * True while the owner has paused the bot: commands are refused, message handlers skipped and the bot shown

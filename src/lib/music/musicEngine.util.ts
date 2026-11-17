@@ -76,6 +76,26 @@ export class MusicEngine {
 			state.error = null;
 			this.#publish(player.guildId);
 		});
+		manager.on("queueEnd", (player) => {
+			const state = this.#state(player.guildId);
+			state.status = "idle";
+			state.playbackId = undefined;
+			this.#publish(player.guildId);
+		});
+		manager.on("trackException", (player) => {
+			const state = this.#state(player.guildId);
+			state.status = "error";
+			state.error = "music_track_failed";
+			state.playbackId = undefined;
+			this.#publish(player.guildId);
+		});
+		manager.on("trackStuck", (player) => {
+			const state = this.#state(player.guildId);
+			state.status = "error";
+			state.error = "music_track_stuck";
+			state.playbackId = undefined;
+			this.#publish(player.guildId);
+		});
 		manager.on("playerPause", (player, paused) => {
 			this.#state(player.guildId).status = paused ? "paused" : "playing";
 			this.#publish(player.guildId);
@@ -86,6 +106,12 @@ export class MusicEngine {
 		});
 		manager.on("playerRecoverySuccess", (player) => {
 			this.#state(player.guildId).status = player.paused ? "paused" : "playing";
+			this.#publish(player.guildId);
+		});
+		manager.on("playerRecoveryFailed", (player) => {
+			const state = this.#state(player.guildId);
+			state.status = "error";
+			state.error = "music_recovery_failed";
 			this.#publish(player.guildId);
 		});
 		manager.on("playerDestroyed", (player) => {
@@ -111,7 +137,7 @@ export class MusicEngine {
 			sessionId: state.sessionId,
 			revision: state.revision,
 			status: state.status,
-			active: current !== null,
+			active: current !== null && (state.status === "playing" || state.status === "paused"),
 			updatedAt: state.updatedAt,
 			voiceChannelId: player?.voiceChannelId ?? state.voiceChannelId,
 			textChannelId: player?.textChannelId ?? state.textChannelId,
@@ -332,7 +358,13 @@ export class MusicEngine {
 		state.revision += 1;
 		state.updatedAt = Date.now();
 		const snapshot = this.snapshot(guildId);
-		for (const listener of this.#listeners) listener(snapshot);
+		for (const listener of this.#listeners) {
+			try {
+				listener(snapshot);
+			} catch {
+				// A dashboard subscriber must not interrupt audio or another subscriber.
+			}
+		}
 	}
 
 	#run<T>(guildId: string, action: () => Promise<T>): Promise<T> {

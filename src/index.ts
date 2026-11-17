@@ -19,6 +19,8 @@ import {
 	printStartupFailure,
 	websiteLine,
 } from "@lib/bot";
+import { MusicEngine } from "@lib/music/musicEngine.util";
+import { createMusicManager, parseMusicNodes } from "@lib/music/musicNodes.util";
 import { BOT_FEATURE_KEYS, BOT_FEATURES, switchedOff } from "@testify/shared";
 
 async function main(): Promise<void> {
@@ -86,6 +88,12 @@ async function main(): Promise<void> {
 	}
 
 	exitOnFatalClose(client);
+	if (env.MUSIC_NODES_JSON !== undefined && !client.featuresOff.has("music")) {
+		const nodes = parseMusicNodes(env.MUSIC_NODES_JSON);
+		client.musicManager = createMusicManager(client, nodes);
+		client.musicEngine = new MusicEngine(client.musicManager);
+		report.note("done", "Audio nodes", `${String(nodes.filter((node) => node.enabled !== false).length)} configured`);
+	}
 	report.note("working", "Discord", "logging in…");
 	await client.login(env.DISCORD_TOKEN);
 

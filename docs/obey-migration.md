@@ -22,10 +22,11 @@ recuperación de sesiones, el catálogo, la biblioteca y el canal WebSocket
 autenticado. Las credenciales de los nodos deben llegar por secretos del
 entorno, nunca desde el registro antiguo incluido en el código.
 
-El servicio `MusicEngine` ya opera sobre una única cola nativa de NyxLink y
-limpia los intentos que fallan al conectar o iniciar una canción. Todavía no se
-ha conectado al inicio del bot ni a los comandos; el reproductor anterior sigue
-siendo el activo en esta rama.
+El servicio `MusicEngine` ya opera sobre una única cola nativa de NyxLink,
+publica fin de cola y fallos de audio, y limpia los intentos que fallan al
+conectar o iniciar una canción. El gestor se crea antes del login si se define
+`MUSIC_NODES_JSON` en el entorno. Los comandos aún utilizan el reproductor
+anterior, por lo que la rama no debe activarse con el bot de producción.
 
 ## Inventario de contratos
 

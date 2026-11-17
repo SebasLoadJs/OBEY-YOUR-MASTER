@@ -135,6 +135,44 @@ it("starts one native queue and publishes its current track", async () => {
 	expect(revisions.length).toBeGreaterThan(0);
 });
 
+it("reports an empty queue and audio failure instead of stale playing state", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+	const player = players.get(GUILD);
+	expect(player).toBeDefined();
+	manager.emit("trackException", player as never, track("First"), new Error("unavailable"));
+	expect(engine.snapshot(GUILD)).toMatchObject({ status: "error", active: false, error: "music_track_failed" });
+	player!.current = null;
+	manager.emit("queueEnd", player as never);
+	expect(engine.snapshot(GUILD)).toMatchObject({ status: "idle", active: false, current: null, queueTotal: 0 });
+});
+
+it("isolates subscriber failures from playback and other subscribers", async () => {
+	const { manager } = fixture();
+	const engine = new MusicEngine(manager);
+	let observed = 0;
+	engine.subscribe(() => {
+		throw new Error("dashboard disconnected");
+	});
+	engine.subscribe(() => observed++);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+	expect(engine.snapshot(GUILD).status).toBe("playing");
+	expect(observed).toBeGreaterThan(0);
+});
+
 it("cancels a search when Stop runs before the result arrives", async () => {
 	let answer: ((value: { tracks: Track[] }) => void) | undefined;
 	const { manager, players } = fixture(() => new Promise((resolve) => (answer = resolve)));

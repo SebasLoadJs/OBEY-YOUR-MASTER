@@ -11,7 +11,7 @@ const VALID = {
 
 function setEnv(values: Record<string, string | undefined>): void {
 	for (const key of Object.keys(process.env)) {
-		const owned = ["DISCORD_", "CHANNEL_", "DASHBOARD_"].some((prefix) => key.startsWith(prefix));
+		const owned = ["DISCORD_", "CHANNEL_", "DASHBOARD_", "MUSIC_"].some((prefix) => key.startsWith(prefix));
 		if (owned || key === "MONGODB_URI") delete process.env[key];
 	}
 	for (const [key, value] of Object.entries(values)) {
@@ -35,6 +35,13 @@ describe("loadEnv", () => {
 		expect(env.DISCORD_TOKEN).toBe("a-token");
 		expect(env.DISCORD_OWNER_IDS).toEqual(["111111111111111111"]);
 		expect(env.LOG_LEVEL).toBe("info");
+	});
+
+	it("accepts private audio node configuration without making it required for other features", () => {
+		setEnv(VALID);
+		expect(loadEnv().MUSIC_NODES_JSON).toBeUndefined();
+		setEnv({ ...VALID, MUSIC_NODES_JSON: '[{"id":"private"}]' });
+		expect(loadEnv().MUSIC_NODES_JSON).toBe('[{"id":"private"}]');
 	});
 
 	/** A misspelt name would switch nothing off, so every unknown one is refused beside the real names. */
