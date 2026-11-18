@@ -93,6 +93,12 @@ async function main(): Promise<void> {
 		const nodes = loadMusicNodes(env.MUSIC_NODES_JSON);
 		if (nodes !== null) {
 			client.musicManager = createMusicManager(client, nodes);
+			client.musicManager.on("nodeReady", (node) => {
+				client.logger.info({ node: node.identifier }, "[MUSIC] Audio node ready.");
+			});
+			client.musicManager.on("nodeError", (node, error) => {
+				client.logger.warn({ node: node.identifier, err: error }, "[MUSIC] Audio node error.");
+			});
 			client.musicEngine = new MusicEngine(client.musicManager);
 			attachMusicSessionPersistence(client.musicEngine, client.logger);
 			report.note("done", "Audio nodes", `${String(nodes.filter((node) => node.enabled !== false).length)} configured`);
