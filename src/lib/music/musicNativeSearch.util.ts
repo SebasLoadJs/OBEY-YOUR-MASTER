@@ -19,10 +19,13 @@ function rows(result: unknown, label: string): Choice[] {
 	const choices: Choice[] = [];
 	for (const raw of result.tracks.slice(0, 8) as unknown[]) {
 		if (typeof raw !== "object" || raw === null) continue;
-		const track = raw as Partial<MusicPlayerTrack>;
-		if (typeof track.title !== "string" || typeof track.uri !== "string" || track.uri.length > CHOICE_MAX) continue;
-		const author = typeof track.author === "string" && track.author !== "" ? ` — ${track.author}` : "";
-		choices.push({ name: `${label}${track.title}${author}`.slice(0, CHOICE_MAX), value: track.uri });
+		const track = raw as Partial<MusicPlayerTrack> & { info?: Partial<MusicPlayerTrack> };
+		const title = typeof track.title === "string" ? track.title : track.info?.title;
+		const uri = typeof track.uri === "string" ? track.uri : track.info?.uri;
+		const rawAuthor = typeof track.author === "string" ? track.author : track.info?.author;
+		if (typeof title !== "string" || typeof uri !== "string" || uri.length > CHOICE_MAX) continue;
+		const author = typeof rawAuthor === "string" && rawAuthor !== "" ? ` — ${rawAuthor}` : "";
+		choices.push({ name: `${label}${title}${author}`.slice(0, CHOICE_MAX), value: uri });
 	}
 	return choices;
 }
@@ -65,7 +68,7 @@ export async function nativeMusicAutocomplete(
 	}
 	const targets =
 		sources === "both" && query.named !== true
-			? ["youtubemusic", "soundcloud"]
+			? ["youtubemusic"]
 			: [query.source === "youtube" ? "youtubemusic" : query.source];
 	const abort = new AbortController();
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -73,7 +76,7 @@ export async function nativeMusicAutocomplete(
 		timer = setTimeout(() => {
 			abort.abort();
 			resolve(fallback);
-		}, 1_500);
+		}, 2_400);
 	});
 	const search = Promise.allSettled(
 		targets.map((source) =>

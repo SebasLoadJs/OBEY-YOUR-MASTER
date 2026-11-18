@@ -2,6 +2,7 @@ import { type GuildMember } from "discord.js";
 import { type TestifyClient } from "@core/client";
 import { type CommandInput } from "@core/command";
 import { UserFacingError } from "@core/errors";
+import { readerLanguage } from "@core/language";
 import { reply } from "@lib/discord/reply.util";
 import { requestedQuery, voiceChannelOf } from "@lib/music/musicActions.util";
 import { type MusicEngine } from "@lib/music/musicEngine.util";
@@ -77,7 +78,8 @@ export async function showNativePanel(
 	note?: string,
 	page = 0,
 ): Promise<void> {
-	await reply(interaction, musicLivePanel(snapshot, interaction.user.id, page, note));
+	const language = readerLanguage(interaction);
+	await reply(interaction, musicLivePanel(snapshot, interaction.user.id, page, note, language));
 	const channel = interaction.channel;
 	if (channel === null || !("messages" in channel)) return;
 	try {
@@ -93,7 +95,7 @@ export async function showNativePanel(
 				while (queued !== null) {
 					const next = queued;
 					queued = null;
-					await channel.messages.edit(message.id, musicLivePanel(next, interaction.user.id, page));
+					await channel.messages.edit(message.id, musicLivePanel(next, interaction.user.id, page, undefined, language));
 				}
 			} catch {
 				unsubscribe();

@@ -63,3 +63,11 @@ it("shows actual connection and error states without a phantom track", () => {
 	);
 	expect(failed).toContain("music_track_failed");
 });
+
+it("renders Spanish copy when language is es", () => {
+	const panel = musicLivePanel(state(), userId, 0, undefined, "es");
+	const raw = JSON.stringify(panel.components);
+	expect(raw).toContain("Reproduciendo");
+	expect(raw).toContain("Pausar");
+	expect(raw).toContain("A continuación");
+});

@@ -1,5 +1,6 @@
 import { ButtonStyle } from "discord.js";
 import { emojiComponent, emojiText } from "@config/emojis";
+import { type BotLanguage } from "@config/languages";
 import { customId } from "@core/button";
 import { button, row } from "@lib/discord/components.util";
 import {
@@ -17,47 +18,127 @@ import { type MusicPlayerSnapshot, type MusicPlayerTrack } from "@testify/shared
 
 const PAGE_SIZE = 5;
 
-const STATUS: Record<MusicPlayerSnapshot["status"], string> = {
-	disconnected: "Disconnected",
-	connecting: "Connecting to voice",
-	idle: "Queue finished",
-	loading: "Loading track",
-	playing: "Now playing",
-	paused: "Paused",
-	recovering: "Reconnecting audio",
-	stopping: "Stopping",
-	error: "Playback error",
+interface PanelCopy {
+	status: Record<MusicPlayerSnapshot["status"], string>;
+	live: string;
+	empty: string;
+	waiting: string;
+	audioLabel: string;
+	upNext: string;
+	queued: string;
+	moreQueued: string;
+	previous: string;
+	resume: string;
+	pause: string;
+	skip: string;
+	loop: string;
+	stop: string;
+	addToQueue: string;
+	shuffle: string;
+	refresh: string;
+	previousPage: string;
+	nextPage: string;
+}
+
+const COPY: Record<"en" | "es", PanelCopy> = {
+	en: {
+		status: {
+			disconnected: "Disconnected",
+			connecting: "Connecting to voice",
+			idle: "Queue finished",
+			loading: "Loading track",
+			playing: "Now playing",
+			paused: "Paused",
+			recovering: "Reconnecting audio",
+			stopping: "Stopping",
+			error: "Playback error",
+		},
+		live: "live",
+		empty: "Nothing is playing. Add a song or use `/play`.",
+		waiting: "Waiting for the next track.",
+		audioLabel: "Audio",
+		upNext: "Up next",
+		queued: "queued",
+		moreQueued: "More tracks are queued than this panel can display.",
+		previous: "Previous",
+		resume: "Resume",
+		pause: "Pause",
+		skip: "Skip",
+		loop: "Loop",
+		stop: "Stop",
+		addToQueue: "Add to queue",
+		shuffle: "Shuffle",
+		refresh: "Refresh",
+		previousPage: "Previous page",
+		nextPage: "Next page",
+	},
+	es: {
+		status: {
+			disconnected: "Desconectado",
+			connecting: "Conectando a voz",
+			idle: "Cola finalizada",
+			loading: "Cargando pista",
+			playing: "Reproduciendo",
+			paused: "En pausa",
+			recovering: "Reconectando audio",
+			stopping: "Deteniendo",
+			error: "Error de reproducción",
+		},
+		live: "en vivo",
+		empty: "No hay nada sonando. Añade una canción o usa `/play`.",
+		waiting: "Esperando la siguiente pista.",
+		audioLabel: "Audio",
+		upNext: "A continuación",
+		queued: "en cola",
+		moreQueued: "Hay más pistas en cola de las que muestra este panel.",
+		previous: "Anterior",
+		resume: "Reanudar",
+		pause: "Pausar",
+		skip: "Saltar",
+		loop: "Bucle",
+		stop: "Detener",
+		addToQueue: "Añadir a la cola",
+		shuffle: "Aleatorio",
+		refresh: "Actualizar",
+		previousPage: "Página anterior",
+		nextPage: "Página siguiente",
+	},
 };
 
-function title(track: MusicPlayerTrack): string {
+function title(track: MusicPlayerTrack, liveLabel: string): string {
 	const author = track.author.trim() === "" ? "" : ` — ${truncate(track.author, 40)}`;
-	const length = track.length > 0 ? formatClock(track.length) : "live";
+	const length = track.length > 0 ? formatClock(track.length) : liveLabel;
 	return `**${truncate(track.title, 70)}**${author} · ${length}`;
 }
 
 /** The Discord panel consumes the published NyxLink state directly. */
-export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page = 0, note?: string): ContainerMessage {
-	const parts: ContainerPart[] = [text(`## ${emojiText("queue")} ${STATUS[state.status]}`)];
+export function musicLivePanel(
+	state: MusicPlayerSnapshot,
+	userId: string,
+	page = 0,
+	note?: string,
+	language: BotLanguage = "en",
+): ContainerMessage {
+	const copy = language === "es" ? COPY.es : COPY.en;
+	const parts: ContainerPart[] = [text(`## ${emojiText("queue")} ${copy.status[state.status]}`)];
 	if (note !== undefined) parts.push(text(`-# ${note}`));
-	if (state.error) parts.push(text(`-# Audio: ${state.error}`));
+	if (state.error) parts.push(text(`-# ${copy.audioLabel}: ${state.error}`));
 	const current = state.current;
 	if (current === null) {
-		parts.push(
-			text(state.queueTotal === 0 ? "Nothing is playing. Add a song or use `/play`." : "Waiting for the next track."),
-		);
+		parts.push(text(state.queueTotal === 0 ? copy.empty : copy.waiting));
 	} else {
-		const progress = `${formatClock(current.elapsed)} / ${current.length > 0 ? formatClock(current.length) : "live"}`;
-		const content = `${title(current)}\n-# ${progress} · ${emojiText("volume")} ${String(state.volume)}% · ${emojiText("loop")} ${state.loop}`;
+		const progress = `${formatClock(current.elapsed)} / ${current.length > 0 ? formatClock(current.length) : copy.live}`;
+		const content = `${title(current, copy.live)}\n-# ${progress} · ${emojiText("volume")} ${String(state.volume)}% · ${emojiText("loop")} ${state.loop}`;
 		parts.push(current.artworkUrl === null ? text(content) : sectionWithThumbnail(content, current.artworkUrl));
 	}
 
-	parts.push(divider(), text(`**Up next** · ${String(state.queueTotal)} queued`));
+	parts.push(divider(), text(`**${copy.upNext}** · ${String(state.queueTotal)} ${copy.queued}`));
 	const pages = Math.max(1, Math.ceil(state.queueTotal / PAGE_SIZE));
 	const shown = Math.max(0, Math.min(Number.isSafeInteger(page) ? page : 0, pages - 1));
 	for (const [index, track] of state.queue.slice(shown * PAGE_SIZE, (shown + 1) * PAGE_SIZE).entries()) {
-		parts.push(text(`\`${String(shown * PAGE_SIZE + index + 1)}.\` ${title(track)}`));
+		parts.push(text(`\`${String(shown * PAGE_SIZE + index + 1)}.\` ${title(track, copy.live)}`));
 	}
-	if (state.queueTotal > state.queue.length) parts.push(text("-# More tracks are queued than this panel can display."));
+	if (state.queueTotal > state.queue.length) parts.push(text(`-# ${copy.moreQueued}`));
 
 	const playing = state.active && current !== null;
 	parts.push(
@@ -65,41 +146,46 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 		row(
 			button({
 				id: customId(MUSIC_ID, "previous", userId),
-				label: "Previous",
+				label: copy.previous,
 				emoji: emojiComponent("previous"),
 				disabled: !playing,
 			}),
 			button({
 				id: customId(MUSIC_ID, state.paused ? "resume" : "pause", userId),
-				label: state.paused ? "Resume" : "Pause",
+				label: state.paused ? copy.resume : copy.pause,
 				emoji: emojiComponent(state.paused ? "play" : "pause"),
 				disabled: !playing,
 			}),
 			button({
 				id: customId(MUSIC_ID, "skip", userId),
-				label: "Skip",
+				label: copy.skip,
 				emoji: emojiComponent("skip"),
 				disabled: !playing,
 			}),
 			button({
 				id: customId(MUSIC_ID, "loop", userId),
-				label: `Loop: ${state.loop}`,
+				label: `${copy.loop}: ${state.loop}`,
 				emoji: emojiComponent("loop"),
 				disabled: !playing,
 			}),
 			button({
 				id: customId(MUSIC_ID, "stop", userId),
-				label: "Stop",
+				label: copy.stop,
 				emoji: emojiComponent("stop"),
 				style: ButtonStyle.Danger,
 				disabled: state.voiceChannelId === null,
 			}),
 		),
 		row(
-			button({ id: customId(MUSIC_ADD_ID, "open"), label: "Add to queue", emoji: "➕", style: ButtonStyle.Primary }),
+			button({
+				id: customId(MUSIC_ADD_ID, "open"),
+				label: copy.addToQueue,
+				emoji: "➕",
+				style: ButtonStyle.Primary,
+			}),
 			button({
 				id: customId(MUSIC_ID, "shuffle", userId),
-				label: "Shuffle",
+				label: copy.shuffle,
 				emoji: emojiComponent("shuffle"),
 				disabled: state.queueTotal < 2,
 			}),
@@ -115,19 +201,31 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 				emoji: emojiComponent("volume"),
 				disabled: !playing || state.volume >= 200,
 			}),
-			button({ id: customId(MUSIC_ID, "refresh", userId), label: "Refresh", emoji: emojiComponent("unlock") }),
+			button({
+				id: customId(MUSIC_ID, "refresh", userId),
+				label: copy.refresh,
+				emoji: emojiComponent("unlock"),
+			}),
 		),
 	);
 	if (pages > 1) {
 		parts.push(
 			row(
-				button({ id: customId(MUSIC_ID, "page", shown - 1, userId), label: "Previous page", disabled: shown === 0 }),
+				button({
+					id: customId(MUSIC_ID, "page", shown - 1, userId),
+					label: copy.previousPage,
+					disabled: shown === 0,
+				}),
 				button({
 					id: customId(MUSIC_ID, "page", shown, userId),
 					label: `${String(shown + 1)}/${String(pages)}`,
 					disabled: true,
 				}),
-				button({ id: customId(MUSIC_ID, "page", shown + 1, userId), label: "Next page", disabled: shown >= pages - 1 }),
+				button({
+					id: customId(MUSIC_ID, "page", shown + 1, userId),
+					label: copy.nextPage,
+					disabled: shown >= pages - 1,
+				}),
 			),
 		);
 	}

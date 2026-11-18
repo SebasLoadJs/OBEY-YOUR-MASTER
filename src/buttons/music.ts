@@ -1,6 +1,7 @@
 import { type GuildMember, PermissionFlagsBits } from "discord.js";
 import { type ComponentInteraction, defineButton } from "@core/button";
 import { UserFacingError } from "@core/errors";
+import { readerLanguage } from "@core/language";
 import {
 	applyMusicSettings,
 	MUSIC_ID,
@@ -106,7 +107,9 @@ export default recordsSettings(
 				default:
 					return;
 			}
-			await interaction.editReply(musicLivePanel(engine.snapshot(guild.id), interaction.user.id, page));
+			await interaction.editReply(
+				musicLivePanel(engine.snapshot(guild.id), interaction.user.id, page, undefined, readerLanguage(interaction)),
+			);
 		},
 	}),
 );
