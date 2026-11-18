@@ -83,7 +83,7 @@ auth.get("/setup", (context) => {
 	const body: SetupStatus = {
 		configured: missing.length === 0,
 		missing,
-		redirectUri: callbackUrl(env.DASHBOARD_BASE_URL ?? "http://localhost:5174"),
+		redirectUri: callbackUrl(env.DASHBOARD_BASE_URL ?? "http://localhost:5174", env.DISCORD_REDIRECT_URI),
 	};
 
 	return context.json(body);
@@ -97,7 +97,7 @@ auth.get("/login", (context) => {
 	const pending = startLogin(returnTo ?? "/guilds");
 	setOauthCookie(context, context.get("env"), JSON.stringify(pending));
 
-	return context.redirect(authoriseUrl(oauth.clientId, oauth.baseUrl, pending), 302);
+	return context.redirect(authoriseUrl(oauth.clientId, oauth.baseUrl, pending, oauth.redirectUri), 302);
 });
 
 auth.get("/callback", async (context) => {

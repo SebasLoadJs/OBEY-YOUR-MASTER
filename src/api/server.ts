@@ -99,6 +99,8 @@ export function createApi(client: TestifyClient, env: Env): Hono<ApiBindings> {
 	// The one flow an unauthenticated caller can reach that costs a Discord round trip.
 	app.use("/api/auth/login", rateLimit(signIn, { name: "sign-in", trustProxy: env.DASHBOARD_TRUST_PROXY }));
 	app.use("/api/auth/callback", rateLimit(signIn, { name: "sign-in", trustProxy: env.DASHBOARD_TRUST_PROXY }));
+	app.use("/auth/login", rateLimit(signIn, { name: "sign-in", trustProxy: env.DASHBOARD_TRUST_PROXY }));
+	app.use("/auth/callback", rateLimit(signIn, { name: "sign-in", trustProxy: env.DASHBOARD_TRUST_PROXY }));
 	app.use("/api/support/ask", rateLimit(asking, { name: "support", trustProxy: env.DASHBOARD_TRUST_PROXY }));
 	app.use("/api/auth/erase", rateLimit(erasing, { name: "erase", trustProxy: env.DASHBOARD_TRUST_PROXY }));
 	// Sending an appeal posts to a staff channel; reading the list does not, so only the send takes this limit.
@@ -154,6 +156,7 @@ export function createApi(client: TestifyClient, env: Env): Hono<ApiBindings> {
 	// Without the dashboard these do not exist at all, rather than answering every request with a refusal.
 	if (env.DASHBOARD_ENABLED) {
 		app.route("/api/auth", auth);
+		app.route("/auth", auth);
 		app.route("/api/account", account);
 		app.route("/api/appeals", appeals);
 		app.route("/api/commands", commands);

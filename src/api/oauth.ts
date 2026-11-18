@@ -8,6 +8,7 @@ export interface OauthConfig {
 	clientId: string;
 	clientSecret: string;
 	baseUrl: string;
+	redirectUri?: string;
 	box: SecretBox;
 	sessionTtlDays: number;
 }
@@ -27,6 +28,7 @@ export function oauthConfigFrom(env: Env): OauthConfig | null {
 		clientId: env.DISCORD_CLIENT_ID,
 		clientSecret: env.DISCORD_CLIENT_SECRET,
 		baseUrl: env.DASHBOARD_BASE_URL,
+		...(env.DISCORD_REDIRECT_URI !== undefined ? { redirectUri: env.DISCORD_REDIRECT_URI } : {}),
 		box: createSecretBox(env.DASHBOARD_SESSION_SECRET),
 		sessionTtlDays: env.DASHBOARD_SESSION_TTL_DAYS,
 	};

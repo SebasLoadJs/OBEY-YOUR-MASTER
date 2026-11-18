@@ -10,8 +10,8 @@ import { findBlacklistEntry } from "@database/repositories/blacklistRepository";
 const OPEN: readonly { methods: readonly string[]; path: RegExp }[] = [
 	{ methods: ["GET", "HEAD"], path: /^\/api\/(?:health|bot|site|status)(?:\/[^?]*)?$/ },
 	{ methods: ["GET", "HEAD"], path: /^\/api\/support(?:\/articles\/[^/]+)?$/ },
-	{ methods: ["GET", "HEAD"], path: /^\/api\/auth\/(?:setup|login|callback|me)$/ },
-	{ methods: ["POST"], path: /^\/api\/auth\/(?:logout|logout-all|erase)$/ },
+	{ methods: ["GET", "HEAD"], path: /^\/(?:api\/)?auth\/(?:setup|login|callback|me)$/ },
+	{ methods: ["POST"], path: /^\/(?:api\/)?auth\/(?:logout|logout-all|erase)$/ },
 ];
 
 export function openToTheBlacklisted(method: string, path: string): boolean {

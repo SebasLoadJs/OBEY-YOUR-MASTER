@@ -28,7 +28,8 @@ interface PendingLogin {
 	returnTo: string;
 }
 
-export function callbackUrl(baseUrl: string): string {
+export function callbackUrl(baseUrl: string, redirectUri?: string): string {
+	if (redirectUri && redirectUri.trim() !== "") return redirectUri.trim();
 	return `${baseUrl.replace(/\/+$/, "")}/api/auth/callback`;
 }
 
@@ -41,7 +42,12 @@ export function startLogin(returnTo: string): PendingLogin {
 	};
 }
 
-export function authoriseUrl(clientId: string, baseUrl: string, pending: PendingLogin): string {
+export function authoriseUrl(
+	clientId: string,
+	baseUrl: string,
+	pending: PendingLogin,
+	redirectUri?: string,
+): string {
 	const challenge = createHash("sha256").update(pending.verifier).digest("base64url");
 
 	const query = new URLSearchParams({
@@ -49,7 +55,7 @@ export function authoriseUrl(clientId: string, baseUrl: string, pending: Pending
 		client_id: clientId,
 		scope: SCOPES,
 		state: pending.state,
-		redirect_uri: callbackUrl(baseUrl),
+		redirect_uri: callbackUrl(baseUrl, redirectUri),
 		code_challenge: challenge,
 		code_challenge_method: "S256",
 		// Skips the consent screen for anyone who has authorised before, which makes returning feel instant.
@@ -92,7 +98,7 @@ async function token(body: URLSearchParams): Promise<OauthTokens> {
 }
 
 export async function exchangeCode(
-	credentials: { clientId: string; clientSecret: string; baseUrl: string },
+	credentials: { clientId: string; clientSecret: string; baseUrl: string; redirectUri?: string },
 	code: string,
 	verifier: string,
 ): Promise<OauthTokens> {
@@ -102,7 +108,7 @@ export async function exchangeCode(
 			client_secret: credentials.clientSecret,
 			grant_type: "authorization_code",
 			code,
-			redirect_uri: callbackUrl(credentials.baseUrl),
+			redirect_uri: callbackUrl(credentials.baseUrl, credentials.redirectUri),
 			code_verifier: verifier,
 		}),
 	);
