@@ -1,0 +1,45 @@
+﻿id,fase,tarea,dependencias,criterio_aceptacion,estado
+F0-01,F0,Inventario y fijación commits,,"Árbol, dependencias, licencias y estados documentados",pendiente
+F0-02,F0,Backup y restauración,F0-01,Restauración staging comprobada,pendiente
+F0-03,F0,Catálogo activos V6 e idiomas,F0-01,"Claves, hashes, locales y derechos inventariados",pendiente
+F1-01,F1,Importar Testify con créditos,F0-01,"Checkout aislado, MIT preservado",pendiente
+F1-02,F1,Línea base Node 24 y build,F1-01,"Instalación, build y tests registrados",pendiente
+F1-03,F1,Arranque Discord de prueba,F1-02,Gateway y comandos en guild de prueba,pendiente
+F2-01,F2,"Marca, idioma y tema OBEY",F1-03;F0-03,"Mensajes, fallbacks y activos verificados",pendiente
+F2-02,F2,Registro modular y defineCommand,F1-03,IDs únicos y slash/prefix equivalentes,pendiente
+F2-03,F2,Workspaces pnpm/Turborepo,F1-02,Build y tests equivalentes,pendiente
+F2-04,F2,Discord UI Components V2,F2-01,Payloads y snapshots válidos,pendiente
+F3-01,F3,Mapeo schemas y dry-run,F0-02;F1-02,Conteos y conflictos documentados,pendiente
+F3-02,F3,"Moderación, apelaciones y logs",F2-02;F3-01,Casos y permisos preservados,pendiente
+F3-03,F3,"AutoMod, seguridad y roles",F3-02,Pruebas anti-abuso y jerarquía,pendiente
+F3-04,F3,Tickets y modmail,F3-01;F2-04,"Tickets abiertos, transcripciones y permisos",pendiente
+F3-05,F3,"Economía, niveles y perfiles",F3-01;F2-04,"Saldos, XP y perfil conservados",pendiente
+F3-06,F3,"Bienvenida, despedida y Canvas",F2-01;F3-01,"V6 fiel, datos dinámicos y traducciones",pendiente
+F3-07,F3,"Roles, voz, invites, giveaways, cumpleaños",F3-01;F2-02,Jobs deduplicados y permisos,pendiente
+F3-08,F3,"Anime, colecciones, juegos y sistemas propios",F3-01;F2-02,Paridad inventariada y pruebas,pendiente
+F3-09,F3,"Builder, notificaciones, sticky y plantillas",F3-01;F2-02,Compatibilidad de contratos,pendiente
+F4-01,F4,Desactivar audio Testify,F1-03,"Sin motor, listeners o comandos musicales duplicados",pendiente
+F4-02,F4,Adaptador NyxLink,F4-01,"Playback, stop y volumen confirmados",pendiente
+F4-03,F4,Failover y recuperación,F4-02,"Prueba nodos y reinicio, sin players dobles",pendiente
+F4-04,F4,Catálogo y búsqueda,F4-02,Track/artist/album con identidad estable,pendiente
+F4-05,F4,"Biblioteca, favoritos e historial",F4-04;F3-01,Datos y privacidad preservados,pendiente
+F4-06,F4,"Letras, filtros y autoplay",F4-02,Estados y capacidades correctos,pendiente
+F5-01,F5,Hono y OAuth,F1-02;F3-01,"Auth, CSRF, IDOR y contratos",pendiente
+F5-02,F5,Socket.IO y revisión de estado,F5-01;F4-02,Reconexión y concurrencia,pendiente
+F5-03,F5,Rutas de módulos y compatibilidad,F5-01;F3-02,Rutas y permisos verificados,pendiente
+F6-01,F6,Next.js layouts y navegación,F5-01;F2-01,Rutas y sesión persistente,pendiente
+F6-02,F6,Design system y componentes,F2-01;F6-01,"Tokens, variantes y accesibilidad",pendiente
+F6-03,F6,Dashboard administrativo,F5-03;F6-02,"Guardar, preview, error y auditoría",pendiente
+F6-04,F6,Páginas públicas y docs,F6-01,Datos reales y metadatos públicos,pendiente
+F7-01,F7,Music Studio y controles,F5-02;F6-02;F4-02,Confirmación y cambio de guild,pendiente
+F7-02,F7,Cola y menús contextuales,F7-01,"Drag/drop y teclado, conflictos",pendiente
+F7-03,F7,"Catálogo, biblioteca y recomendaciones",F4-05;F7-01,"Búsqueda, detalles y privacidad",pendiente
+F7-04,F7,Letras y portada,F4-06;F7-01,Sincronía y fallback,pendiente
+F8-01,F8,Comunidad y colecciones web,F3-08;F6-02,Permisos y datos reales,pendiente
+F8-02,F8,Card Studio y Canvas,F3-06;F6-02,"Preview, guardar, undo y render fiel",pendiente
+F8-03,F8,"Estadísticas, summary y taste match",F4-05;F6-02,Agregados y privacidad,pendiente
+F9-01,F9,Discord Activity y salas,F7-01,SDK y sincronización probados,pendiente
+F9-02,F9,"Audio web, visualizador y quiz autorizados",F7-01,"Permisos fuente y pruebas; si no, deshabilitado",pendiente
+F10-01,F10,"CI, E2E y accesibilidad",F6-03;F7-03;F8-02,Evidencias completas y regresiones,pendiente
+F10-02,F10,"Infra, backup, rollback",F10-01,"Restauración, health y rollback probados",pendiente
+F10-03,F10,Aceptación y transición autorizada,F10-02,Aprobación explícita y plan de corte,pendiente

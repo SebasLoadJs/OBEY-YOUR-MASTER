@@ -1,0 +1,94 @@
+{
+  "width": 1772,
+  "height": 886,
+  "avatar": {
+    "rect": [
+      87,
+      296,
+      294,
+      294
+    ],
+    "shape": "circle",
+    "foregroundOverlay": "obey_farewell_avatar_overlay.png",
+    "foregroundOverlayPosition": [
+      0,
+      0
+    ]
+  },
+  "username": {
+    "rect": [
+      496,
+      348,
+      442,
+      78
+    ],
+    "fontSize": 64,
+    "align": "left"
+  },
+  "serverName": {
+    "rect": [
+      569,
+      433,
+      368,
+      49
+    ],
+    "fontSize": 36,
+    "align": "left"
+  },
+  "message": {
+    "rect": [
+      482,
+      514,
+      558,
+      42
+    ],
+    "fontSize": 26,
+    "align": "center"
+  },
+  "membershipDuration": {
+    "rect": [
+      150,
+      681,
+      268,
+      50
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "joinedAt": {
+    "rect": [
+      491,
+      681,
+      252,
+      50
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "leftAt": {
+    "rect": [
+      805,
+      681,
+      256,
+      50
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "memberCount": {
+    "rect": [
+      1128,
+      681,
+      264,
+      50
+    ],
+    "fontSize": 38,
+    "align": "center"
+  },
+  "notes": [
+    "Native composition normalized to 1772 \u00d7 886; not the 1772 \u00d7 633 target from the original plan.",
+    "All eight values are dynamic. Spanish headings and field labels remain embedded in the background.",
+    "Visual review only; bot integration pending.",
+    "After drawing avatar, composite foregroundOverlay at [0,0] without resizing."
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "status": "approved",
+  "discarded": [
+    "M09",
+    "M10"
+  ],
+  "note": "M09 and M10 character GIFs discarded by user. Poster approval does not imply complete GIF motion approval. Remaining original GIFs preserved.",
+  "items": [
+    {
+      "label": "Cargando",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_cargando.gif",
+      "id": "M01",
+      "frames": 32,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Carta especial",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_carta-especial.gif",
+      "id": "M02",
+      "frames": 32,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Exito",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_exito.gif",
+      "id": "M03",
+      "frames": 12,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Favorito",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_favorito.gif",
+      "id": "M04",
+      "frames": 17,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Reproduciendo",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_reproduciendo.gif",
+      "id": "M05",
+      "frames": 32,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Ticket espera",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_ticket-espera.gif",
+      "id": "M06",
+      "frames": 30,
+      "durationMs": 2400,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Ticket atencion",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_ticket-atencion.gif",
+      "id": "M07",
+      "frames": 30,
+      "durationMs": 2400,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Ticket confirmado",
+      "group": "PRODUCCIÓN",
+      "path": "production/motion_ticket-confirmado.gif",
+      "id": "M08",
+      "frames": 30,
+      "durationMs": 2400,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Miembro entró",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q001-member-join/motion.gif",
+      "id": "M11",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Miembro salió",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q002-member-leave/motion.gif",
+      "id": "M12",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Entró a voz",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q017-speaker-join/motion.gif",
+      "id": "M13",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Salió de voz",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q018-speaker-leave/motion.gif",
+      "id": "M14",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Micrófono silenciado",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q019-microphone-block/motion.gif",
+      "id": "M15",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Micrófono habilitado",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q021-microphone-allow/motion.gif",
+      "id": "M16",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Transmisión iniciada",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q008-stream-start/motion.gif",
+      "id": "M17",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Transmisión terminada",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q009-stream-stop/motion.gif",
+      "id": "M18",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Mensaje editado",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q007-message-edit/motion.gif",
+      "id": "M19",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Mensaje borrado",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q005-message-delete/motion.gif",
+      "id": "M20",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Rol concedido",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q044-role-grant/motion.gif",
+      "id": "M21",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Rol retirado",
+      "group": "EVENTO",
+      "path": "catalog-eventos/motion/q045-role-revoke/motion.gif",
+      "id": "M22",
+      "frames": 11,
+      "durationMs": 1920,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Attention",
+      "group": "EXPANSIÓN",
+      "path": "expansion-20261020/motion/attention.gif",
+      "id": "M23",
+      "frames": 32,
+      "durationMs": 1600,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Log recording",
+      "group": "EXPANSIÓN",
+      "path": "expansion-20261020/motion/log-recording.gif",
+      "id": "M24",
+      "frames": 32,
+      "durationMs": 1600,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Reconnect",
+      "group": "EXPANSIÓN",
+      "path": "expansion-20261020/motion/reconnect.gif",
+      "id": "M25",
+      "frames": 32,
+      "durationMs": 1600,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Security scan",
+      "group": "EXPANSIÓN",
+      "path": "expansion-20261020/motion/security-scan.gif",
+      "id": "M26",
+      "frames": 32,
+      "durationMs": 1600,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Sync",
+      "group": "EXPANSIÓN",
+      "path": "expansion-20261020/motion/sync.gif",
+      "id": "M27",
+      "frames": 32,
+      "durationMs": 1600,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Upload",
+      "group": "EXPANSIÓN",
+      "path": "expansion-20261020/motion/upload.gif",
+      "id": "M28",
+      "frames": 32,
+      "durationMs": 1600,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    },
+    {
+      "label": "Traspaso de sesión",
+      "group": "CRECIMIENTO",
+      "path": "growth-proposals/traspaso/motion.gif",
+      "id": "M29",
+      "frames": 16,
+      "durationMs": 1600,
+      "size": [
+        128,
+        128
+      ],
+      "approval": "approved"
+    }
+  ],
+  "approval": "User approved remaining 27 GIF animations; M09 and M10 character GIFs remain discarded."
+}

@@ -1,6 +1,7 @@
 import { loadImage } from "@napi-rs/canvas";
 import { type AttachmentBuilder } from "discord.js";
 import { createCanvas, drawAvatarOrInitial, roundedRect, toAttachment } from "@lib/canvas/canvas.util";
+import { renderObeyWelcomeV6 } from "@lib/canvas/obeyV6Templates.util";
 import { DISPLAY, drawText } from "@lib/canvas/text.util";
 import { formatNumber } from "@lib/format/format.util";
 
@@ -24,6 +25,8 @@ export interface WelcomeCardData {
 	/** Which member they are — 1 for the very first. */
 	memberCount: number;
 	background?: Buffer | null;
+	variant?: "welcome" | "farewell";
+	message?: string;
 }
 
 interface WelcomeCardText {
@@ -57,6 +60,11 @@ export function coverRect(
 }
 
 export async function renderWelcomeCard(data: WelcomeCardData): Promise<AttachmentBuilder> {
+	if (!data.background) {
+		const v6 = await renderObeyWelcomeV6(data);
+		if (v6 !== null) return v6;
+	}
+
 	const canvas = createCanvas(WIDTH, HEIGHT);
 	const draw = canvas.getContext("2d");
 	const copy = welcomeCardText(data);

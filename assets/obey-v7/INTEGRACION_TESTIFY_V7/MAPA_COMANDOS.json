@@ -1,0 +1,1049 @@
+[
+  {
+    "category": "casino",
+    "file": "src/commands/casino/casino.command.ts",
+    "command_file_stem": "casino",
+    "assets": [
+      "B40",
+      "G041",
+      "G042"
+    ],
+    "placement": "Panel de casino, botones de juego, símbolos G088–G103 solo si coinciden con la máquina real",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/afk.command.ts",
+    "command_file_stem": "afk",
+    "assets": [
+      "G080"
+    ],
+    "placement": "Aviso AFK y retorno; B25 texto informativo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/birthday.command.ts",
+    "command_file_stem": "birthday",
+    "assets": [
+      "B43"
+    ],
+    "placement": "Cumpleaños; conservar G030 heredado solo tras cotejar, no está en V6",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/calculator.command.ts",
+    "command_file_stem": "calculator",
+    "assets": [
+      "T005",
+      "B25"
+    ],
+    "placement": "Resultado de cálculo; T005 pendiente",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/idea.command.ts",
+    "command_file_stem": "idea",
+    "assets": [
+      "B42",
+      "G014",
+      "G015"
+    ],
+    "placement": "Sugerencia, votos + y −, respuesta",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/impersonate.command.ts",
+    "command_file_stem": "impersonate",
+    "assets": [
+      "G069",
+      "B44"
+    ],
+    "placement": "Mensaje de impersonación con identificación visible",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/invites.command.ts",
+    "command_file_stem": "invites",
+    "assets": [
+      "E054",
+      "E055",
+      "G017"
+    ],
+    "placement": "Invitaciones y enlace; logs separados",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/lookup.command.ts",
+    "command_file_stem": "lookup",
+    "assets": [
+      "B09"
+    ],
+    "placement": "Resultado de búsqueda",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/poll.command.ts",
+    "command_file_stem": "poll",
+    "assets": [
+      "T006",
+      "G014",
+      "G015"
+    ],
+    "placement": "Encuesta; no reemplazar votos nativos por botones si usa poll nativo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/remind.command.ts",
+    "command_file_stem": "remind",
+    "assets": [
+      "B43",
+      "G018"
+    ],
+    "placement": "Confirmación y recordatorio",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/starboard.command.ts",
+    "command_file_stem": "starboard",
+    "assets": [
+      "G014"
+    ],
+    "placement": "Destacado: usar estrella heredada G006 tras cotejo; G014 solo si la interfaz muestra voto positivo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "community",
+    "file": "src/commands/community/tempVoice.command.ts",
+    "command_file_stem": "tempVoice",
+    "assets": [
+      "B55",
+      "E071",
+      "E072"
+    ],
+    "placement": "Panel de voz temporal; creación y eliminación de canal",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "developer",
+    "file": "src/commands/developer/bugReport.command.ts",
+    "command_file_stem": "bugReport",
+    "assets": [
+      "B19"
+    ],
+    "placement": "Reporte de error",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "developer",
+    "file": "src/commands/developer/suggest.command.ts",
+    "command_file_stem": "suggest",
+    "assets": [
+      "B42"
+    ],
+    "placement": "Feedback / sugerencia",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/accountInfo.command.ts",
+    "command_file_stem": "accountInfo",
+    "assets": [
+      "B38",
+      "B37"
+    ],
+    "placement": "Cuenta de economía",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/balance.command.ts",
+    "command_file_stem": "balance",
+    "assets": [
+      "B38",
+      "G013"
+    ],
+    "placement": "Saldo y panel de acciones",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/beg.command.ts",
+    "command_file_stem": "beg",
+    "assets": [
+      "G077",
+      "B38"
+    ],
+    "placement": "Resultado de solicitar monedas",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/cooldowns.command.ts",
+    "command_file_stem": "cooldowns",
+    "assets": [
+      "G018"
+    ],
+    "placement": "Tiempo restante",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/create.command.ts",
+    "command_file_stem": "create",
+    "assets": [
+      "B38"
+    ],
+    "placement": "Creación de cuenta",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/daily.command.ts",
+    "command_file_stem": "daily",
+    "assets": [
+      "B39",
+      "G018"
+    ],
+    "placement": "Recompensa diaria",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/deposit.command.ts",
+    "command_file_stem": "deposit",
+    "assets": [
+      "G013",
+      "B38"
+    ],
+    "placement": "Depósito y monto",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/give.command.ts",
+    "command_file_stem": "give",
+    "assets": [
+      "B39",
+      "B38"
+    ],
+    "placement": "Regalo de dinero",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/heist.command.ts",
+    "command_file_stem": "heist",
+    "assets": [
+      "G179",
+      "G072"
+    ],
+    "placement": "Atraco; inicio/resultado según lógica real",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/inventory.command.ts",
+    "command_file_stem": "inventory",
+    "assets": [
+      "G070"
+    ],
+    "placement": "Inventario; iconos por artículo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/leaderboard.command.ts",
+    "command_file_stem": "leaderboard",
+    "assets": [
+      "B36"
+    ],
+    "placement": "Ranking economía",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/lottery.command.ts",
+    "command_file_stem": "lottery",
+    "assets": [
+      "T004",
+      "B39"
+    ],
+    "placement": "Lotería; T004 pendiente",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/pet.command.ts",
+    "command_file_stem": "pet",
+    "assets": [
+      "G036",
+      "G037",
+      "G038",
+      "G039",
+      "G040"
+    ],
+    "placement": "Mascotas; solo especies existentes",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/reset.command.ts",
+    "command_file_stem": "reset",
+    "assets": [
+      "G007",
+      "B24"
+    ],
+    "placement": "Confirmación destructiva",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/rob.command.ts",
+    "command_file_stem": "rob",
+    "assets": [
+      "G179",
+      "B38"
+    ],
+    "placement": "Robo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/shop.command.ts",
+    "command_file_stem": "shop",
+    "assets": [
+      "G070"
+    ],
+    "placement": "Tienda: artículos G031–G035 únicamente según catálogo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/transfer.command.ts",
+    "command_file_stem": "transfer",
+    "assets": [
+      "B63",
+      "B38"
+    ],
+    "placement": "Transferencia, confirmar importe/destinatario",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/treasureConfig.command.ts",
+    "command_file_stem": "treasureConfig",
+    "assets": [
+      "G049",
+      "B51"
+    ],
+    "placement": "Configuración de tesoros",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/withdraw.command.ts",
+    "command_file_stem": "withdraw",
+    "assets": [
+      "B38",
+      "G013"
+    ],
+    "placement": "Retiro",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "economy",
+    "file": "src/commands/economy/work.command.ts",
+    "command_file_stem": "work",
+    "assets": [
+      "G020",
+      "B38"
+    ],
+    "placement": "Trabajo; resultado y recompensa",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "fun",
+    "file": "src/commands/fun/fun.command.ts",
+    "command_file_stem": "fun",
+    "assets": [
+      "B40"
+    ],
+    "placement": "Diversión; expresiones G108–G120 solo si encajan",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "fun",
+    "file": "src/commands/fun/how.command.ts",
+    "command_file_stem": "how",
+    "assets": [
+      "B25"
+    ],
+    "placement": "Respuesta informativa",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "games",
+    "file": "src/commands/games/game.command.ts",
+    "command_file_stem": "game",
+    "assets": [
+      "B40",
+      "G180"
+    ],
+    "placement": "Juegos; G043–G045 tablero, G041 dados cuando corresponda",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "giveaway",
+    "file": "src/commands/giveaway/giveaway.command.ts",
+    "command_file_stem": "giveaway",
+    "assets": [
+      "B41",
+      "B39"
+    ],
+    "placement": "Sorteo, participar, resultado",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/ask.command.ts",
+    "command_file_stem": "ask",
+    "assets": [
+      "B65"
+    ],
+    "placement": "Pregunta/respuesta",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/avatar.command.ts",
+    "command_file_stem": "avatar",
+    "assets": [
+      "B64"
+    ],
+    "placement": "Imagen de avatar",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/bot.command.ts",
+    "command_file_stem": "bot",
+    "assets": [
+      "G019"
+    ],
+    "placement": "Información bot",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/botNotifications.command.ts",
+    "command_file_stem": "botNotifications",
+    "assets": [
+      "A-avisos",
+      "B58"
+    ],
+    "placement": "Notificaciones",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/botStatsChannel.command.ts",
+    "command_file_stem": "botStatsChannel",
+    "assets": [
+      "B47",
+      "B56"
+    ],
+    "placement": "Estadísticas de bot/canal",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/deleteMyData.command.ts",
+    "command_file_stem": "deleteMyData",
+    "assets": [
+      "B54",
+      "B24"
+    ],
+    "placement": "Confirmación de borrado",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/help.command.ts",
+    "command_file_stem": "help",
+    "assets": [
+      "B65",
+      "D05"
+    ],
+    "placement": "Menú de ayuda; categorías de tema",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/memberCount.command.ts",
+    "command_file_stem": "memberCount",
+    "assets": [
+      "B57"
+    ],
+    "placement": "Conteo de miembros",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/permissions.command.ts",
+    "command_file_stem": "permissions",
+    "assets": [
+      "B26"
+    ],
+    "placement": "Permisos",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/ping.command.ts",
+    "command_file_stem": "ping",
+    "assets": [
+      "B25"
+    ],
+    "placement": "Latencia en texto; B25 opcional, no icono de reconexión",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/profile.command.ts",
+    "command_file_stem": "profile",
+    "assets": [
+      "CANVAS-PROFILE",
+      "B37"
+    ],
+    "placement": "Perfil aprobado; campos reales, no roles",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/roleInfo.command.ts",
+    "command_file_stem": "roleInfo",
+    "assets": [
+      "B33"
+    ],
+    "placement": "Información de rol",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/serverInfo.command.ts",
+    "command_file_stem": "serverInfo",
+    "assets": [
+      "B57",
+      "B47"
+    ],
+    "placement": "Información del servidor",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "info",
+    "file": "src/commands/info/userInfo.command.ts",
+    "command_file_stem": "userInfo",
+    "assets": [
+      "B37",
+      "G069"
+    ],
+    "placement": "Información de usuario",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "levelling",
+    "file": "src/commands/levelling/levellingSystem.command.ts",
+    "command_file_stem": "levellingSystem",
+    "assets": [
+      "B36",
+      "B51"
+    ],
+    "placement": "Ajustes de nivel",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "levelling",
+    "file": "src/commands/levelling/rank.command.ts",
+    "command_file_stem": "rank",
+    "assets": [
+      "B36",
+      "G046",
+      "G047"
+    ],
+    "placement": "Tarjeta rank de Testify; conservar P22 solo como plantilla candidata",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/add.command.ts",
+    "command_file_stem": "add",
+    "assets": [
+      "B33",
+      "B57"
+    ],
+    "placement": "Acción de añadir; depende del subcomando",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/announce.command.ts",
+    "command_file_stem": "announce",
+    "assets": [
+      "A-avisos",
+      "B63"
+    ],
+    "placement": "Anuncio",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/appeals.command.ts",
+    "command_file_stem": "appeals",
+    "assets": [
+      "T001",
+      "B34"
+    ],
+    "placement": "Apelaciones; T001 pendiente",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/ban.command.ts",
+    "command_file_stem": "ban",
+    "assets": [
+      "E109",
+      "B34"
+    ],
+    "placement": "Sanción y registro",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/case.command.ts",
+    "command_file_stem": "case",
+    "assets": [
+      "G002",
+      "B35"
+    ],
+    "placement": "Caso",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/clear.command.ts",
+    "command_file_stem": "clear",
+    "assets": [
+      "E011",
+      "B54"
+    ],
+    "placement": "Limpieza de mensajes",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/create.command.ts",
+    "command_file_stem": "create",
+    "assets": [
+      "B51",
+      "B56"
+    ],
+    "placement": "Creación moderación; confirmar subcomando",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/kick.command.ts",
+    "command_file_stem": "kick",
+    "assets": [
+      "E111",
+      "B34"
+    ],
+    "placement": "Expulsión y registro",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/lock.command.ts",
+    "command_file_stem": "lock",
+    "assets": [
+      "B26",
+      "E031"
+    ],
+    "placement": "Bloqueo; E031 solo hilo, no canal",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/modmail.command.ts",
+    "command_file_stem": "modmail",
+    "assets": [
+      "T002",
+      "B44"
+    ],
+    "placement": "Modmail; T002 pendiente",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/mute.command.ts",
+    "command_file_stem": "mute",
+    "assets": [
+      "E110",
+      "B34"
+    ],
+    "placement": "Timeout si la acción real es timeout; micrófono E042 solo voz",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/nickname.command.ts",
+    "command_file_stem": "nickname",
+    "assets": [
+      "E003",
+      "B52"
+    ],
+    "placement": "Cambio de apodo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/role.command.ts",
+    "command_file_stem": "role",
+    "assets": [
+      "B33",
+      "E005",
+      "E006"
+    ],
+    "placement": "Gestión de roles",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/say.command.ts",
+    "command_file_stem": "say",
+    "assets": [
+      "B44",
+      "B63"
+    ],
+    "placement": "Mensaje enviado",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/slowmode.command.ts",
+    "command_file_stem": "slowmode",
+    "assets": [
+      "G170"
+    ],
+    "placement": "Modo lento",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/softban.command.ts",
+    "command_file_stem": "softban",
+    "assets": [
+      "E109",
+      "E113"
+    ],
+    "placement": "Softban; solo describir resultado real, no duplicar logs",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/unban.command.ts",
+    "command_file_stem": "unban",
+    "assets": [
+      "E113"
+    ],
+    "placement": "Retirar ban",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/unlock.command.ts",
+    "command_file_stem": "unlock",
+    "assets": [
+      "B26",
+      "E032"
+    ],
+    "placement": "Desbloqueo; E032 solo hilo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/unmute.command.ts",
+    "command_file_stem": "unmute",
+    "assets": [
+      "E112"
+    ],
+    "placement": "Retirar timeout si corresponde",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "moderation",
+    "file": "src/commands/moderation/warn.command.ts",
+    "command_file_stem": "warn",
+    "assets": [
+      "B24",
+      "G002"
+    ],
+    "placement": "Advertencia y caso",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "music",
+    "file": "src/commands/music/music.command.ts",
+    "command_file_stem": "music",
+    "assets": [
+      "CANVAS-MUSIC",
+      "G016",
+      "B07"
+    ],
+    "placement": "Panel musical, controles y cola; migrar a NyxLink",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "music",
+    "file": "src/commands/music/play.command.ts",
+    "command_file_stem": "play",
+    "assets": [
+      "A-reproduccion",
+      "B09"
+    ],
+    "placement": "Búsqueda/añadir a cola; datos NyxLink",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "owner",
+    "file": "src/commands/owner/blacklist.command.ts",
+    "command_file_stem": "blacklist",
+    "assets": [
+      "A-escudo",
+      "B24"
+    ],
+    "placement": "Lista de bloqueo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "owner",
+    "file": "src/commands/owner/directMessage.command.ts",
+    "command_file_stem": "directMessage",
+    "assets": [
+      "B44",
+      "B63"
+    ],
+    "placement": "DM autorizado",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "owner",
+    "file": "src/commands/owner/eval.command.ts",
+    "command_file_stem": "eval",
+    "assets": [
+      "G020",
+      "B24"
+    ],
+    "placement": "Evaluación owner; no ampliar acceso",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "owner",
+    "file": "src/commands/owner/flushLogs.command.ts",
+    "command_file_stem": "flushLogs",
+    "assets": [
+      "B35",
+      "B54"
+    ],
+    "placement": "Limpiar logs; confirmar",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "owner",
+    "file": "src/commands/owner/guildList.command.ts",
+    "command_file_stem": "guildList",
+    "assets": [
+      "B57"
+    ],
+    "placement": "Listado de servidores",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/antiLink.command.ts",
+    "command_file_stem": "antiLink",
+    "assets": [
+      "A-escudo",
+      "G017"
+    ],
+    "placement": "Ajuste anti-enlace",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/auditLogging.command.ts",
+    "command_file_stem": "auditLogging",
+    "assets": [
+      "B35"
+    ],
+    "placement": "Panel logs y eventos E",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/autoResponder.command.ts",
+    "command_file_stem": "autoResponder",
+    "assets": [
+      "B45",
+      "B44"
+    ],
+    "placement": "Autorespuesta",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/autoRole.command.ts",
+    "command_file_stem": "autoRole",
+    "assets": [
+      "B33",
+      "E005"
+    ],
+    "placement": "Configuración de autorol",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/automod.command.ts",
+    "command_file_stem": "automod",
+    "assets": [
+      "A-escudo",
+      "E024"
+    ],
+    "placement": "AutoMod",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/counting.command.ts",
+    "command_file_stem": "counting",
+    "assets": [
+      "T003",
+      "G143",
+      "G144"
+    ],
+    "placement": "Conteo; T003 pendiente, números normales para cantidades arbitrarias",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/prefix.command.ts",
+    "command_file_stem": "prefix",
+    "assets": [
+      "G020",
+      "B51"
+    ],
+    "placement": "Prefijo",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/raidProtection.command.ts",
+    "command_file_stem": "raidProtection",
+    "assets": [
+      "A-escudo",
+      "B24"
+    ],
+    "placement": "Protección raid",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/roleMenu.command.ts",
+    "command_file_stem": "roleMenu",
+    "assets": [
+      "B33",
+      "B51"
+    ],
+    "placement": "Selector roles",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/schedule.command.ts",
+    "command_file_stem": "schedule",
+    "assets": [
+      "B43",
+      "G018"
+    ],
+    "placement": "Programar",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/sticky.command.ts",
+    "command_file_stem": "sticky",
+    "assets": [
+      "G028",
+      "E018"
+    ],
+    "placement": "Sticky; evento fijado solo si realmente se fijó",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/verify.command.ts",
+    "command_file_stem": "verify",
+    "assets": [
+      "A-escudo",
+      "A-confirmacion"
+    ],
+    "placement": "Verificación",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/voiceStats.command.ts",
+    "command_file_stem": "voiceStats",
+    "assets": [
+      "B55",
+      "B47"
+    ],
+    "placement": "Estadísticas voz",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "settings",
+    "file": "src/commands/settings/welcome.command.ts",
+    "command_file_stem": "welcome",
+    "assets": [
+      "CANVAS-WELCOME",
+      "CANVAS-FAREWELL",
+      "B31",
+      "B32"
+    ],
+    "placement": "Configuración de bienvenida y despedida",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  },
+  {
+    "category": "tickets",
+    "file": "src/commands/tickets/ticket.command.ts",
+    "command_file_stem": "ticket",
+    "assets": [
+      "A-ticket",
+      "B13",
+      "B14",
+      "B16"
+    ],
+    "placement": "Panel de tickets, acciones y estados",
+    "status": "proposed-mapping; path verified, full subcommands not audited"
+  }
+]

@@ -1,0 +1,2235 @@
+{
+  "title": "OBEY Materiales Visuales V6 Consolidados",
+  "visualApproval": "65 B aprobados visualmente; B37 conservado intacto; A y canvas V6 originales sin cambios",
+  "runtimeIntegration": "pending",
+  "B": [
+    {
+      "id": "B01",
+      "name": "Anterior",
+      "slug": "previous",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B02",
+      "name": "Siguiente pista",
+      "slug": "skip",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B03",
+      "name": "Detener",
+      "slug": "stop",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B04",
+      "name": "Bajar volumen",
+      "slug": "volume-down",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B05",
+      "name": "Subir volumen",
+      "slug": "volume-up",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B06",
+      "name": "Silenciar",
+      "slug": "mute",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B07",
+      "name": "Cola",
+      "slug": "queue",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B08",
+      "name": "Letras",
+      "slug": "lyrics",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B09",
+      "name": "Buscar",
+      "slug": "search",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B10",
+      "name": "Álbum",
+      "slug": "album",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B11",
+      "name": "Radio",
+      "slug": "radio",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B12",
+      "name": "Repetir pista",
+      "slug": "repeat-one",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B13",
+      "name": "Asignar",
+      "slug": "claim",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B14",
+      "name": "Cerrar",
+      "slug": "close",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B15",
+      "name": "Reabrir",
+      "slug": "reopen",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B16",
+      "name": "Transcripción",
+      "slug": "transcript",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B17",
+      "name": "Archivar",
+      "slug": "archive",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B18",
+      "name": "Valorar atención",
+      "slug": "rating",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B19",
+      "name": "Reporte",
+      "slug": "report",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B20",
+      "name": "Soporte",
+      "slug": "support",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B21",
+      "name": "Ayuda técnica",
+      "slug": "technical",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B22",
+      "name": "En espera",
+      "slug": "wait",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B23",
+      "name": "Error",
+      "slug": "error",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B24",
+      "name": "Advertencia",
+      "slug": "warning",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B25",
+      "name": "Información",
+      "slug": "info",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B26",
+      "name": "Permisos",
+      "slug": "permissions",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B27",
+      "name": "Sin contenido",
+      "slug": "empty",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B28",
+      "name": "Sesión caducada",
+      "slug": "expired",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B29",
+      "name": "Sin conexión",
+      "slug": "offline",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B30",
+      "name": "Reconectar",
+      "slug": "reconnect",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B31",
+      "name": "Bienvenida",
+      "slug": "welcome",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B32",
+      "name": "Despedida",
+      "slug": "farewell",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B33",
+      "name": "Roles",
+      "slug": "roles",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B34",
+      "name": "Moderación",
+      "slug": "moderation",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B35",
+      "name": "Registros",
+      "slug": "logs",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B36",
+      "name": "Niveles",
+      "slug": "levels",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B37",
+      "name": "Perfil",
+      "slug": "profile",
+      "status": "preserved-unchanged"
+    },
+    {
+      "id": "B38",
+      "name": "Economía",
+      "slug": "coins",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B39",
+      "name": "Regalo",
+      "slug": "gift",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B40",
+      "name": "Juegos",
+      "slug": "games",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B41",
+      "name": "Sorteos",
+      "slug": "giveaways",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B42",
+      "name": "Sugerencias",
+      "slug": "suggestions",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B43",
+      "name": "Recordatorios",
+      "slug": "reminders",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B44",
+      "name": "Mensajes",
+      "slug": "messages",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B45",
+      "name": "Automatización",
+      "slug": "automation",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B46",
+      "name": "Fuentes y avisos",
+      "slug": "feeds",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B47",
+      "name": "Estadísticas",
+      "slug": "analytics",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B48",
+      "name": "Solicitudes",
+      "slug": "applications",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B49",
+      "name": "Estructura",
+      "slug": "architect",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B50",
+      "name": "Plantillas",
+      "slug": "templates",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B51",
+      "name": "Configuración",
+      "slug": "settings",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B52",
+      "name": "Editar",
+      "slug": "edit",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B53",
+      "name": "Guardar",
+      "slug": "save",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B54",
+      "name": "Eliminar",
+      "slug": "delete",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B55",
+      "name": "Voz",
+      "slug": "voice",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B56",
+      "name": "Canal",
+      "slug": "channel",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B57",
+      "name": "Miembros",
+      "slug": "members",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B58",
+      "name": "Avisos desactivados",
+      "slug": "notify-off",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B59",
+      "name": "Página anterior",
+      "slug": "back",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B60",
+      "name": "Página siguiente",
+      "slug": "next",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B61",
+      "name": "Idioma",
+      "slug": "language",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B62",
+      "name": "Subir archivo",
+      "slug": "upload",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B63",
+      "name": "Enviar",
+      "slug": "send",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B64",
+      "name": "Imagen",
+      "slug": "image",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B65",
+      "name": "Ayuda",
+      "slug": "help",
+      "status": "approved-visually"
+    },
+    {
+      "id": "B66",
+      "name": "Filtros de música",
+      "slug": "audio-filters",
+      "status": "approved-visually"
+    }
+  ],
+  "files": [
+    {
+      "path": "produccion-v6/LEEME.md",
+      "sha256": "fa027da5e7130a774f27f6828b91d7b1320631f549c18b8c15c01b35a647a083",
+      "bytes": 644,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/manifest.json",
+      "sha256": "edc2f4734496f51c11f97418250247c1a8aa0aa12c204236cc2582ca21ff7cea",
+      "bytes": 5074,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/music/canvas/now-playing/obey_music_base.png",
+      "sha256": "90086dc0b269b59745fe364fa170348795ea3887da0895c9bc97b0e438dfd68c",
+      "bytes": 1529269,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/music/canvas/now-playing/obey_music_layout.json",
+      "sha256": "8cb2ad4061e3d7d76b12ecbae285aa0908fda94c54956da37f8696d3caf5a2ba",
+      "bytes": 815,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/badges/static/obey_badge_crown.png",
+      "sha256": "5eaf83b0b77703b7734f7b3e477bc0f35165a7b716e4c0f383a09acf95911a85",
+      "bytes": 17016,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/badges/static/obey_badge_diamond.png",
+      "sha256": "b2d24b729917107fbc009bb2861dc50b8497c2e59c7a11d32241bc0f08adf519",
+      "bytes": 17183,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/badges/static/obey_badge_flame.png",
+      "sha256": "e9b3be830b6535a58414a1834fc461353866eb9c9b88b8d0d8099fcda57b5653",
+      "bytes": 16918,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/badges/static/obey_badge_gaming.png",
+      "sha256": "0f56361bd8f9a553eca49cdd655554ba3f8b8c3ac6e8999dce726b6ca5903226",
+      "bytes": 16701,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/badges/static/obey_badge_music.png",
+      "sha256": "ae9616d4d193430b2795cf56ce44eaf913212acef9a6aafd1b290be76b6031b0",
+      "bytes": 15981,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/badges/static/obey_badge_star.png",
+      "sha256": "722e0bef6b9ac7fcefe8de6bd8fc295d83a4a55545bf89ada6e0d12582c782f1",
+      "bytes": 17249,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/canvas/user-profile/obey_profile_avatar_overlay.png",
+      "sha256": "58882ff075454037c12e3f09c185fbda57ca2c21ca5bf9442777217ccfe626a0",
+      "bytes": 13669,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/canvas/user-profile/obey_profile_base.png",
+      "sha256": "fce980fe8b7be4b7c830ccd90d3cbb60e472fdb43f2c09dce1f1980a1107b110",
+      "bytes": 1941535,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/profile/canvas/user-profile/obey_profile_layout.json",
+      "sha256": "8ff20edb0aeaa8f42a554bd85e9a242890c3aeda54b531f0d9381d11a47787a2",
+      "bytes": 3071,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/welcome-farewell/canvas/farewell/obey_farewell_avatar_overlay.png",
+      "sha256": "406f5e70c54bd8e4513ad25872862366db5ed800ba16307f949ed4002867112e",
+      "bytes": 2757299,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/welcome-farewell/canvas/farewell/obey_farewell_base.png",
+      "sha256": "ad239796a054ce7b0b83428df339898fb3cb6fc7e5b261b3dc16b051e282b712",
+      "bytes": 2325579,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/welcome-farewell/canvas/farewell/obey_farewell_layout.json",
+      "sha256": "d91dce9b888a82de027cd76e606aca3ec8bfdd0c42eda6cfe5588532205e57ce",
+      "bytes": 1522,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/welcome-farewell/canvas/welcome/obey_welcome_avatar_overlay.png",
+      "sha256": "5a88648c4746639241fa5ec55e7c3934578d6a1c2f069abdea689b76647bd671",
+      "bytes": 2739216,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/welcome-farewell/canvas/welcome/obey_welcome_base.png",
+      "sha256": "c975d6038836e3ffcb122df183d0f32dca8fb8fe187654fd284ee3ecbc5f4431",
+      "bytes": 2305728,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "produccion-v6/welcome-farewell/canvas/welcome/obey_welcome_layout.json",
+      "sha256": "228b287f42e77cf6c1c5a19b126b2c0b29e486c9d2299b006261997802c03c7c",
+      "bytes": 1481,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/autoplay/idle-128.png",
+      "sha256": "3a0ee8b4f89aea337adce5dc061078f4d9d8eafb1039e68c8141530bd2a0e061",
+      "bytes": 2864,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/autoplay/idle-256.png",
+      "sha256": "11cf848c9e2d9a6460957a5777ff2547844711845f94203db14881b0a8482f33",
+      "bytes": 5836,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/autoplay/idle.svg",
+      "sha256": "238c9876ed9f7a65498a6c813d3ef3584d410d1d7230bb916cbb43aa8421a5eb",
+      "bytes": 483,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/autoplay/motion.gif",
+      "sha256": "0b32d43e554833037824786be985661fd8c0b757ddde1c57f8b9d76e677402a6",
+      "bytes": 32989,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/autoplay/result-128.png",
+      "sha256": "363f6db5260dae333efbaa039a598ffe0f333fac9033de4735c5a1a8368da2e6",
+      "bytes": 3088,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/autoplay/result-256.png",
+      "sha256": "125b4c0221505bdf317aca77b469b9939d055fcbe60c37266cf837458948bb54",
+      "bytes": 6283,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/autoplay/result.svg",
+      "sha256": "7724ad218031553a343c2af7eb7d5a3345ec8e70853a00f08ff8fac71baa44c3",
+      "bytes": 531,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/avisos/idle-128.png",
+      "sha256": "4349fa13ab208f17319a59e5696757db838d11bec8b9984bde082a0a6d32fb90",
+      "bytes": 1838,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/avisos/idle-256.png",
+      "sha256": "5bca27a23d95a67eae3bb7e5a34da1a00ee3476cfcab51c480547bc42e89d419",
+      "bytes": 3842,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/avisos/idle.svg",
+      "sha256": "390c90e03f3fb67b35ab628ff54c00388c7e1581986b469563de876a5978d5a6",
+      "bytes": 615,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/avisos/motion.gif",
+      "sha256": "1dd32b2523ae37871e32a8a41699d4eaae12cb54b9fdcab05cab66cce9e55309",
+      "bytes": 29176,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/avisos/result-128.png",
+      "sha256": "ca5b31a3b659b58ff64d37d9e43c29dea6747aa3bb50d5ac07f33ab5da33c5fc",
+      "bytes": 2163,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/avisos/result-256.png",
+      "sha256": "aee24ae3b83f80fb934ee368c859cac00b6c81f5d507bc78f07f301fca429fe3",
+      "bytes": 4414,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/avisos/result.svg",
+      "sha256": "f2a4eb8f12ee32526d3ab65926b8b3ae97182841d4498a9111e908b64616ea44",
+      "bytes": 797,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/confirmacion/idle-128.png",
+      "sha256": "ebdc2124616dc8b1306bbaafcb4ef37efb7c1b0085a88cfc10d9f5031f5163a9",
+      "bytes": 3493,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/confirmacion/idle-256.png",
+      "sha256": "d28b923b51068688d498babc33bbfa1e8c2c1c14346a2f9590d8dab90c57c399",
+      "bytes": 6584,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/confirmacion/idle.svg",
+      "sha256": "da1287b9ed442cd2c48dae32df42fe45a1ab428d474ad6e6d0c93a1426fbbf68",
+      "bytes": 574,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/confirmacion/motion.gif",
+      "sha256": "ef618e2c75e63980130de9388ab2955203067a817870cc0ea770f729b3cfef2b",
+      "bytes": 25190,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/confirmacion/result-128.png",
+      "sha256": "45c0ad8467cadcdd6c9ea76e3c724b67aff08fca7a3443e53f07fcb92aaff9d4",
+      "bytes": 3475,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/confirmacion/result-256.png",
+      "sha256": "2dba1e9a07944455596636d3842fd93520364c36486c8518258d6f9a2048d308",
+      "bytes": 6524,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/confirmacion/result.svg",
+      "sha256": "ba159aa9ba6ce9482aaca5a898e9c713649584abd0ceed18fc48dbab8f435e5d",
+      "bytes": 574,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/escudo/idle-128.png",
+      "sha256": "edffd8c9bcb7c0294a941548faeba0992bc6a57aaa5f9d2f7400173379a2fc0d",
+      "bytes": 2604,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/escudo/idle-256.png",
+      "sha256": "abec425a9c08f5403b650541c03410dfdcdce7fd4928a4141c6588caaf6244ac",
+      "bytes": 4957,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/escudo/idle.svg",
+      "sha256": "7dae553bb4e81b1141da30626bfe2e6bbd6acb432a87b244b493a80d45532ed1",
+      "bytes": 604,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/escudo/motion.gif",
+      "sha256": "78e53bf322018d6ae85135629d3e016c8040f2c6a693985a2142ed78ee313f54",
+      "bytes": 39247,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/escudo/result-128.png",
+      "sha256": "658fe3177bbcf5a53d3a7adf64ef566b6d63ce0c426b9ca6b145f81c92043b8d",
+      "bytes": 2875,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/escudo/result-256.png",
+      "sha256": "4d9c60b5b0d83d31c14ced5181d23f14580361b8a38fd68fee290ef3d8f6acd4",
+      "bytes": 5308,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/escudo/result.svg",
+      "sha256": "76c3143d86a5e3f01c534b70be29c06b42bb01c0647071683629efee1672d3f4",
+      "bytes": 588,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/exportar/idle-128.png",
+      "sha256": "c36d6bac81d8884a0bfc0e4fcbe48ada7179f88b2af77140d487c7dcd1eb0697",
+      "bytes": 1604,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/exportar/idle-256.png",
+      "sha256": "75fb86f1994f9601cca93a0d4436ad2de1a584c889fa582e97807792d221e5ce",
+      "bytes": 3183,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/exportar/idle.svg",
+      "sha256": "1dce111113b7ee675cd4b1ef943d40795bbf9adb1d5a822d8fbcfeff66eff255",
+      "bytes": 696,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/exportar/motion.gif",
+      "sha256": "8a172f851c105049dbeb130a64f24f409242ba5396a8f6063c15d22aff85545f",
+      "bytes": 39608,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/exportar/result-128.png",
+      "sha256": "c9cf334bd0a4f7e59fca14c5e687b3921f4f6b031f3cbb33cfa1b6aafc21af0a",
+      "bytes": 1660,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/exportar/result-256.png",
+      "sha256": "7ea055935141b945b301b826501c51bc297d667019e1aec5d40565b152f12f70",
+      "bytes": 3061,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/exportar/result.svg",
+      "sha256": "5a4cc09f79f1663c50594ad0eac5fa8c3e12d025b58f6372df9292fb6dd448a6",
+      "bytes": 720,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/favorito/idle-128.png",
+      "sha256": "3371665bda440be858cd74ca18e6d3f7db94a4090b4b68ac9bbbd98942eb3787",
+      "bytes": 2492,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/favorito/idle-256.png",
+      "sha256": "e67a088a7debe6c0cf5fe36e39b47baea737ea41bbc7275fe9fba061ef20d9d6",
+      "bytes": 5002,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/favorito/idle.svg",
+      "sha256": "a944517b7b0e93104bf3bbbf5b48a9f8edc0c6c47b18c1889336f8250e994d29",
+      "bytes": 553,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/favorito/motion.gif",
+      "sha256": "9e86b19ebb02d8d73f3bc1f523f82b081c0597e270a985cdc4725600a719ee51",
+      "bytes": 26655,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/favorito/result-128.png",
+      "sha256": "440463df507904f4d1b97e0c5f72026096daf6735b024c83a00845f3d6f736c8",
+      "bytes": 5347,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/favorito/result-256.png",
+      "sha256": "f742642813d619b569bf283b0291cc74f6c93d6fcbda4a53b64c5c15d73dd864",
+      "bytes": 13685,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/favorito/result.svg",
+      "sha256": "bab48e358f4539e60d0b3ba0a03266e8ea682dba4e60ad31a3d5c859bf8b0d9d",
+      "bytes": 556,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/mezcla/idle-128.png",
+      "sha256": "8ec6a5d910ab531bf23b954a0c0d0a80bb433a53f901bd93b7eb797083a7af0f",
+      "bytes": 3062,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/mezcla/idle-256.png",
+      "sha256": "26c2ab7a4d530fdb0a7fdeb35567ad085b25c58df2f8ec585410d7e2871b7fe2",
+      "bytes": 6365,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/mezcla/idle.svg",
+      "sha256": "124e8eb4d3888acb4cc073ab3f0148ca85a62b74f7615ba5cd1eef86025b7218",
+      "bytes": 596,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/mezcla/motion.gif",
+      "sha256": "22f9ac73756700003750b58de9d55cea3e1319963d26049ac20c7b92891dde87",
+      "bytes": 32434,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/mezcla/result-128.png",
+      "sha256": "a0201b5f6f3c5dcca0c8e8fab374839c1ddb4d1bd0d97c82e04b3a3f17f8b5bf",
+      "bytes": 3201,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/mezcla/result-256.png",
+      "sha256": "92c273af0e613722de46503f65182f046bf379f18fceccd4f90e91f00f35ad41",
+      "bytes": 6652,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/mezcla/result.svg",
+      "sha256": "0779a9171455a7cab19c028d40d16750f4716ad06a83c794a3e722fa0c8e4ce9",
+      "bytes": 643,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/repetir/idle-128.png",
+      "sha256": "76ed2352972e9eb090d53c8adffdb9314573e3733322ea312c9665a70b902650",
+      "bytes": 1940,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/repetir/idle-256.png",
+      "sha256": "238f993418bfa5eaafd9c99c1063a985d2624350cb6f87efc563e53540b973f1",
+      "bytes": 3895,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/repetir/idle.svg",
+      "sha256": "e26d4f666a878e59d42304473e6aa5d4ad22f6b638db6d7437dd137c858ede1f",
+      "bytes": 572,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/repetir/motion.gif",
+      "sha256": "39fbb1226f7fd9564f889423d225289cbd4c2d8e2fda96fa425d9003edc07564",
+      "bytes": 22576,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/repetir/result-128.png",
+      "sha256": "69da3c92a5f5b87c1ceb87a9a8693a16489ecb3146a983f322357655f92a1c22",
+      "bytes": 2073,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/repetir/result-256.png",
+      "sha256": "2ca9be4881790d8130ca56481a8508c90ca3f681c2e4c27e606b84afc4a68a96",
+      "bytes": 4226,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/repetir/result.svg",
+      "sha256": "8596fd7146f01468d966ef88f5c339c3a4f7d799a28eca216c39cbb8b608faca",
+      "bytes": 618,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/reproduccion/idle-128.png",
+      "sha256": "70b551573b6de76eaf11be9c121b0ac287b34e57a6db96a3de138328117253e3",
+      "bytes": 3782,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/reproduccion/idle-256.png",
+      "sha256": "ea593cbfdbebdfcde7f0557517ab2dcce6c988fd0211faaebea4dfc1dafcbf0a",
+      "bytes": 10127,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/reproduccion/idle.svg",
+      "sha256": "25aa9d6a1b0c190da2d2e91436762172bd296d253d46335c3866c30199f2a375",
+      "bytes": 385,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/reproduccion/motion.gif",
+      "sha256": "438dccbef225ea13b4d1e972a38fa3a0c4dd411e5838b4f4fbdc343bba4eff09",
+      "bytes": 25794,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/reproduccion/result-128.png",
+      "sha256": "ec6d2936d1b79ed5e6cf57c2b05239eac40c44a8679cf33eadbe698595042794",
+      "bytes": 2366,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/reproduccion/result-256.png",
+      "sha256": "eeeedb45cbb3afbeee2ce82f64e2607ba5263b5af7fc763cdbaa53fb6d4e10b9",
+      "bytes": 6135,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/reproduccion/result.svg",
+      "sha256": "9bb281904ecec4012503a94b32dee610ef1b0029532c22f47862e18816ad4036",
+      "bytes": 427,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/sincronizar/idle-128.png",
+      "sha256": "7d479fd2d36aaff0fa99d0f901e76084e6477a41bfd091715a675a888faa6890",
+      "bytes": 2709,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/sincronizar/idle-256.png",
+      "sha256": "380803e84a393a102c53e65cc4110a39d46e679e56e1025781aab649189c9c86",
+      "bytes": 5430,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/sincronizar/idle.svg",
+      "sha256": "9a06053b5a37fe129a300224c67eb7bc6ed824bf0edb305f1eb657d39207febc",
+      "bytes": 611,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/sincronizar/motion.gif",
+      "sha256": "9491eb824101f3a024217ae700eedaaf1c4fe34a16fce67e4cb4731e3fca6b20",
+      "bytes": 26085,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/sincronizar/result-128.png",
+      "sha256": "47e9584fb2237bfe1be55f60719a0cbfb47489d7c1df185eb942bfcd6e50f392",
+      "bytes": 3009,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/sincronizar/result-256.png",
+      "sha256": "f377d776d400e857c40b1d64cbf9ff25d43ac9090e23665aebe80fbed37089aa",
+      "bytes": 5982,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/sincronizar/result.svg",
+      "sha256": "28e6b1658e730986fc9320dfe7d5b8025d6f68af704f0311b73e5fec935d37be",
+      "bytes": 742,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/tarjeta/idle-128.png",
+      "sha256": "924f9b44a0b8c86a8120b6bb07fef4b5c55c9b14804829d771807b5ec755c674",
+      "bytes": 2161,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/tarjeta/idle-256.png",
+      "sha256": "8bc8db1b71c85e73f85fdec53f36df894f0dcec0bf63a227e8fbb371d8805f56",
+      "bytes": 4496,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/tarjeta/idle.svg",
+      "sha256": "e3a80571637574de0d8489fe705617c6c29c10105c2237fcbbacc769a75a5680",
+      "bytes": 635,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/tarjeta/motion.gif",
+      "sha256": "c8171d5d511cc62a0d8be73caead6643f8dd0bd572decf9b8b8ceab6fba5a26f",
+      "bytes": 46782,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/tarjeta/result-128.png",
+      "sha256": "f6ea2505a92a0d06c8ad97c4f12dce9e3979646f6053186726a221055c340e92",
+      "bytes": 2670,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/tarjeta/result-256.png",
+      "sha256": "e34722d52ce44f0bef92608763e97d8712754cd5d3bf9c2dafcb0edf0556dc6b",
+      "bytes": 5353,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/tarjeta/result.svg",
+      "sha256": "449e56e0f5cefabac55080893b94f08030ce538b5f09de3f80500a5f72841e94",
+      "bytes": 816,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/ticket/idle-128.png",
+      "sha256": "eee9d2de7f921893940ce5263ec96dfdc8753420baf0b30291f2191bbe6768f8",
+      "bytes": 6498,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/ticket/idle-256.png",
+      "sha256": "947d5bd18409148dc0edb64dc273c8980878f411ccaba6efaf841da2a239cca8",
+      "bytes": 18225,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/ticket/idle.svg",
+      "sha256": "c9c4d3aec1c8589b4bdad677310362a64d220939302612907fd6998314e76151",
+      "bytes": 685,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/ticket/motion.gif",
+      "sha256": "a2bc07767735cbfaf9001228d02f460ae4a6a0f075eed09100bbfaa2f1ab466b",
+      "bytes": 116355,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/ticket/result-128.png",
+      "sha256": "2ebe33ebb0bfeb7dd01687bfa002d21e71dd70243d370dc40b85b296e560a921",
+      "bytes": 6888,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/ticket/result-256.png",
+      "sha256": "877e1b4d8a21cfdeedd543892f77838cd52c6d9dbdc923a07916d8b7ce6fca28",
+      "bytes": 18930,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-A/ticket/result.svg",
+      "sha256": "e5080ba31d2bb9c13172c24369a96cf119d4014b1734789262659f28c1fe3986",
+      "bytes": 886,
+      "status": "approved-original-unchanged"
+    },
+    {
+      "path": "materiales-B/B01-previous/icon.svg",
+      "sha256": "f78087e58767358f81b68d495985bb48bec5a393912f8b2870fce1226de652f3",
+      "bytes": 1247,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B01-previous/icon-128.png",
+      "sha256": "b20a89a80140ee3ddca77c0da5d9e38d6eb1055e28acaf6baf0ab1251bdc8810",
+      "bytes": 5236,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B01-previous/icon-256.png",
+      "sha256": "96c4e3fa6fa46c0adff42351848316c46407e0d16631e4d883c7854d88eb5b49",
+      "bytes": 13732,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B02-skip/icon.svg",
+      "sha256": "9f77aa869de5c3ace73e0f76e12fc2dad28abb1548d42f343510fd5394a376d4",
+      "bytes": 1247,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B02-skip/icon-128.png",
+      "sha256": "19b890738d1230ab65a86cccde561035d2ebdabe0ccb84024c060a0cdf5f8523",
+      "bytes": 5501,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B02-skip/icon-256.png",
+      "sha256": "dd412293a186d6503ed30a4698d0ff3fdb6b1d4fe8fed291466d314763603469",
+      "bytes": 13983,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B03-stop/icon.svg",
+      "sha256": "946fb3276e1af4a0049bc8dcab01295e716251e7acc19895b4795216e9e54a1c",
+      "bytes": 963,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B03-stop/icon-128.png",
+      "sha256": "c0f9025054dc880e0cf7e3f76b891a86a0836cffc99d7332150b96e0e6d31ca6",
+      "bytes": 3310,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B03-stop/icon-256.png",
+      "sha256": "74c39fef4b5a21a61ee65b96e8c11c2ee2de25efbe32c808d2d67212a8d370a4",
+      "bytes": 9167,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B04-volume-down/icon.svg",
+      "sha256": "b24e38e61a45ed62aeb721d93d1291e21b75b845c5beffbcb4e92dce419e5f68",
+      "bytes": 1287,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B04-volume-down/icon-128.png",
+      "sha256": "ea1c3ab1e87739071e03e3976a7f20045495d1acd7f8b50cd5b963d7c6b0b94a",
+      "bytes": 6687,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B04-volume-down/icon-256.png",
+      "sha256": "8c21cfce582274b8f54a71c25e692bf6449dbf3814db24fb9348a254dc908f2a",
+      "bytes": 18484,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B05-volume-up/icon.svg",
+      "sha256": "f5d2a2c6af6b1cf33f29707b16b195f9ec25d630ffc3dc2d7566a5c09647005d",
+      "bytes": 1540,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B05-volume-up/icon-128.png",
+      "sha256": "7da49c92527c9cfa126a2d5f4e2bd674e8eba40019cc890aa46d28daaa53203b",
+      "bytes": 9034,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B05-volume-up/icon-256.png",
+      "sha256": "091f1d9bcc9a0c5bb2efc1d34703ab425da2bf7f48276f3a9352437cab6627e6",
+      "bytes": 25241,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B06-mute/icon.svg",
+      "sha256": "04f1d921352183adaeb0b3638477ead02414c73e717f042870dea967282443e3",
+      "bytes": 1307,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B06-mute/icon-128.png",
+      "sha256": "a25d1eda67321d5ef898bde23512d6f97d971801dd225d397f4d8d91565ab880",
+      "bytes": 7469,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B06-mute/icon-256.png",
+      "sha256": "06279b4b56ffd42755081fa05eb859b27196c04cba8de1d425d32a809f991ad2",
+      "bytes": 21016,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B07-queue/icon.svg",
+      "sha256": "952204dcdd44807ad54d2d779b97903301892b0f94a1ffafce004566e8fe7425",
+      "bytes": 1139,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B07-queue/icon-128.png",
+      "sha256": "99a7a04b9242c38b4d39c9ac074245be703ed652127c9dc3a530b6e31797f9cd",
+      "bytes": 5384,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B07-queue/icon-256.png",
+      "sha256": "9b4a71110b8ea9a41f71448ec12ae00881aa0eee22beeea2b07cb608e0f8798c",
+      "bytes": 11953,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B08-lyrics/icon.svg",
+      "sha256": "dc2f8d75432f75a5e10439f7587dff554dc4dd6284fef85ecfa1e46fe3bfc22e",
+      "bytes": 1621,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B08-lyrics/icon-128.png",
+      "sha256": "61a1099180b1e2cfada4bd3db1814497763a5333eae1acd72b003dd49e236f48",
+      "bytes": 7727,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B08-lyrics/icon-256.png",
+      "sha256": "cbb19ebf89e2d9421bfb126630bc74ec14d45eb13c99c176e9b258faf60351c8",
+      "bytes": 19096,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B09-search/icon.svg",
+      "sha256": "606aa203e450bffa5d9203faface379aeeb341dccdaad07683e2862dfa6eb5e9",
+      "bytes": 1157,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B09-search/icon-128.png",
+      "sha256": "a5ceffdd592200cb908183942fc6d9a193b1f1f1f4eef5f44af0f42ceb7ac07d",
+      "bytes": 7517,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B09-search/icon-256.png",
+      "sha256": "498653d98e8e3476a303fb82874f18124db3010bc00ef45f820d07eb90aff7e8",
+      "bytes": 20964,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B10-album/icon.svg",
+      "sha256": "9763a29d7ae2522d3fffee45592fce14926c5260978c3947794e06544caa3030",
+      "bytes": 1277,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B10-album/icon-128.png",
+      "sha256": "35f12b6018e5c9d89662168b897482ee218e3c3e4c00bd27a457e08ce3d9aa17",
+      "bytes": 11080,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B10-album/icon-256.png",
+      "sha256": "d9019ad5bb084d94bb1ac4e6014897c7aa7ba707d75c9471458d3fee98b899f7",
+      "bytes": 34406,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B11-radio/icon.svg",
+      "sha256": "5c4d23fe595e62cf8c261532818193c16a2cb772fde58eb396590cef8fdcf64a",
+      "bytes": 1607,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B11-radio/icon-128.png",
+      "sha256": "ed0727c95e0343a507204256f9f7a950766ebabdc280307b7106291099f144c0",
+      "bytes": 10524,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B11-radio/icon-256.png",
+      "sha256": "17bfd8f4b3939f164abc3a87db8a8bbc7bb530f961904d50d1ddbe283cfb4559",
+      "bytes": 29069,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B12-repeat-one/icon.svg",
+      "sha256": "efdabfd5ac912ed55164832028848a1cb26f1e44f687f1268528f90fe5969443",
+      "bytes": 1634,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B12-repeat-one/icon-128.png",
+      "sha256": "0820d9c745cfd516e798151829d83b0d31509be006648609d7105ee15f7a5899",
+      "bytes": 10491,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B12-repeat-one/icon-256.png",
+      "sha256": "e06dcec88cfcbb42beb19c836cf8de2419440647e5cb78e6d02b5209547bb2e6",
+      "bytes": 25462,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B13-claim/icon.svg",
+      "sha256": "4ddbfe52446c03ebd85fe88696fee6e3e45f8c82d804df61e3146efa5be38608",
+      "bytes": 1462,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B13-claim/icon-128.png",
+      "sha256": "5893bb2493bfa8194e020c8f93b594afa643ddfcb646cad4fc59bb428328835d",
+      "bytes": 8892,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B13-claim/icon-256.png",
+      "sha256": "f0059b2b8a1d8e271aef1145640efcee0dc0bd37e33fd736a475e3efbe7e0c1a",
+      "bytes": 23140,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B14-close/icon.svg",
+      "sha256": "1764ef466d9e5a71c34b75347b6ec429c67eeba5970509a125690b56a4d1c32a",
+      "bytes": 1022,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B14-close/icon-128.png",
+      "sha256": "f4f0f746e6a695cfc8799ca9df6059f1bdd4539c99b311c3d3000ea8d0e7c5e1",
+      "bytes": 4155,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B14-close/icon-256.png",
+      "sha256": "3ad9f409f225ebf4bb99dc4427de122ba331c473a22dc1ecafc3814f5280bf1a",
+      "bytes": 11448,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B15-reopen/icon.svg",
+      "sha256": "b34da1c31347e563ffe3707bb6bece5ce31bb7a04c1e53b1519ce30f889315fb",
+      "bytes": 1281,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B15-reopen/icon-128.png",
+      "sha256": "4df790120c352c54be5dd748bb9892c0c2ebd1cd76d193e4c02404e6d9afeccb",
+      "bytes": 9841,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B15-reopen/icon-256.png",
+      "sha256": "5bb3c976cb9a670f03c19727fa702f03fefea3084dcaa6fcd2cb22cd707efba1",
+      "bytes": 24441,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B16-transcript/icon.svg",
+      "sha256": "7725fcb0c81c4070059e49ec1cfbdc0b27b4e9f5c2b3b1649d097afb92cf4086",
+      "bytes": 1542,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B16-transcript/icon-128.png",
+      "sha256": "fa71bfaef9fa988ccf8fe5c8895bef61cc9526a37460bd5b49b8c49818f1e8a9",
+      "bytes": 10272,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B16-transcript/icon-256.png",
+      "sha256": "8c1f22909850f5ea79dabf3e9b761097d615673d586bf393de771e07cf7b1aa7",
+      "bytes": 23987,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B17-archive/icon.svg",
+      "sha256": "04f093eb20708b10bc6e359f2bbe82c56439967d294be49a71c96a9ad2244ad8",
+      "bytes": 1382,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B17-archive/icon-128.png",
+      "sha256": "74bf15ceb64e6b988fac4c2a4b05f74f1c5e67968718654c3c7eaf09f7b9d8c2",
+      "bytes": 6290,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B17-archive/icon-256.png",
+      "sha256": "8e875b12ac2e694f35a6ee01282aac1e72c0241192fcd0af95d91e5ffe9ce48f",
+      "bytes": 16549,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B18-rating/icon.svg",
+      "sha256": "a6ad743701ac2d83f78496569169a45a388c6f4ad0112e3eafece53e5cc9e40e",
+      "bytes": 1295,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B18-rating/icon-128.png",
+      "sha256": "96f8c4bafdcabeb58974703e63065ddcea12e092418c7ef1949379651b4e0622",
+      "bytes": 9312,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B18-rating/icon-256.png",
+      "sha256": "a15d6e6c1a8864307ef229aa5aa55cf7c344da92ab6f85a713e1b607e1c978e2",
+      "bytes": 22071,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B19-report/icon.svg",
+      "sha256": "95efca15e206ff0909f20e6d7adc2fe0681efe2d69c121f85face731c5eb0dab",
+      "bytes": 1447,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B19-report/icon-128.png",
+      "sha256": "909f6072b9e41cfb2017726fc72bcfc8f8dad6bebc949e980d82db53d3503e0f",
+      "bytes": 10376,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B19-report/icon-256.png",
+      "sha256": "5aa3fd1b931456ad129ebd0cca2b9c567718a490352e76daad03cf9e36998d5c",
+      "bytes": 27519,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B20-support/icon.svg",
+      "sha256": "60cf8573cc1c74181a5b94ce7d3d98a53c1c4b23b2dcc94fce582de541593e24",
+      "bytes": 1697,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B20-support/icon-128.png",
+      "sha256": "b558a60fbae11366c83df60527c82470d68376c898e2b49744a81426c7a4f9af",
+      "bytes": 11661,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B20-support/icon-256.png",
+      "sha256": "f632e1d4eda3b8fe21bc5004052158aa39c27871ed672df8d829da45820e751c",
+      "bytes": 32122,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B21-technical/icon.svg",
+      "sha256": "88af23a14c596dbaadb3d65898c17c0c3915c3628cf46bc212a5bc965f975ef6",
+      "bytes": 1198,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B21-technical/icon-128.png",
+      "sha256": "c538e8537a8058f28127360f9a86fd51ee4cf0caac94573d592be6eb3998ed73",
+      "bytes": 8873,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B21-technical/icon-256.png",
+      "sha256": "2123edc94bd16a737c7227ffdbbda07f0e8a86529e29768a865222f699fb1b52",
+      "bytes": 23181,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B22-wait/icon.svg",
+      "sha256": "907f51b57e772b3bf594ff46714158147e3cb668d6d33989f03e9a741d7f2ddb",
+      "bytes": 1161,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B22-wait/icon-128.png",
+      "sha256": "f1ec326d03ee4f500b259e17bd6f10902848f17f11c53a6b7430f48bb28975f0",
+      "bytes": 11279,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B22-wait/icon-256.png",
+      "sha256": "f0ee924aae1e8d5b4a7165d466096cc407f07f5d33d5bf03e5116eed0b51965b",
+      "bytes": 28744,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B23-error/icon.svg",
+      "sha256": "0fa27cffd0d6c1b4665868bbf6b7829d8750fb07c8f3783881aa38168269e799",
+      "bytes": 1178,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B23-error/icon-128.png",
+      "sha256": "c779ac6d95e7f51996df4ffcb6211f3f493bdcdf454a8f9e20622ddb0b0f0853",
+      "bytes": 10093,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B23-error/icon-256.png",
+      "sha256": "ba491d83726acce80019be0f649cf603f66e1ae777193938ead563b8a68546ae",
+      "bytes": 28226,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B24-warning/icon.svg",
+      "sha256": "9231829c147d88d1fcf3b8f18682b4fd86541c60cd519fdce79577a140453900",
+      "bytes": 1409,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B24-warning/icon-128.png",
+      "sha256": "4ed9af585173ccdc1db1c068bfec3ba534e12aa5b4a95d381245a566abf41c77",
+      "bytes": 8878,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B24-warning/icon-256.png",
+      "sha256": "30b30e49069c2eb8307d906821e139c43e2890d7b06848ce08fba71ae1c8dedb",
+      "bytes": 22205,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B25-info/icon.svg",
+      "sha256": "be5540d372f56f14f739c53df6462259da089dec8635465274743bea1d3f7439",
+      "bytes": 1313,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B25-info/icon-128.png",
+      "sha256": "255e94ec3c0881c524decdd76ce55508194059015398b40513b4c85d42d750d9",
+      "bytes": 9709,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B25-info/icon-256.png",
+      "sha256": "7120972c205b25d864c7665f4fcc27881af05f7a9cd28f8cb33fd0ddce8d7e8e",
+      "bytes": 26107,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B26-permissions/icon.svg",
+      "sha256": "4deca433a1c00dfbfa9ac9e40b7e40d5e179672521d08752d4cab8a2b7857a71",
+      "bytes": 1464,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B26-permissions/icon-128.png",
+      "sha256": "b9373e3f456365537650db3ce02e1135a71075cc8f417363f033e245b5786825",
+      "bytes": 8345,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B26-permissions/icon-256.png",
+      "sha256": "6c641e1e86111efad0e68273193a0c471b340ff8d3309c04946f2c795ea6ef2f",
+      "bytes": 23039,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B27-empty/icon.svg",
+      "sha256": "85a171d217c704a1e9fe4fa575dac0ea9dfb7ed7128d1a762bc2ae2f8a4d26a4",
+      "bytes": 1297,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B27-empty/icon-128.png",
+      "sha256": "cf27861f9bf3cfc4294390ac228500d8b0101aea4080392cbb7e0cfdcee2957d",
+      "bytes": 9895,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B27-empty/icon-256.png",
+      "sha256": "59e5fb3d445fdc31f73d39b505825c5303e215819cfae2e74d1bb740ba881403",
+      "bytes": 24291,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B28-expired/icon.svg",
+      "sha256": "84ab0b3babd272f04c6b58a56a2731d72703ffa3d8d8cfbf8a5a96efc890d276",
+      "bytes": 1598,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B28-expired/icon-128.png",
+      "sha256": "4c0625188b47d5456e8fee11efb8c1c83348459ee1d3cd4f95e7ec828c4b9732",
+      "bytes": 13164,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B28-expired/icon-256.png",
+      "sha256": "99bc5236efb38bd8c9bb6895747395dd28705db74e5d16e77aa86eb19ca7de4b",
+      "bytes": 34875,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B29-offline/icon.svg",
+      "sha256": "bff4f0cc1f1bbdb63f72f71344d21e631571333f63afa1a7cf8b452b31d248c6",
+      "bytes": 1454,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B29-offline/icon-128.png",
+      "sha256": "c1dc02ea4f4ea60cbdd2a0df6bac64616c55151943fdfa0994bb88ab66c6e31d",
+      "bytes": 9746,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B29-offline/icon-256.png",
+      "sha256": "7a74509d1bfce7174a7cf52a24c8a80b3f7159511ab7df6cced25daf1f877aa8",
+      "bytes": 27262,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B30-reconnect/icon.svg",
+      "sha256": "79a36ca9c49162a36377950f68aafd2beaec111847b1aefe161b73a80fcc6cbc",
+      "bytes": 1214,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B30-reconnect/icon-128.png",
+      "sha256": "caf10775c5e17956bbda9f42ff8c4cf133290ff064518f467561ad7cf9bcd33a",
+      "bytes": 6173,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B30-reconnect/icon-256.png",
+      "sha256": "c2b4dd32416f47025ce561e82fb905e184921b3000de835c62a60cf27a2250a9",
+      "bytes": 15780,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B31-welcome/icon.svg",
+      "sha256": "70919126ee42deff14080d7ba09764888d4e2040a24a06efefc3becf11e11926",
+      "bytes": 1464,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B31-welcome/icon-128.png",
+      "sha256": "713f356521b801c488581b38cf0ff3acef5f24dec2ee6697e8df14fa3523ea4d",
+      "bytes": 7577,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B31-welcome/icon-256.png",
+      "sha256": "d9476dc246eebc1ced380d29de5b24de91984c31854c4acc5aeddbeaaf29540f",
+      "bytes": 20115,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B32-farewell/icon.svg",
+      "sha256": "aed124c9e83350ecac170ac7c14abdfd4fd42d3bfabb70a09caf8f017a512197",
+      "bytes": 1490,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B32-farewell/icon-128.png",
+      "sha256": "5cb17bda708fe5bc83221a8f8c2d84ec987e978284b58d6fb9c28a814b834e5f",
+      "bytes": 8393,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B32-farewell/icon-256.png",
+      "sha256": "f7ded67ff402cfb90f6cde5bc0c5f39629f97cd3a86671698922585f3b3e1e5c",
+      "bytes": 21595,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B33-roles/icon.svg",
+      "sha256": "4326eb7c4b7e48623d1e00eb5fc9b5a04c5bbda827fe882aed29948b49c78588",
+      "bytes": 1846,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B33-roles/icon-128.png",
+      "sha256": "25ff1cca899e1891585882a487b5da2e5f4a99f76bc16a1682a1b7de94c8dd08",
+      "bytes": 10649,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B33-roles/icon-256.png",
+      "sha256": "c28483ce23923485a765c6fb57041aba56730625062d3754ba0238ab9a5e38a3",
+      "bytes": 24049,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B34-moderation/icon.svg",
+      "sha256": "8e8d6f74ad2f3ffa5bfc72eaf064abe355c34f197ef3c45c3d03797fd12a5b03",
+      "bytes": 1584,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B34-moderation/icon-128.png",
+      "sha256": "3137154cd92200120fc911b9fa06e66ef6cb44cd22d1cf81cfd40802eacc88d6",
+      "bytes": 7704,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B34-moderation/icon-256.png",
+      "sha256": "be3ab39bbd7f6f4b8523c34b361da28b06d2f188efbd242316404f8c3ae064f2",
+      "bytes": 21369,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B35-logs/icon.svg",
+      "sha256": "3f0e0916093247ab901e51fdbcb0c0327faa48e22484f6abd85cb71663f31ea5",
+      "bytes": 1427,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B35-logs/icon-128.png",
+      "sha256": "b8f68bdd9c4b8be5dfb969640fa95e2ff191b3b7adbe1c06bbd7f9d8c8e28ccb",
+      "bytes": 11242,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B35-logs/icon-256.png",
+      "sha256": "808e7b45e549f6e55d47938ed6ab5a19a8a7ecff5312a915f3865792c48dc7cb",
+      "bytes": 27743,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B36-levels/icon.svg",
+      "sha256": "f17fcd4daa5d5b2eaa4eb3036761fa2fe3f3a2f1b4743d1cc1f04baa57c6e1ea",
+      "bytes": 1565,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B36-levels/icon-128.png",
+      "sha256": "af52c92e1dbfcbdd1b5703d59ba38abec32069bec8fa165389fbebb0be8900d0",
+      "bytes": 7868,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B36-levels/icon-256.png",
+      "sha256": "54e6630f297deccdbb894515d5fe568478c2f3ecd87bc7d7d73236df016c71a1",
+      "bytes": 20716,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B37-profile/icon.svg",
+      "sha256": "12ad98764cd1de13baae7fea24cf7df31c1b43f67520bff1f4434382edb5b963",
+      "bytes": 393,
+      "status": "preserved-unchanged"
+    },
+    {
+      "path": "materiales-B/B37-profile/icon-128.png",
+      "sha256": "a9df4e85773b90e5a1a832b0680e45c29c0a039659a7d4d9e34893e69047dbc5",
+      "bytes": 2927,
+      "status": "preserved-unchanged"
+    },
+    {
+      "path": "materiales-B/B37-profile/icon-256.png",
+      "sha256": "7b613f9ecc780a07736ee5fcc83d6c870692baf2fe660a85cf12a6a29b81053d",
+      "bytes": 5861,
+      "status": "preserved-unchanged"
+    },
+    {
+      "path": "materiales-B/B38-coins/icon.svg",
+      "sha256": "7c63fc90a10456f8f2f10696b58e9cb1aef6a2edbb43c65d690d22b2f788a775",
+      "bytes": 1651,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B38-coins/icon-128.png",
+      "sha256": "6954e0a4da2f1f3a0d0d470394a8811d198865bbed8b81fad8e842cd1933736d",
+      "bytes": 15102,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B38-coins/icon-256.png",
+      "sha256": "ef217ad08c50c6796bbdd158b53ca3ed8c50a971f2581825fa873169f5a83f93",
+      "bytes": 42860,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B39-gift/icon.svg",
+      "sha256": "005abd0dfa0d9357d3e2c52dfd3d02abf662c066e92125de598e46638e9d5027",
+      "bytes": 1711,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B39-gift/icon-128.png",
+      "sha256": "8c719ea6fc0bfae8f665dc3fdcadd980c34c9aedf5154e6a933204ffad212dd2",
+      "bytes": 11102,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B39-gift/icon-256.png",
+      "sha256": "3198b5f46b8b1eb5b49adcf9aad0214faaf65c8e495854bbb0944e02c48e7c66",
+      "bytes": 33244,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B40-games/icon.svg",
+      "sha256": "c681aea81cb6bec612336e1ec790b0605337b181cb274264ea75acb7ae60c5ce",
+      "bytes": 1733,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B40-games/icon-128.png",
+      "sha256": "59c4b439a6e66429546502909db63ecc9ef20d13da1dbb6f8f6c920759b82f02",
+      "bytes": 12001,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B40-games/icon-256.png",
+      "sha256": "1f09f82a6005593ee4c7277d6bc275265b1f301b6d503d7011dec9bdf9197ece",
+      "bytes": 31647,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B41-giveaways/icon.svg",
+      "sha256": "b4a6a1c3c8ef8eafeb15c6b2f1eeda2b0f6594a852faa135db786c0515443042",
+      "bytes": 1411,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B41-giveaways/icon-128.png",
+      "sha256": "22603cc9c46d3aefed07ef53a32619dc5cd7716741bd32f687fa79c799c1315b",
+      "bytes": 9938,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B41-giveaways/icon-256.png",
+      "sha256": "b1031bbce2819730d0a2d52c5e37d2bd6cd0e16c72e6ebe967d2b189c28290aa",
+      "bytes": 23232,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B42-suggestions/icon.svg",
+      "sha256": "69644caaa9cffbffb9e899f2894f0e10347ff5c0722fd9a8e1ef6587a6a43765",
+      "bytes": 1333,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B42-suggestions/icon-128.png",
+      "sha256": "cd6b84bb629bb7ca9b6f51bfe39a27355cf7662129ad17e79b04033a2b4493ed",
+      "bytes": 9491,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B42-suggestions/icon-256.png",
+      "sha256": "00a5ec14cb05f38d46dd08f07bfa9d15762d5f6e85d874748bedc9fdae00d38a",
+      "bytes": 23216,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B43-reminders/icon.svg",
+      "sha256": "42f0c419e3f933eb59f0347401ca9696921d0c98924e7deba9ac13b2fef2cade",
+      "bytes": 1510,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B43-reminders/icon-128.png",
+      "sha256": "35d691ce078376bf9738c2901ffacf08d111d20b2eb0615b5a7064d37e01ad9c",
+      "bytes": 10306,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B43-reminders/icon-256.png",
+      "sha256": "d886357f8e353d5cf31bed1a97806349f17c861806deae93ae5212be16ed0d94",
+      "bytes": 28418,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B44-messages/icon.svg",
+      "sha256": "b6901accac5a9240f6e64af4c75034586408195f7b931308a67ba9bc5a9262ce",
+      "bytes": 1297,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B44-messages/icon-128.png",
+      "sha256": "bc191be23349db10b364a18b7d39bace44986250fc7d054fdbb590e1e317eecf",
+      "bytes": 8303,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B44-messages/icon-256.png",
+      "sha256": "836483d863a17edd9f6fbd25023a018c109b04865a8f37317a915c165a963b8a",
+      "bytes": 19518,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B45-automation/icon.svg",
+      "sha256": "e826cc19ffd84882557460b85de52698e8e21c44655e118acd9155334dfe47c0",
+      "bytes": 1505,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B45-automation/icon-128.png",
+      "sha256": "6dadc9a0718a2580b3a297550e070f3dbfc54f23487989369f82d49731780b25",
+      "bytes": 6315,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B45-automation/icon-256.png",
+      "sha256": "73c5cf95d9e004b6905fc7b07e2f21c281afb40af163cb10e5da8d2c391e01a1",
+      "bytes": 25906,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B46-feeds/icon.svg",
+      "sha256": "5592e151b6227b1d06b95ef369e9f2f9ebefa223e968484909d661fd1059b3b5",
+      "bytes": 1216,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B46-feeds/icon-128.png",
+      "sha256": "b53528da87232a2e436faae379aac549db977fca4cecec92ca92d574e019843e",
+      "bytes": 9331,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B46-feeds/icon-256.png",
+      "sha256": "37a2cb26af69acfd1cd5b36db43f191dd0717570d13d05b85d2e4916d90d2846",
+      "bytes": 22672,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B47-analytics/icon.svg",
+      "sha256": "5642adcc5339c6c112f1e4f825f1bf13e7e49ff4880e62a81d735a95d8dbaf05",
+      "bytes": 1583,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B47-analytics/icon-128.png",
+      "sha256": "b8df20719dca395df9cc134e51d340edbe10066038a76e7e5a6445dc8be65aca",
+      "bytes": 7045,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B47-analytics/icon-256.png",
+      "sha256": "731d10f3631fb5ccba8572a4382f2495a4fc8a29a3d3e2002a069380005f1266",
+      "bytes": 22927,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B48-applications/icon.svg",
+      "sha256": "9ede19a39dfac9ab2023b3ec9557aa35b15baa913e51a0cf0002d029f8d17818",
+      "bytes": 1817,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B48-applications/icon-128.png",
+      "sha256": "ed82d49d68670cde2b28d35308048286d43100924c2769acbbc2fa5c3f6e69d7",
+      "bytes": 12384,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B48-applications/icon-256.png",
+      "sha256": "04f9f859d4eddb7be2b77c4269c46f44a6767acb30a567564aec01d1d3849ba8",
+      "bytes": 30666,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B49-architect/icon.svg",
+      "sha256": "b595b2881166f19d759f0af658c57d31e98331774f67186edadfbf373f390e88",
+      "bytes": 1617,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B49-architect/icon-128.png",
+      "sha256": "0752a650e35ade57087117d4d954a19a551a838e1e610b8f5c213ae57d117824",
+      "bytes": 8191,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B49-architect/icon-256.png",
+      "sha256": "57c059e369ecdd81c53222047f6345735a078948404b20e2cffbee76807557e7",
+      "bytes": 28448,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B50-templates/icon.svg",
+      "sha256": "b429b94af2f9e77d6b4719db77ed10935be6fc71b05252b260b517bf0c52d7d3",
+      "bytes": 1432,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B50-templates/icon-128.png",
+      "sha256": "519cc08fb02254589b91e6d7d5685f8f2e862b64a25876c4c4615d80934e540f",
+      "bytes": 9589,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B50-templates/icon-256.png",
+      "sha256": "7a8c210976f41dd3c47712b8830ad8ab104d2272ff3af0b2215ad251099b83a6",
+      "bytes": 25195,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B51-settings/icon.svg",
+      "sha256": "f79a3dba427646e669f64ab0a002c2b1d054cde324dd0bb26b0115a55142fab2",
+      "bytes": 3071,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B51-settings/icon-128.png",
+      "sha256": "55159a4785ecdcbd7ca613532c71f0937b6f41ab84b6e4b856e1c128ecee673e",
+      "bytes": 15513,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B51-settings/icon-256.png",
+      "sha256": "1b1108a35f4e19dbe64b8c5a66aa1bdb30ddb72ad6541575c9e6cc1dc37c70db",
+      "bytes": 46037,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B52-edit/icon.svg",
+      "sha256": "e20fa9ca8f8b08e081e621ae10b20e1aeac95abc9f248a6aa4f7e69cc3754183",
+      "bytes": 1074,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B52-edit/icon-128.png",
+      "sha256": "b7d835f7325d9abdb1bcbbaad5c46df9e6b5a6d7996d4959e38b72b9bfec6321",
+      "bytes": 4681,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B52-edit/icon-256.png",
+      "sha256": "aa83d1a15a1e3eb3af1a4fff5045d0a8c8de35287d20ff2e8415c8334249391c",
+      "bytes": 12810,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B53-save/icon.svg",
+      "sha256": "00a43648791d4ee068f9d05b40b29b937184844d89083e309ea873916b5e1b3d",
+      "bytes": 1420,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B53-save/icon-128.png",
+      "sha256": "8975ac59b1d977da525dc427fe9382f728a4353225f46829e668e9d83b179d9a",
+      "bytes": 11917,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B53-save/icon-256.png",
+      "sha256": "ddbe8c2d93ce6ce76f857a6fe7b0b9bc2287a6283fd74522fb446b439588373f",
+      "bytes": 29784,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B54-delete/icon.svg",
+      "sha256": "fce20875be002652dd8a52fcddc9d4fb408d285542c8c452a4ced090f5dd4c4a",
+      "bytes": 1319,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B54-delete/icon-128.png",
+      "sha256": "49f92ebb47007560e1fd9583a774cfa0c1507376be553d46b12375d4ad59ece9",
+      "bytes": 10496,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B54-delete/icon-256.png",
+      "sha256": "9f70afe3e84d6e9b2558e1ebbeada4dcd8a326cc897f54e88a1e1a2f6702090b",
+      "bytes": 23927,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B55-voice/icon.svg",
+      "sha256": "e174552487746d9a16a66bf0332783ff8724d84ea57f697670599ba6fc95ba34",
+      "bytes": 1281,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B55-voice/icon-128.png",
+      "sha256": "4e6f18046fdefae958dce15fc4f3a756eff0b930fded88bee4a35086c9275eca",
+      "bytes": 11446,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B55-voice/icon-256.png",
+      "sha256": "ec45a145a2c2a6ad3e940c0267617fe8ab861422e29fa53e8b772245cbce56c5",
+      "bytes": 30998,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B56-channel/icon.svg",
+      "sha256": "c7ddb3ace22a42c5d920208d2ad7d25d6285402ad455ab8f0b22d479a1c2dd01",
+      "bytes": 1074,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B56-channel/icon-128.png",
+      "sha256": "aba018b7e4970c46a56fa29feff45c72fc74dfd52055af8edef75c99a1b42708",
+      "bytes": 6812,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B56-channel/icon-256.png",
+      "sha256": "d28a57fa1eaf3e9b4a70eb8b8fc805fcd4d2f1ae16bf6074523b106755e5e8b5",
+      "bytes": 16228,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B57-members/icon.svg",
+      "sha256": "1b9844269c23889119544f86c36a4656f1dbc37a3bc3d418d4dd43c6944cd754",
+      "bytes": 1514,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B57-members/icon-128.png",
+      "sha256": "4deb80baa9e3ed694e12b54f0c7c3ff1d26d4f5ed953775ec69e329a8d500bea",
+      "bytes": 10559,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B57-members/icon-256.png",
+      "sha256": "a07518bee95844f7018d3591a9e560fda8382183f1865c313ec3aa2572ee152d",
+      "bytes": 28567,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B58-notify-off/icon.svg",
+      "sha256": "f1061ad8ce9b9713b9ebd7509fc46943fb51faa0f4298437353c4c8e4efb34a7",
+      "bytes": 1343,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B58-notify-off/icon-128.png",
+      "sha256": "408778d80e482f09868335600d3cb29f0fa4b5c3fc8f825052718539ff5c025c",
+      "bytes": 12252,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B58-notify-off/icon-256.png",
+      "sha256": "8b3b3f6cdc77ee2938f4cf453e2cf98345977c884e1e0e1826791486cead0e7e",
+      "bytes": 32224,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B59-back/icon.svg",
+      "sha256": "52cfa4ff1b2996c371ce052b524f68694603c51357d3bd2a143abaeb2bab4e1e",
+      "bytes": 1030,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B59-back/icon-128.png",
+      "sha256": "bccfb64de9584202e9dc90773a0ea80858a83d2e9a29330f756c85bfa832d6b5",
+      "bytes": 3297,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B59-back/icon-256.png",
+      "sha256": "6aee2e2a9588e0c1fce20a3780e6d6614e162f2f065c2608f3044831316c7d2b",
+      "bytes": 7992,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B60-next/icon.svg",
+      "sha256": "6a0a9c24fc43aacd5fd0608f85007ca3fa335c8e1ae64092e457cf90baca3d80",
+      "bytes": 1032,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B60-next/icon-128.png",
+      "sha256": "ec96bd7267ce2189f473012ccc0462a2180c6eae200372c85c3efc14f57866f0",
+      "bytes": 3466,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B60-next/icon-256.png",
+      "sha256": "193a9f3fde242a4e3a1e5bb4a47e6c9df2c64cb53f5ae75ff9eb3529321b7f62",
+      "bytes": 8427,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B61-language/icon.svg",
+      "sha256": "810c1380f127907af64ae84328a743d4ca0af28b4dc4cbeaef65fd5439beac3a",
+      "bytes": 1372,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B61-language/icon-128.png",
+      "sha256": "1adb49fe9e1ebacaefacee904717e0543e7f644360c32bd9b5b9712e30cb3316",
+      "bytes": 14934,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B61-language/icon-256.png",
+      "sha256": "3762cf3d985df56be644d09840430f8e1c5b9deec09bac09b55c176acd4daeaf",
+      "bytes": 47326,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B62-upload/icon.svg",
+      "sha256": "270d20c66654a18d7e53df1d422fa026d3e125d6b9fd05509b17c588c561e0af",
+      "bytes": 1425,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B62-upload/icon-128.png",
+      "sha256": "5b4d8abf9fd6543519dd299f6ba5131648053690bc4ce95faafcc48cf6b05d90",
+      "bytes": 11736,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B62-upload/icon-256.png",
+      "sha256": "db057b1aa3658bbfdec0ee971ca8dacc21ccc1b09110f1c1edc89daec86fd2e9",
+      "bytes": 29639,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B63-send/icon.svg",
+      "sha256": "b2cdb4560df96f5bafbdbbbf24ae7f91e80f464eb91972fdf2c61cb5af7f0f28",
+      "bytes": 1052,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B63-send/icon-128.png",
+      "sha256": "514515a814a9d7b8958c5e6a8d285887942878ef9197062ac743c6f5b7cdec7b",
+      "bytes": 7951,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B63-send/icon-256.png",
+      "sha256": "e3dc475704c3234334e31a2a143a234b09867422a57f37cfd72c8f4a43a4baac",
+      "bytes": 18340,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B64-image/icon.svg",
+      "sha256": "b2e8e4e4ec37f0817fe1eae93c279b20c845de38b6eb60f45d9f75393d7cb4ee",
+      "bytes": 1403,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B64-image/icon-128.png",
+      "sha256": "47f752585475c3dc22725b65458feca509316265091a0ce72d2414e2b47e975e",
+      "bytes": 10281,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B64-image/icon-256.png",
+      "sha256": "1958b417d02206e4c2a2977b513a534851db80f35b77f9ef2c3cf6dd45658a39",
+      "bytes": 27103,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B65-help/icon.svg",
+      "sha256": "bddc2ceb3d99a65d73cebeba9da4ec974552128f6c44d15239b57cc930922ce1",
+      "bytes": 1252,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B65-help/icon-128.png",
+      "sha256": "1d1307e64f69f6cf18e722393bb6823d1bb03657d204e4e833f1d8b1b29312ab",
+      "bytes": 5682,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B65-help/icon-256.png",
+      "sha256": "9d8f327c328c9b8befab12fcec2b470774e3186db88ec789f6bf54bff7c1309c",
+      "bytes": 14973,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B66-audio-filters/icon.svg",
+      "sha256": "9cebcfe8e7c91f16854ca45b01f45798cacbf5decb6a536b9f1179f35e28bdb0",
+      "bytes": 2483,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B66-audio-filters/icon-128.png",
+      "sha256": "1af05dc85cdc20723e3146e115e06d87c829b9f05bbd445411d415913de7fce2",
+      "bytes": 13302,
+      "status": "approved-visually"
+    },
+    {
+      "path": "materiales-B/B66-audio-filters/icon-256.png",
+      "sha256": "ec58320f90d3cfba3f74865da6a576c7d568de3ac3f21cea643840de0c7dff3a",
+      "bytes": 55169,
+      "status": "approved-visually"
+    },
+    {
+      "path": "laminas/OBEY_B_Aprobados_V6_01.png",
+      "sha256": "824a20f1e155a48c2d6500f45813dc63fd3f13afde2b490551bb558f8d1bea16",
+      "bytes": 281801,
+      "status": "review-sheet-approved"
+    },
+    {
+      "path": "laminas/OBEY_B_Aprobados_V6_02.png",
+      "sha256": "209d63d14172fd507a4ab9a8a5d72e6e1737dd5d65cf4eed21e7cc95f6f10b79",
+      "bytes": 291099,
+      "status": "review-sheet-approved"
+    },
+    {
+      "path": "laminas/OBEY_B_Aprobados_V6_03.png",
+      "sha256": "4ad14003d1808af183eaf9deefb8df0e930c5ad8b6efa98ad2aadcbd560308fc",
+      "bytes": 330373,
+      "status": "review-sheet-approved"
+    },
+    {
+      "path": "laminas/OBEY_B_Aprobados_V6_04.png",
+      "sha256": "7e2c7c9e1c228392441aa2a0bf946e166a3f1fc5096316cddb66674817585dc5",
+      "bytes": 289204,
+      "status": "review-sheet-approved"
+    }
+  ]
+}

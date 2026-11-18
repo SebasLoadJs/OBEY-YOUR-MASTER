@@ -4,6 +4,7 @@ import {
 	ButtonStyle,
 	ChannelSelectMenuBuilder,
 	ChannelType,
+	type ComponentEmojiResolvable,
 	LabelBuilder,
 	type MessageActionRowComponentBuilder,
 	ModalBuilder,
@@ -20,7 +21,7 @@ interface ButtonOptions {
 	id: string;
 	label?: string;
 	style?: ButtonStyle;
-	emoji?: string;
+	emoji?: ComponentEmojiResolvable;
 	disabled?: boolean;
 }
 
@@ -35,7 +36,7 @@ export function button(options: ButtonOptions): ButtonBuilder {
 	return builder;
 }
 
-export function linkButton(label: string, url: string, emoji?: string): ButtonBuilder {
+export function linkButton(label: string, url: string, emoji?: ComponentEmojiResolvable): ButtonBuilder {
 	const builder = new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel(label).setURL(url);
 	if (emoji !== undefined) builder.setEmoji(emoji);
 	return builder;

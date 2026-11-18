@@ -1,0 +1,61 @@
+[
+  {
+    "id": "CANVAS-WELCOME",
+    "source": "src/lib/canvas/welcomeCard.util.ts",
+    "function": "renderWelcomeCard",
+    "trigger": "src/events/create/guildMemberAdd.event.ts",
+    "action": "Reuse approved background + overlay + layout; preserve configure/DM/permissions behavior; replace renderer presentation only.",
+    "files": [
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/welcome/obey_welcome_avatar_overlay.png",
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/welcome/obey_welcome_base.png",
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/welcome/obey_welcome_layout.json"
+    ],
+    "layouts": [
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/welcome/obey_welcome_layout.json"
+    ]
+  },
+  {
+    "id": "CANVAS-FAREWELL",
+    "source": "src/lib/canvas/welcomeCard.util.ts",
+    "function": "renderWelcomeCard (shared renderer candidate; verify actual goodbye caller)",
+    "trigger": "src/events/create/guildMemberRemove.event.ts",
+    "action": "Implement separate farewell template selection; keep dynamic member/avatar and configured channel; no static data.",
+    "files": [
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/farewell/obey_farewell_avatar_overlay.png",
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/farewell/obey_farewell_base.png",
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/farewell/obey_farewell_layout.json"
+    ],
+    "layouts": [
+      "AB_Produccion/produccion-v6/welcome-farewell/canvas/farewell/obey_farewell_layout.json"
+    ]
+  },
+  {
+    "id": "CANVAS-MUSIC",
+    "source": "src/lib/canvas/musicCard.util.ts",
+    "function": "renderMusicCard",
+    "trigger": "NyxLink track start / refresh panel after migration",
+    "action": "Use approved layout + artwork + current track; not every tick; state revisions; no native Testify playback dependency.",
+    "files": [
+      "AB_Produccion/produccion-v6/music/canvas/now-playing/obey_music_base.png",
+      "AB_Produccion/produccion-v6/music/canvas/now-playing/obey_music_layout.json"
+    ],
+    "layouts": [
+      "AB_Produccion/produccion-v6/music/canvas/now-playing/obey_music_layout.json"
+    ]
+  },
+  {
+    "id": "CANVAS-PROFILE",
+    "source": "src/commands/info/profile.command.ts",
+    "function": "New profile renderer; use existing canvas primitives",
+    "trigger": "/profile display",
+    "action": "Map layout keys; omit roles; data from profile, levelling, economy, reputation, music history; no fake data, handle absent fields.",
+    "files": [
+      "AB_Produccion/produccion-v6/profile/canvas/user-profile/obey_profile_avatar_overlay.png",
+      "AB_Produccion/produccion-v6/profile/canvas/user-profile/obey_profile_base.png",
+      "AB_Produccion/produccion-v6/profile/canvas/user-profile/obey_profile_layout.json"
+    ],
+    "layouts": [
+      "AB_Produccion/produccion-v6/profile/canvas/user-profile/obey_profile_layout.json"
+    ]
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "release": "6.0.0",
+  "scope": "Discord",
+  "assets": [
+    {
+      "path": "welcome-farewell/canvas/welcome/obey_welcome_base.png",
+      "size": [
+        1772,
+        886
+      ],
+      "sha256": "c975d6038836e3ffcb122df183d0f32dca8fb8fe187654fd284ee3ecbc5f4431",
+      "visualApproval": "approved",
+      "integrationTest": "pending"
+    },
+    {
+      "path": "welcome-farewell/canvas/farewell/obey_farewell_base.png",
+      "size": [
+        1772,
+        886
+      ],
+      "sha256": "ad239796a054ce7b0b83428df339898fb3cb6fc7e5b261b3dc16b051e282b712",
+      "visualApproval": "approved",
+      "integrationTest": "pending"
+    },
+    {
+      "path": "music/canvas/now-playing/obey_music_base.png",
+      "size": [
+        1772,
+        633
+      ],
+      "sha256": "90086dc0b269b59745fe364fa170348795ea3887da0895c9bc97b0e438dfd68c",
+      "visualApproval": "approved",
+      "integrationTest": "pending"
+    },
+    {
+      "path": "profile/canvas/user-profile/obey_profile_avatar_overlay.png",
+      "sha256": "58882ff075454037c12e3f09c185fbda57ca2c21ca5bf9442777217ccfe626a0",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        1772,
+        886
+      ]
+    },
+    {
+      "path": "profile/canvas/user-profile/obey_profile_base.png",
+      "sha256": "fce980fe8b7be4b7c830ccd90d3cbb60e472fdb43f2c09dce1f1980a1107b110",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        1772,
+        886
+      ]
+    },
+    {
+      "path": "profile/canvas/user-profile/obey_profile_layout.json",
+      "sha256": "8ff20edb0aeaa8f42a554bd85e9a242890c3aeda54b531f0d9381d11a47787a2",
+      "visualApproval": "approved design",
+      "integrationTest": "pending"
+    },
+    {
+      "path": "profile/badges/static/obey_badge_crown.png",
+      "sha256": "5eaf83b0b77703b7734f7b3e477bc0f35165a7b716e4c0f383a09acf95911a85",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "path": "profile/badges/static/obey_badge_diamond.png",
+      "sha256": "b2d24b729917107fbc009bb2861dc50b8497c2e59c7a11d32241bc0f08adf519",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "path": "profile/badges/static/obey_badge_flame.png",
+      "sha256": "e9b3be830b6535a58414a1834fc461353866eb9c9b88b8d0d8099fcda57b5653",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "path": "profile/badges/static/obey_badge_gaming.png",
+      "sha256": "0f56361bd8f9a553eca49cdd655554ba3f8b8c3ac6e8999dce726b6ca5903226",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "path": "profile/badges/static/obey_badge_music.png",
+      "sha256": "ae9616d4d193430b2795cf56ce44eaf913212acef9a6aafd1b290be76b6031b0",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "path": "profile/badges/static/obey_badge_star.png",
+      "sha256": "722e0bef6b9ac7fcefe8de6bd8fc295d83a4a55545bf89ada6e0d12582c782f1",
+      "visualApproval": "approved design",
+      "integrationTest": "pending",
+      "size": [
+        128,
+        128
+      ]
+    }
+  ],
+  "notes": [
+    "Welcome V2 replaces the previous welcome production canvas.",
+    "Farewell V1 added after approval.",
+    "Only approved production assets are included.",
+    "Restores approved avatar foreground overlays omitted from V4.",
+    "Adds approved user profile with 16 requested categories and 7 badge slots; standalone illustrative rendering checked."
+  ],
+  "supportFiles": [
+    {
+      "path": "music/canvas/now-playing/obey_music_layout.json",
+      "sha256": "8cb2ad4061e3d7d76b12ecbae285aa0908fda94c54956da37f8696d3caf5a2ba"
+    },
+    {
+      "path": "welcome-farewell/canvas/welcome/obey_welcome_layout.json",
+      "sha256": "228b287f42e77cf6c1c5a19b126b2c0b29e486c9d2299b006261997802c03c7c"
+    },
+    {
+      "path": "welcome-farewell/canvas/farewell/obey_farewell_layout.json",
+      "sha256": "d91dce9b888a82de027cd76e606aca3ec8bfdd0c42eda6cfe5588532205e57ce"
+    },
+    {
+      "path": "welcome-farewell/canvas/welcome/obey_welcome_avatar_overlay.png",
+      "sha256": "5a88648c4746639241fa5ec55e7c3934578d6a1c2f069abdea689b76647bd671"
+    },
+    {
+      "path": "welcome-farewell/canvas/farewell/obey_farewell_avatar_overlay.png",
+      "sha256": "406f5e70c54bd8e4513ad25872862366db5ed800ba16307f949ed4002867112e"
+    },
+    {
+      "path": "profile/canvas/user-profile/obey_profile_avatar_overlay.png",
+      "sha256": "c5666e6f9bdb82d057f0e2c510551ac12c6c6f42a4bf0aefd0aeba6244e00cac"
+    },
+    {
+      "path": "profile/canvas/user-profile/obey_profile_layout.json",
+      "sha256": "2223f1dcb696889705056320d7f8b9b9f3ee3c937ac64b7523460526355d2529"
+    }
+  ]
+}

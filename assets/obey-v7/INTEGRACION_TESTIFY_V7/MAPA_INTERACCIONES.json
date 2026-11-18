@@ -1,0 +1,1815 @@
+[
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.error",
+    "current": "❌",
+    "assets": [
+      "B23"
+    ],
+    "note": "Error visible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.success",
+    "current": "✅",
+    "assets": [
+      "A-confirmacion"
+    ],
+    "note": "Resultado",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.warning",
+    "current": "⚠️",
+    "assets": [
+      "B24"
+    ],
+    "note": "Aviso",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.info",
+    "current": "ℹ️",
+    "assets": [
+      "B25"
+    ],
+    "note": "Información",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.arrow",
+    "current": "➜",
+    "assets": [
+      "G063"
+    ],
+    "note": "Conservar Unicode si decoración textual",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.auditLog",
+    "current": "📋",
+    "assets": [
+      "B35"
+    ],
+    "note": "Registro",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.coin",
+    "current": "🪙",
+    "assets": [
+      "B38"
+    ],
+    "note": "Moneda",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.bank",
+    "current": "🏦",
+    "assets": [
+      "G013"
+    ],
+    "note": "Banco",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.wallet",
+    "current": "👛",
+    "assets": [
+      "B38"
+    ],
+    "note": "Billetera: reutilización G010; distinguir saldo con etiqueta",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.confetti",
+    "current": "🎉",
+    "assets": [],
+    "note": "Conservar Unicode hasta icono dedicado; P13 ilustración solo para panel grande",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.counting",
+    "current": "🔢",
+    "assets": [
+      "T003"
+    ],
+    "note": "Pendiente, Unicode de respaldo",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.moderation",
+    "current": "🛡️",
+    "assets": [
+      "B34"
+    ],
+    "note": "Moderación",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.verify",
+    "current": "🔓",
+    "assets": [
+      "A-escudo"
+    ],
+    "note": "Confirmar estado",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.first",
+    "current": "⏮️",
+    "assets": [],
+    "note": "Conservar Unicode hasta diferenciar primera página de anterior",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.previous",
+    "current": "◀️",
+    "assets": [
+      "B59"
+    ],
+    "note": "Página anterior",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.next",
+    "current": "▶️",
+    "assets": [
+      "B60"
+    ],
+    "note": "Página siguiente",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.last",
+    "current": "⏭️",
+    "assets": [],
+    "note": "Conservar Unicode hasta diferenciar última página de siguiente",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.tick",
+    "current": "✔️",
+    "assets": [
+      "A-confirmacion"
+    ],
+    "note": "Confirmación",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/theme.ts",
+    "element": "theme.emoji.maintenance",
+    "current": "🛠️",
+    "assets": [
+      "B51"
+    ],
+    "note": "Configuración; mantenimiento específico pendiente",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.community.emoji",
+    "current": "👥",
+    "assets": [
+      "B57"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.economy.emoji",
+    "current": "💰",
+    "assets": [
+      "B38"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.casino.emoji",
+    "current": "🎰",
+    "assets": [
+      "G041"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.fun.emoji",
+    "current": "🎮",
+    "assets": [
+      "B40"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.games.emoji",
+    "current": "🎯",
+    "assets": [
+      "G180"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.info.emoji",
+    "current": "📚",
+    "assets": [
+      "G050"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.levelling.emoji",
+    "current": "📈",
+    "assets": [
+      "B36"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.moderation.emoji",
+    "current": "🛡️",
+    "assets": [
+      "B34"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.music.emoji",
+    "current": "🎵",
+    "assets": [
+      "G016"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.settings.emoji",
+    "current": "⚙️",
+    "assets": [
+      "B51"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.tickets.emoji",
+    "current": "🎫",
+    "assets": [
+      "A-ticket"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.giveaway.emoji",
+    "current": "🎁",
+    "assets": [
+      "B41"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.developer.emoji",
+    "current": "💬",
+    "assets": [
+      "B44"
+    ],
+    "note": "Categoría y opciones de ayuda; etiqueta legible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/categories.ts",
+    "element": "CATEGORIES.owner.emoji",
+    "current": "👑",
+    "assets": [],
+    "note": "Owner: conservar corona heredada G021 solo tras cotejo; no usar insignia de perfil",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/strings.ts",
+    "element": "strings.ticket.closeEmoji",
+    "current": "📪",
+    "assets": [
+      "B14"
+    ],
+    "note": "Lock/unlock: mantener etiqueta y estado distintos; icono específico si existe",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/strings.ts",
+    "element": "strings.ticket.lockEmoji",
+    "current": "🔒",
+    "assets": [
+      "B26"
+    ],
+    "note": "Lock/unlock: mantener etiqueta y estado distintos; icono específico si existe",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/strings.ts",
+    "element": "strings.ticket.unlockEmoji",
+    "current": "🔓",
+    "assets": [
+      "B26"
+    ],
+    "note": "Lock/unlock: mantener etiqueta y estado distintos; icono específico si existe",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/strings.ts",
+    "element": "strings.ticket.claimEmoji",
+    "current": "👋",
+    "assets": [
+      "B13"
+    ],
+    "note": "Lock/unlock: mantener etiqueta y estado distintos; icono específico si existe",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/strings.ts",
+    "element": "strings.ticket.manageEmoji",
+    "current": "➕",
+    "assets": [
+      "B57"
+    ],
+    "note": "Lock/unlock: mantener etiqueta y estado distintos; icono específico si existe",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/config/strings.ts",
+    "element": "strings.ticket.manageMenuEmoji",
+    "current": "❔",
+    "assets": [
+      "B65"
+    ],
+    "note": "Lock/unlock: mantener etiqueta y estado distintos; icono específico si existe",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/discord/components.util.ts",
+    "element": "button",
+    "current": "setEmoji(options.emoji)",
+    "assets": [],
+    "note": "Recibir emoji resoluble de Discord; conservar customId, disabled, estilo y autorización",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/discord/components.util.ts",
+    "element": "option",
+    "current": "setEmoji(config.emoji)",
+    "assets": [],
+    "note": "Resolver por ID; no insertar Markdown en label",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/discord/components.util.ts",
+    "element": "linkButton",
+    "current": "setEmoji(emoji)",
+    "assets": [],
+    "note": "Conservar URL y tipo Link; no customId",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/discord/components.util.ts",
+    "element": "confirmRow",
+    "current": "Confirm / Cancel",
+    "assets": [
+      "A-confirmacion",
+      "B23"
+    ],
+    "note": "Etiquetas obligatorias en acción destructiva; mantener ownerId",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/discord/components.util.ts",
+    "element": "navRow",
+    "current": "first/previous/next/last",
+    "assets": [
+      "B59",
+      "B60"
+    ],
+    "note": "Conservar Unicode para first/last hasta tener iconos inequívocos",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/discord/components.util.ts",
+    "element": "quickAmountRow",
+    "current": "25% / 50% / All / Custom…",
+    "assets": [],
+    "note": "Texto legible; no cambiar porcentajes ni lógica",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/discord/components.util.ts",
+    "element": "modalForm",
+    "current": "modalForm / text inputs",
+    "assets": [],
+    "note": "No emoji en ID; priorizar etiquetas de texto y compatibilidad de componentes",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Add to queue",
+    "current": "➕",
+    "assets": [
+      "B09"
+    ],
+    "note": "B09 buscar si abre búsqueda, no sustituye icono añadir; mantener + si agrega",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Previous",
+    "current": "⏮️",
+    "assets": [
+      "B01"
+    ],
+    "note": "Pista anterior",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Resume",
+    "current": "▶️",
+    "assets": [
+      "A-reproduccion"
+    ],
+    "note": "Usar idle-128.png: reproducción confirmada visualmente",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Pause",
+    "current": "⏸️",
+    "assets": [
+      "A-reproduccion"
+    ],
+    "note": "Usar result-128.png: pausa confirmada visualmente; fallback Unicode",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Skip",
+    "current": "⏭️",
+    "assets": [
+      "B02"
+    ],
+    "note": "Siguiente",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Loop",
+    "current": "🔁",
+    "assets": [
+      "A-repetir",
+      "B12"
+    ],
+    "note": "Separar cola/track/off por estado",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Stop",
+    "current": "⏹️",
+    "assets": [
+      "B03"
+    ],
+    "note": "Detener",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Shuffle",
+    "current": "🔀",
+    "assets": [
+      "A-mezcla"
+    ],
+    "note": "Mezcla",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Volume down",
+    "current": "🔉",
+    "assets": [
+      "B04"
+    ],
+    "note": "Valor dinámico",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Volume up",
+    "current": "🔊",
+    "assets": [
+      "B05"
+    ],
+    "note": "Valor dinámico",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Refresh",
+    "current": "🔄",
+    "assets": [
+      "A-sincronizar"
+    ],
+    "note": "Actualizar",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Previous page",
+    "current": "Previous page",
+    "assets": [
+      "B59"
+    ],
+    "note": "Navegación no anterior pista",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Next page",
+    "current": "Next page",
+    "assets": [
+      "B60"
+    ],
+    "note": "Navegación no siguiente pista",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "YouTube source",
+    "current": "📺",
+    "assets": [
+      "C02"
+    ],
+    "note": "Validar C02 identidad",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Spotify source",
+    "current": "🟢",
+    "assets": [
+      "C01"
+    ],
+    "note": "Validar C01 identidad",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "SoundCloud source",
+    "current": "🔊",
+    "assets": [
+      "C05"
+    ],
+    "note": "Validar C05 identidad",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Other source",
+    "current": "🎧",
+    "assets": [
+      "G025"
+    ],
+    "note": "No inventar marca",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/music/musicPanel.util.ts",
+    "element": "Artwork/now playing",
+    "current": "musicCard",
+    "assets": [
+      "CANVAS-MUSIC"
+    ],
+    "note": "Adaptar a NyxLink; no usar renderer Testify sin migrar contrato",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/info/helpPages.util.ts",
+    "element": "helpHome/categoryPage",
+    "current": "categoryEmoji",
+    "assets": [
+      "B65",
+      "D05"
+    ],
+    "note": "Banner opcional; no cargar siempre",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/info/helpPages.util.ts",
+    "element": "categoryMenu",
+    "current": "📚 Choose a category",
+    "assets": [
+      "B65"
+    ],
+    "note": "Placeholder texto; emoji en opciones con ID",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/info/helpPages.util.ts",
+    "element": "categoryControls",
+    "current": "previous/next",
+    "assets": [
+      "B59",
+      "B60"
+    ],
+    "note": "Paginación",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/info/helpPages.util.ts",
+    "element": "helpLinks",
+    "current": "Support server / Source code",
+    "assets": [
+      "C09",
+      "C10"
+    ],
+    "note": "Enlace solo si disponible; revisar logos",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/appeals/appealPanel.util.ts",
+    "element": "appealPost",
+    "current": "Accept and unban / Refuse",
+    "assets": [
+      "T001",
+      "A-confirmacion",
+      "B23"
+    ],
+    "note": "T001 pendiente; mantener controles",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/appeals/appealPanel.util.ts",
+    "element": "appealSettingsPanel",
+    "current": "⚠️ I cannot post there",
+    "assets": [
+      "B24"
+    ],
+    "note": "Advertencia real",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/modmail/modmailPanel.util.ts",
+    "element": "writePanel",
+    "current": "✏️ Write to the staff",
+    "assets": [
+      "T002",
+      "B52"
+    ],
+    "note": "T002 pendiente; B52 en escribir",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/modmail/modmailPanel.util.ts",
+    "element": "openingPost / openedNotice",
+    "current": "Close",
+    "assets": [
+      "B14"
+    ],
+    "note": "Conservar permisos",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/modmail/modmailPanel.util.ts",
+    "element": "offerPanel",
+    "current": "server selector",
+    "assets": [
+      "B57"
+    ],
+    "note": "Opciones texto, icono opcional",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/modmail/modmailPanel.util.ts",
+    "element": "modmailSettingsPanel",
+    "current": "⚠️ I cannot work there",
+    "assets": [
+      "B24"
+    ],
+    "note": "Advertencia",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/tickets/ticketFlow.util.ts",
+    "element": "ticketControls",
+    "current": "close, lock, unlock, claim, members",
+    "assets": [
+      "B14",
+      "B26",
+      "B13",
+      "B57"
+    ],
+    "note": "Usar strings.ticket; mantener IDs",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/tickets/ticketFlow.util.ts",
+    "element": "fileTranscript / closeTicket",
+    "current": "transcript",
+    "assets": [
+      "B16",
+      "A-exportar"
+    ],
+    "note": "Adjunto y permisos; no animar todo",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/economy/balancePanel.util.ts",
+    "element": "balancePanel",
+    "current": "Wallet/Bank/Total",
+    "assets": [
+      "B38",
+      "G013"
+    ],
+    "note": "Saldo visible",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/economy/balancePanel.util.ts",
+    "element": "Deposit / Withdraw",
+    "current": "theme.bank/wallet",
+    "assets": [
+      "G013",
+      "B38"
+    ],
+    "note": "Distinguir etiquetas",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/economy/balancePanel.util.ts",
+    "element": "Daily",
+    "current": "Daily",
+    "assets": [
+      "B39"
+    ],
+    "note": "Recompensa",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/economy/balancePanel.util.ts",
+    "element": "Shop / Inventory",
+    "current": "🛒 / 🎒",
+    "assets": [
+      "G070"
+    ],
+    "note": "Bolso para inventario; tienda Unicode hasta material inequívoco",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/lib/economy/balancePanel.util.ts",
+    "element": "Refresh",
+    "current": "🔄",
+    "assets": [
+      "A-sincronizar"
+    ],
+    "note": "Actualizar",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/commands/moderation/ban.command.ts",
+    "element": "actionEmbed",
+    "current": "theme.emoji.moderation",
+    "assets": [
+      "E109"
+    ],
+    "note": "Título ban, escudo categoría; no alterar lógica",
+    "status": "source-inspected; proposed replacement"
+  },
+  {
+    "file": "src/buttons/antiLink.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "A-escudo",
+      "G017"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/appeal.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "T001",
+      "A-confirmacion",
+      "B23"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/appealSettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "T001",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/auditLog.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B35"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/autoResponder.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B45",
+      "B44"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/autoRole.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B33"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/birthdaySettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B43",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/balance.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B38",
+      "G013"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/casino.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G041",
+      "G042"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/casinoSettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G041",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/counting.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "T003",
+      "G143"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/deleteMyData.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B54",
+      "B24"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/dmLog.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B44",
+      "B35"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/errorTriage.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B23"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/goodbye.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B32",
+      "CANVAS-FAREWELL"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/guildList.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B57"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/heist.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G179",
+      "G072"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/help.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B65",
+      "B59",
+      "B60"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/idea.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B42",
+      "G014",
+      "G015"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/ideaSettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B42",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/inventory.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G070"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/inviteSettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "E054",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/leaderboard.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B36"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/levelling.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B36",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/messageReport.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B19"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/moderationForm.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B34",
+      "B24"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/modmail.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "T002",
+      "B44",
+      "B14"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/modmailSettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "T002",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/money.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B38",
+      "G013"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/music.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "A-reproduccion",
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "A-mezcla",
+      "A-repetir"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/musicAdd.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B09"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/notices.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "A-avisos"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/prefixSetup.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G020",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/raid.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "A-escudo",
+      "B24"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/reminder.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B43"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/reset.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G007",
+      "B24"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/roleMenu.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B33"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/roleMenuAdmin.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B33",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/roulette.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G041",
+      "G104",
+      "G105",
+      "G106",
+      "G107"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/schedule.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B43",
+      "G018"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/shop.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G070"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/starboardSettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/tempVoiceSettings.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B55",
+      "B56"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/ticket.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "A-ticket",
+      "B13",
+      "B14",
+      "B16"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/treasure.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "G049"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/tuning.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/userInfo.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B37"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/verify.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "A-escudo",
+      "A-confirmacion"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/verifySetup.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "A-escudo",
+      "B51"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/voiceStats.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B55",
+      "B47"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/warnLadder.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B24",
+      "G002"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/welcome.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B31",
+      "CANVAS-WELCOME"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/buttons/support.ts",
+    "element": "Handler de interacciones",
+    "current": "file verified; exact action IDs not audited",
+    "assets": [
+      "B20"
+    ],
+    "note": "No cambiar IDs ni lógica; decorar el constructor de vista correspondiente",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/menus/addToStarboard.menu.ts",
+    "element": "Context menu",
+    "current": "file verified",
+    "assets": [
+      "G014"
+    ],
+    "note": "Context menu: mantener nombre de comando de Discord; emoji en respuesta, no en nombre arbitrario",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/menus/reportMessage.menu.ts",
+    "element": "Context menu",
+    "current": "file verified",
+    "assets": [
+      "B19"
+    ],
+    "note": "Context menu: mantener nombre de comando de Discord; emoji en respuesta, no en nombre arbitrario",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/menus/timeOut.menu.ts",
+    "element": "Context menu",
+    "current": "file verified",
+    "assets": [
+      "E110"
+    ],
+    "note": "Context menu: mantener nombre de comando de Discord; emoji en respuesta, no en nombre arbitrario",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/menus/warn.menu.ts",
+    "element": "Context menu",
+    "current": "file verified",
+    "assets": [
+      "B24",
+      "G002"
+    ],
+    "note": "Context menu: mantener nombre de comando de Discord; emoji en respuesta, no en nombre arbitrario",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/community/inviteCreate.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E054"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/community/inviteDelete.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E055"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/community/starboardDelete.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B54"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/community/starboardReactionAdd.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "G014"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/community/starboardReactionRemove.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "G015"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/community/tempVoice.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E071",
+      "E072"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/create/guildCreate.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B57"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/create/guildDelete.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B57"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/create/guildMemberAdd.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "CANVAS-WELCOME",
+      "E001"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/create/guildMemberRemove.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "CANVAS-FAREWELL",
+      "E002"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/banAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E109"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/channelCreateAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E071"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/channelDeleteAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E072"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/messageAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E010",
+      "E011",
+      "E013"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/messageUpdateAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E015"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/roleAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E090",
+      "E092"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/roleDeleteAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E091"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/logging/unbanAudit.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E113"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/activity.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B47"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/afk.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "G080"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/antiLink.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "A-escudo",
+      "G017"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/autoResponder.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B44",
+      "B45"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/counting.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "T003"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/directMessageLog.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B35",
+      "B44"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/levelling.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B36"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/mentionReply.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B65"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/modmailDirect.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "T002",
+      "B44"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/modmailReplies.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "T002",
+      "B44"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/sticky.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "G028"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/treasureDrops.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "G049"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/ready/primeInvites.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "E054"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/ready/ready.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "A-confirmacion"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/ready/scheduleJobs.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B43"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/command/interactionCreate.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B23",
+      "A-confirmacion"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/command/messageCreate.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B23",
+      "A-confirmacion"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  },
+  {
+    "file": "src/events/message/prefixCommands.event.ts",
+    "element": "Event handler",
+    "current": "file verified",
+    "assets": [
+      "B23",
+      "A-confirmacion"
+    ],
+    "note": "Decorar solo las salidas públicas reales; no emitir notificación artificial por cada evento",
+    "status": "file-path-verified; candidate mapping"
+  }
+]

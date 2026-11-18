@@ -1,0 +1,994 @@
+{
+  "title": "OBEY · ampliación de idiomas V6",
+  "status": "approved-visually",
+  "count": 82,
+  "existing_region_badges": "G121–G142 (22 fichas de país) permanecen intactas; no equivalen a idiomas",
+  "note": "El código se usa para reconocer un idioma; traducciones y soporte real del bot no están incluidos. No representa la mayoría de las lenguas del mundo.",
+  "items": [
+    {
+      "id": "L001",
+      "code": "en",
+      "name_es": "Inglés",
+      "name_native": "English",
+      "status": "approved-visually",
+      "paths": [
+        "L001/icon.svg",
+        "L001/icon-128.png",
+        "L001/icon-256.png"
+      ]
+    },
+    {
+      "id": "L002",
+      "code": "es",
+      "name_es": "Español",
+      "name_native": "Español",
+      "status": "approved-visually",
+      "paths": [
+        "L002/icon.svg",
+        "L002/icon-128.png",
+        "L002/icon-256.png"
+      ]
+    },
+    {
+      "id": "L003",
+      "code": "pt",
+      "name_es": "Portugués",
+      "name_native": "Português",
+      "status": "approved-visually",
+      "paths": [
+        "L003/icon.svg",
+        "L003/icon-128.png",
+        "L003/icon-256.png"
+      ]
+    },
+    {
+      "id": "L004",
+      "code": "fr",
+      "name_es": "Francés",
+      "name_native": "Français",
+      "status": "approved-visually",
+      "paths": [
+        "L004/icon.svg",
+        "L004/icon-128.png",
+        "L004/icon-256.png"
+      ]
+    },
+    {
+      "id": "L005",
+      "code": "de",
+      "name_es": "Alemán",
+      "name_native": "Deutsch",
+      "status": "approved-visually",
+      "paths": [
+        "L005/icon.svg",
+        "L005/icon-128.png",
+        "L005/icon-256.png"
+      ]
+    },
+    {
+      "id": "L006",
+      "code": "it",
+      "name_es": "Italiano",
+      "name_native": "Italiano",
+      "status": "approved-visually",
+      "paths": [
+        "L006/icon.svg",
+        "L006/icon-128.png",
+        "L006/icon-256.png"
+      ]
+    },
+    {
+      "id": "L007",
+      "code": "nl",
+      "name_es": "Neerlandés",
+      "name_native": "Nederlands",
+      "status": "approved-visually",
+      "paths": [
+        "L007/icon.svg",
+        "L007/icon-128.png",
+        "L007/icon-256.png"
+      ]
+    },
+    {
+      "id": "L008",
+      "code": "ru",
+      "name_es": "Ruso",
+      "name_native": "Русский",
+      "status": "approved-visually",
+      "paths": [
+        "L008/icon.svg",
+        "L008/icon-128.png",
+        "L008/icon-256.png"
+      ]
+    },
+    {
+      "id": "L009",
+      "code": "uk",
+      "name_es": "Ucraniano",
+      "name_native": "Українська",
+      "status": "approved-visually",
+      "paths": [
+        "L009/icon.svg",
+        "L009/icon-128.png",
+        "L009/icon-256.png"
+      ]
+    },
+    {
+      "id": "L010",
+      "code": "pl",
+      "name_es": "Polaco",
+      "name_native": "Polski",
+      "status": "approved-visually",
+      "paths": [
+        "L010/icon.svg",
+        "L010/icon-128.png",
+        "L010/icon-256.png"
+      ]
+    },
+    {
+      "id": "L011",
+      "code": "tr",
+      "name_es": "Turco",
+      "name_native": "Türkçe",
+      "status": "approved-visually",
+      "paths": [
+        "L011/icon.svg",
+        "L011/icon-128.png",
+        "L011/icon-256.png"
+      ]
+    },
+    {
+      "id": "L012",
+      "code": "ar",
+      "name_es": "Árabe",
+      "name_native": "العربية",
+      "status": "approved-visually",
+      "paths": [
+        "L012/icon.svg",
+        "L012/icon-128.png",
+        "L012/icon-256.png"
+      ]
+    },
+    {
+      "id": "L013",
+      "code": "fa",
+      "name_es": "Persa",
+      "name_native": "فارسی",
+      "status": "approved-visually",
+      "paths": [
+        "L013/icon.svg",
+        "L013/icon-128.png",
+        "L013/icon-256.png"
+      ]
+    },
+    {
+      "id": "L014",
+      "code": "hi",
+      "name_es": "Hindi",
+      "name_native": "हिन्दी",
+      "status": "approved-visually",
+      "paths": [
+        "L014/icon.svg",
+        "L014/icon-128.png",
+        "L014/icon-256.png"
+      ]
+    },
+    {
+      "id": "L015",
+      "code": "bn",
+      "name_es": "Bengalí",
+      "name_native": "বাংলা",
+      "status": "approved-visually",
+      "paths": [
+        "L015/icon.svg",
+        "L015/icon-128.png",
+        "L015/icon-256.png"
+      ]
+    },
+    {
+      "id": "L016",
+      "code": "ur",
+      "name_es": "Urdu",
+      "name_native": "اردو",
+      "status": "approved-visually",
+      "paths": [
+        "L016/icon.svg",
+        "L016/icon-128.png",
+        "L016/icon-256.png"
+      ]
+    },
+    {
+      "id": "L017",
+      "code": "ta",
+      "name_es": "Tamil",
+      "name_native": "தமிழ்",
+      "status": "approved-visually",
+      "paths": [
+        "L017/icon.svg",
+        "L017/icon-128.png",
+        "L017/icon-256.png"
+      ]
+    },
+    {
+      "id": "L018",
+      "code": "te",
+      "name_es": "Telugu",
+      "name_native": "తెలుగు",
+      "status": "approved-visually",
+      "paths": [
+        "L018/icon.svg",
+        "L018/icon-128.png",
+        "L018/icon-256.png"
+      ]
+    },
+    {
+      "id": "L019",
+      "code": "id",
+      "name_es": "Indonesio",
+      "name_native": "Bahasa Indonesia",
+      "status": "approved-visually",
+      "paths": [
+        "L019/icon.svg",
+        "L019/icon-128.png",
+        "L019/icon-256.png"
+      ]
+    },
+    {
+      "id": "L020",
+      "code": "ms",
+      "name_es": "Malayo",
+      "name_native": "Bahasa Melayu",
+      "status": "approved-visually",
+      "paths": [
+        "L020/icon.svg",
+        "L020/icon-128.png",
+        "L020/icon-256.png"
+      ]
+    },
+    {
+      "id": "L021",
+      "code": "vi",
+      "name_es": "Vietnamita",
+      "name_native": "Tiếng Việt",
+      "status": "approved-visually",
+      "paths": [
+        "L021/icon.svg",
+        "L021/icon-128.png",
+        "L021/icon-256.png"
+      ]
+    },
+    {
+      "id": "L022",
+      "code": "th",
+      "name_es": "Tailandés",
+      "name_native": "ไทย",
+      "status": "approved-visually",
+      "paths": [
+        "L022/icon.svg",
+        "L022/icon-128.png",
+        "L022/icon-256.png"
+      ]
+    },
+    {
+      "id": "L023",
+      "code": "ko",
+      "name_es": "Coreano",
+      "name_native": "한국어",
+      "status": "approved-visually",
+      "paths": [
+        "L023/icon.svg",
+        "L023/icon-128.png",
+        "L023/icon-256.png"
+      ]
+    },
+    {
+      "id": "L024",
+      "code": "ja",
+      "name_es": "Japonés",
+      "name_native": "日本語",
+      "status": "approved-visually",
+      "paths": [
+        "L024/icon.svg",
+        "L024/icon-128.png",
+        "L024/icon-256.png"
+      ]
+    },
+    {
+      "id": "L025",
+      "code": "zh",
+      "name_es": "Chino",
+      "name_native": "中文",
+      "status": "approved-visually",
+      "paths": [
+        "L025/icon.svg",
+        "L025/icon-128.png",
+        "L025/icon-256.png"
+      ]
+    },
+    {
+      "id": "L026",
+      "code": "he",
+      "name_es": "Hebreo",
+      "name_native": "עברית",
+      "status": "approved-visually",
+      "paths": [
+        "L026/icon.svg",
+        "L026/icon-128.png",
+        "L026/icon-256.png"
+      ]
+    },
+    {
+      "id": "L027",
+      "code": "el",
+      "name_es": "Griego",
+      "name_native": "Ελληνικά",
+      "status": "approved-visually",
+      "paths": [
+        "L027/icon.svg",
+        "L027/icon-128.png",
+        "L027/icon-256.png"
+      ]
+    },
+    {
+      "id": "L028",
+      "code": "sv",
+      "name_es": "Sueco",
+      "name_native": "Svenska",
+      "status": "approved-visually",
+      "paths": [
+        "L028/icon.svg",
+        "L028/icon-128.png",
+        "L028/icon-256.png"
+      ]
+    },
+    {
+      "id": "L029",
+      "code": "nb",
+      "name_es": "Noruego bokmål",
+      "name_native": "Norsk bokmål",
+      "status": "approved-visually",
+      "paths": [
+        "L029/icon.svg",
+        "L029/icon-128.png",
+        "L029/icon-256.png"
+      ]
+    },
+    {
+      "id": "L030",
+      "code": "nn",
+      "name_es": "Noruego nynorsk",
+      "name_native": "Norsk nynorsk",
+      "status": "approved-visually",
+      "paths": [
+        "L030/icon.svg",
+        "L030/icon-128.png",
+        "L030/icon-256.png"
+      ]
+    },
+    {
+      "id": "L031",
+      "code": "da",
+      "name_es": "Danés",
+      "name_native": "Dansk",
+      "status": "approved-visually",
+      "paths": [
+        "L031/icon.svg",
+        "L031/icon-128.png",
+        "L031/icon-256.png"
+      ]
+    },
+    {
+      "id": "L032",
+      "code": "fi",
+      "name_es": "Finés",
+      "name_native": "Suomi",
+      "status": "approved-visually",
+      "paths": [
+        "L032/icon.svg",
+        "L032/icon-128.png",
+        "L032/icon-256.png"
+      ]
+    },
+    {
+      "id": "L033",
+      "code": "cs",
+      "name_es": "Checo",
+      "name_native": "Čeština",
+      "status": "approved-visually",
+      "paths": [
+        "L033/icon.svg",
+        "L033/icon-128.png",
+        "L033/icon-256.png"
+      ]
+    },
+    {
+      "id": "L034",
+      "code": "sk",
+      "name_es": "Eslovaco",
+      "name_native": "Slovenčina",
+      "status": "approved-visually",
+      "paths": [
+        "L034/icon.svg",
+        "L034/icon-128.png",
+        "L034/icon-256.png"
+      ]
+    },
+    {
+      "id": "L035",
+      "code": "hu",
+      "name_es": "Húngaro",
+      "name_native": "Magyar",
+      "status": "approved-visually",
+      "paths": [
+        "L035/icon.svg",
+        "L035/icon-128.png",
+        "L035/icon-256.png"
+      ]
+    },
+    {
+      "id": "L036",
+      "code": "ro",
+      "name_es": "Rumano",
+      "name_native": "Română",
+      "status": "approved-visually",
+      "paths": [
+        "L036/icon.svg",
+        "L036/icon-128.png",
+        "L036/icon-256.png"
+      ]
+    },
+    {
+      "id": "L037",
+      "code": "bg",
+      "name_es": "Búlgaro",
+      "name_native": "Български",
+      "status": "approved-visually",
+      "paths": [
+        "L037/icon.svg",
+        "L037/icon-128.png",
+        "L037/icon-256.png"
+      ]
+    },
+    {
+      "id": "L038",
+      "code": "hr",
+      "name_es": "Croata",
+      "name_native": "Hrvatski",
+      "status": "approved-visually",
+      "paths": [
+        "L038/icon.svg",
+        "L038/icon-128.png",
+        "L038/icon-256.png"
+      ]
+    },
+    {
+      "id": "L039",
+      "code": "sr",
+      "name_es": "Serbio",
+      "name_native": "Српски",
+      "status": "approved-visually",
+      "paths": [
+        "L039/icon.svg",
+        "L039/icon-128.png",
+        "L039/icon-256.png"
+      ]
+    },
+    {
+      "id": "L040",
+      "code": "bs",
+      "name_es": "Bosnio",
+      "name_native": "Bosanski",
+      "status": "approved-visually",
+      "paths": [
+        "L040/icon.svg",
+        "L040/icon-128.png",
+        "L040/icon-256.png"
+      ]
+    },
+    {
+      "id": "L041",
+      "code": "sl",
+      "name_es": "Esloveno",
+      "name_native": "Slovenščina",
+      "status": "approved-visually",
+      "paths": [
+        "L041/icon.svg",
+        "L041/icon-128.png",
+        "L041/icon-256.png"
+      ]
+    },
+    {
+      "id": "L042",
+      "code": "et",
+      "name_es": "Estonio",
+      "name_native": "Eesti",
+      "status": "approved-visually",
+      "paths": [
+        "L042/icon.svg",
+        "L042/icon-128.png",
+        "L042/icon-256.png"
+      ]
+    },
+    {
+      "id": "L043",
+      "code": "lv",
+      "name_es": "Letón",
+      "name_native": "Latviešu",
+      "status": "approved-visually",
+      "paths": [
+        "L043/icon.svg",
+        "L043/icon-128.png",
+        "L043/icon-256.png"
+      ]
+    },
+    {
+      "id": "L044",
+      "code": "lt",
+      "name_es": "Lituano",
+      "name_native": "Lietuvių",
+      "status": "approved-visually",
+      "paths": [
+        "L044/icon.svg",
+        "L044/icon-128.png",
+        "L044/icon-256.png"
+      ]
+    },
+    {
+      "id": "L045",
+      "code": "is",
+      "name_es": "Islandés",
+      "name_native": "Íslenska",
+      "status": "approved-visually",
+      "paths": [
+        "L045/icon.svg",
+        "L045/icon-128.png",
+        "L045/icon-256.png"
+      ]
+    },
+    {
+      "id": "L046",
+      "code": "ga",
+      "name_es": "Irlandés",
+      "name_native": "Gaeilge",
+      "status": "approved-visually",
+      "paths": [
+        "L046/icon.svg",
+        "L046/icon-128.png",
+        "L046/icon-256.png"
+      ]
+    },
+    {
+      "id": "L047",
+      "code": "cy",
+      "name_es": "Galés",
+      "name_native": "Cymraeg",
+      "status": "approved-visually",
+      "paths": [
+        "L047/icon.svg",
+        "L047/icon-128.png",
+        "L047/icon-256.png"
+      ]
+    },
+    {
+      "id": "L048",
+      "code": "eu",
+      "name_es": "Euskera",
+      "name_native": "Euskara",
+      "status": "approved-visually",
+      "paths": [
+        "L048/icon.svg",
+        "L048/icon-128.png",
+        "L048/icon-256.png"
+      ]
+    },
+    {
+      "id": "L049",
+      "code": "ca",
+      "name_es": "Catalán",
+      "name_native": "Català",
+      "status": "approved-visually",
+      "paths": [
+        "L049/icon.svg",
+        "L049/icon-128.png",
+        "L049/icon-256.png"
+      ]
+    },
+    {
+      "id": "L050",
+      "code": "gl",
+      "name_es": "Gallego",
+      "name_native": "Galego",
+      "status": "approved-visually",
+      "paths": [
+        "L050/icon.svg",
+        "L050/icon-128.png",
+        "L050/icon-256.png"
+      ]
+    },
+    {
+      "id": "L051",
+      "code": "sq",
+      "name_es": "Albanés",
+      "name_native": "Shqip",
+      "status": "approved-visually",
+      "paths": [
+        "L051/icon.svg",
+        "L051/icon-128.png",
+        "L051/icon-256.png"
+      ]
+    },
+    {
+      "id": "L052",
+      "code": "mk",
+      "name_es": "Macedonio",
+      "name_native": "Македонски",
+      "status": "approved-visually",
+      "paths": [
+        "L052/icon.svg",
+        "L052/icon-128.png",
+        "L052/icon-256.png"
+      ]
+    },
+    {
+      "id": "L053",
+      "code": "az",
+      "name_es": "Azerbaiyano",
+      "name_native": "Azərbaycanca",
+      "status": "approved-visually",
+      "paths": [
+        "L053/icon.svg",
+        "L053/icon-128.png",
+        "L053/icon-256.png"
+      ]
+    },
+    {
+      "id": "L054",
+      "code": "hy",
+      "name_es": "Armenio",
+      "name_native": "Հայերեն",
+      "status": "approved-visually",
+      "paths": [
+        "L054/icon.svg",
+        "L054/icon-128.png",
+        "L054/icon-256.png"
+      ]
+    },
+    {
+      "id": "L055",
+      "code": "ka",
+      "name_es": "Georgiano",
+      "name_native": "ქართული",
+      "status": "approved-visually",
+      "paths": [
+        "L055/icon.svg",
+        "L055/icon-128.png",
+        "L055/icon-256.png"
+      ]
+    },
+    {
+      "id": "L056",
+      "code": "sw",
+      "name_es": "Suajili",
+      "name_native": "Kiswahili",
+      "status": "approved-visually",
+      "paths": [
+        "L056/icon.svg",
+        "L056/icon-128.png",
+        "L056/icon-256.png"
+      ]
+    },
+    {
+      "id": "L057",
+      "code": "am",
+      "name_es": "Amárico",
+      "name_native": "አማርኛ",
+      "status": "approved-visually",
+      "paths": [
+        "L057/icon.svg",
+        "L057/icon-128.png",
+        "L057/icon-256.png"
+      ]
+    },
+    {
+      "id": "L058",
+      "code": "yo",
+      "name_es": "Yoruba",
+      "name_native": "Yorùbá",
+      "status": "approved-visually",
+      "paths": [
+        "L058/icon.svg",
+        "L058/icon-128.png",
+        "L058/icon-256.png"
+      ]
+    },
+    {
+      "id": "L059",
+      "code": "ig",
+      "name_es": "Igbo",
+      "name_native": "Igbo",
+      "status": "approved-visually",
+      "paths": [
+        "L059/icon.svg",
+        "L059/icon-128.png",
+        "L059/icon-256.png"
+      ]
+    },
+    {
+      "id": "L060",
+      "code": "ha",
+      "name_es": "Hausa",
+      "name_native": "Hausa",
+      "status": "approved-visually",
+      "paths": [
+        "L060/icon.svg",
+        "L060/icon-128.png",
+        "L060/icon-256.png"
+      ]
+    },
+    {
+      "id": "L061",
+      "code": "zu",
+      "name_es": "Zulú",
+      "name_native": "isiZulu",
+      "status": "approved-visually",
+      "paths": [
+        "L061/icon.svg",
+        "L061/icon-128.png",
+        "L061/icon-256.png"
+      ]
+    },
+    {
+      "id": "L062",
+      "code": "af",
+      "name_es": "Afrikáans",
+      "name_native": "Afrikaans",
+      "status": "approved-visually",
+      "paths": [
+        "L062/icon.svg",
+        "L062/icon-128.png",
+        "L062/icon-256.png"
+      ]
+    },
+    {
+      "id": "L063",
+      "code": "ne",
+      "name_es": "Nepalí",
+      "name_native": "नेपाली",
+      "status": "approved-visually",
+      "paths": [
+        "L063/icon.svg",
+        "L063/icon-128.png",
+        "L063/icon-256.png"
+      ]
+    },
+    {
+      "id": "L064",
+      "code": "si",
+      "name_es": "Cingalés",
+      "name_native": "සිංහල",
+      "status": "approved-visually",
+      "paths": [
+        "L064/icon.svg",
+        "L064/icon-128.png",
+        "L064/icon-256.png"
+      ]
+    },
+    {
+      "id": "L065",
+      "code": "my",
+      "name_es": "Birmano",
+      "name_native": "မြန်မာ",
+      "status": "approved-visually",
+      "paths": [
+        "L065/icon.svg",
+        "L065/icon-128.png",
+        "L065/icon-256.png"
+      ]
+    },
+    {
+      "id": "L066",
+      "code": "km",
+      "name_es": "Jemer",
+      "name_native": "ខ្មែរ",
+      "status": "approved-visually",
+      "paths": [
+        "L066/icon.svg",
+        "L066/icon-128.png",
+        "L066/icon-256.png"
+      ]
+    },
+    {
+      "id": "L067",
+      "code": "lo",
+      "name_es": "Lao",
+      "name_native": "ລາວ",
+      "status": "approved-visually",
+      "paths": [
+        "L067/icon.svg",
+        "L067/icon-128.png",
+        "L067/icon-256.png"
+      ]
+    },
+    {
+      "id": "L068",
+      "code": "mn",
+      "name_es": "Mongol",
+      "name_native": "Монгол",
+      "status": "approved-visually",
+      "paths": [
+        "L068/icon.svg",
+        "L068/icon-128.png",
+        "L068/icon-256.png"
+      ]
+    },
+    {
+      "id": "L069",
+      "code": "kk",
+      "name_es": "Kazajo",
+      "name_native": "Қазақша",
+      "status": "approved-visually",
+      "paths": [
+        "L069/icon.svg",
+        "L069/icon-128.png",
+        "L069/icon-256.png"
+      ]
+    },
+    {
+      "id": "L070",
+      "code": "uz",
+      "name_es": "Uzbeko",
+      "name_native": "Oʻzbekcha",
+      "status": "approved-visually",
+      "paths": [
+        "L070/icon.svg",
+        "L070/icon-128.png",
+        "L070/icon-256.png"
+      ]
+    },
+    {
+      "id": "L071",
+      "code": "ky",
+      "name_es": "Kirguís",
+      "name_native": "Кыргызча",
+      "status": "approved-visually",
+      "paths": [
+        "L071/icon.svg",
+        "L071/icon-128.png",
+        "L071/icon-256.png"
+      ]
+    },
+    {
+      "id": "L072",
+      "code": "tg",
+      "name_es": "Tayiko",
+      "name_native": "Тоҷикӣ",
+      "status": "approved-visually",
+      "paths": [
+        "L072/icon.svg",
+        "L072/icon-128.png",
+        "L072/icon-256.png"
+      ]
+    },
+    {
+      "id": "L073",
+      "code": "ps",
+      "name_es": "Pastún",
+      "name_native": "پښتو",
+      "status": "approved-visually",
+      "paths": [
+        "L073/icon.svg",
+        "L073/icon-128.png",
+        "L073/icon-256.png"
+      ]
+    },
+    {
+      "id": "L074",
+      "code": "ku",
+      "name_es": "Kurdo",
+      "name_native": "Kurdî",
+      "status": "approved-visually",
+      "paths": [
+        "L074/icon.svg",
+        "L074/icon-128.png",
+        "L074/icon-256.png"
+      ]
+    },
+    {
+      "id": "L075",
+      "code": "sd",
+      "name_es": "Sindhi",
+      "name_native": "سنڌي",
+      "status": "approved-visually",
+      "paths": [
+        "L075/icon.svg",
+        "L075/icon-128.png",
+        "L075/icon-256.png"
+      ]
+    },
+    {
+      "id": "L076",
+      "code": "pa",
+      "name_es": "Panyabí",
+      "name_native": "ਪੰਜਾਬੀ",
+      "status": "approved-visually",
+      "paths": [
+        "L076/icon.svg",
+        "L076/icon-128.png",
+        "L076/icon-256.png"
+      ]
+    },
+    {
+      "id": "L077",
+      "code": "gu",
+      "name_es": "Guyaratí",
+      "name_native": "ગુજરાતી",
+      "status": "approved-visually",
+      "paths": [
+        "L077/icon.svg",
+        "L077/icon-128.png",
+        "L077/icon-256.png"
+      ]
+    },
+    {
+      "id": "L078",
+      "code": "mr",
+      "name_es": "Maratí",
+      "name_native": "मराठी",
+      "status": "approved-visually",
+      "paths": [
+        "L078/icon.svg",
+        "L078/icon-128.png",
+        "L078/icon-256.png"
+      ]
+    },
+    {
+      "id": "L079",
+      "code": "kn",
+      "name_es": "Canarés",
+      "name_native": "ಕನ್ನಡ",
+      "status": "approved-visually",
+      "paths": [
+        "L079/icon.svg",
+        "L079/icon-128.png",
+        "L079/icon-256.png"
+      ]
+    },
+    {
+      "id": "L080",
+      "code": "ml",
+      "name_es": "Malayalam",
+      "name_native": "മലയാളം",
+      "status": "approved-visually",
+      "paths": [
+        "L080/icon.svg",
+        "L080/icon-128.png",
+        "L080/icon-256.png"
+      ]
+    },
+    {
+      "id": "L081",
+      "code": "or",
+      "name_es": "Odia",
+      "name_native": "ଓଡ଼ିଆ",
+      "status": "approved-visually",
+      "paths": [
+        "L081/icon.svg",
+        "L081/icon-128.png",
+        "L081/icon-256.png"
+      ]
+    },
+    {
+      "id": "L082",
+      "code": "as",
+      "name_es": "Asamés",
+      "name_native": "অসমীয়া",
+      "status": "approved-visually",
+      "paths": [
+        "L082/icon.svg",
+        "L082/icon-128.png",
+        "L082/icon-256.png"
+      ]
+    }
+  ],
+  "approval": "User approved all 82 language badges L001–L082"
+}

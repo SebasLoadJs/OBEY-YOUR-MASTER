@@ -1,0 +1,126 @@
+{
+  "status": "draft",
+  "reference": "OBEY V6 G collection",
+  "items": [
+    {
+      "id": "T001",
+      "label": "Apelaciones",
+      "command": "/appeals",
+      "status": "proposal-pending-approval",
+      "files": [
+        {
+          "path": "T001/icon-128.png",
+          "sha256": "5ff9f2c376c6223a7f3e6e1e0c2288ae406b0006cb1536ef0abe9f0fe9c76afc"
+        },
+        {
+          "path": "T001/icon-256.png",
+          "sha256": "094e32b978ab536843568fd23184bc9b02fa170f64a67f781e108de3f2f35315"
+        },
+        {
+          "path": "T001/icon.svg",
+          "sha256": "8b4c99bc21c1340c8ec8ea195ab4e472b0671eae70655c5975301edc2cac3502"
+        }
+      ]
+    },
+    {
+      "id": "T002",
+      "label": "Modmail",
+      "command": "/modmail",
+      "status": "proposal-pending-approval",
+      "files": [
+        {
+          "path": "T002/icon-128.png",
+          "sha256": "d9cbc83666882ec755f9c91fa1aadc10d7cd90be0b232029cdcc5c764edf572d"
+        },
+        {
+          "path": "T002/icon-256.png",
+          "sha256": "5218a21e084cc082a356ed21dfcede9c164ca03117c20444a3ba84d66bcb95f7"
+        },
+        {
+          "path": "T002/icon.svg",
+          "sha256": "2167e2000a14184f9c35c64035052f9073aa66ec1cc95ab2d4288c52f0e2d329"
+        }
+      ]
+    },
+    {
+      "id": "T003",
+      "label": "Counting",
+      "command": "/counting",
+      "status": "proposal-pending-approval",
+      "files": [
+        {
+          "path": "T003/icon-128.png",
+          "sha256": "3511d83f1f96dbefb1362c6adf2e195065479634d800340a4043912bd6527465"
+        },
+        {
+          "path": "T003/icon-256.png",
+          "sha256": "a4ac900e80ecd9d83d101b5318151f72625e20074a5178dd2cfc48a65b357c4a"
+        },
+        {
+          "path": "T003/icon.svg",
+          "sha256": "b47425026705092d44f266a11a3e8cca7cc98c314645fec78c130aefd72dd32a"
+        }
+      ]
+    },
+    {
+      "id": "T004",
+      "label": "Lotería",
+      "command": "/lottery",
+      "status": "proposal-pending-approval",
+      "files": [
+        {
+          "path": "T004/icon-128.png",
+          "sha256": "f6f1a32177810ab1911d7936b6edba5bdbeada59fc7c2851beed22e918f33121"
+        },
+        {
+          "path": "T004/icon-256.png",
+          "sha256": "dbb9d4043ec8a79831f10dfb82b2e04dac538a2dd3252922aae70a2916b4e208"
+        },
+        {
+          "path": "T004/icon.svg",
+          "sha256": "355f03cd811ae480bb5a86760431b201c9ba6cc6de109b11c81585c8f6730aee"
+        }
+      ]
+    },
+    {
+      "id": "T005",
+      "label": "Calculadora",
+      "command": "/calculator",
+      "status": "proposal-pending-approval",
+      "files": [
+        {
+          "path": "T005/icon-128.png",
+          "sha256": "c300f1f7e8bf8354a6e4d6466803463356c34cf13f9d7c33fa9b1ba28028ca7b"
+        },
+        {
+          "path": "T005/icon-256.png",
+          "sha256": "7ee9c3af7443d0069223a354aa1eeb6dae834faf61bda98ad990d5f4d91d82f1"
+        },
+        {
+          "path": "T005/icon.svg",
+          "sha256": "2b79f390be5fb2f664da91210856ed2b2dad05b953b21f666cc28d1a89e76c58"
+        }
+      ]
+    },
+    {
+      "id": "T006",
+      "label": "Encuestas",
+      "command": "/poll",
+      "status": "proposal-pending-approval",
+      "files": [
+        {
+          "path": "T006/icon-128.png",
+          "sha256": "bb66c29f840c808f6b7af352b717f490b8642470029e4e838de19e2095dd5f6c"
+        },
+        {
+          "path": "T006/icon-256.png",
+          "sha256": "4f66cee0fbba94495a624b92989ee55b661a64fdbfea4b3bfbf629eed4866c90"
+        },
+        {
+          "path": "T006/icon.svg",
+          "sha256": "fd24d2177fa7d263f3c9608b4efe3335f39fee853263490449af362648cc324a"
+        }
+      ]
+    }
+  ]
+}

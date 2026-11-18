@@ -1,0 +1,161 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { loadImage } from "@napi-rs/canvas";
+import { type AttachmentBuilder } from "discord.js";
+import {
+	createCanvas,
+	drawAvatarOrInitial,
+	roundedRect,
+	type SKRSContext2D,
+	toAttachment,
+} from "@lib/canvas/canvas.util";
+import { DISPLAY, drawText } from "@lib/canvas/text.util";
+import { formatNumber } from "@lib/format/format.util";
+
+const V6_ROOT = path.resolve(process.cwd(), "assets/obey-v7/AB_Produccion/produccion-v6");
+
+interface RectSpec {
+	rect: [number, number, number, number];
+	fontSize?: number;
+	align?: "left" | "right" | "center";
+	cornerRadius?: number;
+}
+
+interface WelcomeLayout {
+	width: number;
+	height: number;
+	avatar: RectSpec;
+	username: RectSpec;
+	serverName: RectSpec;
+	message: RectSpec;
+	memberCount: RectSpec;
+}
+
+interface MusicLayout {
+	width: number;
+	height: number;
+	cover: RectSpec;
+	title: RectSpec;
+	artist: RectSpec;
+	requester: RectSpec;
+	source: RectSpec;
+	queue: RectSpec;
+}
+
+function readJson<T>(filePath: string): T | null {
+	if (!existsSync(filePath)) return null;
+	try {
+		return JSON.parse(readFileSync(filePath, "utf8")) as T;
+	} catch {
+		return null;
+	}
+}
+
+function drawInRect(
+	ctx: SKRSContext2D,
+	text: string,
+	spec: RectSpec,
+	options: {
+		weight?: 400 | 500 | 600 | 700;
+		family?: string;
+		colour?: string;
+		align?: "left" | "right" | "center";
+	} = {},
+): void {
+	const [x, y, width, height] = spec.rect;
+	const align = options.align ?? spec.align ?? "left";
+	const anchorX = align === "center" ? x + width / 2 : align === "right" ? x + width : x;
+	const anchorY = y + height / 2;
+	drawText(ctx, text, anchorX, anchorY, {
+		size: spec.fontSize ?? Math.max(18, Math.floor(height * 0.65)),
+		weight: options.weight ?? 700,
+		...(options.family ? { family: options.family } : {}),
+		colour: options.colour ?? "#ffffff",
+		align,
+		maxWidth: width,
+		minSize: 14,
+	});
+}
+
+/** Renders the approved V6 welcome or farewell template when assets are present on disk. */
+export async function renderObeyWelcomeV6(data: {
+	displayName: string;
+	avatarUrl: string;
+	serverName: string;
+	memberCount: number;
+	variant?: "welcome" | "farewell";
+	message?: string;
+}): Promise<AttachmentBuilder | null> {
+	const variant = data.variant ?? "welcome";
+	const dir = path.join(V6_ROOT, "welcome-farewell/canvas", variant);
+	const basePath = path.join(dir, `obey_${variant}_base.png`);
+	const overlayPath = path.join(dir, `obey_${variant}_avatar_overlay.png`);
+	const layoutPath = path.join(dir, `obey_${variant}_layout.json`);
+
+	const layout = readJson<WelcomeLayout>(layoutPath);
+	if (layout === null || !existsSync(basePath)) return null;
+
+	const baseImage = await loadImage(readFileSync(basePath));
+	const canvas = createCanvas(layout.width, layout.height);
+	const ctx = canvas.getContext("2d");
+	ctx.drawImage(baseImage, 0, 0, layout.width, layout.height);
+
+	const [ax, ay, aw] = layout.avatar.rect;
+	await drawAvatarOrInitial(ctx, data.avatarUrl, ax, ay, aw, data.displayName, "#be123c");
+
+	if (existsSync(overlayPath)) {
+		const overlay = await loadImage(readFileSync(overlayPath));
+		ctx.drawImage(overlay, 0, 0, layout.width, layout.height);
+	}
+
+	drawInRect(ctx, data.displayName, layout.username, { family: DISPLAY, weight: 700 });
+	drawInRect(ctx, data.serverName, layout.serverName, { weight: 600, colour: "#f4d6dc" });
+	if (data.message) drawInRect(ctx, data.message, layout.message, { weight: 500, colour: "#f4f4f5" });
+	drawInRect(ctx, `#${formatNumber(data.memberCount)}`, layout.memberCount, { weight: 700 });
+
+	return toAttachment(canvas, `${variant}.png`);
+}
+
+/** Renders the approved V6 now-playing music card when assets are present on disk. */
+export async function renderObeyMusicV6(data: {
+	title: string;
+	author: string;
+	requester?: string;
+	sourceName: string;
+	queueTotal: number;
+	artwork: Buffer | null;
+}): Promise<Buffer | null> {
+	const dir = path.join(V6_ROOT, "music/canvas/now-playing");
+	const basePath = path.join(dir, "obey_music_base.png");
+	const layoutPath = path.join(dir, "obey_music_layout.json");
+
+	const layout = readJson<MusicLayout>(layoutPath);
+	if (layout === null || !existsSync(basePath)) return null;
+
+	const baseImage = await loadImage(readFileSync(basePath));
+	const canvas = createCanvas(layout.width, layout.height);
+	const ctx = canvas.getContext("2d");
+	ctx.drawImage(baseImage, 0, 0, layout.width, layout.height);
+
+	if (data.artwork !== null) {
+		try {
+			const art = await loadImage(data.artwork);
+			const [cx, cy, cw, ch] = layout.cover.rect;
+			ctx.save();
+			roundedRect(ctx, cx, cy, cw, ch, layout.cover.cornerRadius ?? 22);
+			ctx.clip();
+			ctx.drawImage(art, cx, cy, cw, ch);
+			ctx.restore();
+		} catch {
+			// Corrupt artwork falls back to the base template cover slot.
+		}
+	}
+
+	drawInRect(ctx, data.title || "Untitled", layout.title, { family: DISPLAY, weight: 700 });
+	drawInRect(ctx, data.author || "Unknown", layout.artist, { weight: 500, colour: "#e4e4e7" });
+	drawInRect(ctx, data.requester ?? "Auto", layout.requester, { weight: 600, align: "center" });
+	drawInRect(ctx, data.sourceName.toUpperCase(), layout.source, { weight: 700, align: "center" });
+	drawInRect(ctx, `${String(data.queueTotal)}`, layout.queue, { weight: 700, align: "center" });
+
+	return canvas.toBuffer("image/jpeg", 90);
+}

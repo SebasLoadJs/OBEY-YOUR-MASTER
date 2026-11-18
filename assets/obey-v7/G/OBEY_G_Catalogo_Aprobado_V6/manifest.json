@@ -1,0 +1,3604 @@
+{
+  "title": "OBEY catálogo G V6",
+  "visual_approval": "179 diseños aprobados por el usuario",
+  "integration": "pending",
+  "total_legacy_ids": 190,
+  "approved_new_assets": 179,
+  "reused_existing": {
+    "G003": "A02 favorito",
+    "G004": "A12 sincronizar/cargando",
+    "G005": "A03 reproducción/pausa",
+    "G008": "B55 voz",
+    "G009": "B04/B05/B06 volumen",
+    "G010": "B38 economía/billetera",
+    "G026": "B66 filtros de música"
+  },
+  "reserved_for_decision": {
+    "G006": "estrella: decidir si usa insignia aprobada o un icono funcional distinto",
+    "G021": "corona: ya existe insignia aprobada; función independiente sin definir",
+    "G022": "impulso: función independiente sin definir",
+    "G030": "pastel: cumpleaños sin flujo confirmado"
+  },
+  "items": [
+    {
+      "id": "G001",
+      "name": "Pincel",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G001/icon.svg",
+          "sha256": "2de265cf37fa9ebda4908e050e92c57e370b9adb104ee7c7c8312c3d6aeb9272"
+        },
+        {
+          "path": "iconos/G001/icon-128.png",
+          "sha256": "36ef66f2a0bab393f948bd694c38540b0ccfe5683dd0a12c208a139df783cf54"
+        },
+        {
+          "path": "iconos/G001/icon-256.png",
+          "sha256": "fdab6634af80f854337e1a5b2679c901b3d7b5563a51cc5b016203fe68d49d69"
+        }
+      ]
+    },
+    {
+      "id": "G002",
+      "name": "Caso",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G002/icon.svg",
+          "sha256": "cecc384061ad165958e6079328f095d0397b6837acc75525c47070c208acc202"
+        },
+        {
+          "path": "iconos/G002/icon-128.png",
+          "sha256": "a44a02d86a13c2aa9ce853e73c26061b9a75f299778ffbe1b8830830e67398f3"
+        },
+        {
+          "path": "iconos/G002/icon-256.png",
+          "sha256": "7e151fd83ae3f66b1f2e5374a9b8d73937cc87d5c6ee4a619c79a9292e71b775"
+        }
+      ]
+    },
+    {
+      "id": "G007",
+      "name": "Deshacer",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G007/icon.svg",
+          "sha256": "342948bc3b3379d4c6ea086ee8864caa2d39568f376cd0ac53864767b6fc267d"
+        },
+        {
+          "path": "iconos/G007/icon-128.png",
+          "sha256": "9e70d5d1b67387c9643cb534a535e5c498566f8eb4554dd8b6c89018219b7632"
+        },
+        {
+          "path": "iconos/G007/icon-256.png",
+          "sha256": "af1dfe36a2f1c8af6f9e1ea48cc502c72d66b173a4fb04084198a781f6c5649f"
+        }
+      ]
+    },
+    {
+      "id": "G011",
+      "name": "En atención",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G011/icon.svg",
+          "sha256": "3cd277d011eab46e1516ecafb09c4931b6744e3ff4d54b78b735f2767fca5dc0"
+        },
+        {
+          "path": "iconos/G011/icon-128.png",
+          "sha256": "52aa479251575665b8f3998c3cedcbc0260c37be84672ab55481af4f60e2c225"
+        },
+        {
+          "path": "iconos/G011/icon-256.png",
+          "sha256": "4618db8e7128ed517b5a6c95b798ab3808921f2853c2009bd190eadec66a4083"
+        }
+      ]
+    },
+    {
+      "id": "G012",
+      "name": "Cerrado",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G012/icon.svg",
+          "sha256": "da8052ee5e7c315d9362794d63cda9f3c3ca5e315a51c71fdc09fedd40cfe462"
+        },
+        {
+          "path": "iconos/G012/icon-128.png",
+          "sha256": "b0de8bb744cc9659c6abe5b1e184e0ddadc67f223d22d1e4ba1b26ff9f23104a"
+        },
+        {
+          "path": "iconos/G012/icon-256.png",
+          "sha256": "ace1b9430184855508076d9a0c3cbd6eb7702cc219c66be25b5986b1a1444f8a"
+        }
+      ]
+    },
+    {
+      "id": "G013",
+      "name": "Banco",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G013/icon.svg",
+          "sha256": "1dddd751b1b5a061b7ee7ea2d90a0cc90499ceb9131cde2ce05e267ac745b272"
+        },
+        {
+          "path": "iconos/G013/icon-128.png",
+          "sha256": "d7c40b7251ca3968db81ce3b93e5a89216093a4a48642e342e42122297f1a7aa"
+        },
+        {
+          "path": "iconos/G013/icon-256.png",
+          "sha256": "9c58a13cefb208d4cbba7e940b66ddcbf4f38d61c4ef93ad1a804bcef0a3a201"
+        }
+      ]
+    },
+    {
+      "id": "G014",
+      "name": "Voto +",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G014/icon.svg",
+          "sha256": "88c2fb72dc4567170b1eeaef9c517c44d190ddceb2f0c1dc20da6edfc45ab623"
+        },
+        {
+          "path": "iconos/G014/icon-128.png",
+          "sha256": "025905fa1210b18d39b84aa3812316ffe12abe4984989225be2370105bd92d70"
+        },
+        {
+          "path": "iconos/G014/icon-256.png",
+          "sha256": "962995a8fb12b8f3e358ac9c8f6766bc4da8974fd7ca90929494cd1352d79839"
+        }
+      ]
+    },
+    {
+      "id": "G015",
+      "name": "Voto −",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G015/icon.svg",
+          "sha256": "dda91d38668d9626363e8f04973324cb320659db890ff9e5a3f99f38cd1a8608"
+        },
+        {
+          "path": "iconos/G015/icon-128.png",
+          "sha256": "f275a736bae37a28f1d5f2886369bc8a74c4e6a7b873cf71b250f7ef9e22d2b0"
+        },
+        {
+          "path": "iconos/G015/icon-256.png",
+          "sha256": "8ed45d4f3cf7ff61edb58873efd8da65fbd13d0a956a55b808aff12a988b0c39"
+        }
+      ]
+    },
+    {
+      "id": "G016",
+      "name": "Música",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G016/icon.svg",
+          "sha256": "17d6d24be8f3b19448f5e1d0bba315a57f9f4cd2bc313da5863c00fc5dbe5a91"
+        },
+        {
+          "path": "iconos/G016/icon-128.png",
+          "sha256": "451936d817cf8e4c8a21836558fe114155fe0a408df180e4f7c347618efcc532"
+        },
+        {
+          "path": "iconos/G016/icon-256.png",
+          "sha256": "d37c78a75444911308fa1bd99c424c4b4b7a474b02e522fdb249e3cf952413d0"
+        }
+      ]
+    },
+    {
+      "id": "G017",
+      "name": "Enlace",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G017/icon.svg",
+          "sha256": "30038bd518bf08ac4ad7f92ebb65b1a0db55c7d160315f40c8e92cb3d3ee31d7"
+        },
+        {
+          "path": "iconos/G017/icon-128.png",
+          "sha256": "61e65be2e42519d1f0cb2e4d9d2e2c7fcbf1aaea3623119bc90d5daa012be9b9"
+        },
+        {
+          "path": "iconos/G017/icon-256.png",
+          "sha256": "6b796d47e2e98030876519f18926b91277c33781a041a3b8170925f1a1e65936"
+        }
+      ]
+    },
+    {
+      "id": "G018",
+      "name": "Reloj",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G018/icon.svg",
+          "sha256": "71813d8710f3538ee6b4e5256692f9abb2bf6e2a88d88eb47a3a3e4923845a14"
+        },
+        {
+          "path": "iconos/G018/icon-128.png",
+          "sha256": "a40d8fb1f731de9303cb321b16f56fe3da19145b3e32145cb7469ffb2f29aebb"
+        },
+        {
+          "path": "iconos/G018/icon-256.png",
+          "sha256": "51f178e7d66424ed4c92c7d33460d27cacc1606c5b48b7d2d3b729329fbe326a"
+        }
+      ]
+    },
+    {
+      "id": "G019",
+      "name": "Bot",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G019/icon.svg",
+          "sha256": "542e0b487984321909e1a1fe60687e23c4ea8eaf2be686dd5f21eb4f4ccefa0a"
+        },
+        {
+          "path": "iconos/G019/icon-128.png",
+          "sha256": "f6911fa45f691a31b29d1dd1fe2fbf5289510c4844a97d3396f8b65323e80d3b"
+        },
+        {
+          "path": "iconos/G019/icon-256.png",
+          "sha256": "76de695ec79d161d3f01f59929709ff1b3906a244599ef930377da3abf24015b"
+        }
+      ]
+    },
+    {
+      "id": "G020",
+      "name": "Código",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G020/icon.svg",
+          "sha256": "453b3951c6b3d2edbd848a750d335c7ec72c523622dd2e191a0612b1e3e57e5c"
+        },
+        {
+          "path": "iconos/G020/icon-128.png",
+          "sha256": "e5cd9a283d5fea7748e4261f65758c0d0f55dc67f53cbc0100c50e2ad348d761"
+        },
+        {
+          "path": "iconos/G020/icon-256.png",
+          "sha256": "27bcdb613e64a0d225240c95097082b4d6f4d08ca9635fc301f6020646cdc176"
+        }
+      ]
+    },
+    {
+      "id": "G023",
+      "name": "Retroceder",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G023/icon.svg",
+          "sha256": "78747f4256c71fb5438ae8cb8fb0e3f310bfe5894106fd6a38c0f5adffa7add9"
+        },
+        {
+          "path": "iconos/G023/icon-128.png",
+          "sha256": "9df998f3eae0519deff6253e11d4389e2fd42596dfc99c778d60fb36136871ca"
+        },
+        {
+          "path": "iconos/G023/icon-256.png",
+          "sha256": "95ea91c1a0a061199ac9b898ae4bad5f9d33844cd19c6569c6e0fb13a601be44"
+        }
+      ]
+    },
+    {
+      "id": "G024",
+      "name": "Avanzar",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G024/icon.svg",
+          "sha256": "f99a71be5a77ed2d20f17d4a03bc9ec4c09f374789149dcf4f15c7eb1c66a389"
+        },
+        {
+          "path": "iconos/G024/icon-128.png",
+          "sha256": "511df20023b9fa8498f0c4b68b7cadf4be78f62cf867909af5da1b1904e39c97"
+        },
+        {
+          "path": "iconos/G024/icon-256.png",
+          "sha256": "e5e4007d8cc4b923856267d55cdfd9b6c7072fcda120070267e2eee17ee9f715"
+        }
+      ]
+    },
+    {
+      "id": "G025",
+      "name": "Auriculares",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G025/icon.svg",
+          "sha256": "134d36320047ad2fb537093462c7bfe8b3db6938b4c27a2fa96b727a55d5809a"
+        },
+        {
+          "path": "iconos/G025/icon-128.png",
+          "sha256": "fd95263f1d17b82fdef8db31eaa2a1d4720b9a06169bb028c10c8c0810c9f03b"
+        },
+        {
+          "path": "iconos/G025/icon-256.png",
+          "sha256": "d4419cc4d0a718511534656773f60abe25ac002be16863b8652a724cc91ea210"
+        }
+      ]
+    },
+    {
+      "id": "G027",
+      "name": "Inicio",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G027/icon.svg",
+          "sha256": "101022f777397be02e9f8794687d71756b592859719130f632a7dfe3c7fb4e6a"
+        },
+        {
+          "path": "iconos/G027/icon-128.png",
+          "sha256": "c909cb5392f107f1def58e40cc6b86a870d8fe3219cc3f43024c91ed54cea846"
+        },
+        {
+          "path": "iconos/G027/icon-256.png",
+          "sha256": "c4e71048e54435d01fb164874cd28bd9c3cafeb02728acde6f8001c3bc058714"
+        }
+      ]
+    },
+    {
+      "id": "G028",
+      "name": "Fijar",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G028/icon.svg",
+          "sha256": "95732b5658a34a28699ab98ea361eb001290c28eca02926168408745bf812a21"
+        },
+        {
+          "path": "iconos/G028/icon-128.png",
+          "sha256": "2d304bac0f3bec3640699394bb902c0c0fb82022afa505d3d75f0fbc8109720a"
+        },
+        {
+          "path": "iconos/G028/icon-256.png",
+          "sha256": "04b356a0bc1c5d9227277f9af74552b72d60300bacc0747577871de2b25f307a"
+        }
+      ]
+    },
+    {
+      "id": "G029",
+      "name": "En vivo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G001_G029_Utiles",
+      "files": [
+        {
+          "path": "iconos/G029/icon.svg",
+          "sha256": "b31eea9e626613a518ee9284a3e7404f366d59f7804e2d1f7eafe1695ab4c298"
+        },
+        {
+          "path": "iconos/G029/icon-128.png",
+          "sha256": "fb7444224b6ca5b37897e7fe94bb0b562390bc3cfb6cb0df4c8ea2a431adf407"
+        },
+        {
+          "path": "iconos/G029/icon-256.png",
+          "sha256": "7f81236a99c6e07892f429bd0f88a7373c5bbb57365a6857f72241dab9423c44"
+        }
+      ]
+    },
+    {
+      "id": "G031",
+      "name": "Camiseta",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G031/icon.svg",
+          "sha256": "c8097d430546236d7e7c687a685d687de7ac736749062d40082b3f04d0125c43"
+        },
+        {
+          "path": "iconos/G031/icon-128.png",
+          "sha256": "6552c650c246655a5a607b87a6c1357a3efb6a10cd2979dbaef8c2c7da66636c"
+        },
+        {
+          "path": "iconos/G031/icon-256.png",
+          "sha256": "f5eaa368a62cd460cdecf29bf9b75dd47cec1637f5354d5e5586febd444dd826"
+        }
+      ]
+    },
+    {
+      "id": "G032",
+      "name": "Zapato",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G032/icon.svg",
+          "sha256": "9d215da4668eaaefd19516182352564593eeda475d9ed246b7fc91ac4c6424e1"
+        },
+        {
+          "path": "iconos/G032/icon-128.png",
+          "sha256": "4ee9217797efd9eb03c05b53bdfbf5e43e05df6b063ae0ca93a755625f31da8d"
+        },
+        {
+          "path": "iconos/G032/icon-256.png",
+          "sha256": "1ae12d1602eeb3338605543f0d22a87e79eaeecc2a13e4574680ecea459053d3"
+        }
+      ]
+    },
+    {
+      "id": "G033",
+      "name": "Auto",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G033/icon.svg",
+          "sha256": "7c63c538840405515ba4b6f92a8ac5c4f4b34f2a73a25e87042a9adbeea6426b"
+        },
+        {
+          "path": "iconos/G033/icon-128.png",
+          "sha256": "6ef78cd90dbb35d7c98dac048c71341a54b57233aca3a49afc22813cb49dbd9f"
+        },
+        {
+          "path": "iconos/G033/icon-256.png",
+          "sha256": "548fe055494832c7da8c110ca2dcc943af1fbc6d621a7d342799b145a9a1d74f"
+        }
+      ]
+    },
+    {
+      "id": "G034",
+      "name": "Bicicleta",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G034/icon.svg",
+          "sha256": "5a9511368386198d3a01d7002ae044444e4731a636eb7f6bf188ebdf568f766b"
+        },
+        {
+          "path": "iconos/G034/icon-128.png",
+          "sha256": "9e1572dba409d31193d610700aa15659fb1acd5ae2bf35c37a424a4f8d78be34"
+        },
+        {
+          "path": "iconos/G034/icon-256.png",
+          "sha256": "130b9ca890bebd5430eacfdc51eaabe9e547b2c02033439a381e7d4ae02160b8"
+        }
+      ]
+    },
+    {
+      "id": "G035",
+      "name": "Barco",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G035/icon.svg",
+          "sha256": "8e7717f32b3a108308fd5638caf874d96d7956d616d7c4264de890b14c6672f7"
+        },
+        {
+          "path": "iconos/G035/icon-128.png",
+          "sha256": "364ef29a61c6deb3619dc34a1a8c9c726be36262665623c39f110b745fbe2148"
+        },
+        {
+          "path": "iconos/G035/icon-256.png",
+          "sha256": "aeac100020732b4a5b070aae8f681bcecc37ad0cee667a1994cbae0bb73e1cf3"
+        }
+      ]
+    },
+    {
+      "id": "G036",
+      "name": "Perro",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G036/icon.svg",
+          "sha256": "ccc57a0e2844cd1c086a6c705144aa827eac897dfa44a15ff9fb103acaee4c16"
+        },
+        {
+          "path": "iconos/G036/icon-128.png",
+          "sha256": "28f70018476c74292c1da5ac5de2512737517e93384641f81eb643d00722d624"
+        },
+        {
+          "path": "iconos/G036/icon-256.png",
+          "sha256": "dd394f0e8c7239b1357555688b98d16acbf65fc00befe34d8cb11caea6ab265c"
+        }
+      ]
+    },
+    {
+      "id": "G037",
+      "name": "Pez",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G037/icon.svg",
+          "sha256": "f3174591964e4e3a5e4238a2bbec00f88c9dd1d6f37392cd679364b241a16e3c"
+        },
+        {
+          "path": "iconos/G037/icon-128.png",
+          "sha256": "9d4baddaf58a4512d26d3095bb707732aa4a1f5ff457fc62d5e40f680ac0aec8"
+        },
+        {
+          "path": "iconos/G037/icon-256.png",
+          "sha256": "fbb683ab330a66ad00cffd3d8cb900b5aeea2ae2a36da2ab6e8c1e018f64e4ec"
+        }
+      ]
+    },
+    {
+      "id": "G038",
+      "name": "Hámster",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G038/icon.svg",
+          "sha256": "f6d4e004f297742fceea74e0c9a4c45ba590b7f529794abc5c84b9ded6ab90b0"
+        },
+        {
+          "path": "iconos/G038/icon-128.png",
+          "sha256": "418f4772059e5f69b06f4b6792ad06e173255043c4b5c76c8a5454fd79d80990"
+        },
+        {
+          "path": "iconos/G038/icon-256.png",
+          "sha256": "9a8fe9b53d920c197f42ce6542f96ca4d4756e684c644af1c62b027dc8b08ac4"
+        }
+      ]
+    },
+    {
+      "id": "G039",
+      "name": "Gato",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G039/icon.svg",
+          "sha256": "61417fde8ea4d1e480d63da77f001be5eeaee0fb1f9973b8dedf99f2f6debad1"
+        },
+        {
+          "path": "iconos/G039/icon-128.png",
+          "sha256": "5f06d13588b944388bf1a805a3ce0435d5c5c0b7f39bf7c311ce1ff65795c817"
+        },
+        {
+          "path": "iconos/G039/icon-256.png",
+          "sha256": "0b95351b450b316ad13b0e36bc2c867771955a8ba45f318d105df0ca43c2e5a6"
+        }
+      ]
+    },
+    {
+      "id": "G040",
+      "name": "Oso",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G040/icon.svg",
+          "sha256": "ce55aa01764123f1d961a830cf741a9ceac18ad3850bb84ca7279b57d40f4840"
+        },
+        {
+          "path": "iconos/G040/icon-128.png",
+          "sha256": "9f4fff83879e2d76332da9039ddaf49d4eb2587a9269e27bdbe947deb70f6334"
+        },
+        {
+          "path": "iconos/G040/icon-256.png",
+          "sha256": "b66c409703440dedd01b47a58a9c29f5d5e4e45c18eb131f79b11b9825353532"
+        }
+      ]
+    },
+    {
+      "id": "G041",
+      "name": "Dados",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G041/icon.svg",
+          "sha256": "9e5df1d51dbc0e8928a11868e6beb08fffb1a6c9b8856e4605fe60f64a414d9a"
+        },
+        {
+          "path": "iconos/G041/icon-128.png",
+          "sha256": "f194ed478053a36d8d531591fffd1a88ea7b9c97f5b5b098f5678f4d0f0e61d6"
+        },
+        {
+          "path": "iconos/G041/icon-256.png",
+          "sha256": "e597a765025c31596f59cab583dd070b0b20d958f626d5e8f3d1c7ef4be29f1a"
+        }
+      ]
+    },
+    {
+      "id": "G042",
+      "name": "Cartas",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G042/icon.svg",
+          "sha256": "1ea9800b09685948643daf97a0897958abd4198d2a22e3826f49c1bcd9adf487"
+        },
+        {
+          "path": "iconos/G042/icon-128.png",
+          "sha256": "707d73e072ce1ddfc890328743bdde31d69338a02d935f3d58de85fb9f5b5fa4"
+        },
+        {
+          "path": "iconos/G042/icon-256.png",
+          "sha256": "b2ad28951bdd1d361ffad0ab350e42be22dd1b3e6dbe9ba5950d9dc588454c21"
+        }
+      ]
+    },
+    {
+      "id": "G043",
+      "name": "Cruz",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G043/icon.svg",
+          "sha256": "43b3181ae703383c654f08e59b992f1952dcc2cb1d20e7109237eb0e05f1bef3"
+        },
+        {
+          "path": "iconos/G043/icon-128.png",
+          "sha256": "a2cd89a795257c2a09cfeb69489465b46b35ff9c0b0c39890e922bceb2362157"
+        },
+        {
+          "path": "iconos/G043/icon-256.png",
+          "sha256": "89a3ad7f03cd7557d102c3d60857f767c70a9dab5a1f3a271ab561639e8b31df"
+        }
+      ]
+    },
+    {
+      "id": "G044",
+      "name": "Círculo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G044/icon.svg",
+          "sha256": "0d643d178cfd192d93142370361c8e84f2b0c74d11582d3dedddb9b4ad435dc0"
+        },
+        {
+          "path": "iconos/G044/icon-128.png",
+          "sha256": "68946de34e5c40cdb8f66bb56fe9a5ef431c2d10815341e604e6afbaf629aa8c"
+        },
+        {
+          "path": "iconos/G044/icon-256.png",
+          "sha256": "940a1f2c40c5ad70b9a7e7d516c4b2051ba675a3b051983958d6e00b4617217c"
+        }
+      ]
+    },
+    {
+      "id": "G045",
+      "name": "Casilla",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G045/icon.svg",
+          "sha256": "8c92992fea9bfccb3c178002f6abdefd547845e215436da07189da3057322822"
+        },
+        {
+          "path": "iconos/G045/icon-128.png",
+          "sha256": "a511d3124a0e27779a8bf6c82fc61faad38f84ba48a1764910ef5e5a99e9d4ef"
+        },
+        {
+          "path": "iconos/G045/icon-256.png",
+          "sha256": "64661f91213ff33c0461aeb7df846aefd748ac4df86d1499a46269a10abd09f2"
+        }
+      ]
+    },
+    {
+      "id": "G046",
+      "name": "Progreso",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G046/icon.svg",
+          "sha256": "0c50c460d67d5d27ef88eda7e621219ed7e57043bb47f963271b79c4171332e4"
+        },
+        {
+          "path": "iconos/G046/icon-128.png",
+          "sha256": "3891ac37cb7bfcc666225c71d1eb8dd564c760b0ee74c844ddf9d74a1f80adb5"
+        },
+        {
+          "path": "iconos/G046/icon-256.png",
+          "sha256": "6c08bfc1ad57b4dd56564dd8194dec74eeecf58a22b30ea0942c5be31b903578"
+        }
+      ]
+    },
+    {
+      "id": "G047",
+      "name": "Vacío",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G047/icon.svg",
+          "sha256": "76c416313261a1985e7149fd21a0dcedcf31a44a0f6ad5abdc258e78c580bcde"
+        },
+        {
+          "path": "iconos/G047/icon-128.png",
+          "sha256": "8efc585f81c465a9f84ed1bdfb22eb21a5227710f98c972d00cce07a2ccb46b6"
+        },
+        {
+          "path": "iconos/G047/icon-256.png",
+          "sha256": "2207937d4111733ca1a2836c02a725df233f5e2578ef032919cce24dd840e25c"
+        }
+      ]
+    },
+    {
+      "id": "G048",
+      "name": "Hoja",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G048/icon.svg",
+          "sha256": "6f01f755ea9c876af5744f32efce29541cc137bbbb2fa9db51414984a06fb3d1"
+        },
+        {
+          "path": "iconos/G048/icon-128.png",
+          "sha256": "0bbddda9dd03f5f2cefdd2dfc20449345d090becdafb979b030a165aac789972"
+        },
+        {
+          "path": "iconos/G048/icon-256.png",
+          "sha256": "8b87e1071e4cafa151f69153e21228081445005f24f11472e11bb73c963c2f3c"
+        }
+      ]
+    },
+    {
+      "id": "G049",
+      "name": "Gema",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G049/icon.svg",
+          "sha256": "28bded332122ecc43ec7e48d824ba3f76c32f3a64550661c34036b8775b2bb8c"
+        },
+        {
+          "path": "iconos/G049/icon-128.png",
+          "sha256": "532dcd0c9c96142f2cbff61ca4e64b33ced82001d6a6cc92ff3ea768c4d88d93"
+        },
+        {
+          "path": "iconos/G049/icon-256.png",
+          "sha256": "2ea7be79b8ba66a0d2810b93a430ddc11c75fc9c1551832ec962253187aee019"
+        }
+      ]
+    },
+    {
+      "id": "G050",
+      "name": "Libro",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G050/icon.svg",
+          "sha256": "e6de9842f631ce49dd0ccfa006ca768e462a40e520819d93acd0c7a5daf541c0"
+        },
+        {
+          "path": "iconos/G050/icon-128.png",
+          "sha256": "6d3c0c6d7c3f7226d2c77917fb6d22e53ab2ced65ac8c6fe89053c1d5f8d3875"
+        },
+        {
+          "path": "iconos/G050/icon-256.png",
+          "sha256": "223afb11ec0cdac1b0d25097cb065f0dbe6bc7d39e0ad0785afd61f37f8d44ef"
+        }
+      ]
+    },
+    {
+      "id": "G051",
+      "name": "Luna",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G051/icon.svg",
+          "sha256": "04e2c994d642f42250804800e52251abe775d69268a67370c274969240c90ff6"
+        },
+        {
+          "path": "iconos/G051/icon-128.png",
+          "sha256": "a5d6f858d14881968f31e9a83695c6d6f6a79bfa3d4736c25db089d69bb841eb"
+        },
+        {
+          "path": "iconos/G051/icon-256.png",
+          "sha256": "64c2b95870fb6d7e09299c0c0f4c2d6a178b2620061baf5e4384475f2aec3004"
+        }
+      ]
+    },
+    {
+      "id": "G052",
+      "name": "Sol",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G052/icon.svg",
+          "sha256": "8dff0f7902884c85805aad4162bc7d1434085feeafd7bfcc3578464e2136fcf0"
+        },
+        {
+          "path": "iconos/G052/icon-128.png",
+          "sha256": "ce95513a2cd8decb400c49b38c5a6eea3d14cbd38cde3c74e860508f6e066e08"
+        },
+        {
+          "path": "iconos/G052/icon-256.png",
+          "sha256": "7f2731a8e4cc01533971c1c458683e9c2d06038bfb9ab00a2756cc70bf7ac849"
+        }
+      ]
+    },
+    {
+      "id": "G053",
+      "name": "Fuego",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G053/icon.svg",
+          "sha256": "42752f7f4a63f5ac161b46822caa926e99b83275d3dbc0495c40bc0e49f12ffa"
+        },
+        {
+          "path": "iconos/G053/icon-128.png",
+          "sha256": "d10b97717b13e9f7ab53656031a746c20280d09cb66871dd0aa5f6bb8bf1a46c"
+        },
+        {
+          "path": "iconos/G053/icon-256.png",
+          "sha256": "66a9fb4eb68e3b8985c7910859a0931ec280cedc6303bcdba38c5bffa99da213"
+        }
+      ]
+    },
+    {
+      "id": "G054",
+      "name": "Café",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G054/icon.svg",
+          "sha256": "55a00ed4441b98da09aa8799cb9b8182138a363f3fe30a25a66c85b1f16ceef1"
+        },
+        {
+          "path": "iconos/G054/icon-128.png",
+          "sha256": "6ce2aa4576d1460e3fcb59cb51f3a5cda8279982487d429933f433264eb8d345"
+        },
+        {
+          "path": "iconos/G054/icon-256.png",
+          "sha256": "007111dce229a36eec816e3bebbff5426be5858447ad53059e14394d166f99e4"
+        }
+      ]
+    },
+    {
+      "id": "G055",
+      "name": "Flor",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G055/icon.svg",
+          "sha256": "df6c734d03a286ff146f4f7e2e3079100505e38fa97337890e845c4e987753e9"
+        },
+        {
+          "path": "iconos/G055/icon-128.png",
+          "sha256": "b532297a6681cbc309824795dfe06b3d6911072b41341226ecc4b499a8b83276"
+        },
+        {
+          "path": "iconos/G055/icon-256.png",
+          "sha256": "6a3b58005aa24ccd77cec7e834682a9922a357f6e82cfa2b0e54278201bd79cc"
+        }
+      ]
+    },
+    {
+      "id": "G056",
+      "name": "Avión",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G056/icon.svg",
+          "sha256": "6f38761dae6cc3a7046abf6da14b8aa4de661ef8edd20f6ccca4aeadde1e5dda"
+        },
+        {
+          "path": "iconos/G056/icon-128.png",
+          "sha256": "8a3cc685b0a90d28ffb4d42b6763a5f98c0b11fd9a6aa10ab8fd166bf14c5736"
+        },
+        {
+          "path": "iconos/G056/icon-256.png",
+          "sha256": "a68edd4754a609e253f85bca9bef3d870a1e264bf135aa995509483e895c62ef"
+        }
+      ]
+    },
+    {
+      "id": "G057",
+      "name": "Teclado",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G057/icon.svg",
+          "sha256": "f7f8b5941e4aeccd191377437d1e9209e80450f44508779a5ed90cbe0bcc5378"
+        },
+        {
+          "path": "iconos/G057/icon-128.png",
+          "sha256": "ba7018b794fcafe09efb6849aa469a8291289a552afa6ea507e161d5c10a73fc"
+        },
+        {
+          "path": "iconos/G057/icon-256.png",
+          "sha256": "efe69f984a5f2695364cc7a574bdced23337d9d004f310b99309e8464f648c8e"
+        }
+      ]
+    },
+    {
+      "id": "G058",
+      "name": "Teléfono",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G058/icon.svg",
+          "sha256": "fc70088e0737cf827003a9ff566376c5390c0ae333261e09430b2fb5f489d9fd"
+        },
+        {
+          "path": "iconos/G058/icon-128.png",
+          "sha256": "59dc957dacb1b6385f4ffba8d94e033dea6c9bedce8a83f06eff5efc03c2a609"
+        },
+        {
+          "path": "iconos/G058/icon-256.png",
+          "sha256": "9802dae59db76570c558340abe39de73f6d779a0da359854e7daaf8b4e2eda64"
+        }
+      ]
+    },
+    {
+      "id": "G059",
+      "name": "Monitor",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G059/icon.svg",
+          "sha256": "4b01e86d8b3b6ffa9c178dc1603d31de2c4a3f5728661fd4e57bb6a401c0973b"
+        },
+        {
+          "path": "iconos/G059/icon-128.png",
+          "sha256": "153c40baa219d01a745f898de11e50cca65e6ee928e954c5e1d94c7eec309f3a"
+        },
+        {
+          "path": "iconos/G059/icon-256.png",
+          "sha256": "372597167602c7b88227668a757721d1435843cc116de0f6549b45432f65c6bd"
+        }
+      ]
+    },
+    {
+      "id": "G060",
+      "name": "Arriba",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G060/icon.svg",
+          "sha256": "1fc79d16a785573e6ecb52c4cfea8f5682b3e29741ab828bdc99de5282ab8237"
+        },
+        {
+          "path": "iconos/G060/icon-128.png",
+          "sha256": "fed592cbc4f576844d9e3ad7600279767bdf8930d69b26d630683a7d17d85c76"
+        },
+        {
+          "path": "iconos/G060/icon-256.png",
+          "sha256": "833f773e65645d45d5b1dfbcbaa7ca033a394270162e2fa2746ff8044b7a0813"
+        }
+      ]
+    },
+    {
+      "id": "G061",
+      "name": "Abajo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G061/icon.svg",
+          "sha256": "abed9f432c7ceb31a248faaa5dfbaad181be386858b30706cd81638c73297ea2"
+        },
+        {
+          "path": "iconos/G061/icon-128.png",
+          "sha256": "8cd904a0b8fcc1dc9e56b4d264348e9a8be41722a895d5a367afa288d7857a9f"
+        },
+        {
+          "path": "iconos/G061/icon-256.png",
+          "sha256": "29c24af2b04064e3b7320fc88d2e80597b026590cf6204c27da20cc566d602fc"
+        }
+      ]
+    },
+    {
+      "id": "G062",
+      "name": "Izquierda",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G062/icon.svg",
+          "sha256": "cce098165694f5f53f3641a107dd81c2ea7adabc1fee4fa7b55d60d9d48124cf"
+        },
+        {
+          "path": "iconos/G062/icon-128.png",
+          "sha256": "7c7aadd4ed619cba4d85cd2e851908d8dec0f677974d076506118c10d5f6f337"
+        },
+        {
+          "path": "iconos/G062/icon-256.png",
+          "sha256": "7b16bdb49aad130984d064ad6e2c05506df9e090ba63cafca5905478513a2968"
+        }
+      ]
+    },
+    {
+      "id": "G063",
+      "name": "Derecha",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G063/icon.svg",
+          "sha256": "a0a6e56116e95172bf9ed3d1413980a16312b9d17c92a074b84998188874bc54"
+        },
+        {
+          "path": "iconos/G063/icon-128.png",
+          "sha256": "ca732c575e6005cfd68d8edab065acf3f796c14dab05064c92d3053135b9ba56"
+        },
+        {
+          "path": "iconos/G063/icon-256.png",
+          "sha256": "c4d53f0d803fdb64f69679d528c0e58dc0d8c0138d4f7459cfa03032448456f3"
+        }
+      ]
+    },
+    {
+      "id": "G064",
+      "name": "Ver",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G48_G64",
+      "files": [
+        {
+          "path": "iconos/G064/icon.svg",
+          "sha256": "81d1a2cb59becd1bac8d526d779d0ace1d3b5d886e6e8d056a0a28e661de33ae"
+        },
+        {
+          "path": "iconos/G064/icon-128.png",
+          "sha256": "226f850e57460d179eba2c8f5759434f9361267cd2e4a5cc096a53b74e1431ad"
+        },
+        {
+          "path": "iconos/G064/icon-256.png",
+          "sha256": "25e50def7d773e728483874b5ab931d065b06467888b08615cf65b4f945d3cc9"
+        }
+      ]
+    },
+    {
+      "id": "G065",
+      "name": "Paleta",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G065/icon.svg",
+          "sha256": "147aeb1cece8ae1b5e509e7754cc6b7b57ac93bb11dfffb11645f64b34982911"
+        },
+        {
+          "path": "iconos/G065/icon-128.png",
+          "sha256": "9ca8ab72c5a05fb0790716c8de704aedf3e4cec98b734030a1d36b48052042f5"
+        },
+        {
+          "path": "iconos/G065/icon-256.png",
+          "sha256": "51fe5d90664482bbc8318988d440ad0c2fbc9310d7a319298155e9b6e654b92c"
+        }
+      ]
+    },
+    {
+      "id": "G066",
+      "name": "Calavera",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G066/icon.svg",
+          "sha256": "574525568b5dbda020459774a8db5e153cbb095d706eb7b58e85ab6bb7116fff"
+        },
+        {
+          "path": "iconos/G066/icon-128.png",
+          "sha256": "3d881b36eaff8a027ec62de70e0cd48e3cf4eb82bdebc7818424af2d1e146251"
+        },
+        {
+          "path": "iconos/G066/icon-256.png",
+          "sha256": "76bed1d45e7aab3b9afa7ef825340b650dcf06fa0028494673fc3c1dc0c8f600"
+        }
+      ]
+    },
+    {
+      "id": "G067",
+      "name": "Fantasma",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G067/icon.svg",
+          "sha256": "324d3c27bff5dc2a7adb9a4ad1bdf4ea53da1a6e4f14b88bfec287d9ecb119ac"
+        },
+        {
+          "path": "iconos/G067/icon-128.png",
+          "sha256": "322a2841cbf0a4d69d8a34440cf1a65b387d269f31060e863bcb976101c73383"
+        },
+        {
+          "path": "iconos/G067/icon-256.png",
+          "sha256": "99984b23850743cc8cd3d7c112cd23f61f3ccbbe22769c2e9e18447b96c9751b"
+        }
+      ]
+    },
+    {
+      "id": "G068",
+      "name": "Corazón roto",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G068/icon.svg",
+          "sha256": "922b482e1fd15971da9ce653ba025344163815bbc554232397d28febd89ff287"
+        },
+        {
+          "path": "iconos/G068/icon-128.png",
+          "sha256": "c093399f91621fea2588c8a51b0dd567328e679564665bc598b97c16cdd4622a"
+        },
+        {
+          "path": "iconos/G068/icon-256.png",
+          "sha256": "e747bd2b0c5d0f68d3ac76d65e2aca68a654e2242d8c19bb5bcab61f36549f5c"
+        }
+      ]
+    },
+    {
+      "id": "G069",
+      "name": "Identidad",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G069/icon.svg",
+          "sha256": "6a5fb6be9285a062be75c2d0089f8017c03a95f80a9ab96ca7bcfba0f7d0f35e"
+        },
+        {
+          "path": "iconos/G069/icon-128.png",
+          "sha256": "0baf86966dfc1ec57a6518cac734864f48543f1804c2cb142132133e887fd82e"
+        },
+        {
+          "path": "iconos/G069/icon-256.png",
+          "sha256": "11d3bcf027b9c549b3a7f54166795a9839a18e2d64943cd829e9b0394e15eeaf"
+        }
+      ]
+    },
+    {
+      "id": "G070",
+      "name": "Bolso",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G070/icon.svg",
+          "sha256": "1cd7101e6f4c2dbd0f1801eee2c3b6bfcc33452ea4c944ac577bc595e7a4ab35"
+        },
+        {
+          "path": "iconos/G070/icon-128.png",
+          "sha256": "aa209db09a537ce41fdf38f2c34e298744f8a84f4e4976c2350bd39ca20412c4"
+        },
+        {
+          "path": "iconos/G070/icon-256.png",
+          "sha256": "d33531028c2bdc2def7ecb85c37afaa89c4e9c00d9e6c678a28ada29228785f5"
+        }
+      ]
+    },
+    {
+      "id": "G071",
+      "name": "Sombrero",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G071/icon.svg",
+          "sha256": "599c5718cdd63c7aed45d5c0eda56fc89c5aa1840aff072fa4b29e0832a7efc5"
+        },
+        {
+          "path": "iconos/G071/icon-128.png",
+          "sha256": "59f3a405fbd6fbf73e943a5a1497dab2b1794a53f44ad91efa53136784ee356e"
+        },
+        {
+          "path": "iconos/G071/icon-256.png",
+          "sha256": "895ddb88801348062d60c373d8936365b702de1f3f7c324e73ea74591cff315d"
+        }
+      ]
+    },
+    {
+      "id": "G072",
+      "name": "Espadas",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G072/icon.svg",
+          "sha256": "ef9d9575c4cad816f33804cf09864bdf554105e4a5c949fdd3faf90f1b51688b"
+        },
+        {
+          "path": "iconos/G072/icon-128.png",
+          "sha256": "f2ccd0dfb9c1e3dd70837f62707b5514a06e80215ec1e60cca1545e3ffd35443"
+        },
+        {
+          "path": "iconos/G072/icon-256.png",
+          "sha256": "07da881df02e51b6bbdc36c71e8896cbadc5f939b793c3d1a84bfb86b69a75ac"
+        }
+      ]
+    },
+    {
+      "id": "G073",
+      "name": "Ola",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G073/icon.svg",
+          "sha256": "805a40f89ebf359afec9bd05af23bf7d640757efa52c187b6d98a76e12d09844"
+        },
+        {
+          "path": "iconos/G073/icon-128.png",
+          "sha256": "db9d6124365f07e533bd862f690d951f36be157044646df04cec4aa7256c346e"
+        },
+        {
+          "path": "iconos/G073/icon-256.png",
+          "sha256": "2ae0c8b7289a701fe031d7e94cd0303e6563aede2de8bae06213d4e663b4ee46"
+        }
+      ]
+    },
+    {
+      "id": "G074",
+      "name": "Cohete",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G074/icon.svg",
+          "sha256": "26d79f8db29a691107fe9fac3b42af3db0cb2351a66ea5bfbd61f2882f62ee1e"
+        },
+        {
+          "path": "iconos/G074/icon-128.png",
+          "sha256": "a7aa1ab56102146d66d42a103bdf0fc1ee8cb7ee55a38666ba4182daa222f425"
+        },
+        {
+          "path": "iconos/G074/icon-256.png",
+          "sha256": "412f181dd21c104637c35103e1236d53e838bb95c003507f9774a47a07851d92"
+        }
+      ]
+    },
+    {
+      "id": "G075",
+      "name": "Ubicación",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G075/icon.svg",
+          "sha256": "6d80a6a6a52e1638a169eba452072e6538aca24bbac68129ecffe773da59c624"
+        },
+        {
+          "path": "iconos/G075/icon-128.png",
+          "sha256": "d6d4b7c1cc516715949b30c6a8ba2dfa34e4d0bb7b361e3120b191c5fa439795"
+        },
+        {
+          "path": "iconos/G075/icon-256.png",
+          "sha256": "223db3d08aca03ebfeda19371d3506366aff8f6f8ac911fc2f9d92f46ca61512"
+        }
+      ]
+    },
+    {
+      "id": "G076",
+      "name": "Comida",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G076/icon.svg",
+          "sha256": "b989bafa162458e36c90ca741fac21a5988188205d6a0da2b03a0689e0ba6525"
+        },
+        {
+          "path": "iconos/G076/icon-128.png",
+          "sha256": "8aab2f98bf9019f9f474a2884ccad16e23e488eec6ccbf4f0408e1d11d6ba689"
+        },
+        {
+          "path": "iconos/G076/icon-256.png",
+          "sha256": "5dfc5011689bed84ae07721d3be5c765d64bbaaa92c7e46dda4d5b65ee7ec455"
+        }
+      ]
+    },
+    {
+      "id": "G077",
+      "name": "Mano",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G077/icon.svg",
+          "sha256": "8c1d5b9ddb56aad124773819b32d5f2fb8ab82eb3e0e8b5e543e331a7d376617"
+        },
+        {
+          "path": "iconos/G077/icon-128.png",
+          "sha256": "b0197343d26e1bc5e62ccf7f0acb9fb50e1ab1bb24ea42e6055df72d9ea38c6f"
+        },
+        {
+          "path": "iconos/G077/icon-256.png",
+          "sha256": "e793a4719c83d775262d9bb258c5ebb38430399362a5a3f674befeecad486a4f"
+        }
+      ]
+    },
+    {
+      "id": "G078",
+      "name": "Beso",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G078/icon.svg",
+          "sha256": "3b9838fffe3fa9fbf294dee9ec784e2f245734c63badab6dbad892c1cbf5633a"
+        },
+        {
+          "path": "iconos/G078/icon-128.png",
+          "sha256": "6b431002252f0ebd78cd21e9b3f32b05bd6e77116d0b0ea67966dc5e94b2e8b9"
+        },
+        {
+          "path": "iconos/G078/icon-256.png",
+          "sha256": "cc9f8d6be36ab1526b29b28623cd5b282c2e251970e829a5ca57cdfdc738b7d8"
+        }
+      ]
+    },
+    {
+      "id": "G079",
+      "name": "Baile",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G079/icon.svg",
+          "sha256": "971c6d369f2ad3ee3fe39b4d492a65a6b5dba62e7b43e616f70b227cc18db413"
+        },
+        {
+          "path": "iconos/G079/icon-128.png",
+          "sha256": "aeeeabe2ee0019bf20a48e7ae81fcc69b0a1cc109616e9b3fd36c09e14815bee"
+        },
+        {
+          "path": "iconos/G079/icon-256.png",
+          "sha256": "9cf7b5f51fc0ce36f4ca59faa4cff123f9ddf64bf37cbaaeec9245e2fd523631"
+        }
+      ]
+    },
+    {
+      "id": "G080",
+      "name": "Cama",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G65_G80",
+      "files": [
+        {
+          "path": "iconos/G080/icon.svg",
+          "sha256": "f358d62eb0982ddc1161867f2dd50e854edade8739fd1d8b321dd978ad767345"
+        },
+        {
+          "path": "iconos/G080/icon-128.png",
+          "sha256": "9bb303c1f08c7ca5c9a7d60567aa0e8bf326f1e13f6e8669d0bcf319488754b1"
+        },
+        {
+          "path": "iconos/G080/icon-256.png",
+          "sha256": "0d6eeb9957fccb9164cb7ce0650c21a120136213647cf565eb1800bfa1391dba"
+        }
+      ]
+    },
+    {
+      "id": "G081",
+      "name": "Murciélago",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G81_G87",
+      "files": [
+        {
+          "path": "iconos/G081/icon.svg",
+          "sha256": "05d3c5e3a5be9336c39c21bc79a39c415bee905889f234b9acb9c5c442192b07"
+        },
+        {
+          "path": "iconos/G081/icon-128.png",
+          "sha256": "0dbcea14a2ff1b7e03036f6c28ebd8cfaf8eeced3e932557593ecc4117fb66bc"
+        },
+        {
+          "path": "iconos/G081/icon-256.png",
+          "sha256": "d76803ed9fd2ac8f5a9bd62c7854909f7e4553216aeb01dbf038e06cbf9a008b"
+        }
+      ]
+    },
+    {
+      "id": "G082",
+      "name": "Guitarra",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G81_G87",
+      "files": [
+        {
+          "path": "iconos/G082/icon.svg",
+          "sha256": "8d2c85faa1637249fed733afc3110dfd22b5a07b92c9f48ac4262d05bddff405"
+        },
+        {
+          "path": "iconos/G082/icon-128.png",
+          "sha256": "950a88e554df49a1cb717385568f6bd28f2f0ec7df6e60b0154e75c7f7246a00"
+        },
+        {
+          "path": "iconos/G082/icon-256.png",
+          "sha256": "b5b0e0841b357cca294cf065d46cf394a60e23bdbb1f519aa5ff03000a069c03"
+        }
+      ]
+    },
+    {
+      "id": "G083",
+      "name": "Piano",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G81_G87",
+      "files": [
+        {
+          "path": "iconos/G083/icon.svg",
+          "sha256": "fa23b3f696d4bb510a154c9b1f5f9e932c51e299f5bcf2b9f7d14e02b68db15f"
+        },
+        {
+          "path": "iconos/G083/icon-128.png",
+          "sha256": "e9263785ca0f48a58d8824c7b4112002ee1aa987b2aa5b268cf435185bc09bea"
+        },
+        {
+          "path": "iconos/G083/icon-256.png",
+          "sha256": "797bf09e88d03af7d763d4d8076e815a6ac276da54f4801b49f8d64ca16c8aaf"
+        }
+      ]
+    },
+    {
+      "id": "G084",
+      "name": "Pelota",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G81_G87",
+      "files": [
+        {
+          "path": "iconos/G084/icon.svg",
+          "sha256": "80e2c6427b6daa5cfc4c0142e7ea3405b4b28d2c06eee7d4f65a02fad9f52635"
+        },
+        {
+          "path": "iconos/G084/icon-128.png",
+          "sha256": "4bd7f3e219013a4eeda88c0ecde11ff1b2ba62fafee7637d769f9d6243128235"
+        },
+        {
+          "path": "iconos/G084/icon-256.png",
+          "sha256": "b61f2ae34a16201c80b23581beaec3da100059d2f9006afe805b694fa40df53c"
+        }
+      ]
+    },
+    {
+      "id": "G085",
+      "name": "Cristal",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G81_G87",
+      "files": [
+        {
+          "path": "iconos/G085/icon.svg",
+          "sha256": "a777b0dc2f87b81a43c39669f2aa49f53ee50c7d211f27969ce00ef5fa089f40"
+        },
+        {
+          "path": "iconos/G085/icon-128.png",
+          "sha256": "14b1bc93912ffad191d463ac63046150e7d1339b173e8839da95d11dcee7e057"
+        },
+        {
+          "path": "iconos/G085/icon-256.png",
+          "sha256": "9fc445712ff9592451235bd9715be2dd120d05b29c33a94b5206547f7919bb21"
+        }
+      ]
+    },
+    {
+      "id": "G086",
+      "name": "Palmera",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G81_G87",
+      "files": [
+        {
+          "path": "iconos/G086/icon.svg",
+          "sha256": "d0b930924ac5d2ff29399610141a01970dcf4fcaa79a1fe504db7b068a652418"
+        },
+        {
+          "path": "iconos/G086/icon-128.png",
+          "sha256": "6b38a1825aa82e9ac8da292d25f47eadd67e949d9bd8d2ae22379aa995600a6a"
+        },
+        {
+          "path": "iconos/G086/icon-256.png",
+          "sha256": "c2d8cd569431f8ba7052eec0c2d39c101afb26d2e3ac8cf9c6720847fb20a6ee"
+        }
+      ]
+    },
+    {
+      "id": "G087",
+      "name": "Sin mención",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G81_G87",
+      "files": [
+        {
+          "path": "iconos/G087/icon.svg",
+          "sha256": "72dedbb73e8b41c1e5b8d3812f14061b0d36d2be9b990d573fda43460e244537"
+        },
+        {
+          "path": "iconos/G087/icon-128.png",
+          "sha256": "c320e34dfe8f4383ad19864cfa64718c7da7b9b0db698cede789c598bad67a79"
+        },
+        {
+          "path": "iconos/G087/icon-256.png",
+          "sha256": "0d3bd67bda96066ba4539bec2dfbb6dfef80fd51e3d438b0dd276db7534424b9"
+        }
+      ]
+    },
+    {
+      "id": "G088",
+      "name": "Tomate",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G088/icon.svg",
+          "sha256": "387949f6839f34a8d3f1364e2df4db2c88f4a46887f7ea204b65701569537594"
+        },
+        {
+          "path": "iconos/G088/icon-128.png",
+          "sha256": "24c65bb52d76a08c02796601c41e73c3610fe7bbfcc56a267e6831f972b9cf88"
+        },
+        {
+          "path": "iconos/G088/icon-256.png",
+          "sha256": "f9159496b4cef6d16d298ba5f4f13e027a9f96b32f837c92acb3055a8873d1b5"
+        }
+      ]
+    },
+    {
+      "id": "G089",
+      "name": "Aguacate",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G089/icon.svg",
+          "sha256": "d3d70e8c2638131e388d4ce072b5dc37f63f81abf71288e50851a30c25e136c4"
+        },
+        {
+          "path": "iconos/G089/icon-128.png",
+          "sha256": "86d8c2f42b6b5e457f74c3160e5762209fb029fab5bd81e4d3739c1d326ae1d6"
+        },
+        {
+          "path": "iconos/G089/icon-256.png",
+          "sha256": "f906fe729fc20d51173313f837739c4ceb61e0359c66224a4be51af33efc46c7"
+        }
+      ]
+    },
+    {
+      "id": "G090",
+      "name": "Pepino",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G090/icon.svg",
+          "sha256": "c9e10a62c6cbf6a47047e5197a683d098153775271869c56aa71b7b353b014ba"
+        },
+        {
+          "path": "iconos/G090/icon-128.png",
+          "sha256": "f991a3e325197c52bc22e9c8467c05b42dbfc47a1460d9c0ddc46a3826cda853"
+        },
+        {
+          "path": "iconos/G090/icon-256.png",
+          "sha256": "0922aee886f27c654a2ccfca67156173cb686f0b1d525a9a0662afe93885289c"
+        }
+      ]
+    },
+    {
+      "id": "G091",
+      "name": "Berenjena",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G091/icon.svg",
+          "sha256": "92250e707fd569efe61993c3f1e90516abaa13019bdf74b0e8e6c0c3b1a3781b"
+        },
+        {
+          "path": "iconos/G091/icon-128.png",
+          "sha256": "ca1439edf17864880ee921e32b1644446d7c91ddb603cf78127d6f753e90ed31"
+        },
+        {
+          "path": "iconos/G091/icon-256.png",
+          "sha256": "358ac6b50c58e24422d3d32a5c8005af1be2a4d91e0b32588ac0ccc6e41e7e62"
+        }
+      ]
+    },
+    {
+      "id": "G092",
+      "name": "Kiwi",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G092/icon.svg",
+          "sha256": "cfd80fb6c55c6b17ee97e9936c05cf9db707c9ab5f1890b7e984f4b54ad4ac14"
+        },
+        {
+          "path": "iconos/G092/icon-128.png",
+          "sha256": "1b4a63002bfb450f9b6368fb474cdcc90c017f2662809f2cbe6eb11c443f9904"
+        },
+        {
+          "path": "iconos/G092/icon-256.png",
+          "sha256": "10e2facb8f67f301fbddcb6fdb0d096f3113047c7e604334dcea7f1ebf1fdad6"
+        }
+      ]
+    },
+    {
+      "id": "G093",
+      "name": "Uvas",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G093/icon.svg",
+          "sha256": "1c1179994fea1d3363e7e0838b445d4a425dc0a8fc7576a7c119c7ec4985d235"
+        },
+        {
+          "path": "iconos/G093/icon-128.png",
+          "sha256": "0f650d3e5099b57334da13d7f4ede96c6b8e972f645bfe06849704cefbf0a282"
+        },
+        {
+          "path": "iconos/G093/icon-256.png",
+          "sha256": "db1f8ced421d5f591e802b10489c81c2bc4aee9979c9da0ca06ae0cce1d83c1f"
+        }
+      ]
+    },
+    {
+      "id": "G094",
+      "name": "Sandía",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G094/icon.svg",
+          "sha256": "dafc0fdb3a644237daa4de89494c5eab460ffe16ed4333d8c0afec727eba8c5b"
+        },
+        {
+          "path": "iconos/G094/icon-128.png",
+          "sha256": "eb7e194b3cafa8d99d60e0ed20898bb19dfa077788f9b0f3e2d5ab60b7000f58"
+        },
+        {
+          "path": "iconos/G094/icon-256.png",
+          "sha256": "9ca49a1bec9c20a0a0241033d5cad5b059f0723e54e75015a24de039a65186a8"
+        }
+      ]
+    },
+    {
+      "id": "G095",
+      "name": "Naranja",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G095/icon.svg",
+          "sha256": "8ba4dc954d1a4e6eb6741680ef92dfb6c0222326f101d930a583b0be5f949d57"
+        },
+        {
+          "path": "iconos/G095/icon-128.png",
+          "sha256": "923501dbb89db5790fa9f3359b8e040d9cc9f209ffd8a01c4ad44be016f7126e"
+        },
+        {
+          "path": "iconos/G095/icon-256.png",
+          "sha256": "0b372949c5747874acbc87da2b17bb21b1d3673568f5e7c7d4727f2b811e0c9d"
+        }
+      ]
+    },
+    {
+      "id": "G096",
+      "name": "Manzana verde",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G096/icon.svg",
+          "sha256": "1415f432c2c818f0be34c7ffc41a55805d48d0cde8957290cf1a9fad0b804a37"
+        },
+        {
+          "path": "iconos/G096/icon-128.png",
+          "sha256": "d1d1faf7b219bc94c6d7b508c044fc9194f8b9dfbb7ef20c86a15356a7399990"
+        },
+        {
+          "path": "iconos/G096/icon-256.png",
+          "sha256": "413dbacdcd2690db6145edff1c19aa1e4cfc2df3010685dac9cf1c24ccc1f9b2"
+        }
+      ]
+    },
+    {
+      "id": "G097",
+      "name": "Bomba",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G097/icon.svg",
+          "sha256": "19e1e74d042595b93647767c726f9df9ba433d52df72927c3c15fb77a066dc92"
+        },
+        {
+          "path": "iconos/G097/icon-128.png",
+          "sha256": "ba20ef5c83dab3f5268cd44b6ba4f88372a3087ddc2ba63032b0996a3e074f16"
+        },
+        {
+          "path": "iconos/G097/icon-256.png",
+          "sha256": "b397f6bdeb908cd163a0922ffa3f1cf01da0e16a8c4fac528e0c525a8ff836ef"
+        }
+      ]
+    },
+    {
+      "id": "G098",
+      "name": "Frutilla",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G098/icon.svg",
+          "sha256": "fe84b9dbd16c8bb4f83787fa3a3bc59dde5abb83ae05692cd6a6efca1072edd6"
+        },
+        {
+          "path": "iconos/G098/icon-128.png",
+          "sha256": "057716334c5e7e4b4f6f735d3f04f8891b284896587c4cf795e0bbce86588ccd"
+        },
+        {
+          "path": "iconos/G098/icon-256.png",
+          "sha256": "73fd0dd7d1f0fddef1ab5a9c5ac4dcc11a8736201d1e592c651882031c2fe1d1"
+        }
+      ]
+    },
+    {
+      "id": "G099",
+      "name": "Manzana roja",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G099/icon.svg",
+          "sha256": "f457ebb64b6f27a3995c85ce5e3396e7ec13012d8ae3b002130ee08bb8efcde3"
+        },
+        {
+          "path": "iconos/G099/icon-128.png",
+          "sha256": "9f74aa9d48f25051a8d7dbf329a8bd9c02f7268d1f4f7d8855a7d86152261a05"
+        },
+        {
+          "path": "iconos/G099/icon-256.png",
+          "sha256": "dd48954a52435fa6b0328163b82fcd95f2b2707d2d5c53ad3550442dabbe2c29"
+        }
+      ]
+    },
+    {
+      "id": "G100",
+      "name": "Cerezas",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G100/icon.svg",
+          "sha256": "d369fa7c66e3baa86c835cc0b8e5f992a125da9e8e3498e234c1b3561ff35ff0"
+        },
+        {
+          "path": "iconos/G100/icon-128.png",
+          "sha256": "da16df8500897d5fc2ca955de67159b11bb1c96a955ad5f228e0c85b8c542939"
+        },
+        {
+          "path": "iconos/G100/icon-256.png",
+          "sha256": "66d88a24bad1e908006b3b4350c446c0dea9ceab351ede33322a699f271fe4aa"
+        }
+      ]
+    },
+    {
+      "id": "G101",
+      "name": "Melón",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G101/icon.svg",
+          "sha256": "d9bd7ab6a324f78ba2861624363bc716906ca4c834bc095534fe6254970c3062"
+        },
+        {
+          "path": "iconos/G101/icon-128.png",
+          "sha256": "bb77c821dba3cc4afd66790716f9b1316f39b18fcd0ae8f2e5095946db3a6f7b"
+        },
+        {
+          "path": "iconos/G101/icon-256.png",
+          "sha256": "ce3e00e400453c4c0d30ec8b295dcd0d15663db473d9dc3752f5cf8e93fcef34"
+        }
+      ]
+    },
+    {
+      "id": "G102",
+      "name": "Limón",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G102/icon.svg",
+          "sha256": "fef81ef3835e1c89ef3b975ab1a49b31ac6862d2374158ab0961bb9f36ee6f1a"
+        },
+        {
+          "path": "iconos/G102/icon-128.png",
+          "sha256": "b39e95c570a4ff1d2aac1b7e8714b09fcf8c38cd4efe0e999ca2c8277c437817"
+        },
+        {
+          "path": "iconos/G102/icon-256.png",
+          "sha256": "59a0a1d8f9dfcfdc55a3b84bbe2ecbf2ba8388f22c4399f55621a3b5b227bf73"
+        }
+      ]
+    },
+    {
+      "id": "G103",
+      "name": "Banana",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G88_G103",
+      "files": [
+        {
+          "path": "iconos/G103/icon.svg",
+          "sha256": "08cc715299a3923c88c25688d4951c85eff78b7c8543b11a9a985a3fb58b5469"
+        },
+        {
+          "path": "iconos/G103/icon-128.png",
+          "sha256": "7ac79f803360e50842f87d6192909649e3a374e6ead426587bb8f259d7025150"
+        },
+        {
+          "path": "iconos/G103/icon-256.png",
+          "sha256": "b215c028b8eeb5cf3f550f18075b9b1c15aadd7e93165247d7a83e6dae57b8dc"
+        }
+      ]
+    },
+    {
+      "id": "G104",
+      "name": "Ficha Roja",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G104/icon.svg",
+          "sha256": "3407996e861fb38ec9580faac3244227a774cf79f4ed95055f6f9defdf8e9a87"
+        },
+        {
+          "path": "iconos/G104/icon-128.png",
+          "sha256": "c4c60b112722e1f436edee63709b5f2170158aad0cf23b10bde97820a88307fc"
+        },
+        {
+          "path": "iconos/G104/icon-256.png",
+          "sha256": "e89e408f54c8020a2c9c2368354691ecf256c79d8aadb74dd1f472d5bbf68c6a"
+        }
+      ]
+    },
+    {
+      "id": "G105",
+      "name": "Ficha Amarilla",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G105/icon.svg",
+          "sha256": "18f7bd8c9145301b1540876f6a723bd0ac4910fd6520576305feb8d84b5aca50"
+        },
+        {
+          "path": "iconos/G105/icon-128.png",
+          "sha256": "26b4b312a339673e6a87e48818d62f6c5a8baaee9b8ef6266c8f409ed43ca35a"
+        },
+        {
+          "path": "iconos/G105/icon-256.png",
+          "sha256": "640efa347654766ea7534f589cd993e32b0350df38b3439919d33737447b0038"
+        }
+      ]
+    },
+    {
+      "id": "G106",
+      "name": "Ficha Azul",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G106/icon.svg",
+          "sha256": "6a1c81e131d20bc0741375dcb2a501cc199be3cced30597ac61362b0dab7bcce"
+        },
+        {
+          "path": "iconos/G106/icon-128.png",
+          "sha256": "91025a3abce42bd6eadf41a48f73dbe2331c6029ae89ad42daba9cc58d1f9b33"
+        },
+        {
+          "path": "iconos/G106/icon-256.png",
+          "sha256": "72ad802e7c2bbc10ef0d15e5dc4e4f90be3144fde1da39dab36b8c634d366eec"
+        }
+      ]
+    },
+    {
+      "id": "G107",
+      "name": "Ficha Verde",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G107/icon.svg",
+          "sha256": "5962731371f8bd97ab4885f25fbf111c3107c113d02baa06899cb58cb768be58"
+        },
+        {
+          "path": "iconos/G107/icon-128.png",
+          "sha256": "7283603cd2fef994934c3d3ba9f7cc20db25a5744a72e9d8894b6cde692e6e39"
+        },
+        {
+          "path": "iconos/G107/icon-256.png",
+          "sha256": "fde33f471eefdb5c75ca95a01d8b8562ef65b52622ddb37acdc151c5a4359a2a"
+        }
+      ]
+    },
+    {
+      "id": "G108",
+      "name": "Sonrisa",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G108/icon.svg",
+          "sha256": "79406c569a00913937c3ce8686919a2f54c2ada91913216fe2a7c1628d74ddcd"
+        },
+        {
+          "path": "iconos/G108/icon-128.png",
+          "sha256": "f42c22ba1c2cc27a0fd78d2eb8f548c0df54dbe0a503750849de32242f3ff065"
+        },
+        {
+          "path": "iconos/G108/icon-256.png",
+          "sha256": "4e11306ca7f8906efd6d9d8080b2e1ae683744e4a5d3ac4f823f0feebd53c419"
+        }
+      ]
+    },
+    {
+      "id": "G109",
+      "name": "Triste",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G109/icon.svg",
+          "sha256": "0eef3c7996a3865dad934661ec87b5bf721d71e634470d6080757b86d42792de"
+        },
+        {
+          "path": "iconos/G109/icon-128.png",
+          "sha256": "9510937359519712d3b2b53e5715fd151c4d2acfb13ba551e8acfb9d632f2a3e"
+        },
+        {
+          "path": "iconos/G109/icon-256.png",
+          "sha256": "8ec2b2e353a55cd1874040ba03c47b4ba66021efdab9ec7fd78bea1e89c00107"
+        }
+      ]
+    },
+    {
+      "id": "G110",
+      "name": "Llanto",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G110/icon.svg",
+          "sha256": "9f158a398c31f5b0e16ee9d53550c617b4c4b7488662cb8e735b77101655dbfd"
+        },
+        {
+          "path": "iconos/G110/icon-128.png",
+          "sha256": "37d33746245e41997aec3dd621f7629cad9146185e7981a4279386067b0e0f7e"
+        },
+        {
+          "path": "iconos/G110/icon-256.png",
+          "sha256": "b209f4b9c9ffa2e7b2e582d512da68badbd5d2d7ec63527e58b29c675246c61d"
+        }
+      ]
+    },
+    {
+      "id": "G111",
+      "name": "Enojo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G111/icon.svg",
+          "sha256": "acb0713e6f57ff0104e579edec0e8d635f139791f07609db6fc18061fb6832d7"
+        },
+        {
+          "path": "iconos/G111/icon-128.png",
+          "sha256": "7075ef2b1001b27fcdface8a4213d09ccd407cc4a60fdcdd87991c1f1214075d"
+        },
+        {
+          "path": "iconos/G111/icon-256.png",
+          "sha256": "51555dc08dcef11344a0f21143404c71111b1d482cdfa1094da08f542d12f8af"
+        }
+      ]
+    },
+    {
+      "id": "G112",
+      "name": "Guiño",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G112/icon.svg",
+          "sha256": "2ac1439cec2c346eb5bb2d4a2fb65ebcf45a5210d7530b643f68143cbb6d27f0"
+        },
+        {
+          "path": "iconos/G112/icon-128.png",
+          "sha256": "0c29cd92d894cbb295bd77b562c7ef0b3cda2dabee94c4f3a0b99529cb728fd4"
+        },
+        {
+          "path": "iconos/G112/icon-256.png",
+          "sha256": "2dd46ddb1d05609c09b032880e387a095818f9a30c661a377e111855c3230bf4"
+        }
+      ]
+    },
+    {
+      "id": "G113",
+      "name": "Amor",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G113/icon.svg",
+          "sha256": "c1a2b20908ad892c6f456d93213accdecf5f35301e38d812f3633bc41e1dc5ae"
+        },
+        {
+          "path": "iconos/G113/icon-128.png",
+          "sha256": "4017141a8e029501f92ceb5c3d07a04d1bbeae27d4c14f510b81ba265810ccb0"
+        },
+        {
+          "path": "iconos/G113/icon-256.png",
+          "sha256": "2328e81686280442dd60f567923ad30e2a9f9d8b786b8d2d8589e8ddd0643cc1"
+        }
+      ]
+    },
+    {
+      "id": "G114",
+      "name": "Sorpresa",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G114/icon.svg",
+          "sha256": "b33f39fad5351a4c63f3efe47153e5884fff5a737c2785a5a27255f0c7676d86"
+        },
+        {
+          "path": "iconos/G114/icon-128.png",
+          "sha256": "d0b5454c653c020772ac20c62b2a644bbe15ad4660e735b5b18d0a9f9d277611"
+        },
+        {
+          "path": "iconos/G114/icon-256.png",
+          "sha256": "dc46bcd9962556e509e289d70511d6d05c240d77c6bfbf73f41e20e5c45dd5a4"
+        }
+      ]
+    },
+    {
+      "id": "G115",
+      "name": "Pensando",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G115/icon.svg",
+          "sha256": "f8438d664614edec04b8aac8d4ad40d30a2e29322f795ff0dd5b784e9af88e5c"
+        },
+        {
+          "path": "iconos/G115/icon-128.png",
+          "sha256": "ccd6256a4ade8edacc7fbea523898343d94c0c9387d9f91b1fed21c41ee463a5"
+        },
+        {
+          "path": "iconos/G115/icon-256.png",
+          "sha256": "e6c94026960f84ef69f77f8d5b767d0c5ce4fd842ba2f7bc6888f0c985d85d88"
+        }
+      ]
+    },
+    {
+      "id": "G116",
+      "name": "Cool",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G116/icon.svg",
+          "sha256": "32a7d2633b65faef264e538e61b4e6f173ba5fa20d4f0ce19e7b28e6d8597890"
+        },
+        {
+          "path": "iconos/G116/icon-128.png",
+          "sha256": "95adfa2c41176dbf91427e1304f816fa45fc36a3de72ac10e10109e3ec0b43e5"
+        },
+        {
+          "path": "iconos/G116/icon-256.png",
+          "sha256": "f29342d02d1c3f908a0b9189c0757060439f2781943d7ae3e9e225276da777a0"
+        }
+      ]
+    },
+    {
+      "id": "G117",
+      "name": "Sueño",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G117/icon.svg",
+          "sha256": "0e34c666f5fec7b1856e812b366541bd28a53a178c148d62ef2468d47c5d9404"
+        },
+        {
+          "path": "iconos/G117/icon-128.png",
+          "sha256": "8829599861f4647a1eab38d4823766caa2ccfe6eb9bb656cd99890df937ec28e"
+        },
+        {
+          "path": "iconos/G117/icon-256.png",
+          "sha256": "7f5507b1b34fee8ac032c0a724ae032e67f90aaa3cca3de4d130ca4d19739322"
+        }
+      ]
+    },
+    {
+      "id": "G118",
+      "name": "Neutral",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G118/icon.svg",
+          "sha256": "65a162b11db6be19ea8c84d7d3676ffc15f99e38f2b8d2285fb1f025fe7fdf60"
+        },
+        {
+          "path": "iconos/G118/icon-128.png",
+          "sha256": "444379a676554090a91332ebcd73b60abedb537f04c8b8618cf44022f043939f"
+        },
+        {
+          "path": "iconos/G118/icon-256.png",
+          "sha256": "0a4fd2a5bde7c7d5c346ff64ad2bc8586cae22ee6adb977d3f0781759436c7ff"
+        }
+      ]
+    },
+    {
+      "id": "G119",
+      "name": "Risa",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G119/icon.svg",
+          "sha256": "561b7fc31be26f0d31b892d1b3ea0aafebc1574f2b7b2842db693ad618e34f9b"
+        },
+        {
+          "path": "iconos/G119/icon-128.png",
+          "sha256": "25b7ecd874ec338866757105409af21dc1f39d077a7b6842bf665f08333e73e0"
+        },
+        {
+          "path": "iconos/G119/icon-256.png",
+          "sha256": "46c3c447d277aa32126bd5dea4e45885af438fe97adfc91e931d08aa697808cb"
+        }
+      ]
+    },
+    {
+      "id": "G120",
+      "name": "Miedo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G120/icon.svg",
+          "sha256": "fd359e6427467001bfe69140f5e635457cfe0ea472a914f85b23f501ffa232ea"
+        },
+        {
+          "path": "iconos/G120/icon-128.png",
+          "sha256": "15172fd65e1257d30d1f38d16314d8757fca37f64a59330986151656fe6caf8a"
+        },
+        {
+          "path": "iconos/G120/icon-256.png",
+          "sha256": "17b295d4515b488e37f9e3a52b2b31c31805ddcec708a2cdcc0dc048672b0acd"
+        }
+      ]
+    },
+    {
+      "id": "G121",
+      "name": "Bandera GB",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G121/icon.svg",
+          "sha256": "9641a9f0c9c8c0a8f7ed4843801d1a900598470284813e0385e2906d06de1c98"
+        },
+        {
+          "path": "iconos/G121/icon-128.png",
+          "sha256": "fa10eb6c633f1ad079189a7bd3dbc5aa1b99461fb7c906a9c4df0f2d4b6d34d9"
+        },
+        {
+          "path": "iconos/G121/icon-256.png",
+          "sha256": "8be31b72b29c9ba318db11df56fe8f544fc5baafa3bab4283edf2132ee9b8bcd"
+        }
+      ]
+    },
+    {
+      "id": "G122",
+      "name": "Bandera DE",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G122/icon.svg",
+          "sha256": "cc8053d62984c39aca4efb3544bc91a9bbc16b0a96ff920fa8a4697b9ce37940"
+        },
+        {
+          "path": "iconos/G122/icon-128.png",
+          "sha256": "66f7d60c4eadb82a7ba0b477c6417fd25b131d84c38e335474ada5a3e134c166"
+        },
+        {
+          "path": "iconos/G122/icon-256.png",
+          "sha256": "931dafd2a2767b32a811416bc4aa2c39cc849466e06a927cd13a1a4c4bfdce9f"
+        }
+      ]
+    },
+    {
+      "id": "G123",
+      "name": "Bandera FR",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G123/icon.svg",
+          "sha256": "ae59adc29bc4ba6f4b341d410791f9e777f9fe914b5e642f7aff140769f0008c"
+        },
+        {
+          "path": "iconos/G123/icon-128.png",
+          "sha256": "7065b192e470536c80059f4400efa98436088a84d5b09890d468385bb804cbe9"
+        },
+        {
+          "path": "iconos/G123/icon-256.png",
+          "sha256": "be2ea93f599fe5b926ebe2bf329b4985fd47173ee82b321b066e11f046afabf1"
+        }
+      ]
+    },
+    {
+      "id": "G124",
+      "name": "Bandera IT",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G124/icon.svg",
+          "sha256": "42caab612b223763baa493d10a49dec62ffda9bb9ee609af3dedf8ab9d1a246e"
+        },
+        {
+          "path": "iconos/G124/icon-128.png",
+          "sha256": "f9237aaec8168e831ba01b35741be18f8dcce10ffc901e07f772f651dc0a8e2c"
+        },
+        {
+          "path": "iconos/G124/icon-256.png",
+          "sha256": "dc8a8a2396e561610829027a5afc0529974c4c4d5b7a67cc0d2d2d490f2c48e3"
+        }
+      ]
+    },
+    {
+      "id": "G125",
+      "name": "Bandera ES",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G125/icon.svg",
+          "sha256": "25c4c63887096d068b42c08be0e71fe2b3bbd0a215ff69262ea23f1026e10e86"
+        },
+        {
+          "path": "iconos/G125/icon-128.png",
+          "sha256": "395d0c42b3eb8a1d057c48358dc8df958b3fbfcec7c9df012212a72509ce43ce"
+        },
+        {
+          "path": "iconos/G125/icon-256.png",
+          "sha256": "c154fe5851c299e5a58f15ed08f1ec150a076dcc75ac15226931a3250aaf1192"
+        }
+      ]
+    },
+    {
+      "id": "G126",
+      "name": "Bandera IN",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G126/icon.svg",
+          "sha256": "69351784c93a4e6927a16f333f1dc7ee1c08889feb705a0e379e8e9c19017112"
+        },
+        {
+          "path": "iconos/G126/icon-128.png",
+          "sha256": "949eaddea98d78911b9e140ff7280546ef3bcb91d2588b420aba46ceab9936cb"
+        },
+        {
+          "path": "iconos/G126/icon-256.png",
+          "sha256": "6866f289480ee10d2a00de2bb14ed74fe0762f11edb0ee49981357de3cb0f0cd"
+        }
+      ]
+    },
+    {
+      "id": "G127",
+      "name": "Bandera NL",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G127/icon.svg",
+          "sha256": "953f6998274d87f764d782de3d1701f2774503ae04cb2df0afe7d93c201f9428"
+        },
+        {
+          "path": "iconos/G127/icon-128.png",
+          "sha256": "7a9015a375282428a1b7c09cb2d506c629c0b5b19c88c29a16c7ea377c998fc8"
+        },
+        {
+          "path": "iconos/G127/icon-256.png",
+          "sha256": "ba94b659f475c7ec44fa5336b09ee33d08c0ff03d085f07267f46b520f5dd729"
+        }
+      ]
+    },
+    {
+      "id": "G128",
+      "name": "Bandera TR",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G128/icon.svg",
+          "sha256": "3d3e45c33700342b9e05166083adda3208fb33ecf2a23c61729793655b441b01"
+        },
+        {
+          "path": "iconos/G128/icon-128.png",
+          "sha256": "a1fb8c1de950af3cde12874d1be6643d1bc7dba3e74179ae3b94796c24c44f12"
+        },
+        {
+          "path": "iconos/G128/icon-256.png",
+          "sha256": "a870be9a34f09e59d23fed84d64641694cfe1d886958d7a6e62b80df341642d2"
+        }
+      ]
+    },
+    {
+      "id": "G129",
+      "name": "Bandera IR",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G129/icon.svg",
+          "sha256": "21945de9f4ffedc5ff7c66a63daf7b481ec2c65a4ad62eb215e877b813060d1f"
+        },
+        {
+          "path": "iconos/G129/icon-128.png",
+          "sha256": "233ba4df0a536ed8d5c457640299b908a11af3eb08baa758f62064a4f91b0437"
+        },
+        {
+          "path": "iconos/G129/icon-256.png",
+          "sha256": "6b75fff6e79b36b4133a022a19e5bf639b4a768f3e6c79d151d453469ed88a47"
+        }
+      ]
+    },
+    {
+      "id": "G130",
+      "name": "Bandera US",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G130/icon.svg",
+          "sha256": "5415468d25fe46ce4e1a3bf9b133244f2b2313850b23514dfca35fcb4e42c429"
+        },
+        {
+          "path": "iconos/G130/icon-128.png",
+          "sha256": "3d677d1ac609fb2453f698e6c269d282d678019e11c33266f1832d366404de03"
+        },
+        {
+          "path": "iconos/G130/icon-256.png",
+          "sha256": "50f97ecce5882961923813b487c8acca23214b2008cdf1f2184de76f3d5b20f4"
+        }
+      ]
+    },
+    {
+      "id": "G131",
+      "name": "Bandera AT",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G131/icon.svg",
+          "sha256": "6da748359fef5cb64991e4e073a36172192a1afd3b0489eeed3e4e41f6bace5c"
+        },
+        {
+          "path": "iconos/G131/icon-128.png",
+          "sha256": "d86701d6bd7ff3d3632ae4dc2d592ee49892a63ce5603dacb12856de660b6bba"
+        },
+        {
+          "path": "iconos/G131/icon-256.png",
+          "sha256": "389d3c444c49d93b9efd5e8507ceed21ba5658ad17fd14491d5205139a5ae4b4"
+        }
+      ]
+    },
+    {
+      "id": "G132",
+      "name": "Bandera BE",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G132/icon.svg",
+          "sha256": "4c0d72ea695a42f4b08ee088464facc78a27c97166dfc014fcda4c78b66fa9c4"
+        },
+        {
+          "path": "iconos/G132/icon-128.png",
+          "sha256": "3f81032c65031508d2511ea0b73f3c15bd5e831863198b8bd8f31d68eecafdb9"
+        },
+        {
+          "path": "iconos/G132/icon-256.png",
+          "sha256": "6bc3ad2f4389ae5744ba4dc003bfa4045737bf9ff44a29dc818529de046c16f1"
+        }
+      ]
+    },
+    {
+      "id": "G133",
+      "name": "Bandera BA",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G133/icon.svg",
+          "sha256": "23fac7230d1103ed5a80beb4247b17300deb3aeaf8a0928b6fa7213a49730a43"
+        },
+        {
+          "path": "iconos/G133/icon-128.png",
+          "sha256": "78ff0c162602bac4b98844746bbe491b72a30afc2f2b745e560562b0a1a97e6b"
+        },
+        {
+          "path": "iconos/G133/icon-256.png",
+          "sha256": "d53ba541c8b9d7c9340a19f5e5b1109dc81fce4552c7a13a8ebcf5cbf1e881b6"
+        }
+      ]
+    },
+    {
+      "id": "G134",
+      "name": "Bandera CZ",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G134/icon.svg",
+          "sha256": "120fc48871f415fa662a63f29602e08cf870e5a59ee9adbbb162f2d93301978f"
+        },
+        {
+          "path": "iconos/G134/icon-128.png",
+          "sha256": "08537c439e3ec2d6b8eefb2e711677df5a1d67007795bf3c33d282e9a05609a6"
+        },
+        {
+          "path": "iconos/G134/icon-256.png",
+          "sha256": "768f1c982ae9339a5585ea7fcf525062e1914e81eedb4ed9d3404bc127827f73"
+        }
+      ]
+    },
+    {
+      "id": "G135",
+      "name": "Bandera DK",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G135/icon.svg",
+          "sha256": "859e2fa2b8ddcc443e5ea78eb5fd38777cbb6c893448a178be25d0ec557888d7"
+        },
+        {
+          "path": "iconos/G135/icon-128.png",
+          "sha256": "2241d569ae18cf107d227866c878a48aefaa476ac4703908971b9b9f39b5ba73"
+        },
+        {
+          "path": "iconos/G135/icon-256.png",
+          "sha256": "26ae1969b82af77d2501b603d23a799f506728676b98923b43296ab01689d3a6"
+        }
+      ]
+    },
+    {
+      "id": "G136",
+      "name": "Bandera HU",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G136/icon.svg",
+          "sha256": "85fb3996627c4ffb40f1de9e5341010c0b219f4eef86c4edb1e32e3191cc0887"
+        },
+        {
+          "path": "iconos/G136/icon-128.png",
+          "sha256": "2b0ad90182eb2cbb8b055429633e7ab46b864734f3a80acd220225cecd38bbb9"
+        },
+        {
+          "path": "iconos/G136/icon-256.png",
+          "sha256": "e92b2aeb44e5bf2c8f963b70d1f43ce307b3cffc98cdb4d53cc642080d2dd525"
+        }
+      ]
+    },
+    {
+      "id": "G137",
+      "name": "Bandera IE",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G137/icon.svg",
+          "sha256": "80e89c03d7ca6d2d4d154552ecacd800dbd49d416e5b0ebde31b6700fde78db3"
+        },
+        {
+          "path": "iconos/G137/icon-128.png",
+          "sha256": "892d83b6f75e8b9d1d2a04a705b703d4590f20b650295ea16447eb395d722c01"
+        },
+        {
+          "path": "iconos/G137/icon-256.png",
+          "sha256": "c5b9e9e0c322845e367fc5b947bf1dfa4e1db86ba625134d9d39344c70e677f7"
+        }
+      ]
+    },
+    {
+      "id": "G138",
+      "name": "Bandera LU",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G138/icon.svg",
+          "sha256": "10ff7220e8937062d431e5d6a43a1407ace540ae3a759f06cb3828ad636ae648"
+        },
+        {
+          "path": "iconos/G138/icon-128.png",
+          "sha256": "57ed7212c1b2181286855b8538123e1658a8b01be8faf29d4aaf6eb473568c6d"
+        },
+        {
+          "path": "iconos/G138/icon-256.png",
+          "sha256": "f8ce6ad5ace41a2e558f47ee58c8d6287a0ffb597d026e57db1132f757d6cae9"
+        }
+      ]
+    },
+    {
+      "id": "G139",
+      "name": "Bandera RO",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G139/icon.svg",
+          "sha256": "d4b01b301c58c24fcfa3487fa09031dd1682d768511d7a3b9ba19003c3c07b42"
+        },
+        {
+          "path": "iconos/G139/icon-128.png",
+          "sha256": "94440dbc7640abb8919b4f79620be4c7a1eefe6c472ebb4bad68947f09f0a8aa"
+        },
+        {
+          "path": "iconos/G139/icon-256.png",
+          "sha256": "e1a8af5263602cba4a8567ec297437aef8ef90a3745bfa0b4f59a01a0cb4fe83"
+        }
+      ]
+    },
+    {
+      "id": "G140",
+      "name": "Bandera RS",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G140/icon.svg",
+          "sha256": "48e4c9b6db06e12dfaa620b8891231bcbe74ab078000061a871476fe6007f3ca"
+        },
+        {
+          "path": "iconos/G140/icon-128.png",
+          "sha256": "7ec54350194ca9862523acc3198de399a247dbd0baedfe6e3253c361bb602f08"
+        },
+        {
+          "path": "iconos/G140/icon-256.png",
+          "sha256": "f2390deb4f879a34c9ed3be902ce0d8707473a908ea2b4115a9df948dabc369b"
+        }
+      ]
+    },
+    {
+      "id": "G141",
+      "name": "Bandera SE",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G141/icon.svg",
+          "sha256": "119e1aa6dc95eeb72e73c128c23aceb17022dc9ede9bd8ff01f328cc71366b2f"
+        },
+        {
+          "path": "iconos/G141/icon-128.png",
+          "sha256": "3961a39499b13a68df0f823ce4c5387b6d1f7c4f9fd679cecff30e35365c2fd3"
+        },
+        {
+          "path": "iconos/G141/icon-256.png",
+          "sha256": "94367ae5fe7b26975d2c9d6efdb425860fcdbac48db62c6cd09de9215df378c1"
+        }
+      ]
+    },
+    {
+      "id": "G142",
+      "name": "Bandera UA",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G121_G142_Locales",
+      "files": [
+        {
+          "path": "iconos/G142/icon.svg",
+          "sha256": "c0d1c44bc3a999e80bdc379977376da69bdd82a3d83fcac9be4561c6c2d76b54"
+        },
+        {
+          "path": "iconos/G142/icon-128.png",
+          "sha256": "9e2c6aa26f8734948262147e6d3137c342b27198317c3211d7a823953c0037b5"
+        },
+        {
+          "path": "iconos/G142/icon-256.png",
+          "sha256": "06c10458e43bac7bb57bc98ff487db918d9f359f2416c278bcdb0c5937ff822f"
+        }
+      ]
+    },
+    {
+      "id": "G143",
+      "name": "Número 0",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G143/icon.svg",
+          "sha256": "d5bf5f082c35da08f6e7e98499dd1a691fa14d7a2203bc4828d62542df587716"
+        },
+        {
+          "path": "iconos/G143/icon-128.png",
+          "sha256": "a25c4f1d0b4d21464359e2e6f9665dd89f0ce8b115349651727277d278bd9893"
+        },
+        {
+          "path": "iconos/G143/icon-256.png",
+          "sha256": "0111cb1371d4d9a84354fba0930ce12798b6bdca955998134e3e3ca251cad58d"
+        }
+      ]
+    },
+    {
+      "id": "G144",
+      "name": "Número 1",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G144/icon.svg",
+          "sha256": "0f78c405c1e2fb8df591bb87d4a670ec855ae88c211e4be28ffe7f03ff4b5597"
+        },
+        {
+          "path": "iconos/G144/icon-128.png",
+          "sha256": "02bc9118ccfe64ee57ca824a79dedae8f36151c7335c73fa917e532ae6598035"
+        },
+        {
+          "path": "iconos/G144/icon-256.png",
+          "sha256": "0d888ce7979c16f93447534e5b4ecf042e50c80b07c409b186054d65f6adf5d5"
+        }
+      ]
+    },
+    {
+      "id": "G145",
+      "name": "Número 2",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G145/icon.svg",
+          "sha256": "cb0c480810b62cdf1475d3327b2941a74eb7d2a592d2a156c284c24b2bfd4ba8"
+        },
+        {
+          "path": "iconos/G145/icon-128.png",
+          "sha256": "4a27f69e8c6cbb90a2750ed2b3965c2ff41a7978de3faba16958a0a077aaf519"
+        },
+        {
+          "path": "iconos/G145/icon-256.png",
+          "sha256": "611e63e57c8b827b7cac80ca24a9ab84b7280ad469d66c2baf6fba509a56acd7"
+        }
+      ]
+    },
+    {
+      "id": "G146",
+      "name": "Número 3",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G146/icon.svg",
+          "sha256": "ef8f6c939d60e03644bef2d1ee03beb4021e69604e0e5ef45c07db9ac5e07d14"
+        },
+        {
+          "path": "iconos/G146/icon-128.png",
+          "sha256": "a165ba4678304971d45b1161d5b9723ec527931e983d8599c725b62948d2dd41"
+        },
+        {
+          "path": "iconos/G146/icon-256.png",
+          "sha256": "da1e04cb7c39e5fbdaf63f92bb53458542beab9cb05b3860e327954d5a247de4"
+        }
+      ]
+    },
+    {
+      "id": "G147",
+      "name": "Número 4",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G147/icon.svg",
+          "sha256": "2ab35c43255d27abf8db2beff6f1ee27b1b6ca1a55eb0f4b1b1fc1fc97022dd9"
+        },
+        {
+          "path": "iconos/G147/icon-128.png",
+          "sha256": "923dbb0571f6c3071a7db2c582915d68862e2b036d5abc08a3fb07b7096faf8f"
+        },
+        {
+          "path": "iconos/G147/icon-256.png",
+          "sha256": "cfa49629bd345b9a96825d33cbaa73400b068e70d2be42511923953658b29c9c"
+        }
+      ]
+    },
+    {
+      "id": "G148",
+      "name": "Número 5",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G148/icon.svg",
+          "sha256": "5860e1274894b5b6c10e3e7b49c55c99d9914933315236f39cb9681a3b4b5993"
+        },
+        {
+          "path": "iconos/G148/icon-128.png",
+          "sha256": "a6c4158287b1f1fc0e0c22df7d615f0c114b684ab531c14e50e4963b42a57801"
+        },
+        {
+          "path": "iconos/G148/icon-256.png",
+          "sha256": "de9b751d1057bb002063f4b1b9d17368670efa3809aa921c46a9418649a32f78"
+        }
+      ]
+    },
+    {
+      "id": "G149",
+      "name": "Número 6",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G149/icon.svg",
+          "sha256": "828627eefaab52970852e5eb023468cba89b28318f023d63f2983974077b7778"
+        },
+        {
+          "path": "iconos/G149/icon-128.png",
+          "sha256": "17aabede6ae25f9c72b90a3b2f5cffeb9b72561808db7b6c576f12a129a65cfc"
+        },
+        {
+          "path": "iconos/G149/icon-256.png",
+          "sha256": "c40372413963f833f68295746883c5975d9390857cfe65a8661136b03ed5a43b"
+        }
+      ]
+    },
+    {
+      "id": "G150",
+      "name": "Número 7",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G150/icon.svg",
+          "sha256": "e316a26c1146e85f3068c4dce14e04e887e327c749675d32201dcf4cef3f156a"
+        },
+        {
+          "path": "iconos/G150/icon-128.png",
+          "sha256": "f7b2d8aca9b5bca36ffe0d0881811df1ce3bd82d8869ae5da8e62568d56ca88e"
+        },
+        {
+          "path": "iconos/G150/icon-256.png",
+          "sha256": "3e7997a762d0bfab27a052f6a3823736bef96a3c4ae6c74616f05c6a386809ce"
+        }
+      ]
+    },
+    {
+      "id": "G151",
+      "name": "Número 8",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G151/icon.svg",
+          "sha256": "38f419d665f392b7a869a7278d98f82bc1add27b11e750127551de08d6f55024"
+        },
+        {
+          "path": "iconos/G151/icon-128.png",
+          "sha256": "d19f65554ed02f30c6e57280d39bf051d5a6fb9e25407c78d14fd5aa5a559b61"
+        },
+        {
+          "path": "iconos/G151/icon-256.png",
+          "sha256": "b4fce3da9c9a9e959129b8ceab4581efc0cfc3128e709b85da9fdb3c0a089931"
+        }
+      ]
+    },
+    {
+      "id": "G152",
+      "name": "Número 9",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G152/icon.svg",
+          "sha256": "fdd5e5bb3417cbb9ad0f4cfce4e14488d8650acda3b5aeabb54b9537ec2d0684"
+        },
+        {
+          "path": "iconos/G152/icon-128.png",
+          "sha256": "ce0e81dc93213842955ae22caf7b68adb1cd3bb9a725c5eaba5f272ccd90df7b"
+        },
+        {
+          "path": "iconos/G152/icon-256.png",
+          "sha256": "2da945cbdd1b2799493207d1e3cec421e411f075c20028ff91f6d0158ed3b893"
+        }
+      ]
+    },
+    {
+      "id": "G153",
+      "name": "Número 10",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G153/icon.svg",
+          "sha256": "d2b208d39ac00a923a5fbabd4f4660042be4866cb20965ccc8095ba6d2d3affd"
+        },
+        {
+          "path": "iconos/G153/icon-128.png",
+          "sha256": "53bf5d91235dd06f025df93ffbfadf481e325f298773fac1687506d017d16c91"
+        },
+        {
+          "path": "iconos/G153/icon-256.png",
+          "sha256": "0690a7e37593a6bfd75ae34ea8b71d42a314f5391a37d955d1a39f64e82f6818"
+        }
+      ]
+    },
+    {
+      "id": "G154",
+      "name": "Número 11",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G154/icon.svg",
+          "sha256": "f0f6b4a05c7f4f7be02a13f8cb849c08d7dc9356fc4b24c9829226c62e5d3fd3"
+        },
+        {
+          "path": "iconos/G154/icon-128.png",
+          "sha256": "2b0abb86db7857761dc6b0bd2f6d7d799b406e7dab68c3b0ce9781540b7bcb89"
+        },
+        {
+          "path": "iconos/G154/icon-256.png",
+          "sha256": "a2646fec09eaa1aa25f3d42fa246af4e68c1d6006a3ea753a1a0e46b9aebea2e"
+        }
+      ]
+    },
+    {
+      "id": "G155",
+      "name": "Número 12",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G155/icon.svg",
+          "sha256": "f7c35812e033bbe9820a093d536ec89db13f9692fa69e66caf465290427285fe"
+        },
+        {
+          "path": "iconos/G155/icon-128.png",
+          "sha256": "fcee45a21a514b6d23b43b671286648ed2ba0c53bc5a156ddc4f5daa0543fbe5"
+        },
+        {
+          "path": "iconos/G155/icon-256.png",
+          "sha256": "cea51d2d822d0391978cbae259a0218f7c8b97ebdb5f98102878b7e9b305764d"
+        }
+      ]
+    },
+    {
+      "id": "G156",
+      "name": "Número 13",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G156/icon.svg",
+          "sha256": "1ea5aa77c0b52fa4f8713f061e439977c9aa6393f8a7edf139c2ea6e5521cb0a"
+        },
+        {
+          "path": "iconos/G156/icon-128.png",
+          "sha256": "eeeeac175f3792a24d60b7af22b70bee6999297af42002f141007235f35f73e7"
+        },
+        {
+          "path": "iconos/G156/icon-256.png",
+          "sha256": "e57e321ed6371117caf702938bbafce21122a40d34182a16edef31d4bbaf9b7a"
+        }
+      ]
+    },
+    {
+      "id": "G157",
+      "name": "Número 14",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G157/icon.svg",
+          "sha256": "9deea1a333d20ee764c1b7e3e40c78c2f54a27075eb6423b479766042ee24733"
+        },
+        {
+          "path": "iconos/G157/icon-128.png",
+          "sha256": "3fe7944fa5114a9fc9691e1e5dd5e35b0eec08fd41a5da6fa3a80b53f4167ba1"
+        },
+        {
+          "path": "iconos/G157/icon-256.png",
+          "sha256": "76c17cffe4c7921163066f7858763abe1045c314b79b3a8c0990b911d3fd30c3"
+        }
+      ]
+    },
+    {
+      "id": "G158",
+      "name": "Número 15",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G158/icon.svg",
+          "sha256": "afa7528d3296989c838f6c7bfc25b0da4e4daa10077d8dee84dc5505fa4d0856"
+        },
+        {
+          "path": "iconos/G158/icon-128.png",
+          "sha256": "1c8a8247b6f2cad615efe602e39dc7a7b06a4198e0c4030d76de170c94c8b4ae"
+        },
+        {
+          "path": "iconos/G158/icon-256.png",
+          "sha256": "9c4ba722506b9cda4ecfe09acb44b4a717a8ab22c4f71a4b6b457d0a9f2f56b1"
+        }
+      ]
+    },
+    {
+      "id": "G159",
+      "name": "Número 16",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G159/icon.svg",
+          "sha256": "b3007cd27af33f02cd3078fa3a62c69bf8c4e9f79e0394996c33e6d8af4b8006"
+        },
+        {
+          "path": "iconos/G159/icon-128.png",
+          "sha256": "51c315e6fed82ba59723dd542d498c357528019191589556fdaf9dfb65df6d67"
+        },
+        {
+          "path": "iconos/G159/icon-256.png",
+          "sha256": "89139d864382b4b5b4c915c9ecbca586784f51fa7aef9adf1772f389f885ea48"
+        }
+      ]
+    },
+    {
+      "id": "G160",
+      "name": "Número 17",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G160/icon.svg",
+          "sha256": "ef4ce82be8cc07a62a6dcb02a59310e381f9074d9e85ed72d8ca48134e5dfa31"
+        },
+        {
+          "path": "iconos/G160/icon-128.png",
+          "sha256": "ee6e135501cbb3715022e0ef3077eebdba68a2b21000e4213d3961faf2433a24"
+        },
+        {
+          "path": "iconos/G160/icon-256.png",
+          "sha256": "53a81902fedd9da735c19429369bfcba13fc88a1757c12382ae7e5aa5e92401b"
+        }
+      ]
+    },
+    {
+      "id": "G161",
+      "name": "Número 18",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G161/icon.svg",
+          "sha256": "d46241265cfdcaa233b3e471a78598747ab839701b7a8748c91f280fcbb5ed62"
+        },
+        {
+          "path": "iconos/G161/icon-128.png",
+          "sha256": "bab3ec27a551f83bb0819d3d06602853689fadb1121ac219c7b51dafcb79505f"
+        },
+        {
+          "path": "iconos/G161/icon-256.png",
+          "sha256": "99115b29157e734edb090a3293f53b55e61a9cf95aa332d90529f2141ba1ac35"
+        }
+      ]
+    },
+    {
+      "id": "G162",
+      "name": "Número 19",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G162/icon.svg",
+          "sha256": "d6baab132576c14c23e275bfe0670446ea4ac5293c4095829198eddb5f2fae40"
+        },
+        {
+          "path": "iconos/G162/icon-128.png",
+          "sha256": "96864ca5b245118335d51c1d1e05f19832f3020a0a6dc710936e71bc4b5eb605"
+        },
+        {
+          "path": "iconos/G162/icon-256.png",
+          "sha256": "e5b33fcc5a2915943657a3801a9965c7bccb2437ef489718ff05d2fb2cb14a31"
+        }
+      ]
+    },
+    {
+      "id": "G163",
+      "name": "Número 20",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G163/icon.svg",
+          "sha256": "ff638504899465b81e562e8c0210dea4dfe1a17aff1434683b6b9fed36e77ef8"
+        },
+        {
+          "path": "iconos/G163/icon-128.png",
+          "sha256": "647fdaa167249efebf6c09805faa5e5826ed2c26182ba4f10e2d84d52afe34ee"
+        },
+        {
+          "path": "iconos/G163/icon-256.png",
+          "sha256": "3f3e8c4aaabedd257efea625cdcea8cf6accbb48bbd130b5035fc8814be0abe3"
+        }
+      ]
+    },
+    {
+      "id": "G164",
+      "name": "Número 21",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G164/icon.svg",
+          "sha256": "1f8fdc6fad041207dbc07ec2ea48d345f36d2e436fb10584272dc747e28b2b6f"
+        },
+        {
+          "path": "iconos/G164/icon-128.png",
+          "sha256": "05f288eb0b4889855f30be8d67c2715ffb72e145c33c7724e40b32096a82ffd4"
+        },
+        {
+          "path": "iconos/G164/icon-256.png",
+          "sha256": "de9c573a2c8b014edb702d7fc3098eacd48d49034ecdb36a6596622a057841ce"
+        }
+      ]
+    },
+    {
+      "id": "G165",
+      "name": "Número 22",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G165/icon.svg",
+          "sha256": "d5353bb91c0fb748058c2ddb4cc1b6c0ef43b4f9c893e9f76aa4b66f04e01798"
+        },
+        {
+          "path": "iconos/G165/icon-128.png",
+          "sha256": "ac5dabee3ad0f424a75404e0b53de53f6d22d1cdd55912cc416cef5b7c17f7c7"
+        },
+        {
+          "path": "iconos/G165/icon-256.png",
+          "sha256": "bd66ceeb1e82a45d8dfba31970604f41c124827d3b201823f5563568e0b62c4d"
+        }
+      ]
+    },
+    {
+      "id": "G166",
+      "name": "Número 23",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G166/icon.svg",
+          "sha256": "bdd7e6773b0dfdc30d84bd34e9bfdf74f17875192a03d24d3e28d2a353cdb761"
+        },
+        {
+          "path": "iconos/G166/icon-128.png",
+          "sha256": "47263b9b52e34a40ac95a96c2eb4be0126040f7579ad0b0355d541ae6c13e877"
+        },
+        {
+          "path": "iconos/G166/icon-256.png",
+          "sha256": "cb8add5be1128785366a919a45faad21c6a2f0d973455d9c5c7ed46c2248df1d"
+        }
+      ]
+    },
+    {
+      "id": "G167",
+      "name": "Número 24",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G167/icon.svg",
+          "sha256": "8c66b2785f751180230f94d79c1abc3619cd3a7d7083dc44292af8dec0978ecb"
+        },
+        {
+          "path": "iconos/G167/icon-128.png",
+          "sha256": "93b167de0fead7328efe9f14dd709c8847b4a0f2cbf2158f381131243c90d4d7"
+        },
+        {
+          "path": "iconos/G167/icon-256.png",
+          "sha256": "9640f1e6655ef288388052699211bfcdc2787077543ceb686abf8f7aaac376c9"
+        }
+      ]
+    },
+    {
+      "id": "G168",
+      "name": "Número 25",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G143_G168_Numeros",
+      "files": [
+        {
+          "path": "iconos/G168/icon.svg",
+          "sha256": "303e613c726515f1eff7a1a131adc8bcd0497e5f1b965bb3e14af5c2117b90bd"
+        },
+        {
+          "path": "iconos/G168/icon-128.png",
+          "sha256": "afd63baccf085a81bcef2184c550e48bd791685a8c37c0398eeb98874b26b622"
+        },
+        {
+          "path": "iconos/G168/icon-256.png",
+          "sha256": "43d7c2809483cf79d2dfb0d64bb81936a754cca39baacf354bbd51811449d01f"
+        }
+      ]
+    },
+    {
+      "id": "G169",
+      "name": "Gota",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G169/icon.svg",
+          "sha256": "c67a590a8152281f7ad9bd2d1b22507e72b4fa488ea5863516ecbad5e2ba6349"
+        },
+        {
+          "path": "iconos/G169/icon-128.png",
+          "sha256": "cbb056b193dfb1abb5a72aec8fdd6cee2b895a5a8fcf1dcce290e42d8e910ee8"
+        },
+        {
+          "path": "iconos/G169/icon-256.png",
+          "sha256": "6405e4c86f3ba27e7d7bd61aadd27f07fbcecf35e0dc6b8bf94f70110ebb16ef"
+        }
+      ]
+    },
+    {
+      "id": "G170",
+      "name": "Modo lento",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G170/icon.svg",
+          "sha256": "974e8a0c1104b8ce5c04d9be8db75053b316fbdaff763a7d44b58ff531c5d3cc"
+        },
+        {
+          "path": "iconos/G170/icon-128.png",
+          "sha256": "a345830650701bdd2d3cbe67e11d7f69d52afd4b9f72f076f216e59d9f440580"
+        },
+        {
+          "path": "iconos/G170/icon-256.png",
+          "sha256": "4bc3a8901c8b754335a033998918c5be6aeb65ce6c7686c36de9b0cf06270d36"
+        }
+      ]
+    },
+    {
+      "id": "G171",
+      "name": "Nube",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G171/icon.svg",
+          "sha256": "ad4871dde9f208233fc5ce990ff258912e32af4e27cc4f0bcd78534e0e3e9827"
+        },
+        {
+          "path": "iconos/G171/icon-128.png",
+          "sha256": "d1feee2d79dc66d63350b02825a0e95cf6c30e8d9f6e823a7fe6122416a0449e"
+        },
+        {
+          "path": "iconos/G171/icon-256.png",
+          "sha256": "b90c7a9e2fdbfea203d8ca834dfc448ea33900e5acbeb14ff91095cb47fce578"
+        }
+      ]
+    },
+    {
+      "id": "G172",
+      "name": "Nuevo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G172/icon.svg",
+          "sha256": "b63653a79c0d7e2cc6913969d6a24deea7867af25d6d4e3f5267530a8bfbe738"
+        },
+        {
+          "path": "iconos/G172/icon-128.png",
+          "sha256": "389f775a6f4c4d9f7fb4c68fd301d40b058bad19fd6b4da20cbfd96d505e1919"
+        },
+        {
+          "path": "iconos/G172/icon-256.png",
+          "sha256": "fd01d386de219a2fd3e1b5fc24a0d3960a4a4f600c77265973017196d1fca2e2"
+        }
+      ]
+    },
+    {
+      "id": "G173",
+      "name": "Ordinal",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G173/icon.svg",
+          "sha256": "851d34b4c73cc57208517feaef210c3daccedfad4bc5ee7ba78275f23068288a"
+        },
+        {
+          "path": "iconos/G173/icon-128.png",
+          "sha256": "00bdf4f786e4595d7538c0f5984cb8a4d803cd2c2d2ed542d765132d51e228d0"
+        },
+        {
+          "path": "iconos/G173/icon-256.png",
+          "sha256": "94af8c5fd0f7c12585bb4a22d3810ebbd2e3e66330a60577d6501944e32f6ff1"
+        }
+      ]
+    },
+    {
+      "id": "G174",
+      "name": "Cortar",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G174/icon.svg",
+          "sha256": "1683e25e55d85ec0731ce947a01d365ccd223c63e770ed52bd6d7dfa29de2c7e"
+        },
+        {
+          "path": "iconos/G174/icon-128.png",
+          "sha256": "1da46c4092c14f48a62ba81969cb82aa579c0eb2376f19190203d55041a4fd48"
+        },
+        {
+          "path": "iconos/G174/icon-256.png",
+          "sha256": "0058ed3631b91f802092bd3517266bcdb89f6447c73ae725a601bc587f1c2090"
+        }
+      ]
+    },
+    {
+      "id": "G175",
+      "name": "Punto",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G175/icon.svg",
+          "sha256": "02714cb520cc08b8027e8b90df719330cdf6a26a4b834b285051b2ed316c99af"
+        },
+        {
+          "path": "iconos/G175/icon-128.png",
+          "sha256": "802460590c630659f5bb74314b532cb1504a7a01dabc2bac96aee29b983a9b0f"
+        },
+        {
+          "path": "iconos/G175/icon-256.png",
+          "sha256": "a977e0bda5ff035160e2c15dabfdbc1f2338ca854a2f529c4d43f4ab76507ce0"
+        }
+      ]
+    },
+    {
+      "id": "G176",
+      "name": "Máscaras",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G176/icon.svg",
+          "sha256": "97dda74885ce157c284e50ace9617c06075311cfdd95986ecfb11592c4be2ca0"
+        },
+        {
+          "path": "iconos/G176/icon-128.png",
+          "sha256": "55f7cd21f9f9b41cc898e3939fe4b9ec4722c97624d93948928ccc558cdc7ec4"
+        },
+        {
+          "path": "iconos/G176/icon-256.png",
+          "sha256": "55069c1b0f7837e9be49caecd0eea4e3253a7b148b4164efc8796c597eae39e0"
+        }
+      ]
+    },
+    {
+      "id": "G177",
+      "name": "Redimensionar",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G177/icon.svg",
+          "sha256": "8d2d026cf692dec0cd9a9eda0396be9b2466c5d93963bac6f1b7e4a9c8c80de9"
+        },
+        {
+          "path": "iconos/G177/icon-128.png",
+          "sha256": "f824254b1620b9f5c711e255fd9efbd96a2712f6a030fe78b92c4d3b7f9c759f"
+        },
+        {
+          "path": "iconos/G177/icon-256.png",
+          "sha256": "97b7ce88cea943bed37b174a15ae4265998774f8e3923ecb7f4528927932d593"
+        }
+      ]
+    },
+    {
+      "id": "G178",
+      "name": "Diente",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G178/icon.svg",
+          "sha256": "30177d21f6875ffbaadcfd0ed8a9a5cb9558aa30d78dc3d73cbed5ce4066cfb4"
+        },
+        {
+          "path": "iconos/G178/icon-128.png",
+          "sha256": "3715adbf8aed89fa1cab16ddf7aff5c46b495a80863d4f0ef1c5a79dd0d21db7"
+        },
+        {
+          "path": "iconos/G178/icon-256.png",
+          "sha256": "d31a85c2a2b4e7554ccc59f3f8235c94a216816827776962b4a197cf9201266f"
+        }
+      ]
+    },
+    {
+      "id": "G179",
+      "name": "Robar",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G179/icon.svg",
+          "sha256": "d45566718eed0f8671ee5d533f101165b80b47739f85296b23c36874b376388d"
+        },
+        {
+          "path": "iconos/G179/icon-128.png",
+          "sha256": "0a99151bc63dcbd3f772a32c9d45ee1ff89c7f5dbc66673308f4e28d62c3a1fb"
+        },
+        {
+          "path": "iconos/G179/icon-256.png",
+          "sha256": "fbea18510fa3e290f40728e0399c55383c67671bcc8c71e11f157df8f7d20d30"
+        }
+      ]
+    },
+    {
+      "id": "G180",
+      "name": "Objetivo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G180/icon.svg",
+          "sha256": "7c0292e63a9931a4539550a7951cdc9b253f953595acdd79655db2025e273832"
+        },
+        {
+          "path": "iconos/G180/icon-128.png",
+          "sha256": "f893eb7588fe8171745e2472f7b22f3a862dc9d7d303f9591ce4d7a4d3d6720b"
+        },
+        {
+          "path": "iconos/G180/icon-256.png",
+          "sha256": "62cc2408b6b5f0caf653ce2bbe7b480f6e699aba714f6c94da8018746b484f5e"
+        }
+      ]
+    },
+    {
+      "id": "G181",
+      "name": "Ficha Morada",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_Fichas_Expresiones",
+      "files": [
+        {
+          "path": "iconos/G181/icon.svg",
+          "sha256": "94d8a9179047a985c09929d3ca0506c59b286dbb37417cc138348d23bb3b6b79"
+        },
+        {
+          "path": "iconos/G181/icon-128.png",
+          "sha256": "84a146affc29e46a582cc0385069b6b62c4a1b2bfc4b2e60b6d5f573062d9397"
+        },
+        {
+          "path": "iconos/G181/icon-256.png",
+          "sha256": "03f2b98f410cda10de65694f069408757a9bce5e4b6bc0a2149b8dc9fcaab09c"
+        }
+      ]
+    },
+    {
+      "id": "G182",
+      "name": "Mover",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G182/icon.svg",
+          "sha256": "9b27243090e08f741a2c31906a2e8f5cdfc02a78b3fdcdd6e825a9cf906db1f8"
+        },
+        {
+          "path": "iconos/G182/icon-128.png",
+          "sha256": "08f03fd944e6c339d8f309521a7072e1204c54a580b70db79c0d9acd9d300df8"
+        },
+        {
+          "path": "iconos/G182/icon-256.png",
+          "sha256": "213dae10acde8bae498d0aa1ae66c57cb7ec8c53d81d2d842b744270f6985db9"
+        }
+      ]
+    },
+    {
+      "id": "G183",
+      "name": "Ave",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G31_G47",
+      "files": [
+        {
+          "path": "iconos/G183/icon.svg",
+          "sha256": "9c9c002fc450c4b9061ac8f441ae0f42871cd28e2894d9b362bcf2c2c54d0f6e"
+        },
+        {
+          "path": "iconos/G183/icon-128.png",
+          "sha256": "4c9ae0b9c6db4d87bcabf75b8912b071720bccd6b39b03adebf723a384bf3822"
+        },
+        {
+          "path": "iconos/G183/icon-256.png",
+          "sha256": "913fc2c520d9ff2b6a73916e2564b6c86eb5814400b26ad7cec96d619a47faa3"
+        }
+      ]
+    },
+    {
+      "id": "G184",
+      "name": "Vídeo",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G184/icon.svg",
+          "sha256": "f79be833fb88cb2e6b9e76f07c2c620679c58d073e5aceed95aa5e7d3bd8b299"
+        },
+        {
+          "path": "iconos/G184/icon-128.png",
+          "sha256": "bf8b1a5f22788526654d34a2130aaaff04b8d088402263b40bbf3b6127c2eea8"
+        },
+        {
+          "path": "iconos/G184/icon-256.png",
+          "sha256": "43269153bc5874dfcc1d299e0bb7ae4654e8581e006bed530b3baedc91ac67fb"
+        }
+      ]
+    },
+    {
+      "id": "G185",
+      "name": "Bebé",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G185/icon.svg",
+          "sha256": "1f0bc1b395f186515d61cdfb1d7ed13c6724fc695271a72cd0a04b3f5263a642"
+        },
+        {
+          "path": "iconos/G185/icon-128.png",
+          "sha256": "2c55c9e7562b788597c77d7d36b7edd4a4c492f60f69b59d488065b919baae7b"
+        },
+        {
+          "path": "iconos/G185/icon-256.png",
+          "sha256": "938d3a47c5d8638d144e1bdc0fc4e00c963b7361da269d202430e6477666b4c8"
+        }
+      ]
+    },
+    {
+      "id": "G186",
+      "name": "Letra A",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G186/icon.svg",
+          "sha256": "e7634e5e6a31cf1ea31bc68d68d5896911e45be9ff5de429fa3c5c6b94f3fb97"
+        },
+        {
+          "path": "iconos/G186/icon-128.png",
+          "sha256": "d3ee183fddcac5b8deb892f7a07d5f705ea62ef7b92e00c548ea9d921d215b4b"
+        },
+        {
+          "path": "iconos/G186/icon-256.png",
+          "sha256": "98cc05d5df206d724640d61c527404ab4caf274212a24dbb7d9eceffcc9bca3d"
+        }
+      ]
+    },
+    {
+      "id": "G187",
+      "name": "Letra B",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G187/icon.svg",
+          "sha256": "aee731669c06a63e8091d24563d07843eb75f00b3abc318eb30e73852d1ba664"
+        },
+        {
+          "path": "iconos/G187/icon-128.png",
+          "sha256": "9cdb7a4724f9237ea9f9b35cb47c0b12989ad1b2997d3cac3d017e7d159c28b5"
+        },
+        {
+          "path": "iconos/G187/icon-256.png",
+          "sha256": "f3c00364267eda868cc4003769c1421d1cc7d0752e72d2db3e508ca9b450ddb7"
+        }
+      ]
+    },
+    {
+      "id": "G188",
+      "name": "Letra M",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G188/icon.svg",
+          "sha256": "348697c72bae67dc2b75028f179b1aa7cc986c3a4c805e706daf1f8e1b87b713"
+        },
+        {
+          "path": "iconos/G188/icon-128.png",
+          "sha256": "93411cd44c837d4d8b750c9b35130b2d65c5813146f76a6e61c4c0f4a1e93eea"
+        },
+        {
+          "path": "iconos/G188/icon-256.png",
+          "sha256": "d4d3728e639accb95caa78a0edac80f06171eb05e66bb06cc4d3b44a16889cc3"
+        }
+      ]
+    },
+    {
+      "id": "G189",
+      "name": "Letra O",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G189/icon.svg",
+          "sha256": "7fa22c4cf0b69a407dfff5cf1e07a1c75dcb78ae0160bf6d721e323e31143c58"
+        },
+        {
+          "path": "iconos/G189/icon-128.png",
+          "sha256": "10aa257c7c2386c1034393fd822fbb71eb5e715e296a47d934926d08180de2d2"
+        },
+        {
+          "path": "iconos/G189/icon-256.png",
+          "sha256": "0aa5eebf16e046e07487e577b6707c502e76ea42817fbfad194cc750861c508c"
+        }
+      ]
+    },
+    {
+      "id": "G190",
+      "name": "Letra P",
+      "status": "approved-visual",
+      "source_batch": "OBEY_Rediseno_G169_G190",
+      "files": [
+        {
+          "path": "iconos/G190/icon.svg",
+          "sha256": "57355e4263a3f880b2f2cbcb32c883932a0597e74a6cfc3dbaa463702c68ffbd"
+        },
+        {
+          "path": "iconos/G190/icon-128.png",
+          "sha256": "083062a2efaf82c7a63ade02f41d491f1535479aa40c57f368d603015f4b5820"
+        },
+        {
+          "path": "iconos/G190/icon-256.png",
+          "sha256": "2870501311d5c0a65985958996adc607dec4b902bbe897882247bf1fb455264f"
+        }
+      ]
+    }
+  ]
+}
