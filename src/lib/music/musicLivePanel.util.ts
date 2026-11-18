@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiComponent, emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { button, row } from "@lib/discord/components.util";
 import {
@@ -36,7 +37,7 @@ function title(track: MusicPlayerTrack): string {
 
 /** The Discord panel consumes the published NyxLink state directly. */
 export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page = 0, note?: string): ContainerMessage {
-	const parts: ContainerPart[] = [text(`## 🎵 ${STATUS[state.status]}`)];
+	const parts: ContainerPart[] = [text(`## ${emojiText("queue")} ${STATUS[state.status]}`)];
 	if (note !== undefined) parts.push(text(`-# ${note}`));
 	if (state.error) parts.push(text(`-# Audio: ${state.error}`));
 	const current = state.current;
@@ -46,7 +47,7 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 		);
 	} else {
 		const progress = `${formatClock(current.elapsed)} / ${current.length > 0 ? formatClock(current.length) : "live"}`;
-		const content = `${title(current)}\n-# ${progress} · 🔊 ${String(state.volume)}% · 🔁 ${state.loop}`;
+		const content = `${title(current)}\n-# ${progress} · ${emojiText("volume")} ${String(state.volume)}% · ${emojiText("loop")} ${state.loop}`;
 		parts.push(current.artworkUrl === null ? text(content) : sectionWithThumbnail(content, current.artworkUrl));
 	}
 
@@ -62,19 +63,34 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 	parts.push(
 		divider({ spacer: true }),
 		row(
-			button({ id: customId(MUSIC_ID, "previous", userId), label: "Previous", emoji: "⏮️", disabled: !playing }),
+			button({
+				id: customId(MUSIC_ID, "previous", userId),
+				label: "Previous",
+				emoji: emojiComponent("previous"),
+				disabled: !playing,
+			}),
 			button({
 				id: customId(MUSIC_ID, state.paused ? "resume" : "pause", userId),
 				label: state.paused ? "Resume" : "Pause",
-				emoji: state.paused ? "▶️" : "⏸️",
+				emoji: emojiComponent(state.paused ? "play" : "pause"),
 				disabled: !playing,
 			}),
-			button({ id: customId(MUSIC_ID, "skip", userId), label: "Skip", emoji: "⏭️", disabled: !playing }),
-			button({ id: customId(MUSIC_ID, "loop", userId), label: `Loop: ${state.loop}`, emoji: "🔁", disabled: !playing }),
+			button({
+				id: customId(MUSIC_ID, "skip", userId),
+				label: "Skip",
+				emoji: emojiComponent("skip"),
+				disabled: !playing,
+			}),
+			button({
+				id: customId(MUSIC_ID, "loop", userId),
+				label: `Loop: ${state.loop}`,
+				emoji: emojiComponent("loop"),
+				disabled: !playing,
+			}),
 			button({
 				id: customId(MUSIC_ID, "stop", userId),
 				label: "Stop",
-				emoji: "⏹️",
+				emoji: emojiComponent("stop"),
 				style: ButtonStyle.Danger,
 				disabled: state.voiceChannelId === null,
 			}),
@@ -84,7 +100,7 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 			button({
 				id: customId(MUSIC_ID, "shuffle", userId),
 				label: "Shuffle",
-				emoji: "🔀",
+				emoji: emojiComponent("shuffle"),
 				disabled: state.queueTotal < 2,
 			}),
 			button({
@@ -96,7 +112,7 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 			button({
 				id: customId(MUSIC_ID, "volume", String(Math.min(200, state.volume + 10)), userId),
 				label: "+10%",
-				emoji: "🔊",
+				emoji: emojiComponent("volume"),
 				disabled: !playing || state.volume >= 200,
 			}),
 			button({ id: customId(MUSIC_ID, "refresh", userId), label: "Refresh", emoji: "🔄" }),
