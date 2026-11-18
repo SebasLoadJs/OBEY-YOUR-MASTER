@@ -56,8 +56,8 @@ function drawInRect(
 	text: string,
 	spec: RectSpec,
 	options: {
-		weight?: 400 | 500 | 600 | 700;
-		family?: string;
+		weight?: 500 | 600 | 700;
+		family?: typeof DISPLAY;
 		colour?: string;
 		align?: "left" | "right" | "center";
 	} = {},
