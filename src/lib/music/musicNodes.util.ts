@@ -69,8 +69,8 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 			database: { type: "memory" },
 			resume: true,
 			resumeTimeout: 60_000,
-			spotify: { enabled: false },
-			deezer: { enabled: false },
+			spotify: { enabled: true },
+			deezer: { enabled: true },
 			node: {
 				selectionStrategy: "leastLoad",
 				autoMovePlayers: true,
@@ -81,9 +81,9 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 			},
 			search: { defaultPlatform: "youtubemusic", resultLimit: 50, timeoutMs: 8_000 },
 			sources: {
-				disabledSources: ["jiosaavn", "soundcloud", "deezer", "pornhub", "soundgasm", "hentai", "nsfw", "tts"],
+				disabledSources: ["pornhub", "soundgasm", "hentai", "nsfw", "tts"],
 			},
-			defaultPlayer: { selfDeaf: true, autoPlay: false, volume: 50, historySize: 10 },
+			defaultPlayer: { selfDeaf: true, autoPlay: false, volume: 100, historySize: 25 },
 			playerHealth: {
 				checkInterval: 30_000,
 				silenceTimeout: 120_000,
