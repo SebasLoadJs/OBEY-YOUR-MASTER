@@ -1,5 +1,6 @@
 import { type MusicPlayerSnapshot } from "@testify/shared";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Refusal } from "@/components/form";
 import { Badge, Button, Card } from "@/components/primitives";
 import {
@@ -40,6 +41,7 @@ function activeLyricIndex(lines: { ms: number; text: string }[], elapsed: number
 }
 
 export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Element {
+	const { t } = useTranslation();
 	const player = useMusicPlayer(guildId);
 	const action = useMusicAction(guildId);
 	const toggleLike = useToggleMusicLike(guildId);
@@ -60,13 +62,13 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 		const unavailable = player.error instanceof ApiError && player.error.code === "music_unavailable";
 		return (
 			<Card className="mb-6">
-				<h2 className="text-base font-semibold">Live player</h2>
+				<h2 className="text-base font-semibold">{t("music.live.heading")}</h2>
 				<p className="text-muted-foreground mt-1 text-sm">
 					{unavailable
-						? "Audio nodes are not configured on this bot yet."
+						? t("music.live.unavailable")
 						: player.error instanceof Error
 							? player.error.message
-							: "Could not load live player state."}
+							: t("music.live.loadError")}
 				</p>
 			</Card>
 		);
@@ -75,8 +77,8 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 	if (player.isPending) {
 		return (
 			<Card className="mb-6">
-				<h2 className="text-base font-semibold">Live player</h2>
-				<p className="text-muted-foreground mt-1 text-sm">Connecting to live audio state…</p>
+				<h2 className="text-base font-semibold">{t("music.live.heading")}</h2>
+				<p className="text-muted-foreground mt-1 text-sm">{t("music.live.connecting")}</p>
 			</Card>
 		);
 	}
@@ -111,9 +113,9 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 		<Card className="mb-6 space-y-4">
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<div>
-					<h2 className="text-base font-semibold">Live player</h2>
+					<h2 className="text-base font-semibold">{t("music.live.heading")}</h2>
 					<p className="text-muted-foreground text-xs">
-						Session {state.sessionId.slice(0, 8)} · rev {state.revision}
+						{t("music.live.sessionMeta", { session: state.sessionId.slice(0, 8), revision: state.revision })}
 					</p>
 				</div>
 				<Badge>{state.status}</Badge>
@@ -145,83 +147,91 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 							})
 						}
 					>
-						{isLiked ? "Liked" : "Like"}
+						{isLiked ? t("music.live.liked") : t("music.live.like")}
 					</Button>
 				</div>
 			) : (
-				<p className="text-muted-foreground text-sm">Nothing is playing right now.</p>
+				<p className="text-muted-foreground text-sm">{t("music.live.nothingPlaying")}</p>
 			)}
 
 			<div className="flex flex-wrap gap-2">
-				<Button variant="secondary" disabled={busy || !current} onClick={() => action.mutate({ action: "previous" })}>
-					Previous
+				<Button
+					variant="secondary"
+					disabled={busy || !current}
+					onClick={() => action.mutate({ action: "previous" })}
+				>
+					{t("music.live.previous")}
 				</Button>
 				<Button
 					variant="primary"
 					disabled={busy || !current}
 					onClick={() => action.mutate({ action: state.paused ? "resume" : "pause" })}
 				>
-					{state.paused ? "Resume" : "Pause"}
+					{state.paused ? t("music.live.resume") : t("music.live.pause")}
 				</Button>
 				<Button variant="secondary" disabled={busy || !current} onClick={() => action.mutate({ action: "skip" })}>
-					Skip
+					{t("music.live.skip")}
 				</Button>
 				<Button
 					variant="secondary"
 					disabled={busy || state.status === "disconnected"}
 					onClick={() => action.mutate({ action: "loop", mode: nextLoopMode(state.loop) })}
 				>
-					Loop: {state.loop}
+					{t("music.live.loopLabel", { mode: state.loop })}
 				</Button>
 				<Button
 					variant="secondary"
 					disabled={busy || state.queueTotal < 2}
 					onClick={() => action.mutate({ action: "shuffle" })}
 				>
-					Shuffle
+					{t("music.live.shuffle")}
 				</Button>
 				<Button
 					variant="destructive"
 					disabled={busy || state.status === "disconnected"}
 					onClick={() => action.mutate({ action: "stop" })}
 				>
-					Stop
+					{t("music.live.stop")}
 				</Button>
 			</div>
 
 			<form onSubmit={submitPlay} className="flex flex-wrap gap-2">
 				<label className="sr-only" htmlFor="music-play-query">
-					Song or URL
+					{t("music.live.queryLabel")}
 				</label>
 				<input
 					id="music-play-query"
 					type="text"
 					value={query}
 					onChange={(e) => setQuery(e.target.value)}
-					placeholder="Search song or paste URL…"
+					placeholder={t("music.live.queryPlaceholder")}
 					className="border-border bg-background min-w-[200px] flex-1 rounded-card border px-3 py-2 text-sm"
 				/>
 				{!state.voiceChannelId ? (
 					<>
 						<label className="sr-only" htmlFor="music-voice-channel">
-							Voice channel ID
+							{t("music.live.voiceChannelLabel")}
 						</label>
 						<input
 							id="music-voice-channel"
 							type="text"
 							value={voiceChannelId}
 							onChange={(e) => setVoiceChannelId(e.target.value)}
-							placeholder="Voice channel ID"
+							placeholder={t("music.live.voiceChannelLabel")}
 							className="border-border bg-background w-44 rounded-card border px-3 py-2 text-sm"
 						/>
 					</>
 				) : null}
 				<Button type="submit" disabled={busy || query.trim().length === 0}>
-					Play
+					{t("music.live.play")}
 				</Button>
 			</form>
 
-			<div role="tablist" aria-label="Player sections" className="border-border flex flex-wrap gap-2 border-t pt-3">
+			<div
+				role="tablist"
+				aria-label={t("music.live.tabsLabel")}
+				className="border-border flex flex-wrap gap-2 border-t pt-3"
+			>
 				{(["queue", "lyrics", "likes", "playlists", "history"] as const).map((item) => (
 					<Button
 						key={item}
@@ -231,14 +241,14 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 						onClick={() => setTab(item)}
 					>
 						{item === "queue"
-							? `Queue (${String(state.queueTotal)})`
+							? t("music.live.tabQueue", { count: state.queueTotal })
 							: item === "lyrics"
-								? "Lyrics"
+								? t("music.live.tabLyrics")
 								: item === "likes"
-									? "Likes"
+									? t("music.live.tabLikes")
 									: item === "playlists"
-										? "Playlists"
-										: "History"}
+										? t("music.live.tabPlaylists")
+										: t("music.live.tabHistory")}
 					</Button>
 				))}
 			</div>
@@ -256,13 +266,13 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 									disabled={busy}
 									onClick={() => action.mutate({ action: "remove", position: index + 1 })}
 								>
-									Remove
+									{t("music.live.remove")}
 								</Button>
 							</li>
 						))}
 					</ul>
 				) : (
-					<p className="text-muted-foreground text-sm">Queue is empty.</p>
+					<p className="text-muted-foreground text-sm">{t("music.live.emptyQueue")}</p>
 				)
 			) : null}
 
@@ -279,9 +289,9 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 					) : null}
 					<div className="relative max-h-64 space-y-1.5 overflow-y-auto text-sm">
 						{!current ? (
-							<p className="text-muted-foreground">Play a track to load lyrics.</p>
+							<p className="text-muted-foreground">{t("music.live.lyricsNeedTrack")}</p>
 						) : lyrics.isPending ? (
-							<p className="text-muted-foreground">Loading lyrics…</p>
+							<p className="text-muted-foreground">{t("music.live.lyricsLoading")}</p>
 						) : lyrics.data?.synced && lyrics.data.lines.length > 0 ? (
 							lyrics.data.lines.map((line, index) => (
 								<p
@@ -294,7 +304,7 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 						) : lyrics.data?.plain ? (
 							<pre className="whitespace-pre-wrap font-sans text-sm">{lyrics.data.plain}</pre>
 						) : (
-							<p className="text-muted-foreground">No lyrics found for this track.</p>
+							<p className="text-muted-foreground">{t("music.live.lyricsEmpty")}</p>
 						)}
 					</div>
 				</div>
@@ -319,13 +329,13 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 										})
 									}
 								>
-									Play
+									{t("music.live.play")}
 								</Button>
 							</li>
 						))}
 					</ul>
 				) : (
-					<p className="text-muted-foreground text-sm">No liked songs yet.</p>
+					<p className="text-muted-foreground text-sm">{t("music.live.likesEmpty")}</p>
 				)
 			) : null}
 
@@ -356,18 +366,18 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 							className="flex flex-wrap gap-2"
 						>
 							<label className="sr-only" htmlFor="music-playlist-name">
-								Playlist name
+								{t("music.live.playlistNameLabel")}
 							</label>
 							<input
 								id="music-playlist-name"
 								type="text"
 								value={playlistName}
 								onChange={(e) => setPlaylistName(e.target.value)}
-								placeholder="Save current track to playlist…"
+								placeholder={t("music.live.playlistPlaceholder")}
 								className="border-border bg-background min-w-[200px] flex-1 rounded-card border px-3 py-2 text-sm"
 							/>
 							<Button type="submit" disabled={addPlaylistTrack.isPending || playlistName.trim().length === 0}>
-								Save to playlist
+								{t("music.live.savePlaylist")}
 							</Button>
 						</form>
 					) : null}
@@ -376,7 +386,7 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 							{playlists.data.playlists.map((pl) => (
 								<li key={pl.name} className="flex items-center justify-between gap-2 py-1.5">
 									<span className="truncate font-medium">
-										{pl.name} ({String(pl.tracks.length)} tracks)
+										{t("music.live.playlistTracksCount", { name: pl.name, count: pl.tracks.length })}
 									</span>
 									<div className="flex gap-1">
 										{pl.tracks[0] ? (
@@ -391,7 +401,7 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 													})
 												}
 											>
-												Play first
+												{t("music.live.playFirst")}
 											</Button>
 										) : null}
 										<Button
@@ -399,14 +409,14 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 											disabled={deletePlaylist.isPending}
 											onClick={() => deletePlaylist.mutate(pl.name)}
 										>
-											Delete
+											{t("music.live.delete")}
 										</Button>
 									</div>
 								</li>
 							))}
 						</ul>
 					) : (
-						<p className="text-muted-foreground text-sm">No playlists saved yet.</p>
+						<p className="text-muted-foreground text-sm">{t("music.live.playlistsEmpty")}</p>
 					)}
 				</div>
 			) : null}
@@ -430,13 +440,13 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 										})
 									}
 								>
-									Play
+									{t("music.live.play")}
 								</Button>
 							</li>
 						))}
 					</ul>
 				) : (
-					<p className="text-muted-foreground text-sm">No playback history yet.</p>
+					<p className="text-muted-foreground text-sm">{t("music.live.historyEmpty")}</p>
 				)
 			) : null}
 
