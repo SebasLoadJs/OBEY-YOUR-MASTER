@@ -13,7 +13,7 @@ export interface EmojiEntry {
  * Verified IDs come from `client.application.emojis.fetch()` cross-referenced with `published-emojis.json`;
  * any entry without an `id` safely falls back to its Unicode `fallback`.
  */
-export const OBEY_EMOJIS = {
+export const EMOJIS = {
 	success: { id: "1571042392226668576", name: "obey_success_ebdc2124", fallback: theme.emoji.success },
 	error: { id: "1571042436275249342", name: "obey_error_c779ac6d", fallback: theme.emoji.error },
 	warning: { id: "1571042437382537297", name: "obey_warning_4ed9af58", fallback: theme.emoji.warning },
@@ -41,7 +41,7 @@ export const OBEY_EMOJIS = {
 	help: { id: "1571042561944981565", name: "obey_book_6d3c0c6d", fallback: "📚" },
 } as const satisfies Record<string, EmojiEntry>;
 
-export type ObeyEmojiKey = keyof typeof OBEY_EMOJIS;
+export type EmojiKey = keyof typeof EMOJIS;
 
 /** Textual emoji for embeds, messages, and headings (`<:name:id>` or `<a:name:id>` when published). */
 export function formatEmojiEntry(entry: EmojiEntry): string {
@@ -49,8 +49,8 @@ export function formatEmojiEntry(entry: EmojiEntry): string {
 	return entry.animated ? `<a:${entry.name}:${entry.id}>` : `<:${entry.name}:${entry.id}>`;
 }
 
-export function emojiText(key: ObeyEmojiKey): string {
-	return formatEmojiEntry(OBEY_EMOJIS[key]);
+export function emojiText(key: EmojiKey): string {
+	return formatEmojiEntry(EMOJIS[key]);
 }
 
 /** Component-safe emoji for buttons and select options (`{ id, name, animated }` or Unicode). */
@@ -59,6 +59,6 @@ export function resolveComponentEmoji(entry: EmojiEntry): ComponentEmojiResolvab
 	return { id: entry.id, name: entry.name, ...(entry.animated ? { animated: true } : {}) };
 }
 
-export function emojiComponent(key: ObeyEmojiKey): ComponentEmojiResolvable {
-	return resolveComponentEmoji(OBEY_EMOJIS[key]);
+export function emojiComponent(key: EmojiKey): ComponentEmojiResolvable {
+	return resolveComponentEmoji(EMOJIS[key]);
 }

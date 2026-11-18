@@ -5,7 +5,7 @@ export * from "./cardTable.util";
 export * from "./chanceArt.util";
 export * from "./gif.util";
 export * from "./musicCard.util";
-export * from "./obeyV6Templates.util";
+export * from "./templates.util";
 export * from "./playingCards.util";
 export * from "./rankCard.util";
 export * from "./rouletteTable.util";

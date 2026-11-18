@@ -1,11 +1,11 @@
 import { AttachmentBuilder } from "discord.js";
-import { renderObeyMusicV6, renderObeyWelcomeV6 } from "@lib/canvas/obeyV6Templates.util";
+import { renderMusicTemplate, renderWelcomeTemplate } from "@lib/canvas/templates.util";
 
 const UNREACHABLE = "http://127.0.0.1:1/avatar.png";
 
-describe("OBEY V6 Canvas templates", () => {
-	it("renders welcome and farewell V6 templates as PNG attachments", async () => {
-		const welcome = await renderObeyWelcomeV6({
+describe("Canvas templates", () => {
+	it("renders welcome and farewell templates as PNG attachments", async () => {
+		const welcome = await renderWelcomeTemplate({
 			displayName: "Sebas",
 			avatarUrl: UNREACHABLE,
 			serverName: "OBEY",
@@ -17,7 +17,7 @@ describe("OBEY V6 Canvas templates", () => {
 		const welcomeBytes = welcome?.attachment as Buffer;
 		expect([...welcomeBytes.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
 
-		const farewell = await renderObeyWelcomeV6({
+		const farewell = await renderWelcomeTemplate({
 			displayName: "Sebas",
 			avatarUrl: UNREACHABLE,
 			serverName: "OBEY",
@@ -28,8 +28,8 @@ describe("OBEY V6 Canvas templates", () => {
 		expect(farewell).toBeInstanceOf(AttachmentBuilder);
 	});
 
-	it("renders the V6 now-playing music card as a JPEG buffer", async () => {
-		const buffer = await renderObeyMusicV6({
+	it("renders the now-playing music card template as a JPEG buffer", async () => {
+		const buffer = await renderMusicTemplate({
 			title: "Test Track",
 			author: "Test Artist",
 			requester: "Sebas",

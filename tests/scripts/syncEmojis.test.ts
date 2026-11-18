@@ -1,6 +1,6 @@
-import { isExcludedOrPending, matchCatalogWithDiscord, normalizeEmojiName } from "../../scripts/syncObeyEmojis";
+import { isExcludedOrPending, matchCatalogWithDiscord, normalizeEmojiName } from "../../scripts/syncEmojis";
 
-describe("syncObeyEmojis", () => {
+describe("syncEmojis", () => {
 	it("normalizes legacy obey names and sha256 suffixes", () => {
 		expect(normalizeEmojiName("obey_play_70b55157")).toBe("play");
 		expect(normalizeEmojiName("A-autoplay")).toBe("autoplay");

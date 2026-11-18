@@ -1,9 +1,9 @@
-import { emojiComponent, emojiText, formatEmojiEntry, OBEY_EMOJIS, resolveComponentEmoji } from "@config/emojis";
+import { emojiComponent, emojiText, EMOJIS, formatEmojiEntry, resolveComponentEmoji } from "@config/emojis";
 
-describe("OBEY emoji registry", () => {
+describe("emoji registry", () => {
 	it("resolves every registered key to either a custom Discord emoji or its Unicode fallback", () => {
-		for (const key of Object.keys(OBEY_EMOJIS) as (keyof typeof OBEY_EMOJIS)[]) {
-			const entry: { id?: string; name: string; animated?: boolean; fallback: string } = OBEY_EMOJIS[key];
+		for (const key of Object.keys(EMOJIS) as (keyof typeof EMOJIS)[]) {
+			const entry: { id?: string; name: string; animated?: boolean; fallback: string } = EMOJIS[key];
 			const text = emojiText(key);
 			const component = emojiComponent(key);
 			if (entry.id) {

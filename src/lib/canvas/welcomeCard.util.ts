@@ -1,8 +1,8 @@
 import { loadImage } from "@napi-rs/canvas";
 import { type AttachmentBuilder } from "discord.js";
 import { createCanvas, drawAvatarOrInitial, roundedRect, toAttachment } from "@lib/canvas/canvas.util";
-import { renderObeyWelcomeV6 } from "@lib/canvas/obeyV6Templates.util";
 import { DISPLAY, drawText } from "@lib/canvas/text.util";
+import { renderWelcomeTemplate } from "@lib/canvas/templates.util";
 import { formatNumber } from "@lib/format/format.util";
 
 /** The join card: avatar, name, and which member they are. */
@@ -61,8 +61,8 @@ export function coverRect(
 
 export async function renderWelcomeCard(data: WelcomeCardData): Promise<AttachmentBuilder> {
 	if (!data.background) {
-		const v6 = await renderObeyWelcomeV6(data);
-		if (v6 !== null) return v6;
+		const rendered = await renderWelcomeTemplate(data);
+		if (rendered !== null) return rendered;
 	}
 
 	const canvas = createCanvas(WIDTH, HEIGHT);

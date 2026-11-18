@@ -12,7 +12,7 @@ import {
 import { DISPLAY, drawText } from "@lib/canvas/text.util";
 import { formatNumber } from "@lib/format/format.util";
 
-const V6_ROOT = path.resolve(process.cwd(), "assets/obey-v7/AB_Produccion/produccion-v6");
+const TEMPLATE_ROOT = path.resolve(process.cwd(), "assets/obey-v7/AB_Produccion/produccion-v6");
 
 interface RectSpec {
 	rect: [number, number, number, number];
@@ -77,8 +77,8 @@ function drawInRect(
 	});
 }
 
-/** Renders the approved V6 welcome or farewell template when assets are present on disk. */
-export async function renderObeyWelcomeV6(data: {
+/** Renders the welcome or farewell template when assets are present on disk. */
+export async function renderWelcomeTemplate(data: {
 	displayName: string;
 	avatarUrl: string;
 	serverName: string;
@@ -87,7 +87,7 @@ export async function renderObeyWelcomeV6(data: {
 	message?: string;
 }): Promise<AttachmentBuilder | null> {
 	const variant = data.variant ?? "welcome";
-	const dir = path.join(V6_ROOT, "welcome-farewell/canvas", variant);
+	const dir = path.join(TEMPLATE_ROOT, "welcome-farewell/canvas", variant);
 	const basePath = path.join(dir, `obey_${variant}_base.png`);
 	const overlayPath = path.join(dir, `obey_${variant}_avatar_overlay.png`);
 	const layoutPath = path.join(dir, `obey_${variant}_layout.json`);
@@ -116,8 +116,8 @@ export async function renderObeyWelcomeV6(data: {
 	return toAttachment(canvas, `${variant}.png`);
 }
 
-/** Renders the approved V6 now-playing music card when assets are present on disk. */
-export async function renderObeyMusicV6(data: {
+/** Renders the now-playing music card template when assets are present on disk. */
+export async function renderMusicTemplate(data: {
 	title: string;
 	author: string;
 	requester?: string;
@@ -125,7 +125,7 @@ export async function renderObeyMusicV6(data: {
 	queueTotal: number;
 	artwork: Buffer | null;
 }): Promise<Buffer | null> {
-	const dir = path.join(V6_ROOT, "music/canvas/now-playing");
+	const dir = path.join(TEMPLATE_ROOT, "music/canvas/now-playing");
 	const basePath = path.join(dir, "obey_music_base.png");
 	const layoutPath = path.join(dir, "obey_music_layout.json");
 
