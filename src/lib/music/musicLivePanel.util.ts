@@ -106,7 +106,7 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 			button({
 				id: customId(MUSIC_ID, "volume", String(Math.max(0, state.volume - 10)), userId),
 				label: "-10%",
-				emoji: "🔉",
+				emoji: emojiComponent("volumeDown"),
 				disabled: !playing || state.volume <= 0,
 			}),
 			button({
@@ -115,7 +115,7 @@ export function musicLivePanel(state: MusicPlayerSnapshot, userId: string, page 
 				emoji: emojiComponent("volume"),
 				disabled: !playing || state.volume >= 200,
 			}),
-			button({ id: customId(MUSIC_ID, "refresh", userId), label: "Refresh", emoji: "🔄" }),
+			button({ id: customId(MUSIC_ID, "refresh", userId), label: "Refresh", emoji: emojiComponent("unlock") }),
 		),
 	);
 	if (pages > 1) {

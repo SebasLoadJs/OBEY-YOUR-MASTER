@@ -1,4 +1,5 @@
 import { PermissionFlagsBits } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { defineCommand } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { embed, reply } from "@lib/discord";
@@ -30,8 +31,8 @@ export default defineCommand({
 					category: "info",
 					title: `Permissions for ${member.displayName}`,
 					fields: [
-						{ name: `✅ Granted (${granted.length})`, value: format(granted) },
-						{ name: `❌ Denied (${denied.length})`, value: format(denied) },
+						{ name: `${emojiText("success")} Granted (${granted.length})`, value: format(granted) },
+						{ name: `${emojiText("error")} Denied (${denied.length})`, value: format(denied) },
 					],
 					thumbnail: target.displayAvatarURL(),
 					footer: `${target.username} • ${target.id}`,

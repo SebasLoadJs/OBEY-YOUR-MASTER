@@ -1,4 +1,5 @@
 import { ChannelType, GuildExplicitContentFilter, GuildNSFWLevel, GuildVerificationLevel } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { defineCommand } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { embed, reply } from "@lib/discord";
@@ -41,7 +42,7 @@ export default defineCommand({
 					value: [
 						`📜 **Created** ${discordTime(guild.createdAt, "R")}`,
 						`💳 **ID** ${guild.id}`,
-						`👑 **Owner** <@${guild.ownerId}>`,
+						`${emojiText("crown")} **Owner** <@${guild.ownerId}>`,
 						`🌍 **Language** ${localeName(guild.preferredLocale)}`,
 						`💻 **Vanity URL** ${guild.vanityURLCode ?? "None"}`,
 					].join("\n"),
@@ -51,27 +52,31 @@ export default defineCommand({
 					value: [
 						`👀 **Explicit filter** ${titleCase(GuildExplicitContentFilter[guild.explicitContentFilter])}`,
 						`🔞 **NSFW level** ${titleCase(GuildNSFWLevel[guild.nsfwLevel])}`,
-						`🔒 **Verification** ${titleCase(GuildVerificationLevel[guild.verificationLevel])}`,
+						`${emojiText("lock")} **Verification** ${titleCase(GuildVerificationLevel[guild.verificationLevel])}`,
 					].join("\n"),
 					inline: true,
 				},
 				{
 					name: `Members (${formatNumber(guild.memberCount)})`,
-					value: [`👥 **People** ${formatNumber(humans)}`, `🤖 **Bots** ${formatNumber(bots)}`].join("\n"),
+					value: [
+						`${emojiText("roles")} **People** ${formatNumber(humans)}`,
+						`${emojiText("bot")} **Bots** ${formatNumber(bots)}`,
+					].join("\n"),
 					inline: true,
 				},
 				{
 					name: "Boosts",
-					value: [`📈 **Tier** ${guild.premiumTier}`, `💎 **Boosts** ${guild.premiumSubscriptionCount ?? 0}`].join(
-						"\n",
-					),
+					value: [
+						`${emojiText("chart")} **Tier** ${guild.premiumTier}`,
+						`${emojiText("boost")} **Boosts** ${guild.premiumSubscriptionCount ?? 0}`,
+					].join("\n"),
 					inline: true,
 				},
 				{
 					name: `Channels (${guild.channels.cache.size})`,
 					value: [
 						`💬 **Text** ${count(TEXT_TYPES)}`,
-						`🔊 **Voice** ${count(VOICE_TYPES)}`,
+						`${emojiText("volume")} **Voice** ${count(VOICE_TYPES)}`,
 						`🧵 **Threads** ${count(THREAD_TYPES)}`,
 						`📑 **Categories** ${count([ChannelType.GuildCategory])}`,
 					].join("\n"),
