@@ -52,6 +52,8 @@ export async function greetingFor(
 		serverName: member.guild.name,
 		memberCount: member.guild.memberCount,
 		background: settings?.background?.data ?? null,
+		accountCreatedAt: member.user.createdTimestamp,
+		...(member.joinedTimestamp !== null ? { joinedAt: member.joinedTimestamp } : {}),
 	});
 
 	return { content: message, files: [card], allowedMentions };

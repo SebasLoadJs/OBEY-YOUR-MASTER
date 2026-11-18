@@ -1,9 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Testify — the bot, and the dashboard it serves from the same process.
-# Build:  docker build -t testify .
-# Run:    docker compose up -d      (see docker-compose.yml and docs/hosting.md)
-# Or skip the build: every release is published as ghcr.io/kkkermit/testify for amd64 and arm64.
+# OBEY — Discord bot and web dashboard in one Node process.
 
 ARG NODE_VERSION=24-bookworm-slim
 
@@ -38,24 +35,11 @@ RUN npm run build:shared && npm run build:bot && npm run build:dashboard
 FROM node:${NODE_VERSION} AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-ARG TARGETARCH
 
-# Three things the OS has to provide:
-#   fonts — the cards bring their own Latin and Cyrillic in assets/fonts, and fall back to these for anything else:
-#     DejaVu for symbols, Noto Color Emoji for emoji, and WenQuanYi Zen Hei for Chinese, Japanese and Korean names.
-#   ffmpeg — only for sources that are not already Opus; most tracks are passed through untouched.
-#   yt-dlp — downloaded rather than installed from apt, whose build is far too old to track YouTube. The
-#     optional npm packages cannot help here: the installs below run with --ignore-scripts.
-RUN case "${TARGETARCH:-amd64}" in \
-		amd64) ytdlp=yt-dlp_linux ;; \
-		arm64) ytdlp=yt-dlp_linux_aarch64 ;; \
-		*) echo "yt-dlp publishes no build for ${TARGETARCH}" >&2; exit 1 ;; \
-	esac \
-	&& apt-get update \
-	&& apt-get install --no-install-recommends -y fonts-dejavu-core fonts-noto-color-emoji fonts-wqy-zenhei ffmpeg ca-certificates curl \
-	&& curl -fsSL "https://github.com/yt-dlp/yt-dlp/releases/latest/download/${ytdlp}" -o /usr/local/bin/yt-dlp \
-	&& chmod 0755 /usr/local/bin/yt-dlp \
-	&& /usr/local/bin/yt-dlp --version \
+# Cards use the bundled artwork and fonts, with system fallbacks for emoji and CJK glyphs.
+# NyxLink delegates playback to external Lavalink/NodeLink nodes; this image needs no local audio transcoder.
+RUN apt-get update \
+	&& apt-get install --no-install-recommends -y fonts-dejavu-core fonts-noto-color-emoji fonts-wqy-zenhei ca-certificates \
 	&& rm -rf /var/lib/apt/lists/*
 
 # The dashboard workspace is build-time only: at runtime the API serves its compiled assets as
@@ -69,6 +53,7 @@ RUN npm ci --omit=dev --ignore-scripts --workspace @testify/shared --include-wor
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/shared/dist ./shared/dist
 COPY --from=build /app/dashboard/dist ./dashboard/dist
+COPY --from=build /app/assets ./assets
 
 # `dist/api` resolves the SPA at ../../dashboard/dist, so the two must keep this layout.
 USER node

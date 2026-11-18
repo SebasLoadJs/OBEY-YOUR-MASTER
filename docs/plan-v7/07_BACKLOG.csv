@@ -25,7 +25,7 @@ F4-04,F4,Catálogo y búsqueda,F4-02,Track/artist/album con identidad estable,pe
 F4-05,F4,"Biblioteca, favoritos e historial",F4-04;F3-01,Datos y privacidad preservados,pendiente
 F4-06,F4,"Letras, filtros y autoplay",F4-02,Estados y capacidades correctos,pendiente
 F5-01,F5,Hono y OAuth,F1-02;F3-01,"Auth, CSRF, IDOR y contratos",pendiente
-F5-02,F5,Socket.IO y revisión de estado,F5-01;F4-02,Reconexión y concurrencia,pendiente
+F5-02,F5,Socket.IO y revisión de estado,F5-01;F4-02,Reconexión y concurrencia,en curso
 F5-03,F5,Rutas de módulos y compatibilidad,F5-01;F3-02,Rutas y permisos verificados,pendiente
 F6-01,F6,Next.js layouts y navegación,F5-01;F2-01,Rutas y sesión persistente,pendiente
 F6-02,F6,Design system y componentes,F2-01;F6-01,"Tokens, variantes y accesibilidad",pendiente

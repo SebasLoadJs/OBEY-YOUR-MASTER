@@ -43,8 +43,8 @@ export type MusicSource = (typeof MUSIC_SOURCES)[number];
 
 export type Query =
 	| { kind: "url"; url: string; source: MusicSource }
-	/** `named` when the reader chose the service themselves, with `yt:` or `sc:`. */
-	| { kind: "search"; terms: string; source: MusicSource; named?: boolean };
+	/** `named` when the reader chose the service themselves, e.g. `yt:`, `sc:`, `sp:`, `am:`, `dz:`. */
+	| { kind: "search"; terms: string; source: MusicSource; named?: boolean; nyxSource?: string };
 
 export interface Track {
 	/** Stable across a restart, so a panel left open still names the right thing. */

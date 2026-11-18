@@ -1,18 +1,18 @@
 {
-	"name": "testify",
+	"name": "obey",
 	"version": "2.4.4",
-	"description": "Self-hosted, all-in-one Discord bot in TypeScript: every command works as slash and prefix, with a web dashboard",
+	"description": "OBEY Discord bot and web dashboard with NyxLink music and real-time server controls",
 	"main": "dist/index.js",
 	"license": "MIT",
 	"author": "Kkermit",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Kkkermit/Testify.git"
+		"url": "git+https://github.com/melodiabl/OBEY-YOUR-MASTER.git"
 	},
 	"bugs": {
-		"url": "https://github.com/Kkkermit/Testify/issues"
+		"url": "https://github.com/melodiabl/OBEY-YOUR-MASTER/issues"
 	},
-	"homepage": "https://github.com/Kkkermit/Testify#readme",
+	"homepage": "https://github.com/melodiabl/OBEY-YOUR-MASTER#readme",
 	"keywords": [
 		"discord",
 		"discord-bot",
@@ -107,6 +107,7 @@
 		"pino-pretty": "13.2.0",
 		"prompts": "2.4.2",
 		"quickchart-js": "4.0.0",
+		"socket.io": "4.8.4",
 		"zod": "4.6.7"
 	},
 	"optionalDependencies": {
@@ -132,6 +133,7 @@
 		"lint-staged": "17.6.0",
 		"mongodb-memory-server": "11.3.0",
 		"prettier": "3.9.10",
+		"socket.io-client": "4.8.4",
 		"tsc-alias": "1.9.10",
 		"tsup": "9.0.0",
 		"tsx": "4.23.15",

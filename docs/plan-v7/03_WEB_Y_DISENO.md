@@ -6,18 +6,18 @@ Una plataforma OBEY, no una colección de dashboards desconectados. Next.js App 
 
 ## Navegación y rutas objetivo
 
-| Área | Rutas propuestas | Interacciones y estados obligatorios |
-|---|---|---|
-| Pública | `/`, `/features`, `/commands`, `/status`, `/docs`, `/premium` | Invitación, búsqueda de comandos, estado real, idiomas; premium solo si existe oferta |
-| Descubrimiento | `/music`, `/music/explore`, `/music/search` | Para mí / En este servidor / Explorar, filtros, resultados paginados, búsqueda cancelable, fuente y error parcial |
-| Catálogo | `/music/tracks/[id]`, `/music/artists/[id]`, `/music/albums/[id]` | Abrir detalles sin detener audio, añadir/guardar, relacionar entidades, datos faltantes explícitos |
-| Studio | `/music/studio/[guildId]` | Selector de canal, sesión, cola, letras, filtros, portada, visualizador según modo, controles persistentes |
-| Biblioteca | `/library`, `/library/liked`, `/library/history`, `/library/playlists/[id]` | Guardar, eliminar, ordenar, edición, importación autorizada, privacidad |
-| Comunidad | `/community`, `/profile/[id]`, `/collections`, `/leaderboards` | XP, economía, insignias, reputación, colecciones, visibilidad configurable |
-| Servidores | `/servers`, `/servers/[guildId]`, `/servers/[guildId]/[module]` | Selector, resumen, permisos, configuración por módulo, auditoría y vista previa |
-| Estudio gráfico | `/studio/cards`, `/studio/welcome`, `/studio/profile` | Capas, campos dinámicos, undo/redo, preview, guardar, exportar y restaurar |
-| Cuenta | `/account`, `/account/privacy`, `/account/appearance` | Conexiones, idioma, temas, privacidad, cerrar sesión y gestión de datos |
-| Social opcional | `/activity`, `/play/quiz`, `/play/taste-match`, `/summary` | Salas compartidas, invitaciones explícitas, ranking y consentimiento; quiz solo con audio permitido |
+| Área            | Rutas propuestas                                                            | Interacciones y estados obligatorios                                                                              |
+| --------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Pública         | `/`, `/features`, `/commands`, `/status`, `/docs`, `/premium`               | Invitación, búsqueda de comandos, estado real, idiomas; premium solo si existe oferta                             |
+| Descubrimiento  | `/music`, `/music/explore`, `/music/search`                                 | Para mí / En este servidor / Explorar, filtros, resultados paginados, búsqueda cancelable, fuente y error parcial |
+| Catálogo        | `/music/tracks/[id]`, `/music/artists/[id]`, `/music/albums/[id]`           | Abrir detalles sin detener audio, añadir/guardar, relacionar entidades, datos faltantes explícitos                |
+| Studio          | `/music/studio/[guildId]`                                                   | Selector de canal, sesión, cola, letras, filtros, portada, visualizador según modo, controles persistentes        |
+| Biblioteca      | `/library`, `/library/liked`, `/library/history`, `/library/playlists/[id]` | Guardar, eliminar, ordenar, edición, importación autorizada, privacidad                                           |
+| Comunidad       | `/community`, `/profile/[id]`, `/collections`, `/leaderboards`              | XP, economía, insignias, reputación, colecciones, visibilidad configurable                                        |
+| Servidores      | `/servers`, `/servers/[guildId]`, `/servers/[guildId]/[module]`             | Selector, resumen, permisos, configuración por módulo, auditoría y vista previa                                   |
+| Estudio gráfico | `/studio/cards`, `/studio/welcome`, `/studio/profile`                       | Capas, campos dinámicos, undo/redo, preview, guardar, exportar y restaurar                                        |
+| Cuenta          | `/account`, `/account/privacy`, `/account/appearance`                       | Conexiones, idioma, temas, privacidad, cerrar sesión y gestión de datos                                           |
+| Social opcional | `/activity`, `/play/quiz`, `/play/taste-match`, `/summary`                  | Salas compartidas, invitaciones explícitas, ranking y consentimiento; quiz solo con audio permitido               |
 
 Rutas antiguas `/panel`, `/commands`, `/leaderboard`, `/status` se conservan o redirigen sin perder contexto. Cada ruta requiere contrato, permisos, loading, empty, error, retry y éxito. No mostrar módulos sin implementación como funcionales.
 
@@ -32,19 +32,19 @@ Rutas antiguas `/panel`, `/commands`, `/leaderboard`, `/status` se conservan o r
 
 ## Librerías aprobadas y política de adopción
 
-| Capa | Herramientas | Uso |
-|---|---|---|
-| Base | Next.js, React, Tailwind, shadcn/ui | Componentes accesibles y layout |
-| Catálogos | Once UI, React Bits, Magic UI, Aceternity UI | Seleccionar y adaptar componentes; registrar licencia y dependencia |
-| Movimiento | Motion, Motion Primitives, Rive, Lottie | Transiciones, estados, mascota; un motor general, formatos especializados solo donde aportan |
-| 3D | Three.js, React Three Fiber, Drei | Activity/escenarios, carga dinámica, fallback 2D |
-| Estado | Zustand, TanStack Query | UI local/global frente a caché de API, evitar dos colas |
-| Interacción | dnd kit, cmdk, Vaul, Embla, Floating UI | Ordenación, buscador, drawers, carruseles, flotantes; evitar duplicar primitivas ya instaladas |
-| Gráficos | Recharts, WaveSurfer, React Konva | Métricas, onda autorizada, editor gráfico |
-| UI auxiliar | Lucide, Iconify, Twemoji, Sonner | Iconos, marcas autorizadas, emoji, notificaciones |
-| Formularios y datos | React Hook Form, Zod, TanStack Table, TanStack Virtual, Tiptap | Configuración, tablas, listas, editor seguro |
-| Opcionales | React Grid Layout, Howler.js, PartyKit | Personalización, audio autorizado, colaboración; no duplicar Socket.IO sin necesidad |
-| Idiomas y calidad | next-intl o adaptador de i18next existente, Storybook, Playwright | Un catálogo semántico de traducciones, pruebas de componentes y recorridos |
+| Capa                | Herramientas                                                      | Uso                                                                                            |
+| ------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Base                | Next.js, React, Tailwind, shadcn/ui                               | Componentes accesibles y layout                                                                |
+| Catálogos           | Once UI, React Bits, Magic UI, Aceternity UI                      | Seleccionar y adaptar componentes; registrar licencia y dependencia                            |
+| Movimiento          | Motion, Motion Primitives, Rive, Lottie                           | Transiciones, estados, mascota; un motor general, formatos especializados solo donde aportan   |
+| 3D                  | Three.js, React Three Fiber, Drei                                 | Activity/escenarios, carga dinámica, fallback 2D                                               |
+| Estado              | Zustand, TanStack Query                                           | UI local/global frente a caché de API, evitar dos colas                                        |
+| Interacción         | dnd kit, cmdk, Vaul, Embla, Floating UI                           | Ordenación, buscador, drawers, carruseles, flotantes; evitar duplicar primitivas ya instaladas |
+| Gráficos            | Recharts, WaveSurfer, React Konva                                 | Métricas, onda autorizada, editor gráfico                                                      |
+| UI auxiliar         | Lucide, Iconify, Twemoji, Sonner                                  | Iconos, marcas autorizadas, emoji, notificaciones                                              |
+| Formularios y datos | React Hook Form, Zod, TanStack Table, TanStack Virtual, Tiptap    | Configuración, tablas, listas, editor seguro                                                   |
+| Opcionales          | React Grid Layout, Howler.js, PartyKit                            | Personalización, audio autorizado, colaboración; no duplicar Socket.IO sin necesidad           |
+| Idiomas y calidad   | next-intl o adaptador de i18next existente, Storybook, Playwright | Un catálogo semántico de traducciones, pruebas de componentes y recorridos                     |
 
 Instalar solo cuando una tarea lo necesita. Verificar versiones, licencias, SSR/client boundaries, React 19, tamaño de bundle y dependencias duplicadas. Rive/Lottie no requieren que OBEY programe en otro lenguaje. No añadir animaciones a cada tarjeta; movimiento comunica estado y respeta `prefers-reduced-motion`.
 

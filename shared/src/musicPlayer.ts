@@ -38,6 +38,8 @@ export interface MusicPlayerSnapshot {
 	paused: boolean;
 	volume: number;
 	loop: "none" | "track" | "queue";
+	autoPlay?: boolean;
+	filters?: string[];
 	playbackId?: string;
 	playbackRate?: number;
 	clockRunning?: boolean;

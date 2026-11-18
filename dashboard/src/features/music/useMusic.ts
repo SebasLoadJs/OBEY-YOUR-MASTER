@@ -13,9 +13,10 @@ import {
 	type MusicSettings,
 	newerMusicSnapshot,
 } from "@testify/shared";
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { io } from "socket.io-client";
 import { useDocumentMutation } from "@/hooks/useDocumentMutation";
-import { api } from "@/lib/api";
+import { api, readCsrfCookie } from "@/lib/api";
 import { keys } from "@/lib/queries";
 
 export type MusicPlayerAction =
@@ -61,45 +62,53 @@ export function useSaveMusic(guildId: string): UseMutationResult<MusicSettings, 
 	);
 }
 
-export function useMusicPlayer(guildId: string): UseQueryResult<MusicPlayerSnapshot> {
+export function useMusicPlayer(
+	guildId: string,
+): UseQueryResult<MusicPlayerSnapshot> & { realtime: "connecting" | "connected" | "disconnected" } {
 	const queryClient = useQueryClient();
-	const key = playerKey(guildId);
+	const key = useMemo(() => playerKey(guildId), [guildId]);
+	const [realtime, setRealtime] = useState<"connecting" | "connected" | "disconnected">("connecting");
 
 	useEffect(() => {
-		if (!guildId || typeof EventSource === "undefined") return;
-		const source = new EventSource(`/api/guilds/${guildId}/music/player/stream`, { withCredentials: true });
+		if (!guildId) return;
+		setRealtime("connecting");
+		const socket = io({
+			path: "/socket.io",
+			transports: ["websocket"],
+			withCredentials: true,
+			auth: { guildId, csrf: readCsrfCookie() },
+		});
+		socket.on("connect", () => {
+			setRealtime("connected");
+			void queryClient.invalidateQueries({ queryKey: key });
+		});
+		socket.on("disconnect", () => setRealtime("disconnected"));
+		socket.on("connect_error", () => setRealtime("disconnected"));
 
-		source.addEventListener("state", (event) => {
-			try {
-				const incoming = JSON.parse((event as MessageEvent<string>).data) as MusicPlayerSnapshot;
-				queryClient.setQueryData<MusicPlayerSnapshot>(key, (current) => newerMusicSnapshot(current ?? null, incoming));
-			} catch {
-				// Ignore malformed SSE payloads and keep current snapshot.
-			}
+		socket.on("music:state", (incoming: MusicPlayerSnapshot) => {
+			queryClient.setQueryData<MusicPlayerSnapshot>(key, (current) => newerMusicSnapshot(current ?? null, incoming));
 		});
 
-		source.addEventListener("tick", (event) => {
-			try {
-				const tick = JSON.parse((event as MessageEvent<string>).data) as MusicPlayerTick;
-				queryClient.setQueryData<MusicPlayerSnapshot>(key, (current) => {
-					const result = applyMusicTick(current ?? null, tick);
-					if (result.kind === "applied") return result.snapshot;
-					queueMicrotask(() => void queryClient.invalidateQueries({ queryKey: key }));
-					return current;
-				});
-			} catch {
-				// Ignore malformed tick payloads.
-			}
+		socket.on("music:tick", (tick: MusicPlayerTick) => {
+			queryClient.setQueryData<MusicPlayerSnapshot>(key, (current) => {
+				const result = applyMusicTick(current ?? null, tick);
+				if (result.kind === "applied") return result.snapshot;
+				queueMicrotask(() => void queryClient.invalidateQueries({ queryKey: key }));
+				return current;
+			});
 		});
 
-		return () => source.close();
+		return () => {
+			socket.disconnect();
+		};
 	}, [guildId, key, queryClient]);
 
-	return useQuery({
+	const query = useQuery({
 		queryKey: key,
 		queryFn: () => api.get<MusicPlayerSnapshot>(`/guilds/${guildId}/music/player`),
 		retry: false,
 	});
+	return { ...query, realtime };
 }
 
 export function useMusicAction(

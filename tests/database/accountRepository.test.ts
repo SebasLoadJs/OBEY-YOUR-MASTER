@@ -24,10 +24,14 @@ import { Idea, IdeaSettingsConfig } from "@database/models/idea.schema";
 import { MemberDays, MemberMoves } from "@database/models/insights.schema";
 import { InviteJoin, InviteSettingsConfig } from "@database/models/invite.schema";
 import { UserLevel } from "@database/models/levelling.schema";
+import { LikedSongsModel } from "@database/models/likedSongs.schema";
 import { Lottery } from "@database/models/lottery.schema";
 import { ModCaseEntry, ModCaseSettings } from "@database/models/modCase.schema";
 import { Blacklist, DmLog, Softban, WarnLadderConfig, Warnings } from "@database/models/moderation.schema";
 import { ModmailSettingsConfig, ModmailThread } from "@database/models/modmail.schema";
+import { MusicHistoryModel } from "@database/models/musicHistory.schema";
+import { MusicPlaylistModel } from "@database/models/musicPlaylist.schema";
+import { MusicSessionModel } from "@database/models/musicSession.schema";
 import { MusicSettingsConfig } from "@database/models/musicSettings.schema";
 import { BotNotice, NoticeReader } from "@database/models/notice.schema";
 import { Profile } from "@database/models/profile.schema";
@@ -94,7 +98,7 @@ const NOT_A_PERSON = new Set([
 	"warnId",
 ]);
 
-const MAY_HOLD_A_PERSON = /(?:Id|Ids|By|Voters)$|^players$/;
+const MAY_HOLD_A_PERSON = /(?:Id|Ids|By|Voters)$|^players$|^requester$/;
 
 function personPaths(schema: Schema, prefix = ""): string[] {
 	const found: string[] = [];
@@ -172,6 +176,8 @@ const THEIRS = [
 	MemberDays,
 	MemberMoves,
 	ModmailThread,
+	LikedSongsModel,
+	MusicPlaylistModel,
 	NoticeReader,
 	PendingVerify,
 	Profile,
@@ -193,6 +199,12 @@ describeWithMongo("eraseUserData", () => {
 			]),
 			DmLog.collection.insertOne({ messageId: "1", authorId: PERSON, content: "hello" }),
 			ModmailThread.collection.insertOne({ guildId: GUILD, userId: OTHER, closedBy: PERSON }),
+			MusicHistoryModel.collection.insertOne({ guildId: GUILD, uri: "https://example.com/track", requester: PERSON }),
+			MusicSessionModel.collection.insertOne({
+				guildId: GUILD,
+				currentTrack: { requester: PERSON },
+				queue: [{ requester: PERSON }, { requester: OTHER }],
+			}),
 			InviteJoin.collection.insertMany([
 				{ guildId: GUILD, memberId: PERSON, inviterId: OTHER },
 				{ guildId: GUILD, memberId: OTHER, inviterId: PERSON, inviterName: "person" },
@@ -307,6 +319,13 @@ describeWithMongo("eraseUserData", () => {
 		]);
 		expect(await Appeal.collection.findOne({ userId: OTHER })).toMatchObject({ decidedBy: null, decidedByName: null });
 		expect(await ModmailThread.collection.findOne({ userId: OTHER })).toMatchObject({ closedBy: null });
+		expect(await MusicHistoryModel.collection.findOne({ guildId: GUILD })).toMatchObject({
+			requester: DELETED_USER_ID,
+		});
+		expect(await MusicSessionModel.collection.findOne({ guildId: GUILD })).toMatchObject({
+			currentTrack: { requester: DELETED_USER_ID },
+			queue: [{ requester: DELETED_USER_ID }, { requester: OTHER }],
+		});
 		expect(await InviteJoin.collection.countDocuments({ memberId: PERSON })).toBe(0);
 		expect(await DashboardAccess.collection.findOne({ userId: OTHER })).toMatchObject({
 			addedBy: DELETED_USER_ID,

@@ -2,17 +2,17 @@
 
 ## 1. Estado observado del repositorio
 
-| Sistema | OBEY actual | Testify v2.4.4 |
-|---|---|---|
-| Runtime | JavaScript, discord.js ^14.18.0, Node >=22.23.4 | TypeScript, discord.js 14.28.1, Node >=24.11.0 |
-| Entrada | `index.js`, `bot/runtime`, `commands`, `slashCommands` | `src/index.ts`, `src/core`, `src/commands` |
-| Frontend | `frontend/`, Next ^15.5.12, React ^19.1.0, Tailwind 4 | `dashboard/`, React 19, Vite 8, React Router 7, Tailwind 4 |
-| API | Express 4, `api/routes/`, Socket.IO | Hono 4, `src/api/routes`, `@hono/node-server` |
-| Datos | Mongoose 8.24.9, `database/schemas` | Mongoose 8.24.8, `src/database/models` y repositorios |
-| Música | NyxLink 0.1.0-dev.2, servicios y catálogo propios | Motor musical diferente; no sustituir el de OBEY |
-| Trabajo asíncrono | BullMQ declarado | Revisar integración, no asumir equivalencia |
-| Logs | Consola presente | Pino, Pino Pretty |
-| Tests | Node test; tres archivos en `test/` en árbol consultado | Jest, 462 rutas de test detectadas |
+| Sistema           | OBEY actual                                             | Testify v2.4.4                                             |
+| ----------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
+| Runtime           | JavaScript, discord.js ^14.18.0, Node >=22.23.4         | TypeScript, discord.js 14.28.1, Node >=24.11.0             |
+| Entrada           | `index.js`, `bot/runtime`, `commands`, `slashCommands`  | `src/index.ts`, `src/core`, `src/commands`                 |
+| Frontend          | `frontend/`, Next ^15.5.12, React ^19.1.0, Tailwind 4   | `dashboard/`, React 19, Vite 8, React Router 7, Tailwind 4 |
+| API               | Express 4, `api/routes/`, Socket.IO                     | Hono 4, `src/api/routes`, `@hono/node-server`              |
+| Datos             | Mongoose 8.24.9, `database/schemas`                     | Mongoose 8.24.8, `src/database/models` y repositorios      |
+| Música            | NyxLink 0.1.0-dev.2, servicios y catálogo propios       | Motor musical diferente; no sustituir el de OBEY           |
+| Trabajo asíncrono | BullMQ declarado                                        | Revisar integración, no asumir equivalencia                |
+| Logs              | Consola presente                                        | Pino, Pino Pretty                                          |
+| Tests             | Node test; tres archivos en `test/` en árbol consultado | Jest, 462 rutas de test detectadas                         |
 
 La presencia de una dependencia, archivo o ruta no demuestra que una función esté estable en producción. Generar catálogo mediante el registro real, no con cifras de ROADMAP históricas.
 
@@ -24,26 +24,26 @@ Desactivar el motor musical de Testify mediante sus mecanismos de feature flags 
 
 ## 3. Mapa de capacidades (candidatos, no paridad validada)
 
-| Módulo | OBEY: fuente | Testify: fuente | Decisión inicial |
-|---|---|---|---|
-| Música y cola | `services/music/`, `api/routes/music.js`, `frontend/components/music/` | `src/lib/music/`, `src/commands/music/` | Conservar OBEY; importar ideas UI y tests adaptados, no su motor |
-| Biblioteca e historial | `LikedSongsSchema`, `MusicHistorySchema`, `MusicPlaylistSchema`, `TrackStatsSchema` | Revisar cobertura | Conservar y ampliar contratos |
-| Moderación | `services/moderation`, `ModerationSchema`, `ModerationCounterSchema`, `NotesSchema` | `src/commands/moderation`, `src/lib/moderation`, `modCase.schema.ts`, `appeal.schema.ts` | Adoptar Testify; preservar IDs y casos, integrar apelaciones si faltan |
-| AutoMod/seguridad | `bot/features/anti_nuke.js`, `antispam.js`, `antilinks.js`, `BlacklistSchema` | `antiLink`, `raid`, verificación y acciones AutoMod | Conservar capacidades más fuertes tras pruebas; no reducir protección |
-| Tickets | `services/tickets`, `TicketSchema`, `api/routes/tickets.js` | `src/commands/tickets`, `tickets.schema.ts` | Adaptar flujos y transcripciones sin perder tickets abiertos |
-| Economía | `services/economy`, `EconomySchema` | `src/commands/economy`, `economy.schema.ts`, repositorios | Adaptar lógica; preservar saldos, moneda, inventario y reglas |
-| Casino y minijuegos | `commands/MiniGames`, `services/games` | `src/commands/casino`, `games`, esquemas correspondientes | Opcional, moneda virtual no convertible; revisar reglas y controles |
-| Niveles | `RankingSchema`, `slashCommands/Rank` | `levelling.schema.ts`, `src/commands/levelling` | Conservar XP y rangos, evaluar motor |
-| Perfil | `UserProfileSchema`, `services/cards` | `profile.schema.ts`, renderizadores | Conservar Canvas V6, adaptar preferencias y datos |
-| Bienvenida/despedida | `services/welcome`, `api/routes/welcome.js` | `welcome.schema.ts`, `goodbye.schema.ts`, `src/lib/welcome` | Conservar Canvas aprobados; reutilizar configuración si aporta paridad |
-| Roles, J2C, invitaciones | `JTCSchema`, `InviteSchema`, `bot/features/` | `roleMenu`, `autoRole`, `tempVoice`, `invite` | Comparar permisos y estados antes de adoptar |
-| Giveaways, cumpleaños | `GiveawaySchema`, `BirthdaySchema` | `giveaway.schema.ts`, `birthday.schema.ts` | Evitar jobs duplicados y anuncios repetidos |
-| Logs y auditoría | `services/logs`, `api/routes/logs.js` | `auditLog`, `logHistory`, `dashboardAudit` | Mantener diseño propio; mejorar trazabilidad |
-| Configuración | `GuildSchema`, `api/routes/config.js` | `botSettings`, `prefix`, `commandToggles` | Un contrato por módulo y migración de settings |
-| Colecciones/anime | `slashCommands/Anime`, `services/games` | Inspeccionar capacidades reales | OBEY propio; YueBot/Mudae como referencias, no incorporar AGPL sin aceptar obligaciones |
-| Builder del servidor | `api/routes/builder.js`, `Architect*Schema` | No equiparado | Conservar sin renombrar sus contratos públicos |
-| Notificaciones, plantillas, sticky | `services/templates`, `services/sticky`, `services/jobs`, `social_log` | `notice`, `scheduledMessage`, `sticky`, `reminder` | Evaluar reemplazo por funcionalidad, no por nombre |
-| Web pública, comandos y estado | `frontend/app/commands`, `status`, `leaderboard`, `design` | Dashboard y documentación | Mantener Next; portar funcionalidad y no rutas internas ciegamente |
+| Módulo                             | OBEY: fuente                                                                        | Testify: fuente                                                                          | Decisión inicial                                                                        |
+| ---------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Música y cola                      | `services/music/`, `api/routes/music.js`, `frontend/components/music/`              | `src/lib/music/`, `src/commands/music/`                                                  | Conservar OBEY; importar ideas UI y tests adaptados, no su motor                        |
+| Biblioteca e historial             | `LikedSongsSchema`, `MusicHistorySchema`, `MusicPlaylistSchema`, `TrackStatsSchema` | Revisar cobertura                                                                        | Conservar y ampliar contratos                                                           |
+| Moderación                         | `services/moderation`, `ModerationSchema`, `ModerationCounterSchema`, `NotesSchema` | `src/commands/moderation`, `src/lib/moderation`, `modCase.schema.ts`, `appeal.schema.ts` | Adoptar Testify; preservar IDs y casos, integrar apelaciones si faltan                  |
+| AutoMod/seguridad                  | `bot/features/anti_nuke.js`, `antispam.js`, `antilinks.js`, `BlacklistSchema`       | `antiLink`, `raid`, verificación y acciones AutoMod                                      | Conservar capacidades más fuertes tras pruebas; no reducir protección                   |
+| Tickets                            | `services/tickets`, `TicketSchema`, `api/routes/tickets.js`                         | `src/commands/tickets`, `tickets.schema.ts`                                              | Adaptar flujos y transcripciones sin perder tickets abiertos                            |
+| Economía                           | `services/economy`, `EconomySchema`                                                 | `src/commands/economy`, `economy.schema.ts`, repositorios                                | Adaptar lógica; preservar saldos, moneda, inventario y reglas                           |
+| Casino y minijuegos                | `commands/MiniGames`, `services/games`                                              | `src/commands/casino`, `games`, esquemas correspondientes                                | Opcional, moneda virtual no convertible; revisar reglas y controles                     |
+| Niveles                            | `RankingSchema`, `slashCommands/Rank`                                               | `levelling.schema.ts`, `src/commands/levelling`                                          | Conservar XP y rangos, evaluar motor                                                    |
+| Perfil                             | `UserProfileSchema`, `services/cards`                                               | `profile.schema.ts`, renderizadores                                                      | Conservar Canvas V6, adaptar preferencias y datos                                       |
+| Bienvenida/despedida               | `services/welcome`, `api/routes/welcome.js`                                         | `welcome.schema.ts`, `goodbye.schema.ts`, `src/lib/welcome`                              | Conservar Canvas aprobados; reutilizar configuración si aporta paridad                  |
+| Roles, J2C, invitaciones           | `JTCSchema`, `InviteSchema`, `bot/features/`                                        | `roleMenu`, `autoRole`, `tempVoice`, `invite`                                            | Comparar permisos y estados antes de adoptar                                            |
+| Giveaways, cumpleaños              | `GiveawaySchema`, `BirthdaySchema`                                                  | `giveaway.schema.ts`, `birthday.schema.ts`                                               | Evitar jobs duplicados y anuncios repetidos                                             |
+| Logs y auditoría                   | `services/logs`, `api/routes/logs.js`                                               | `auditLog`, `logHistory`, `dashboardAudit`                                               | Mantener diseño propio; mejorar trazabilidad                                            |
+| Configuración                      | `GuildSchema`, `api/routes/config.js`                                               | `botSettings`, `prefix`, `commandToggles`                                                | Un contrato por módulo y migración de settings                                          |
+| Colecciones/anime                  | `slashCommands/Anime`, `services/games`                                             | Inspeccionar capacidades reales                                                          | OBEY propio; YueBot/Mudae como referencias, no incorporar AGPL sin aceptar obligaciones |
+| Builder del servidor               | `api/routes/builder.js`, `Architect*Schema`                                         | No equiparado                                                                            | Conservar sin renombrar sus contratos públicos                                          |
+| Notificaciones, plantillas, sticky | `services/templates`, `services/sticky`, `services/jobs`, `social_log`              | `notice`, `scheduledMessage`, `sticky`, `reminder`                                       | Evaluar reemplazo por funcionalidad, no por nombre                                      |
+| Web pública, comandos y estado     | `frontend/app/commands`, `status`, `leaderboard`, `design`                          | Dashboard y documentación                                                                | Mantener Next; portar funcionalidad y no rutas internas ciegamente                      |
 
 Para cada fila, inventariar comando slash/prefix, botones, eventos, jobs, API, pantalla, modelo, índices, dependencias, licencia y activos. Marcar cada capacidad `verificada`, `falla`, `parcial`, `sin prueba`, `deprecada aprobada`. No retirar funcionalidades sin aprobación.
 

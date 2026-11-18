@@ -96,11 +96,14 @@ export async function sendGoodbye(client: TestifyClient, member: GuildMember | P
 		});
 		const card = await renderWelcomeCard({
 			displayName: member.user.username,
-			avatarUrl: member.user.displayAvatarURL({ size: 512 }),
+			avatarUrl: member.user.displayAvatarURL({ extension: "png", size: 512 }),
 			serverName: member.guild.name,
 			memberCount: member.guild.memberCount,
 			variant: "farewell",
 			message,
+			accountCreatedAt: member.user.createdTimestamp,
+			...(member.joinedTimestamp !== null ? { joinedAt: member.joinedTimestamp } : {}),
+			leftAt: Date.now(),
 		}).catch(() => null);
 		if (card !== null) {
 			payload.files = [card];

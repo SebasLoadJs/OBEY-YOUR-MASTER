@@ -1,4 +1,3 @@
-import { LEVELLING } from "@config/constants";
 import { type LevelReward, type LevelSettings, type XpBoost } from "@database/models/levelling.schema";
 import { type LevelConfig } from "@lib/levelling/levelling.types";
 import { LEVEL_LIMITS } from "@testify/shared";
@@ -105,24 +104,7 @@ function unique(values: string[]): string[] {
 	return [...new Set(values)];
 }
 
-interface LevelProgress {
-	level: number;
-	xp: number;
-	progress: number;
-	/** XP the current level costs, from its floor to the next one. */
-	needed: number;
-	/** 0 to 1, for drawing a bar. */
-	fraction: number;
-}
-
-export function progressOf(xp: number, level: number): LevelProgress {
-	const floor = LEVELLING.xpForLevel(level);
-	const ceiling = LEVELLING.xpForLevel(level + 1);
-	const needed = Math.max(1, ceiling - floor);
-	const progress = Math.max(0, Math.min(needed, xp - floor));
-
-	return { level, xp, progress, needed, fraction: progress / needed };
-}
+export { progressOf } from "@lib/format/levelProgress.util";
 
 /** A role already boosting has its multiplier replaced rather than gaining a second entry. */
 export function withBoost(boosts: XpBoost[], roleId: string, multiplier: number): XpBoost[] {

@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import { streamSSE } from "hono/streaming";
 import { z } from "zod";
 import { auditSettings } from "@api/audit";
 import { type ApiBindings, guildIdOf, guildOf } from "@api/context";
@@ -14,8 +13,14 @@ import {
 	listUserPlaylists,
 	toggleLikedSong,
 } from "@database/repositories/musicLibraryRepository";
-import { applyMusicSettings, fetchTrackLyrics, type MusicEngine, readMusicSettings } from "@lib/music";
-import { type MusicPlayerSnapshot, type MusicPlayerTick, type MusicPlayerTrack, musicPatch } from "@testify/shared";
+import {
+	applyMusicSettings,
+	fetchTrackLyrics,
+	MUSIC_FILTER_PRESETS,
+	type MusicEngine,
+	readMusicSettings,
+} from "@lib/music";
+import { type MusicPlayerSnapshot, type MusicPlayerTrack, musicPatch } from "@testify/shared";
 
 const libraryTrackSchema = z.object({
 	trackId: z.string().trim().min(1).max(500),
@@ -57,30 +62,22 @@ const playerActionSchema = z.discriminatedUnion("action", [
 	z.object({ action: z.literal("remove"), position: z.number().int().min(1).max(500) }),
 	z.object({ action: z.literal("volume"), percent: z.number().int().min(0).max(200) }),
 	z.object({ action: z.literal("seek"), position: z.number().int().min(0) }),
+	z.object({ action: z.literal("replay") }),
+	z.object({ action: z.literal("jump"), position: z.number().int().min(1).max(500) }),
+	z.object({
+		action: z.literal("move"),
+		from: z.number().int().min(1).max(500),
+		to: z.number().int().min(1).max(500),
+	}),
+	z.object({ action: z.literal("autoplay"), enabled: z.boolean().optional() }),
+	z.object({ action: z.literal("filter"), preset: z.enum(MUSIC_FILTER_PRESETS) }),
 ]);
 
 function requireEngine(client: ApiBindings["Variables"]["client"]): MusicEngine {
-	if (client.musicEngine === null) {
+	if (!client.musicEngine) {
 		throw new ApiProblem(503, "music_unavailable", "Audio nodes are not configured on this bot.");
 	}
 	return client.musicEngine;
-}
-
-function tickFromSnapshot(snapshot: MusicPlayerSnapshot): MusicPlayerTick | null {
-	if (snapshot.current === null || snapshot.playbackId === undefined) return null;
-	return {
-		guildId: snapshot.guildId,
-		sessionId: snapshot.sessionId,
-		revision: snapshot.revision,
-		playbackId: snapshot.playbackId,
-		updatedAt: Date.now(),
-		elapsed: snapshot.current.elapsed,
-		length: snapshot.current.length,
-		status: snapshot.status,
-		paused: snapshot.paused,
-		clockRunning: snapshot.status === "playing",
-		playbackRate: 1,
-	};
 }
 
 function mapEngineError(error: unknown): ApiProblem {
@@ -176,41 +173,10 @@ music.get("/player", (context) => {
 	return context.json(engine.snapshot(guildIdOf(context)));
 });
 
-music.get("/player/stream", (context) => {
-	const engine = requireEngine(context.get("client"));
-	const guildId = guildIdOf(context);
-
-	return streamSSE(context, async (stream) => {
-		const sendState = async (snapshot: MusicPlayerSnapshot) => {
-			await stream.writeSSE({
-				event: "state",
-				id: `${snapshot.sessionId}:${String(snapshot.revision)}`,
-				data: JSON.stringify(snapshot),
-			});
-		};
-
-		await sendState(engine.snapshot(guildId));
-
-		let queue = Promise.resolve();
-		const unsubscribe = engine.subscribe((snapshot) => {
-			if (snapshot.guildId !== guildId) return;
-			queue = queue.then(() => sendState(snapshot)).catch(() => undefined);
-		});
-
-		const timer = setInterval(() => {
-			const tick = tickFromSnapshot(engine.snapshot(guildId));
-			if (tick?.status !== "playing") return;
-			queue = queue.then(() => stream.writeSSE({ event: "tick", data: JSON.stringify(tick) })).catch(() => undefined);
-		}, 1_000);
-
-		await new Promise<void>((resolve) => {
-			stream.onAbort(() => {
-				clearInterval(timer);
-				unsubscribe();
-				resolve();
-			});
-		});
-	});
+/** Socket.IO checks this route with the caller's cookies and CSRF token before joining a guild room. */
+music.post("/player/socket-authorize", (context) => {
+	requireEngine(context.get("client"));
+	return context.body(null, 204);
 });
 
 music.get("/player/search", async (context) => {
@@ -296,7 +262,7 @@ music.post("/player/action", async (context) => {
 					throw badRequest("Join a voice channel or provide a voiceChannelId to start playback.");
 				}
 				const channel = guild.channels.cache.get(voiceChannelId);
-				if (channel?.isVoiceBased() === false) {
+				if (channel?.isVoiceBased() !== true) {
 					throw badRequest("The selected channel is not a voice channel.");
 				}
 				snapshot = await engine.enqueue({
@@ -342,6 +308,21 @@ music.post("/player/action", async (context) => {
 				break;
 			case "seek":
 				snapshot = await engine.seek(guild.id, body.position);
+				break;
+			case "replay":
+				snapshot = await engine.replay(guild.id);
+				break;
+			case "jump":
+				snapshot = await engine.jump(guild.id, body.position);
+				break;
+			case "move":
+				snapshot = await engine.move(guild.id, body.from, body.to);
+				break;
+			case "autoplay":
+				snapshot = await engine.autoplay(guild.id, body.enabled);
+				break;
+			case "filter":
+				snapshot = await engine.filter(guild.id, body.preset);
 				break;
 		}
 		return context.json({ snapshot });

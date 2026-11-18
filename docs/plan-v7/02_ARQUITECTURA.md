@@ -77,12 +77,12 @@ Inspiración Testify: `defineCommand` con permisos, opciones, aliases, guildOnly
 
 ```ts
 interface BotModule {
-  id: string;
-  commands: readonly CommandDefinition[];
-  events?: readonly EventDefinition[];
-  interactions?: readonly InteractionDefinition[];
-  jobs?: readonly JobDefinition[];
-  dependsOn?: readonly string[];
+	id: string;
+	commands: readonly CommandDefinition[];
+	events?: readonly EventDefinition[];
+	interactions?: readonly InteractionDefinition[];
+	jobs?: readonly JobDefinition[];
+	dependsOn?: readonly string[];
 }
 ```
 
@@ -92,26 +92,28 @@ Orden: validar manifiesto y dependencias → cargar módulos → validar IDs ún
 
 JavaScript y TypeScript son válidos. Los ejemplos usan `.ts` y `.tsx`, pero el sufijo equivalente `.js`/`.jsx` es aceptable. No agregar otro lenguaje de aplicación.
 
-| Tipo | Convención | Ejemplo |
-|---|---|---|
-| Archivo de comando | kebab-case + sufijo | `now-playing.command.ts` |
-| Eventos | kebab-case + sufijo | `track-start.event.ts` |
-| Interacción | responsabilidad + tipo | `playback.button.ts`, `filters.menu.ts` |
-| Caso de uso | verbo + objeto | `add-track.use-case.ts` |
-| Servicio | nombre funcional | `metadata.service.ts` |
-| Manager (clase real) | PascalCase | `NodeManager.ts`, `SessionManager.ts` |
-| Repositorio | nombre de agregado | `playlist.repository.ts` |
-| Modelo | nombre de entidad | `music-session.schema.ts` |
-| Vista / Canvas | nombre de resultado | `player.view.ts`, `profile.canvas.ts` |
-| Contrato / tipos | nombre de dominio | `music.contract.ts`, `music.types.ts` |
-| Componentes React | PascalCase | `QueuePanel.tsx`, `TrackMenu.tsx` |
-| Hooks | camelCase | `usePlayerSession.ts` |
-| Estado | kebab-case | `player.store.ts` |
-| Prueba | mismo archivo + test | `playback.service.test.ts` |
+| Tipo                 | Convención             | Ejemplo                                 |
+| -------------------- | ---------------------- | --------------------------------------- |
+| Archivo de comando   | kebab-case + sufijo    | `now-playing.command.ts`                |
+| Eventos              | kebab-case + sufijo    | `track-start.event.ts`                  |
+| Interacción          | responsabilidad + tipo | `playback.button.ts`, `filters.menu.ts` |
+| Caso de uso          | verbo + objeto         | `add-track.use-case.ts`                 |
+| Servicio             | nombre funcional       | `metadata.service.ts`                   |
+| Manager (clase real) | PascalCase             | `NodeManager.ts`, `SessionManager.ts`   |
+| Repositorio          | nombre de agregado     | `playlist.repository.ts`                |
+| Modelo               | nombre de entidad      | `music-session.schema.ts`               |
+| Vista / Canvas       | nombre de resultado    | `player.view.ts`, `profile.canvas.ts`   |
+| Contrato / tipos     | nombre de dominio      | `music.contract.ts`, `music.types.ts`   |
+| Componentes React    | PascalCase             | `QueuePanel.tsx`, `TrackMenu.tsx`       |
+| Hooks                | camelCase              | `usePlayerSession.ts`                   |
+| Estado               | kebab-case             | `player.store.ts`                       |
+| Prueba               | mismo archivo + test   | `playback.service.test.ts`              |
 
 Usar `Logger`, `NodeManager`, `QueueManager` solo si aportan responsabilidad real; no duplicar managers de NyxLink. `index.ts` para exportaciones, no megacomandos. No `bot.js`, `helpers.ts`, `functions.ts`, `handler.ts` genéricos, ni `.util.ts` para servicios. Conservar filenames históricos mientras haya imports dependientes; mover junto a tests.
 
 ## 4. Hono y tiempo real
+
+**Estado de la nueva base (2026-11-18):** Socket.IO 4.8.4 comparte el servidor HTTP de Hono en `/socket.io` y acepta únicamente el transporte WebSocket. El navegador envía `guildId` y el token CSRF durante el handshake. Antes de entrar en la sala `music:<guildId>`, el servidor comprueba la sesión y el acceso mediante `POST /api/guilds/:guildId/music/player/socket-authorize`, que pasa por los middlewares de CSRF, blacklist, módulo activo y permisos de guild. Las emisiones `music:state` y `music:tick` llevan el contrato compartido `MusicPlayerSnapshot`/`MusicPlayerTick`. Cada reconexión recibe el snapshot actual y cada conexión revalida su acceso cada 30 segundos. Los controles continúan en `POST /api/guilds/:guildId/music/player/action`. Esta implementación está en verificación; no sustituye las pruebas reales de Discord y navegador.
 
 Usar Hono de Testify como backend objetivo desde el inicio; mantener Express solo en el OBEY anterior o en un adaptador temporal para rutas aún no migradas. Migrar autenticación y autorización de servidor antes de rutas sensibles. Hono no es servidor de audio ni ejecuta un cliente Discord remoto por sí solo. API separada y bot pueden hablar por adaptador local inicial o un bus autenticado (Redis/IPC) cuando se separen. Socket.IO se monta en servidor Node compatible; validar integración con el adaptador Hono o conservar servidor realtime separado. No reemplazar Socket.IO por WebSocket crudo sin necesidad.
 

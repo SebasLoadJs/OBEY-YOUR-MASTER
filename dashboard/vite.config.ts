@@ -32,6 +32,7 @@ export default defineConfig(({ command, mode }) => {
 			port: 5174,
 			// Same-origin in the browser, so session cookies need no CORS.
 			proxy: {
+				"/socket.io": { target: `http://localhost:${port}`, ws: true },
 				"/api": {
 					target: `http://localhost:${port}`,
 					/** One line per outage rather than a stack per refused request; Vite registers its own handler just after calling this, so the replacement waits a tick. */

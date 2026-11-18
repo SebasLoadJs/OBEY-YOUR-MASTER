@@ -10,6 +10,7 @@ import { refuseSwitchedOff } from "@api/middleware/features";
 import { RateLimiter, rateLimit } from "@api/middleware/rateLimit";
 import { securityHeaders } from "@api/middleware/security";
 import { loadSession } from "@api/middleware/session";
+import { attachMusicSocket } from "@api/musicSocket";
 import { oauthConfigFrom } from "@api/oauth";
 import { account } from "@api/routes/account";
 import { analytics } from "@api/routes/analytics";
@@ -220,6 +221,7 @@ export function startApi(client: TestifyClient, env: Env, options: ListenOptions
 	});
 
 	let server: Server | null = null;
+	let musicSocket: ReturnType<typeof attachMusicSocket> | null = null;
 	let retry: NodeJS.Timeout | null = null;
 	let closed = false;
 
@@ -234,9 +236,12 @@ export function startApi(client: TestifyClient, env: Env, options: ListenOptions
 			);
 			listening(info.port);
 		}) as Server;
+		if (env.DASHBOARD_ENABLED) musicSocket = attachMusicSocket(server, app, client);
 
 		// A Node server throws on an unhandled `error` event, so a busy port needs a listener here.
 		server.on("error", (error: NodeJS.ErrnoException) => {
+			void musicSocket?.close();
+			musicSocket = null;
 			if (remaining > 0 && worthRetrying(error)) {
 				client.logger.warn(
 					{ port: env.DASHBOARD_PORT, attemptsLeft: remaining },
@@ -263,6 +268,10 @@ export function startApi(client: TestifyClient, env: Env, options: ListenOptions
 			new Promise<void>((resolve) => {
 				closed = true;
 				if (retry !== null) clearTimeout(retry);
+				if (musicSocket !== null) {
+					void musicSocket.close().then(resolve);
+					return;
+				}
 				if (server === null) return resolve();
 
 				server.close(() => {

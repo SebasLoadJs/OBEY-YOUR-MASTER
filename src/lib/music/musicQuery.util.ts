@@ -5,12 +5,23 @@ const HOSTS: { pattern: RegExp; source: MusicSource }[] = [
 	{ pattern: /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i, source: "youtube" },
 	{ pattern: /(^|\.)soundcloud\.com$/i, source: "soundcloud" },
 	{ pattern: /(^|\.)spotify\.com$/i, source: "spotify" },
+	{ pattern: /(^|\.)(music\.apple\.com|deezer\.com)$/i, source: "other" },
 ];
 
-/** A search prefix a reader can type to force one service, mirroring yt-dlp's own `ytsearch:`. */
-const PREFIXES: { prefix: string; source: MusicSource }[] = [
+/** Search prefixes mapped cleanly to NyxLink sources alongside legacy `yt:` / `sc:` aliases. */
+const PREFIXES: { prefix: string; source: MusicSource; nyxSource?: string }[] = [
+	{ prefix: "ytmsearch:", source: "youtube", nyxSource: "youtubemusic" },
+	{ prefix: "ytsearch:", source: "youtube", nyxSource: "youtube" },
+	{ prefix: "spsearch:", source: "spotify", nyxSource: "spsearch" },
+	{ prefix: "amsearch:", source: "other", nyxSource: "amsearch" },
+	{ prefix: "dzsearch:", source: "other", nyxSource: "dzsearch" },
+	{ prefix: "scsearch:", source: "soundcloud", nyxSource: "soundcloud" },
+	{ prefix: "ytm:", source: "youtube", nyxSource: "youtubemusic" },
 	{ prefix: "yt:", source: "youtube" },
 	{ prefix: "sc:", source: "soundcloud" },
+	{ prefix: "sp:", source: "spotify", nyxSource: "spsearch" },
+	{ prefix: "am:", source: "other", nyxSource: "amsearch" },
+	{ prefix: "dz:", source: "other", nyxSource: "dzsearch" },
 ];
 
 export function sourceOfHost(hostname: string): MusicSource {
@@ -25,10 +36,18 @@ export function resolveQuery(raw: string): Query | null {
 	const url = asUrl(trimmed);
 	if (url !== null) return { kind: "url", url: url.toString(), source: sourceOfHost(url.hostname) };
 
-	for (const { prefix, source } of PREFIXES) {
-		if (trimmed.toLowerCase().startsWith(prefix)) {
+	const lower = trimmed.toLowerCase();
+	for (const { prefix, source, nyxSource } of PREFIXES) {
+		if (lower.startsWith(prefix)) {
 			const terms = trimmed.slice(prefix.length).trim();
-			return terms === "" ? null : { kind: "search", terms, source, named: true };
+			if (terms === "") return null;
+			return {
+				kind: "search",
+				terms,
+				source,
+				named: true,
+				...(nyxSource !== undefined ? { nyxSource } : {}),
+			};
 		}
 	}
 

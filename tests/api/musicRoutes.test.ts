@@ -171,6 +171,17 @@ describe("music player API routes", () => {
 		expect(errBody.error.code).toBe("music_no_player");
 	});
 
+	it("refuses an unknown voice channel before asking NyxLink to connect", async () => {
+		const { instance, engine } = makeApp(true);
+		const res = await instance.request(`/guilds/${GUILD}/music/player/action`, {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({ action: "play", query: "test song", voiceChannelId: "400000000000000099" }),
+		});
+		expect(res.status).toBe(400);
+		expect(engine.enqueue).not.toHaveBeenCalled();
+	});
+
 	it("serves history, likes, playlists, and lyrics", async () => {
 		const { instance } = makeApp(true);
 

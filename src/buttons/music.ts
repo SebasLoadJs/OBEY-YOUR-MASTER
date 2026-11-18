@@ -1,16 +1,24 @@
 import { type GuildMember, PermissionFlagsBits } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type ComponentInteraction, defineButton } from "@core/button";
+import { checkMusicControl, refusalText } from "@core/checks";
 import { UserFacingError } from "@core/errors";
 import { readerLanguage } from "@core/language";
+import { toggleLikedSong } from "@database/repositories/musicLibraryRepository";
 import {
 	applyMusicSettings,
+	buildLivePanelPayload,
+	enqueueCatalogTracks,
+	MUSIC_FILTER_PRESETS,
 	MUSIC_ID,
 	MUSIC_LIMITS,
-	musicLivePanel,
+	type MusicFilterPreset,
 	musicSystemPanel,
 	readMusicSettings,
+	recommendSimilarTracks,
 	requireMusicEngine,
 	sameNativeChannel,
+	toggleLiveLyrics,
 } from "@lib/music";
 import { recordsSettings } from "@lib/settings";
 
@@ -24,10 +32,16 @@ const PLAYER_ACTIONS = new Set([
 	"loop",
 	"shuffle",
 	"volume",
+	"autoplay",
+	"mix",
+	"filter",
+	"like",
+	"lyrics",
 	"page",
 	"refresh",
 ]);
 const NEXT_LOOP = { none: "track", track: "queue", queue: "none" } as const;
+const FILTER_SET = new Set<string>(MUSIC_FILTER_PRESETS);
 
 async function runSystemAction(interaction: ComponentInteraction, action: string): Promise<void> {
 	const guild = interaction.guild;
@@ -54,7 +68,6 @@ export default recordsSettings(
 	["music.update"],
 	defineButton({
 		id: MUSIC_ID,
-		ownerOnly: true,
 		async run(interaction, { client, action, args }) {
 			const guild = interaction.guild;
 			if (guild === null) return;
@@ -62,17 +75,72 @@ export default recordsSettings(
 				await runSystemAction(interaction, action);
 				return;
 			}
-			if (!interaction.isButton()) return;
-			if (!PLAYER_ACTIONS.has(action)) return;
+			if (!interaction.isMessageComponent() || !PLAYER_ACTIONS.has(action)) return;
+			const isFilterSelect = action === "filter" && interaction.isStringSelectMenu();
+			if (!isFilterSelect && !interaction.isButton()) return;
+
 			const engine = requireMusicEngine(client);
 			const snapshot = engine.snapshot(guild.id);
-			if (action !== "refresh" && action !== "page") {
-				if (snapshot.voiceChannelId === null || snapshot.status === "disconnected") {
-					throw new UserFacingError("Nothing is playing. Use `/play` to start something.");
+			const member = interaction.member as GuildMember;
+			const language = readerLanguage(interaction);
+			const es = language === "es";
+
+			if (action === "like") {
+				const current = snapshot.current;
+				if (current === null) {
+					throw new UserFacingError(es ? "No hay ninguna canción sonando." : "Nothing is playing right now.");
 				}
-				sameNativeChannel(snapshot, interaction.member as GuildMember);
+				const result = await toggleLikedSong(interaction.user.id, {
+					trackId: current.uri ?? `${current.title}:${current.author}`,
+					uri: current.uri ?? "",
+					title: current.title,
+					author: current.author,
+					artworkUrl: current.artworkUrl,
+					length: current.length,
+					sourceName: current.sourceName,
+				});
+				await interaction.reply({
+					content: result.liked
+						? `${emojiText("heart")} ${es ? `Añadida **${current.title}** a tus Favoritos.` : `Added **${current.title}** to your Liked Songs.`}`
+						: `${emojiText("heart")} ${es ? `Quitada **${current.title}** de tus Favoritos.` : `Removed **${current.title}** from your Liked Songs.`}`,
+					ephemeral: true,
+				});
+				return;
 			}
+
+			if (action !== "refresh" && action !== "page") {
+				const refusal = await checkMusicControl(client, {
+					userId: interaction.user.id,
+					guildId: guild.id,
+					member,
+				});
+				if (refusal !== null) throw new UserFacingError(refusalText(refusal));
+				if (snapshot.voiceChannelId === null || snapshot.status === "disconnected") {
+					throw new UserFacingError(
+						es
+							? "No hay nada sonando. Usa `/play` para empezar."
+							: "Nothing is playing. Use `/play` to start something.",
+					);
+				}
+				sameNativeChannel(snapshot, member);
+			}
+
+			if (action === "lyrics") {
+				await interaction.deferUpdate();
+				const started = await toggleLiveLyrics(interaction, client, engine, guild.id, language, true);
+				if (!started) {
+					await interaction
+						.followUp({
+							content: `${emojiText("lyrics")} ${es ? "Letras en vivo detenidas (o no disponibles)." : "Live karaoke lyrics stopped (or unavailable)."}`,
+							ephemeral: true,
+						})
+						.catch(() => undefined);
+				}
+				return;
+			}
+
 			let page = 0;
+			let note: string | undefined;
 			await interaction.deferUpdate();
 			switch (action) {
 				case "pause":
@@ -99,6 +167,61 @@ export default recordsSettings(
 				case "volume":
 					await engine.volume(guild.id, Number(args.at(0)));
 					break;
+				case "autoplay": {
+					const updated = await engine.autoplay(guild.id);
+					note =
+						updated.autoPlay === true
+							? es
+								? "Autoplay activado."
+								: "Autoplay enabled."
+							: es
+								? "Autoplay desactivado."
+								: "Autoplay disabled.";
+					break;
+				}
+				case "filter": {
+					if (!interaction.isStringSelectMenu()) return;
+					const preset = interaction.values[0];
+					if (preset === undefined || !FILTER_SET.has(preset)) return;
+					await engine.filter(guild.id, preset as MusicFilterPreset);
+					note =
+						preset === "clear"
+							? es
+								? "Filtros limpiados."
+								: "Cleared audio filters."
+							: es
+								? `Filtro actualizado: **${preset}**.`
+								: `Updated filter: **${preset}**.`;
+					break;
+				}
+				case "mix": {
+					const current = snapshot.current;
+					if (current === null) return;
+					const similar = await recommendSimilarTracks(client, { title: current.title, author: current.author }, 6);
+					if (similar.length === 0) {
+						await interaction
+							.followUp({
+								content: es
+									? "No encontré canciones similares en este momento."
+									: "Could not find similar tracks right now.",
+								ephemeral: true,
+							})
+							.catch(() => undefined);
+						return;
+					}
+					await enqueueCatalogTracks(client, {
+						guildId: guild.id,
+						member,
+						textChannelId: interaction.channelId,
+						requesterId: interaction.user.id,
+						tracks: similar,
+						limit: 6,
+					});
+					note = es
+						? `Añadidas ${String(similar.length)} canciones similares a la cola.`
+						: `Added ${String(similar.length)} similar tracks to the queue.`;
+					break;
+				}
 				case "page":
 					page = Number(args.at(0) ?? 0);
 					break;
@@ -108,7 +231,7 @@ export default recordsSettings(
 					return;
 			}
 			await interaction.editReply(
-				musicLivePanel(engine.snapshot(guild.id), interaction.user.id, page, undefined, readerLanguage(interaction)),
+				await buildLivePanelPayload(engine.snapshot(guild.id), interaction.user.id, page, note, language, client),
 			);
 		},
 	}),

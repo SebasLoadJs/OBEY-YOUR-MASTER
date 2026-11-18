@@ -117,6 +117,11 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 					<p className="text-muted-foreground text-xs">
 						{t("music.live.sessionMeta", { session: state.sessionId.slice(0, 8), revision: state.revision })}
 					</p>
+					{player.realtime !== "connected" ? (
+						<p role="status" className="text-muted-foreground text-xs">
+							{t("music.live.connecting")}
+						</p>
+					) : null}
 				</div>
 				<Badge>{state.status}</Badge>
 			</div>
@@ -155,11 +160,7 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 			)}
 
 			<div className="flex flex-wrap gap-2">
-				<Button
-					variant="secondary"
-					disabled={busy || !current}
-					onClick={() => action.mutate({ action: "previous" })}
-				>
+				<Button variant="secondary" disabled={busy || !current} onClick={() => action.mutate({ action: "previous" })}>
 					{t("music.live.previous")}
 				</Button>
 				<Button
@@ -287,7 +288,7 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 							style={{ backgroundImage: `url(${current.artworkUrl})` }}
 						/>
 					) : null}
-					<div className="relative max-h-64 space-y-1.5 overflow-y-auto text-sm">
+					<div className="relative max-h-64 space-y-2 overflow-y-auto text-sm">
 						{!current ? (
 							<p className="text-muted-foreground">{t("music.live.lyricsNeedTrack")}</p>
 						) : lyrics.isPending ? (

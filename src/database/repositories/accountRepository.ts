@@ -20,10 +20,14 @@ import { Idea, IdeaSettingsConfig } from "@database/models/idea.schema";
 import { MemberDays, MemberMoves } from "@database/models/insights.schema";
 import { InviteJoin, InviteSettingsConfig } from "@database/models/invite.schema";
 import { UserLevel } from "@database/models/levelling.schema";
+import { LikedSongsModel } from "@database/models/likedSongs.schema";
 import { Lottery } from "@database/models/lottery.schema";
 import { ModCaseEntry, ModCaseSettings } from "@database/models/modCase.schema";
 import { DmLog, Softban, WarnLadderConfig, Warnings } from "@database/models/moderation.schema";
 import { ModmailSettingsConfig, ModmailThread } from "@database/models/modmail.schema";
+import { MusicHistoryModel } from "@database/models/musicHistory.schema";
+import { MusicPlaylistModel } from "@database/models/musicPlaylist.schema";
+import { MusicSessionModel } from "@database/models/musicSession.schema";
 import { MusicSettingsConfig } from "@database/models/musicSettings.schema";
 import { BotNotice, NoticeReader } from "@database/models/notice.schema";
 import { Profile } from "@database/models/profile.schema";
@@ -88,6 +92,9 @@ export const ERASURE = {
 	modcasesettings: { updatedBy: "anonymise" },
 	modmailsettings: { updatedBy: "anonymise" },
 	modmailthreads: { userId: "delete", closedBy: "anonymise" },
+	LikedSongs: { userId: "delete", trackId: "keep" },
+	MusicHistory: { requester: "anonymise" },
+	MusicPlaylist: { userId: "delete" },
 	musicsettings: { updatedBy: "anonymise" },
 	noticereaders: { userId: "delete" },
 	Profile: { userId: "delete" },
@@ -145,6 +152,8 @@ export async function eraseUserData(userId: string): Promise<ErasedPost[]> {
 		MemberDays.deleteMany({ userId }).exec(),
 		MemberMoves.deleteMany({ userId }).exec(),
 		ModmailThread.deleteMany({ userId }).exec(),
+		LikedSongsModel.deleteMany({ userId }).exec(),
+		MusicPlaylistModel.deleteMany({ userId }).exec(),
 		NoticeReader.deleteMany({ userId }).exec(),
 		PendingVerify.deleteMany({ userId }).exec(),
 		Profile.deleteMany({ userId }).exec(),
@@ -160,6 +169,16 @@ export async function eraseUserData(userId: string): Promise<ErasedPost[]> {
 		Idea.updateMany({ decidedBy: userId }, { $set: { decidedBy: null, decidedByName: null } }).exec(),
 		Appeal.updateMany({ decidedBy: userId }, { $set: { decidedBy: null, decidedByName: null } }).exec(),
 		ModmailThread.updateMany({ closedBy: userId }, { $set: { closedBy: null } }).exec(),
+		MusicHistoryModel.updateMany({ requester: userId }, { $set: { requester: gone } }).exec(),
+		MusicSessionModel.updateMany(
+			{ "currentTrack.requester": userId },
+			{ $set: { "currentTrack.requester": gone } },
+		).exec(),
+		MusicSessionModel.updateMany(
+			{ "queue.requester": userId },
+			{ $set: { "queue.$[track].requester": gone } },
+			{ arrayFilters: [{ "track.requester": userId }] },
+		).exec(),
 		InviteJoin.updateMany({ inviterId: userId }, { $set: { inviterId: gone, inviterName: name } }).exec(),
 		Lottery.updateMany({ "entries.userId": userId }, { $pull: { entries: { userId } } }).exec(),
 		Lottery.updateMany(

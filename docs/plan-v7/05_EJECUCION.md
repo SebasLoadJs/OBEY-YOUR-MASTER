@@ -4,19 +4,19 @@ La elección de núcleo está cerrada: Testify. Cada fase contiene pruebas de ac
 
 ## Fases y gates
 
-| Fase | Trabajo | Gate de aceptación |
-|---|---|---|
-| F0 | Fijar revisión OBEY y Testify, inventario y respaldo | Revisiones, licencias, comandos, rutas, schemas, activos e incidencias identificados; restauración en staging |
-| F1 | Importar Testify 2.4.4, instalar con Node 24 y lockfile | Build, typecheck, lint y tests originales ejecutados; fallos documentados y resueltos; arranque con token de prueba |
-| F2 | Rebranding y núcleo modular | Identidad OBEY, traducciones, permisos, slash/prefix, registro sin duplicados, loader adaptado y tests |
-| F3 | Adaptar módulos multipropósito y migración de datos | Moderación, seguridad, logs, tickets, economía, niveles, roles, comunidad y sistemas OBEY conservados; reconciliación de datos |
-| F4 | NyxLink, catálogo, biblioteca | Motor Testify desactivado; Discord playback, failover, acciones confirmadas, búsqueda/álbum/artista y datos persistentes |
-| F5 | Hono, permisos y realtime | Contratos REST/socket, OAuth, aislamiento guild, reconexión, rutas antiguas compatibles |
-| F6 | Next.js y design system | Navegación y dashboard funcionales; componentes aprobados; pruebas UI y accesibilidad |
-| F7 | Music Studio | Cola, controles, navegación, biblioteca, letras, estados de error, sincronización multiusuario |
-| F8 | Comunidad, editor de tarjetas y experiencias sociales | Canvas V6, colecciones, estadísticas, diseño responsive y permisos |
-| F9 | Activity, quiz, audio personal autorizado | SDK y fuentes verificadas, pruebas específicas; si no hay autorización, función deshabilitada |
-| F10 | Operación y transición | CI verde, restauración probada, pruebas E2E, canary, rollback y aprobación explícita para producción |
+| Fase | Trabajo                                                 | Gate de aceptación                                                                                                             |
+| ---- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| F0   | Fijar revisión OBEY y Testify, inventario y respaldo    | Revisiones, licencias, comandos, rutas, schemas, activos e incidencias identificados; restauración en staging                  |
+| F1   | Importar Testify 2.4.4, instalar con Node 24 y lockfile | Build, typecheck, lint y tests originales ejecutados; fallos documentados y resueltos; arranque con token de prueba            |
+| F2   | Rebranding y núcleo modular                             | Identidad OBEY, traducciones, permisos, slash/prefix, registro sin duplicados, loader adaptado y tests                         |
+| F3   | Adaptar módulos multipropósito y migración de datos     | Moderación, seguridad, logs, tickets, economía, niveles, roles, comunidad y sistemas OBEY conservados; reconciliación de datos |
+| F4   | NyxLink, catálogo, biblioteca                           | Motor Testify desactivado; Discord playback, failover, acciones confirmadas, búsqueda/álbum/artista y datos persistentes       |
+| F5   | Hono, permisos y realtime                               | Contratos REST/socket, OAuth, aislamiento guild, reconexión, rutas antiguas compatibles                                        |
+| F6   | Next.js y design system                                 | Navegación y dashboard funcionales; componentes aprobados; pruebas UI y accesibilidad                                          |
+| F7   | Music Studio                                            | Cola, controles, navegación, biblioteca, letras, estados de error, sincronización multiusuario                                 |
+| F8   | Comunidad, editor de tarjetas y experiencias sociales   | Canvas V6, colecciones, estadísticas, diseño responsive y permisos                                                             |
+| F9   | Activity, quiz, audio personal autorizado               | SDK y fuentes verificadas, pruebas específicas; si no hay autorización, función deshabilitada                                  |
+| F10  | Operación y transición                                  | CI verde, restauración probada, pruebas E2E, canary, rollback y aprobación explícita para producción                           |
 
 El orden admite trabajo paralelo sin violar dependencias. No migrar todo el árbol al monorepo antes de que el núcleo funcione. Conservar código original de Testify cuando aporta valor, evitar refactor cosmético sin pruebas. Adoptar pnpm/Turborepo después de F1, en cambio separado y verificable.
 
@@ -24,18 +24,18 @@ El orden admite trabajo paralelo sin violar dependencias. No migrar todo el árb
 
 Mantener Jest existente de Testify y node:test de OBEY inicialmente; Vitest para paquetes nuevos solo si se justifica y sin perder suites. Playwright para flujos web; Testing Library, Storybook y pruebas visuales para UI; integración Mongo aislada y adaptador de audio simulado; pruebas reales aparte con credenciales de staging. Un test por regresión concreta. No convertir mocks en evidencia de audio real.
 
-| Área | Pruebas obligatorias |
-|---|---|
+| Área              | Pruebas obligatorias                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Loader y comandos | IDs/aliases únicos, disabled modules, permisos bot/usuario, defer/reply, slash/prefix equivalentes, errores localizados |
-| Moderación | Jerarquía, auto-objetivo, owner, casos, apelación, sanción temporal tras restart, logs sin datos innecesarios |
-| Seguridad | Anti-raid, anti-nuke, límites de API, abuso de botones, OAuth state, CSRF, IDOR, aislamiento de guild y usuario |
-| Tickets | Abrir/claim/cerrar, transcripción, roles, concurrencia, tickets previos conservados |
-| Economía/XP | Saldos, inventario, transferencias atómicas, cooldown, deduplicación, migración y ranking |
-| Bienvenida/perfil | Canvas V6 con datos dinámicos, fuentes, fallback, hashes, usuario sin avatar, textos largos, idiomas |
-| Música | Pruebas de 04_MUSICA, dos guilds, permisos DJ y equivalencia Discord/web |
-| API | Contrato Zod, autorización por recurso, paginación, límites, timeout, errores y revisiones |
-| UI | Desktop/móvil, teclado, foco, reduced motion, red lenta, vacío, error, retry, rutas y refresh, player persistente |
-| Operación | Restart, backup/restore, health, caída de nodo/Redis/Mongo, jobs idempotentes, rollback |
+| Moderación        | Jerarquía, auto-objetivo, owner, casos, apelación, sanción temporal tras restart, logs sin datos innecesarios           |
+| Seguridad         | Anti-raid, anti-nuke, límites de API, abuso de botones, OAuth state, CSRF, IDOR, aislamiento de guild y usuario         |
+| Tickets           | Abrir/claim/cerrar, transcripción, roles, concurrencia, tickets previos conservados                                     |
+| Economía/XP       | Saldos, inventario, transferencias atómicas, cooldown, deduplicación, migración y ranking                               |
+| Bienvenida/perfil | Canvas V6 con datos dinámicos, fuentes, fallback, hashes, usuario sin avatar, textos largos, idiomas                    |
+| Música            | Pruebas de 04_MUSICA, dos guilds, permisos DJ y equivalencia Discord/web                                                |
+| API               | Contrato Zod, autorización por recurso, paginación, límites, timeout, errores y revisiones                              |
+| UI                | Desktop/móvil, teclado, foco, reduced motion, red lenta, vacío, error, retry, rutas y refresh, player persistente       |
+| Operación         | Restart, backup/restore, health, caída de nodo/Redis/Mongo, jobs idempotentes, rollback                                 |
 
 ## CI y evidencia
 

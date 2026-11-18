@@ -27,6 +27,9 @@ export interface WelcomeCardData {
 	background?: Buffer | null;
 	variant?: "welcome" | "farewell";
 	message?: string;
+	accountCreatedAt?: number;
+	joinedAt?: number;
+	leftAt?: number;
 }
 
 interface WelcomeCardText {

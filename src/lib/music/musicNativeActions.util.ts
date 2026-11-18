@@ -1,16 +1,123 @@
-import { type GuildMember } from "discord.js";
+import { AttachmentBuilder, type GuildMember } from "discord.js";
+import { emojiText } from "@config/emojis";
+import { type BotLanguage } from "@config/languages";
 import { type TestifyClient } from "@core/client";
 import { type CommandInput } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { readerLanguage } from "@core/language";
+import { fetchPicture } from "@lib/canvas/canvas.util";
+import { renderMusicTemplate } from "@lib/canvas/templates.util";
+import { type ContainerMessage } from "@lib/discord/discord.types";
 import { reply } from "@lib/discord/reply.util";
-import { requestedQuery, voiceChannelOf } from "@lib/music/musicActions.util";
+import { truncate } from "@lib/format/format.util";
+import { type Query } from "@lib/music/music.types";
+import { voiceChannelOf } from "@lib/music/musicActions.util";
 import { type MusicEngine } from "@lib/music/musicEngine.util";
 import { musicLivePanel } from "@lib/music/musicLivePanel.util";
+import { resolveQuery } from "@lib/music/musicQuery.util";
 import { readMusicSources, withinSources } from "@lib/music/musicSources.util";
 import { type MusicPlayerSnapshot } from "@testify/shared";
 
 const panelWatches = new Map<string, () => void>();
+const canvasCache = new Map<string, Buffer>();
+const guildPanelNotes = new Map<string, { text: string; expiresAt: number }>();
+
+/** Stores a short-lived playback feedback note so asynchronous panel updates preserve it. */
+export function setGuildPanelNote(guildId: string, note: string, ttlMs = 15_000): void {
+	guildPanelNotes.set(guildId, { text: note, expiresAt: Date.now() + ttlMs });
+}
+
+function activeGuildPanelNote(guildId: string): string | undefined {
+	const entry = guildPanelNotes.get(guildId);
+	if (entry === undefined) return undefined;
+	if (entry.expiresAt <= Date.now()) {
+		guildPanelNotes.delete(guildId);
+		return undefined;
+	}
+	return entry.text;
+}
+
+/** Formats a user-facing notice naming what track or batch was played or added to the queue. */
+export function describeEnqueuedNotice(
+	before: Pick<MusicPlayerSnapshot, "active" | "current" | "queueTotal"> | null,
+	after: MusicPlayerSnapshot,
+	language: BotLanguage,
+	options?: { next?: boolean; fallbackTrack?: { title: string; author: string } },
+): string {
+	const es = language === "es";
+	const wasPlaying = before !== null && before.active && before.current !== null;
+	const beforeQueue = before?.queueTotal ?? 0;
+	const addedCount = Math.max(1, after.queueTotal - beforeQueue + (wasPlaying ? 0 : after.current !== null ? 1 : 0));
+	const picked = !wasPlaying
+		? (after.current ?? options?.fallbackTrack ?? null)
+		: options?.next === true
+			? (after.queue.at(0) ?? options.fallbackTrack ?? after.current)
+			: (options?.fallbackTrack ?? after.queue.at(-1) ?? after.current);
+	const author = picked !== null && picked.author.trim() !== "" ? ` — ${truncate(picked.author, 40)}` : "";
+	const label = picked !== null ? `**${truncate(picked.title, 60)}**${author}` : "";
+
+	if (addedCount > 1) {
+		return es
+			? `${emojiText("queue")} Añadidas **${String(addedCount)}** canciones a la cola${label ? ` (empezando por ${label})` : ""}.`
+			: `${emojiText("queue")} Added **${String(addedCount)}** tracks to the queue${label ? ` (starting with ${label})` : ""}.`;
+	}
+	if (wasPlaying) {
+		const pos = options?.next === true ? 1 : Math.max(1, after.queueTotal);
+		return es
+			? `${emojiText("queue")} Añadido a la cola (#${String(pos)}): ${label}`
+			: `${emojiText("queue")} Added to the queue (#${String(pos)}): ${label}`;
+	}
+	return es ? `${emojiText("playing")} Reproduciendo ahora: ${label}` : `${emojiText("playing")} Playing now: ${label}`;
+}
+
+function requesterName(raw: string | undefined, client?: TestifyClient): string {
+	const value = raw?.trim() ?? "";
+	if (!value) return "OBEY";
+	if (/^\d{17,20}$/.test(value)) {
+		return client?.users.cache.get(value)?.displayName ?? client?.users.cache.get(value)?.username ?? "OBEY";
+	}
+	return value;
+}
+
+async function renderPanelCard(snapshot: MusicPlayerSnapshot, client?: TestifyClient): Promise<Buffer | null> {
+	const current = snapshot.current;
+	if (current === null) return null;
+	const cacheKey = `${snapshot.playbackId ?? current.uri ?? current.title}:${String(snapshot.queueTotal)}`;
+	const hit = canvasCache.get(cacheKey);
+	if (hit !== undefined) return hit;
+
+	const artwork = current.artworkUrl ? await fetchPicture(current.artworkUrl, 2_000).catch(() => null) : null;
+	const card = await renderMusicTemplate({
+		title: current.title,
+		author: current.author,
+		requester: requesterName(current.requester, client),
+		sourceName: current.sourceName,
+		queueTotal: snapshot.queueTotal,
+		artwork,
+	}).catch(() => null);
+	if (card === null) return null;
+	if (canvasCache.size >= 30) {
+		const oldest = canvasCache.keys().next().value;
+		if (oldest !== undefined) canvasCache.delete(oldest);
+	}
+	canvasCache.set(cacheKey, card);
+	return card;
+}
+
+/** Builds the live panel payload together with the Canvas card when available. */
+export async function buildLivePanelPayload(
+	snapshot: MusicPlayerSnapshot,
+	userId: string,
+	page = 0,
+	note?: string,
+	language: BotLanguage = "en",
+	client?: TestifyClient,
+): Promise<ContainerMessage & { files: AttachmentBuilder[] }> {
+	const card = await renderPanelCard(snapshot, client);
+	const panel = musicLivePanel(snapshot, userId, page, note, language, card !== null);
+	const files = card === null ? [] : [new AttachmentBuilder(card, { name: "now-playing.jpg" })];
+	return { ...panel, files };
+}
 
 export function requireMusicEngine(client: TestifyClient): MusicEngine {
 	if (client.musicEngine === null) {
@@ -25,6 +132,13 @@ export function requireMusicPlayer(client: TestifyClient, guildId: string): Musi
 		throw new UserFacingError("Nothing is playing. Use `/play` to start something.");
 	}
 	return snapshot;
+}
+
+/** Native NyxLink query parser supporting direct links and search prefixes (Spotify, Apple Music, Deezer, YouTube, SoundCloud). */
+export function parseNativeQuery(raw: string): Query {
+	const query = resolveQuery(raw);
+	if (query === null) throw new UserFacingError("Say what to play — a link, or a few words to search for.");
+	return query;
 }
 
 export function sameNativeChannel(snapshot: MusicPlayerSnapshot, member: GuildMember): void {
@@ -50,14 +164,19 @@ export async function enqueueNative(
 	if (existing.voiceChannelId !== null && existing.status !== "disconnected") {
 		sameNativeChannel(existing, options.member);
 	}
-	const query = withinSources(requestedQuery(options.rawQuery), await readMusicSources());
+	const query = withinSources(parseNativeQuery(options.rawQuery), await readMusicSources());
+	const searchSource =
+		query.kind === "search"
+			? (query.nyxSource ??
+				(query.source === "youtube" ? "youtubemusic" : query.source === "soundcloud" ? "soundcloud" : undefined))
+			: undefined;
 	try {
 		return await engine.enqueue({
 			guildId: options.guildId,
 			voiceChannelId: channel.id,
 			textChannelId: options.textChannelId,
 			query: query.kind === "url" ? query.url : query.terms,
-			...(query.kind === "search" ? { source: query.source === "youtube" ? "youtubemusic" : query.source } : {}),
+			...(searchSource === undefined ? {} : { source: searchSource }),
 			requesterId: options.requesterId,
 			next: options.next,
 		});
@@ -78,8 +197,10 @@ export async function showNativePanel(
 	note?: string,
 	page = 0,
 ): Promise<void> {
+	const client = interaction.client as TestifyClient;
 	const language = readerLanguage(interaction);
-	await reply(interaction, musicLivePanel(snapshot, interaction.user.id, page, note, language));
+	if (note !== undefined) setGuildPanelNote(snapshot.guildId, note);
+	await reply(interaction, await buildLivePanelPayload(snapshot, interaction.user.id, page, note, language, client));
 	const channel = interaction.channel;
 	if (channel === null || !("messages" in channel)) return;
 	try {
@@ -95,7 +216,15 @@ export async function showNativePanel(
 				while (queued !== null) {
 					const next = queued;
 					queued = null;
-					await channel.messages.edit(message.id, musicLivePanel(next, interaction.user.id, page, undefined, language));
+					const payload = await buildLivePanelPayload(
+						next,
+						interaction.user.id,
+						page,
+						activeGuildPanelNote(next.guildId),
+						language,
+						client,
+					);
+					await channel.messages.edit(message.id, payload);
 				}
 			} catch {
 				unsubscribe();

@@ -101,6 +101,32 @@ async function main(): Promise<void> {
 			});
 			client.musicEngine = new MusicEngine(client.musicManager);
 			attachMusicSessionPersistence(client.musicEngine, client.logger);
+			const recordedPlaybacks = new Map<string, string>();
+			const activeVoiceChannels = new Map<string, string>();
+			client.musicEngine.subscribe((snapshot) => {
+				if (snapshot.status === "playing" && snapshot.current !== null && snapshot.playbackId !== undefined) {
+					if (recordedPlaybacks.get(snapshot.guildId) === snapshot.playbackId) return;
+					recordedPlaybacks.set(snapshot.guildId, snapshot.playbackId);
+					if (snapshot.voiceChannelId !== null) {
+						activeVoiceChannels.set(snapshot.guildId, snapshot.voiceChannelId);
+						const status = `${snapshot.current.title} — ${snapshot.current.author}`.slice(0, 120);
+						void client.rest
+							.put(`/channels/${snapshot.voiceChannelId}/voice-status`, { body: { status } })
+							.catch(() => undefined);
+					}
+					return;
+				}
+				if (snapshot.status === "disconnected" || snapshot.status === "idle") {
+					recordedPlaybacks.delete(snapshot.guildId);
+					const channelId = snapshot.voiceChannelId ?? activeVoiceChannels.get(snapshot.guildId);
+					if (channelId !== undefined) {
+						activeVoiceChannels.delete(snapshot.guildId);
+						void client.rest
+							.put(`/channels/${channelId}/voice-status`, { body: { status: "" } })
+							.catch(() => undefined);
+					}
+				}
+			});
 			report.note("done", "Audio nodes", `${String(nodes.filter((node) => node.enabled !== false).length)} configured`);
 		}
 	}

@@ -55,7 +55,7 @@ const guild = (path: string): string => `/guilds/:guildId/${path}`;
 export const BOT_FEATURES: Readonly<Record<BotFeature, BotFeatureParts>> = {
 	music: {
 		label: "Music",
-		commands: ["music", "play"],
+		commands: ["catalog", "music", "play"],
 		buttons: ["music", "musicadd"],
 		events: ["recoverMusic"],
 		routes: [guild("music"), "/control/music"],

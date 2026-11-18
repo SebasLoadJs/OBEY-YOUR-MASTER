@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiComponent, emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { button, row } from "@lib/discord/components.util";
 import {
@@ -36,10 +37,10 @@ const TITLE_MAX = 60;
 const BAR_CELLS = 24;
 
 const SOURCE_EMOJI: Record<MusicSource, string> = {
-	youtube: "📺",
-	soundcloud: "🔊",
-	spotify: "🟢",
-	other: "🎧",
+	youtube: emojiText("brandYoutube"),
+	soundcloud: emojiText("brandSoundcloud"),
+	spotify: emojiText("brandSpotify"),
+	other: emojiText("headphones"),
 };
 
 export interface PanelState {
@@ -88,12 +89,14 @@ export function musicBar(playedMs: number, durationMs: number, cells = BAR_CELLS
 
 /** The elapsed/total line, or nothing for a stream with no end; a paused track says so rather than counting down. */
 export function progressLine(track: Track, playedMs: number, now = Date.now(), paused = false): string {
-	if (track.durationMs === null) return paused ? "`🔴 live`\n-# ⏸️ Paused" : "`🔴 live`";
+	if (track.durationMs === null) {
+		return paused ? `\`${emojiText("live")} live\`\n-# ${emojiText("pause")} Paused` : `\`${emojiText("live")} live\``;
+	}
 
 	const played = Math.min(playedMs, track.durationMs);
 	const endsAt = Math.round((now + track.durationMs - played) / 1_000);
 	const when = paused
-		? `-# ⏸️ Paused · ${formatClock(track.durationMs - played)} left`
+		? `-# ${emojiText("pause")} Paused · ${formatClock(track.durationMs - played)} left`
 		: `-# Ends <t:${String(endsAt)}:R>`;
 
 	return [
@@ -108,9 +111,9 @@ const LOOP_WORDS = { off: "off", track: "track", queue: "queue" } as const;
 export function statusLine(state: PanelState, track: Track): string {
 	const volume = clampVolume(state.volume ?? UNITY_VOLUME);
 	const parts = [
-		state.canSetVolume === true ? `🔊 ${String(volume)}%` : "🔊 track level",
-		`🔁 ${LOOP_WORDS[state.queue.loop]}`,
-		`👤 <@${track.requestedBy}>`,
+		state.canSetVolume === true ? `${emojiText("volume")} ${String(volume)}%` : `${emojiText("volume")} track level`,
+		`${emojiText("loop")} ${LOOP_WORDS[state.queue.loop]}`,
+		`${emojiText("artist")} <@${track.requestedBy}>`,
 	];
 
 	return `-# ${parts.join(" · ")}`;
@@ -133,7 +136,7 @@ function addButton(): ReturnType<typeof button> {
 	return button({
 		id: customId(MUSIC_ADD_ID, "open"),
 		label: "Add to queue",
-		emoji: "➕",
+		emoji: emojiComponent("music"),
 		style: ButtonStyle.Primary,
 	});
 }
@@ -145,27 +148,32 @@ function transport(state: PanelState, userId: string): ContainerPart {
 		button({
 			id: customId(MUSIC_ID, "previous", userId),
 			label: "Previous",
-			emoji: "⏮️",
+			emoji: emojiComponent("previous"),
 			disabled: state.queue.tracks.length === 0,
 		}),
 		button({
 			id: customId(MUSIC_ID, state.paused ? "resume" : "pause", userId),
 			label: state.paused ? "Resume" : "Pause",
-			emoji: state.paused ? "▶️" : "⏸️",
+			emoji: emojiComponent(state.paused ? "play" : "pause"),
 			style: state.paused ? ButtonStyle.Success : ButtonStyle.Secondary,
 			disabled: !playing,
 		}),
-		button({ id: customId(MUSIC_ID, "skip", userId), label: "Skip", emoji: "⏭️", disabled: !playing }),
+		button({
+			id: customId(MUSIC_ID, "skip", userId),
+			label: "Skip",
+			emoji: emojiComponent("skip"),
+			disabled: !playing,
+		}),
 		button({
 			id: customId(MUSIC_ID, "loop", userId),
 			label: LOOP_LABELS[state.queue.loop],
-			emoji: "🔁",
+			emoji: emojiComponent(state.queue.loop === "track" ? "repeatOne" : "loop"),
 			style: state.queue.loop === "off" ? ButtonStyle.Secondary : ButtonStyle.Primary,
 		}),
 		button({
 			id: customId(MUSIC_ID, "stop", userId),
 			label: "Stop",
-			emoji: "⏹️",
+			emoji: emojiComponent("stop"),
 			style: ButtonStyle.Danger,
 			disabled: !playing,
 		}),
@@ -186,22 +194,22 @@ function extras(state: PanelState, userId: string): ContainerPart {
 		button({
 			id: customId(MUSIC_ID, "shuffle", userId),
 			label: "Shuffle",
-			emoji: "🔀",
+			emoji: emojiComponent("shuffle"),
 			disabled: state.queue.tracks.length - state.queue.index < 3,
 		}),
 		button({
 			id: customId(MUSIC_ID, "volume", String(volumeStep(volume, -1)), userId),
 			label: `-${String(VOLUME_STEP)}%`,
-			emoji: "🔉",
+			emoji: emojiComponent("volumeDown"),
 			disabled: !adjustable || volume <= MIN_VOLUME,
 		}),
 		button({
 			id: customId(MUSIC_ID, "volume", String(volumeStep(volume, 1)), userId),
 			label: `+${String(VOLUME_STEP)}%`,
-			emoji: "🔊",
+			emoji: emojiComponent("volumeUp"),
 			disabled: !adjustable || volume >= MAX_VOLUME,
 		}),
-		button({ id: customId(MUSIC_ID, "refresh", userId), label: "Refresh", emoji: "🔄" }),
+		button({ id: customId(MUSIC_ID, "refresh", userId), label: "Refresh", emoji: emojiComponent("unlock") }),
 	);
 }
 
@@ -232,7 +240,9 @@ function paging(state: PanelState, pageCount: number, userId: string): Container
 
 export function musicPanel(state: PanelState, userId: string): ContainerMessage {
 	const track = currentTrack(state.queue);
-	const parts: ContainerPart[] = [text(state.paused ? "## ⏸️ Paused" : "## 🎵 Now playing")];
+	const parts: ContainerPart[] = [
+		text(state.paused ? `## ${emojiText("pause")} Paused` : `## ${emojiText("playing")} Now playing`),
+	];
 
 	if (state.note !== undefined) parts.push(text(`-# ${state.note}`));
 
@@ -251,7 +261,7 @@ export function musicPanel(state: PanelState, userId: string): ContainerMessage 
 							button({
 								id: customId(MUSIC_ID, "previous", userId),
 								label: "Play the last one again",
-								emoji: "⏮️",
+								emoji: emojiComponent("previous"),
 							}),
 						]
 					: []),

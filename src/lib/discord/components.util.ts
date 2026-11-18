@@ -117,7 +117,7 @@ export function option(config: {
 	label: string;
 	value: string;
 	description?: string;
-	emoji?: string;
+	emoji?: ComponentEmojiResolvable;
 	selected?: boolean;
 }): StringSelectMenuOptionBuilder {
 	const builder = new StringSelectMenuOptionBuilder()

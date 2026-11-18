@@ -31,6 +31,10 @@ function readCookie(name: string): string | null {
 	return match === undefined ? null : decodeURIComponent(match.slice(name.length + 1));
 }
 
+export function readCsrfCookie(): string | null {
+	return readCookie(CSRF_COOKIE);
+}
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
 	const headers: Record<string, string> = {};
 	if (body !== undefined) headers["content-type"] = "application/json";

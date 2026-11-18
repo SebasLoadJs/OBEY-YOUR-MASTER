@@ -4,15 +4,15 @@
 
 Testify es el host; NyxLink es el cliente de audio de OBEY. Referencia instalada en OBEY: `nyxlink` 0.1.0-dev.2. Verificar API exacta, rama y compatibilidad con Node 24. Mantener Lavalink y NodeLink como backends externos; no incorporar Native Voice como tercer backend del núcleo. Desactivar motor de Testify y evitar `@discordjs/voice` como segunda implementación musical; otras funciones que lo necesiten se evalúan por separado. No duplicar gestión de nodos, cola, posición o recuperación que ya resuelva NyxLink.
 
-| Capacidad | Punto de partida | Trabajo |
-|---|---|---|
-| Sesión | `services/music/state.js`, `sessions.js`, manifest | Adaptar contexto y persistencia, owner de guild, recuperación |
-| Nodos | `services/music/nodes/`, NyxLink | Salud, capacidades, selección, failover y métricas; comprobar continuidad real |
-| Catálogo | `services/music/catalog/` | Identidad estable, relaciones, normalización y resolución |
-| Búsqueda | `api/routes/music.js`, rutas player | Un servicio para Discord y web, resultados parciales, timeout |
-| Biblioteca | `LikedSongsSchema`, `MusicPlaylistSchema`, `MusicHistorySchema` | Importar sin perder identificadores ni privacidad |
-| Letras | `services/music/lyrics/` | Proveedor permitido, LRC, fallback sin sincronía, crédito |
-| UI | `frontend/lib/use-music.ts`, `use-lyrics.ts`, componentes music | Un store de sesión y conexión por contexto, no otra cola |
+| Capacidad  | Punto de partida                                                | Trabajo                                                                        |
+| ---------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Sesión     | `services/music/state.js`, `sessions.js`, manifest              | Adaptar contexto y persistencia, owner de guild, recuperación                  |
+| Nodos      | `services/music/nodes/`, NyxLink                                | Salud, capacidades, selección, failover y métricas; comprobar continuidad real |
+| Catálogo   | `services/music/catalog/`                                       | Identidad estable, relaciones, normalización y resolución                      |
+| Búsqueda   | `api/routes/music.js`, rutas player                             | Un servicio para Discord y web, resultados parciales, timeout                  |
+| Biblioteca | `LikedSongsSchema`, `MusicPlaylistSchema`, `MusicHistorySchema` | Importar sin perder identificadores ni privacidad                              |
+| Letras     | `services/music/lyrics/`                                        | Proveedor permitido, LRC, fallback sin sincronía, crédito                      |
+| UI         | `frontend/lib/use-music.ts`, `use-lyrics.ts`, componentes music | Un store de sesión y conexión por contexto, no otra cola                       |
 
 ## Contratos
 

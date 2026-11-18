@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { UserFacingError } from "@core/errors";
 import { getBotSettings, saveBotSettings, type StoredBotSettings } from "@database/repositories/botSettingsRepository";
 import { type MusicSource, type Query } from "@lib/music/music.types";
@@ -44,9 +45,9 @@ export function allowsSource(sources: MusicSourceChoice, source: MusicSource): b
 }
 
 const SOURCE_LINES: Record<MusicSourceChoice, string> = {
-	both: "🎵 **Sources** — YouTube and SoundCloud. `/play` suggests from both, and falls back to SoundCloud when YouTube refuses.",
-	youtube: "🎵 **Sources** — YouTube only. The bot's owner has switched SoundCloud off.",
-	soundcloud: "🎵 **Sources** — SoundCloud only. The bot's owner has switched YouTube off.",
+	both: `${emojiText("music")} **Sources** — YouTube and SoundCloud. \`/play\` suggests from both, and falls back to SoundCloud when YouTube refuses.`,
+	youtube: `${emojiText("music")} **Sources** — YouTube only. The bot's owner has switched SoundCloud off.`,
+	soundcloud: `${emojiText("music")} **Sources** — SoundCloud only. The bot's owner has switched YouTube off.`,
 };
 
 /** What `/music status` says about the owner's choice. */

@@ -19,15 +19,15 @@ La web se inspira en Beatra, Kennyy, Rythm y Spotify; Rostra orienta la organiza
 
 ## Cómo leer y ejecutar el paquete
 
-| Documento | Resultado |
-|---|---|
-| [01 — Inventario y migración](01_MIGRACION.md) | Mapa de equivalencia, prioridades y protección de datos |
-| [02 — Arquitectura](02_ARQUITECTURA.md) | Monorepo, módulos, contratos, API, tiempo real y nomenclatura |
-| [03 — Experiencia web y sistema visual](03_WEB_Y_DISENO.md) | Páginas, comportamiento, componentes y librerías |
-| [04 — Música y plataforma social](04_MUSICA.md) | NyxLink, catálogo, sesiones, biblioteca y reproducción autorizada |
-| [05 — Pruebas y ejecución](05_EJECUCION.md) | Fases, pruebas, criterios de salida, despliegue y reversión |
-| [06 — Prompt de ejecución](06_PROMPT_IA.md) | Instrucciones para IA de código con límites y formato de evidencia |
-| [07 — Backlog](07_BACKLOG.csv) | Tareas trazables con dependencias y aceptación |
+| Documento                                                   | Resultado                                                          |
+| ----------------------------------------------------------- | ------------------------------------------------------------------ |
+| [01 — Inventario y migración](01_MIGRACION.md)              | Mapa de equivalencia, prioridades y protección de datos            |
+| [02 — Arquitectura](02_ARQUITECTURA.md)                     | Monorepo, módulos, contratos, API, tiempo real y nomenclatura      |
+| [03 — Experiencia web y sistema visual](03_WEB_Y_DISENO.md) | Páginas, comportamiento, componentes y librerías                   |
+| [04 — Música y plataforma social](04_MUSICA.md)             | NyxLink, catálogo, sesiones, biblioteca y reproducción autorizada  |
+| [05 — Pruebas y ejecución](05_EJECUCION.md)                 | Fases, pruebas, criterios de salida, despliegue y reversión        |
+| [06 — Prompt de ejecución](06_PROMPT_IA.md)                 | Instrucciones para IA de código con límites y formato de evidencia |
+| [07 — Backlog](07_BACKLOG.csv)                              | Tareas trazables con dependencias y aceptación                     |
 
 ## Límites
 

@@ -6,7 +6,7 @@ const GUILD = "900000000000000001";
 const VOICE = "400000000000000001";
 const TEXT = "400000000000000002";
 
-function track(title: string): Track {
+function track(title: string, uri = `https://example.com/${title}`): Track {
 	return new Track({
 		encoded: `encoded-${title}`,
 		info: {
@@ -16,7 +16,7 @@ function track(title: string): Track {
 			identifier: title,
 			isSeekable: true,
 			isStream: false,
-			uri: `https://example.com/${title}`,
+			uri,
 			artworkUrl: null,
 			sourceName: "youtube",
 			position: 0,
@@ -68,10 +68,14 @@ function fixture(
 					connected: false,
 					playing: false,
 					paused: false,
+					autoPlay: false,
 					volume: 100,
 					loop: "off",
 					lastPosition: 0,
 					lastPositionTime: 0,
+					setAutoPlay(value: boolean) {
+						this.autoPlay = value;
+					},
 					setTextChannelId(value: string) {
 						this.textChannelId = value;
 					},
@@ -225,4 +229,75 @@ it.each(["connectFails", "playFails"] as const)("does not leave a ghost queue wh
 	).rejects.toThrow();
 	expect(players.size).toBe(0);
 	expect(engine.snapshot(GUILD)).toMatchObject({ status: "error", current: null, queueTotal: 0 });
+});
+
+it("enqueues only the top match when loadType is search instead of flooding the queue", async () => {
+	const { manager } = fixture(() =>
+		Promise.resolve({ loadType: "search", tracks: [track("First"), track("Second"), track("Third")] }),
+	);
+	const engine = new MusicEngine(manager);
+
+	const state = await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	expect(state).toMatchObject({ status: "playing", current: { title: "First" }, queue: [], queueTotal: 0 });
+});
+
+it("anchors live elapsed position on playerUpdate packets for lyrics synchronization", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+	const player = players.get(GUILD);
+	expect(player).toBeDefined();
+	const current = player!.current as Track;
+	current.position = 42_500;
+	manager.emit("playerUpdate", player as never, current, {});
+
+	expect(engine.snapshot(GUILD).current?.elapsed).toBeGreaterThanOrEqual(42_500);
+	expect(engine.snapshot(GUILD).current?.elapsed).toBeLessThan(43_500);
+});
+
+it("plays a recommended next track on queueEnd when autoplay is active", async () => {
+	const ytUri = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+	const search = jest
+		.fn()
+		.mockResolvedValueOnce({ loadType: "search", tracks: [track("First", ytUri)] })
+		.mockResolvedValueOnce({
+			loadType: "playlist",
+			tracks: [track("First", ytUri), track("Next Hit", "https://www.youtube.com/watch?v=oHg5SJYRHA0")],
+		});
+
+	const { manager, players } = fixture(search);
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+	await engine.autoplay(GUILD, true);
+
+	const player = players.get(GUILD);
+	expect(player).toBeDefined();
+	const ended = player!.current as Track;
+	player!.current = null;
+	manager.emit("queueEnd", player as never, ended);
+
+	await new Promise((resolve) => setTimeout(resolve, 25));
+	expect(search).toHaveBeenLastCalledWith(
+		expect.objectContaining({ query: "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ" }),
+	);
+	expect(engine.snapshot(GUILD)).toMatchObject({ status: "playing", current: { title: "Next Hit" } });
 });

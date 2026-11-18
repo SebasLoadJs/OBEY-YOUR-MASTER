@@ -42,14 +42,37 @@ export function parseMusicNodes(value: string): MusicNodeConfig[] {
 	return result.data;
 }
 
-/** Loads audio nodes from `nodes.json` at the project root, falling back to `MUSIC_NODES_JSON` if provided. */
+/** A Podman secret takes precedence; local development reads `nodes.json`. Neither is copied into the image. */
 export function loadMusicNodes(
 	envJson?: string,
-	filePath = path.resolve(process.cwd(), "nodes.json"),
+	filePath = existsSync("/run/secrets/music_nodes")
+		? "/run/secrets/music_nodes"
+		: path.resolve(process.cwd(), "nodes.json"),
 ): MusicNodeConfig[] | null {
 	if (existsSync(filePath)) return parseMusicNodes(readFileSync(filePath, "utf8"));
 	if (envJson !== undefined) return parseMusicNodes(envJson);
 	return null;
+}
+
+/**
+ * Keeps standard LavaSrc prefixes (`spsearch`, `amsearch`) available on Java Lavalink nodes.
+ * NyxLink's built-in feature gate otherwise classifies them as NodeLink-only.
+ */
+function resolveLavaSrcSearch(
+	query: { query: string; source?: string; signal?: AbortSignal },
+	node: {
+		isNodeLink?: boolean;
+		rest: {
+			loadTracks: (identifier: string, options?: { signal?: AbortSignal; timeoutMs?: number }) => Promise<unknown>;
+		};
+		manager: { options: { search?: { timeoutMs?: number } } };
+	},
+): Promise<unknown> | null {
+	if (node.isNodeLink === true || (query.source !== "spsearch" && query.source !== "amsearch")) return null;
+	return node.rest.loadTracks(`${query.source}:${query.query}`, {
+		...(query.signal !== undefined ? { signal: query.signal } : {}),
+		timeoutMs: node.manager.options.search?.timeoutMs ?? 8_000,
+	});
 }
 
 export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Manager {
@@ -69,8 +92,8 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 			database: { type: "memory" },
 			resume: true,
 			resumeTimeout: 60_000,
-			spotify: { enabled: true },
-			deezer: { enabled: true },
+			spotify: { enabled: false },
+			deezer: { enabled: false },
 			node: {
 				selectionStrategy: "leastLoad",
 				autoMovePlayers: true,
@@ -79,7 +102,12 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 				retryDelay: 5_000,
 				failover: { maxAttempts: 3, retryDelayMs: 250, preserveOnFailure: true },
 			},
-			search: { defaultPlatform: "youtubemusic", resultLimit: 50, timeoutMs: 8_000 },
+			search: {
+				defaultPlatform: "youtubemusic",
+				resultLimit: 50,
+				timeoutMs: 8_000,
+				resolver: resolveLavaSrcSearch as never,
+			},
 			sources: {
 				disabledSources: ["pornhub", "soundgasm", "hentai", "nsfw", "tts"],
 			},

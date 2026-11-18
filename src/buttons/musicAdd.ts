@@ -3,13 +3,16 @@ import { type ComponentInteraction, defineButton } from "@core/button";
 import { checkMusicControl, refusalText } from "@core/checks";
 import { type TestifyClient } from "@core/client";
 import { UserFacingError } from "@core/errors";
+import { readerLanguage } from "@core/language";
 import { modalForm, successEmbed } from "@lib/discord";
 import {
+	describeEnqueuedNotice,
 	enqueueNative,
 	MUSIC_ADD_ID,
 	requestedQuery,
 	requireMusicEngine,
 	sameNativeChannel,
+	setGuildPanelNote,
 	voiceChannelOf,
 } from "@lib/music";
 
@@ -37,16 +40,19 @@ export default defineButton({
 	async run(interaction, { client, action }) {
 		if (action === "open" && interaction.isButton()) {
 			await requireMusicAccess(interaction, client);
+			const es = readerLanguage(interaction) === "es";
 			await interaction.showModal(
 				modalForm({
 					id: MUSIC_ADD_ID,
 					action: "submit",
-					title: "Add to the queue",
+					title: es ? "Añadir a la cola" : "Add to the queue",
 					fields: [
 						{
 							id: QUERY_FIELD,
-							label: "A link, or what to search for",
-							placeholder: "Artist and title, or a YouTube or SoundCloud link",
+							label: es ? "Canción, artista o enlace" : "A link, or what to search for",
+							placeholder: es
+								? "Nombre de la canción y artista, o enlace..."
+								: "Artist and title, or a YouTube or SoundCloud link",
 							maxLength: 500,
 						},
 					],
@@ -63,6 +69,8 @@ export default defineButton({
 		const guild = interaction.guild;
 		if (guild === null) return;
 
+		const language = readerLanguage(interaction);
+		const before = requireMusicEngine(client).snapshot(guild.id);
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 		const snapshot = await enqueueNative(client, {
 			guildId: guild.id,
@@ -72,8 +80,10 @@ export default defineButton({
 			requesterId: interaction.user.id,
 			next: false,
 		});
+		const notice = describeEnqueuedNotice(before, snapshot, language);
+		setGuildPanelNote(guild.id, notice);
 		await interaction.editReply({
-			embeds: [successEmbed(snapshot.current === null ? "Added to the queue." : "Playing now.")],
+			embeds: [successEmbed(notice)],
 		});
 	},
 });
