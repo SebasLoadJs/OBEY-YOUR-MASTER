@@ -15,7 +15,7 @@ export default defineEvent({
 		await writeAuditLog(client, after, {
 			event: "guildUpdate",
 			title: "Server updated",
-			tone: "edited",
+			tone: "updated",
 			fields: [{ name: "Changes", value: changes.join("\n").slice(0, 1024), inline: false }],
 		});
 	},

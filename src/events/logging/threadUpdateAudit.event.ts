@@ -20,7 +20,7 @@ export default defineEvent({
 			event: "threadUpdate",
 			...(after.parent ? { sourceChannel: after.parent } : {}),
 			title: "Thread updated",
-			tone: "edited",
+			tone: "updated",
 			fields: [
 				{ name: "Thread", value: `${after} (\`${after.name}\`)`, inline: true },
 				{ name: "Changes", value: changes.join("\n").slice(0, 1024), inline: false },

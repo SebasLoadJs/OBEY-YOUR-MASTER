@@ -23,7 +23,7 @@ export default defineEvent({
 			event: "voiceUpdate",
 			...(sourceChannel ? { sourceChannel } : {}),
 			title: "Voice activity",
-			tone: before.channelId === null ? "created" : after.channelId === null ? "removed" : "edited",
+			tone: before.channelId === null ? "created" : after.channelId === null ? "left" : "updated",
 			fields: [
 				{ name: "Member", value: `${member.user} (\`${member.user.tag}\`)`, inline: true },
 				{ name: "Action", value: action, inline: true },

@@ -11,10 +11,10 @@ export default defineEvent({
 		await writeAuditLog(client, after.guild, {
 			event: "emojiUpdate",
 			title: "Emoji updated",
-			tone: "edited",
+			tone: "updated",
 			fields: [
-				{ name: "Before", value: `\`${before.name ?? "(unknown)"}\``, inline: true },
-				{ name: "After", value: `\`${after.name ?? "(unknown)"}\``, inline: true },
+				{ name: "Before", value: `\`${before.name}\``, inline: true },
+				{ name: "After", value: `\`${after.name}\``, inline: true },
 			],
 		});
 	},

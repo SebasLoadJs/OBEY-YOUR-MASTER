@@ -26,7 +26,7 @@ export default defineEvent({
 			event: "channelUpdate",
 			sourceChannel: after,
 			title: "Channel updated",
-			tone: "edited",
+			tone: "updated",
 			fields: [
 				{ name: "Channel", value: `${after} (\`${after.name}\`)`, inline: true },
 				{ name: "Type", value: ChannelType[after.type], inline: true },

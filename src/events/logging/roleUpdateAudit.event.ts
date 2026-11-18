@@ -16,7 +16,7 @@ export default defineEvent({
 		await writeAuditLog(client, after.guild, {
 			event: "roleUpdate",
 			title: "Role updated",
-			tone: "edited",
+			tone: "updated",
 			fields: [
 				{ name: "Role", value: `${after} (\`${after.name}\`)`, inline: true },
 				{ name: "Changes", value: changes.join("\n").slice(0, 1024), inline: false },
