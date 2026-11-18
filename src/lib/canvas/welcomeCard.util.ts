@@ -1,8 +1,8 @@
 import { loadImage } from "@napi-rs/canvas";
 import { type AttachmentBuilder } from "discord.js";
 import { createCanvas, drawAvatarOrInitial, roundedRect, toAttachment } from "@lib/canvas/canvas.util";
-import { DISPLAY, drawText } from "@lib/canvas/text.util";
 import { renderWelcomeTemplate } from "@lib/canvas/templates.util";
+import { DISPLAY, drawText } from "@lib/canvas/text.util";
 import { formatNumber } from "@lib/format/format.util";
 
 /** The join card: avatar, name, and which member they are. */
