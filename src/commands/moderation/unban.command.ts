@@ -1,5 +1,5 @@
 import { PermissionFlagsBits } from "discord.js";
-import { theme } from "@config/theme";
+import { emojiText } from "@config/emojis";
 import { defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { reply } from "@lib/discord";
@@ -32,7 +32,7 @@ export default defineCommand({
 			embeds: [
 				actionEmbed({
 					action: "User unbanned",
-					emoji: theme.emoji.success,
+					emoji: emojiText("success"),
 					guild,
 					target: unbanned,
 					moderator: interaction.user,

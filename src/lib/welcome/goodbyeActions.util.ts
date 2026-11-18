@@ -2,6 +2,7 @@ import { type Guild, type GuildMember, type MessageCreateOptions, type PartialGu
 import { type TestifyClient } from "@core/client";
 import { toError, UserFacingError } from "@core/errors";
 import { getGoodbyeSettings, saveGoodbyeSettings } from "@database/repositories/goodbyeRepository";
+import { renderWelcomeCard } from "@lib/canvas/welcomeCard.util";
 import { canPostIn } from "@lib/discord/channels.util";
 import { embed } from "@lib/discord/embeds.util";
 import { DEFAULT_GOODBYE_MESSAGE, fillTemplate, type GoodbyePatch, type GoodbyeSettings } from "@testify/shared";
@@ -85,7 +86,28 @@ export async function sendGoodbye(client: TestifyClient, member: GuildMember | P
 	const channel = await client.channels.fetch(settings.channelId).catch(() => null);
 	if (channel?.isTextBased() !== true || !channel.isSendable()) return;
 
-	await channel.send(farewellFor(member, settings)).catch((error: unknown) => {
+	const payload = farewellFor(member, settings);
+	if (settings.style !== "text") {
+		const message = fillTemplate(settings.message, {
+			mention: `<@${member.id}>`,
+			username: member.user.username,
+			serverName: member.guild.name,
+			memberCount: member.guild.memberCount,
+		});
+		const card = await renderWelcomeCard({
+			displayName: member.user.username,
+			avatarUrl: member.user.displayAvatarURL({ size: 512 }),
+			serverName: member.guild.name,
+			memberCount: member.guild.memberCount,
+			variant: "farewell",
+			message,
+		}).catch(() => null);
+		if (card !== null) {
+			payload.files = [card];
+		}
+	}
+
+	await channel.send(payload).catch((error: unknown) => {
 		client.logger.warn(
 			{ err: toError(error), guildId: member.guild.id },
 			"[GOODBYE] Could not post the goodbye. Check the bot can still send messages in that channel.",

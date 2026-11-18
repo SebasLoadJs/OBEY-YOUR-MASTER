@@ -1,6 +1,6 @@
 import { PermissionFlagsBits } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { strings } from "@config/strings";
-import { theme } from "@config/theme";
 import { defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { reply } from "@lib/discord";
@@ -31,7 +31,7 @@ export default defineCommand({
 			embeds: [
 				actionEmbed({
 					action: "Timeout removed",
-					emoji: theme.emoji.success,
+					emoji: emojiText("success"),
 					guild,
 					target,
 					moderator: interaction.user,
