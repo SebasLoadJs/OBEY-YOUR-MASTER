@@ -18,6 +18,7 @@ export interface MusicRequest {
 	voiceChannelId: string;
 	textChannelId: string | null;
 	query: string;
+	source?: string;
 	requesterId: string;
 	next?: boolean;
 }
@@ -157,7 +158,11 @@ export class MusicEngine {
 		const query = request.query.trim();
 		if (query.length === 0 || query.length > 500) throw new Error("music_invalid_query");
 		const generation = this.#generation(request.guildId);
-		const found: unknown = await this.#manager.search({ query, requester: request.requesterId });
+		const found: unknown = await this.#manager.search({
+			query,
+			requester: request.requesterId,
+			...(request.source === undefined ? {} : { source: request.source }),
+		});
 		const tracks = playableTracks(found, request.requesterId);
 		return this.#run(request.guildId, async () => {
 			if (generation !== this.#generation(request.guildId)) throw new Error("music_request_cancelled");

@@ -25,8 +25,10 @@ entorno, nunca desde el registro antiguo incluido en el código.
 El servicio `MusicEngine` ya opera sobre una única cola nativa de NyxLink,
 publica fin de cola y fallos de audio, y limpia los intentos que fallan al
 conectar o iniciar una canción. El gestor se crea antes del login si se define
-`MUSIC_NODES_JSON` en el entorno. Los comandos aún utilizan el reproductor
-anterior, por lo que la rama no debe activarse con el bot de producción.
+`MUSIC_NODES_JSON` en el entorno. `/play`, `/music`, los botones de transporte
+y el panel de Discord consumen ese motor directamente. El panel escucha sus
+cambios de revisión. La web y la persistencia todavía no están conectadas;
+esta rama no debe activarse con el bot de producción.
 
 ## Inventario de contratos
 

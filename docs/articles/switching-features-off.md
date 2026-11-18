@@ -26,7 +26,7 @@ music: {
 	label: "Music",
 	commands: ["music", "play"],
 	buttons: ["music", "musicadd"],
-	jobs: ["music-scratch"],
+jobs: [],
 	routes: [guild("music"), "/control/music"],
 	screens: [guild("music")],
 	articles: ["music", "music-access", "music-not-playing", "music-queue", "music-volume"],

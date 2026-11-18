@@ -1,9 +1,6 @@
 import { PermissionFlagsBits } from "discord.js";
 import { asMember, defineCommand, inGuild } from "@core/command";
-import { queueRequest, requestedQuery, showPanel, TrackTypeahead, voiceChannelOf } from "@lib/music";
-
-/** Autocomplete fires on every keystroke, so a typed title must not become a search per letter. */
-const typeahead = new TrackTypeahead();
+import { enqueueNative, nativeMusicAutocomplete, requestedQuery, showNativePanel } from "@lib/music";
 
 export default defineCommand({
 	name: "play",
@@ -26,26 +23,21 @@ export default defineCommand({
 
 	async run(interaction, client) {
 		const guild = inGuild(interaction);
-		const channel = voiceChannelOf(asMember(interaction));
-		const query = requestedQuery(interaction.options.getString("query", true));
-
-		// Resolving spawns yt-dlp and can take seconds, which is well past Discord's reply window.
+		const query = interaction.options.getString("query", true);
+		requestedQuery(query);
 		await interaction.deferReply();
-
-		const { session, note } = await queueRequest({
-			guild,
-			client,
-			channel,
-			query,
-			requestedBy: interaction.user.id,
-			next: interaction.options.getBoolean("next") === true,
+		const snapshot = await enqueueNative(client, {
+			guildId: guild.id,
+			member: asMember(interaction),
 			textChannelId: interaction.channel?.id ?? null,
+			rawQuery: query,
+			requesterId: interaction.user.id,
+			next: interaction.options.getBoolean("next") === true,
 		});
-
-		await showPanel(interaction, session, note);
+		await showNativePanel(interaction, snapshot, snapshot.current === null ? "Added to the queue." : "Playing now.");
 	},
 
 	async autocomplete(interaction, client) {
-		await typeahead.answer(interaction, client);
+		await nativeMusicAutocomplete(interaction, client);
 	},
 });

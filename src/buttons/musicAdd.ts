@@ -4,7 +4,14 @@ import { checkMusicControl, refusalText } from "@core/checks";
 import { type TestifyClient } from "@core/client";
 import { UserFacingError } from "@core/errors";
 import { modalForm, successEmbed } from "@lib/discord";
-import { findSession, MUSIC_ADD_ID, queueRequest, requestedQuery, sameChannelAs, voiceChannelOf } from "@lib/music";
+import {
+	enqueueNative,
+	MUSIC_ADD_ID,
+	requestedQuery,
+	requireMusicEngine,
+	sameNativeChannel,
+	voiceChannelOf,
+} from "@lib/music";
 
 const QUERY_FIELD = "query";
 
@@ -18,8 +25,8 @@ async function requireMusicAccess(interaction: ComponentInteraction, client: Tes
 	if (refusal !== null) throw new UserFacingError(refusalText(refusal));
 
 	voiceChannelOf(member);
-	const session = findSession(guild.id);
-	if (session !== null) sameChannelAs(session, member);
+	const snapshot = requireMusicEngine(client).snapshot(guild.id);
+	if (snapshot.voiceChannelId !== null && snapshot.status !== "disconnected") sameNativeChannel(snapshot, member);
 
 	return member;
 }
@@ -51,24 +58,22 @@ export default defineButton({
 		if (action !== "submit" || !interaction.isModalSubmit()) return;
 
 		const member = await requireMusicAccess(interaction, client);
-		const query = requestedQuery(interaction.fields.getTextInputValue(QUERY_FIELD));
+		const query = interaction.fields.getTextInputValue(QUERY_FIELD);
+		requestedQuery(query);
 		const guild = interaction.guild;
 		if (guild === null) return;
 
-		// Resolving spawns yt-dlp, which outlasts the three seconds a modal submit is given.
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-
-		const { session, note } = await queueRequest({
-			guild,
-			client,
-			channel: voiceChannelOf(member),
-			query,
-			requestedBy: interaction.user.id,
-			next: false,
+		const snapshot = await enqueueNative(client, {
+			guildId: guild.id,
+			member,
 			textChannelId: interaction.channelId,
+			rawQuery: query,
+			requesterId: interaction.user.id,
+			next: false,
 		});
-
-		await session.refreshPanel();
-		await interaction.editReply({ embeds: [successEmbed(note)] });
+		await interaction.editReply({
+			embeds: [successEmbed(snapshot.current === null ? "Added to the queue." : "Playing now.")],
+		});
 	},
 });

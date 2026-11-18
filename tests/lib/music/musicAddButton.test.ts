@@ -1,19 +1,11 @@
 import musicAdd from "@buttons/musicAdd";
 import type * as Checks from "@core/checks";
-import type * as Music from "@lib/music";
 
 jest.mock("@core/checks", () => ({
 	...jest.requireActual<typeof Checks>("@core/checks"),
 	checkMusicControl: jest.fn(() => Promise.resolve(null)),
 }));
-jest.mock("@lib/music", () => ({
-	...jest.requireActual<typeof Music>("@lib/music"),
-	queueRequest: jest.fn(),
-	findSession: jest.fn(() => null),
-}));
-
 const { checkMusicControl } = jest.requireMock("@core/checks");
-const { queueRequest } = jest.requireMock("@lib/music");
 
 const USER = "100000000000000002";
 
@@ -46,7 +38,11 @@ function submitted(query: string) {
 	};
 }
 
-const context = (action: string) => ({ client: {} as never, action, args: [] });
+const context = (action: string) => ({
+	client: { musicEngine: { snapshot: () => ({ voiceChannelId: null, status: "disconnected" }) } } as never,
+	action,
+	args: [],
+});
 
 beforeEach(() => {
 	jest.clearAllMocks();
@@ -71,7 +67,6 @@ describe("submitting the form", () => {
 		const interaction = submitted("some song");
 
 		await expect(musicAdd.run(interaction as never, context("submit"))).rejects.toThrow(/switched off/);
-		expect(queueRequest).not.toHaveBeenCalled();
 	});
 
 	it("refuses a Spotify link by name rather than playing nothing", async () => {

@@ -1,46 +1,32 @@
 import { PermissionFlagsBits } from "discord.js";
+import { type TestifyClient } from "@core/client";
 import { asMember, type CommandInput, defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { reply } from "@lib/discord";
 import {
 	applyMusicSettings,
-	clearUpcoming,
-	currentTrack,
 	LOOP_MODES,
-	type LoopMode,
-	loopPlayer,
 	MAX_VOLUME,
 	MIN_VOLUME,
 	MUSIC_SYSTEM_SUBCOMMAND,
-	musicBinaries,
-	type MusicSession,
 	musicSystemPanel,
-	pausePlayer,
 	readMusicSettings,
 	readMusicSources,
-	removeAt,
-	requireSession,
-	resumePlayer,
-	sameChannelAs,
-	setPlayerVolume,
-	showPanel,
-	shufflePlayer,
-	skipTrack,
+	requireMusicEngine,
+	requireMusicPlayer,
+	sameNativeChannel,
+	showNativePanel,
 	sourcesLine,
-	stopPlayer,
-	statusLines,
-	upcomingPage,
 } from "@lib/music";
 import { recordsSettings } from "@lib/settings";
+import { type MusicPlayerSnapshot } from "@testify/shared";
 
 const SYSTEM_ACTIONS = { enable: "enable", disable: "disable", roles: "roles" } as const;
 
-function sessionOf(interaction: CommandInput): MusicSession {
-	const guild = inGuild(interaction);
-	const session = requireSession(guild);
-	sameChannelAs(session, asMember(interaction));
-
-	return session;
+function playerOf(interaction: CommandInput, client: TestifyClient): MusicPlayerSnapshot {
+	const snapshot = requireMusicPlayer(client, inGuild(interaction).id);
+	sameNativeChannel(snapshot, asMember(interaction));
+	return snapshot;
 }
 
 export default recordsSettings(
@@ -50,15 +36,12 @@ export default recordsSettings(
 		description: "Controls the player.",
 		category: "music",
 		guildOnly: true,
-
 		async autocomplete(interaction) {
 			const typed = interaction.options.getFocused().trim().toLowerCase();
 			const guildId = interaction.guildId;
 			const settings = guildId === null ? null : await readMusicSettings(guildId);
-
 			const state = settings === null ? "" : settings.enabled ? " (it is on)" : " (it is off)";
 			const chosen = settings === null ? 0 : settings.djRoleIds.length;
-
 			const offered = [
 				{ name: `Turn the music system on${state}`, value: SYSTEM_ACTIONS.enable },
 				{ name: `Turn the music system off${state}`, value: SYSTEM_ACTIONS.disable },
@@ -70,68 +53,53 @@ export default recordsSettings(
 					value: SYSTEM_ACTIONS.roles,
 				},
 			];
-
 			await interaction.respond(offered.filter((choice) => choice.value.startsWith(typed)));
 		},
-
 		subcommands: [
 			{
 				name: "queue",
 				description: "Shows what is playing and what is next.",
 				aliases: ["q"],
 				options: [{ name: "page", description: "Which page of the queue.", type: "integer", min: 1 }],
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					const page = (interaction.options.getInteger("page") ?? 1) - 1;
-
-					await showPanel(interaction, session, undefined, page);
+				async run(interaction, client) {
+					await showNativePanel(
+						interaction,
+						playerOf(interaction, client),
+						undefined,
+						(interaction.options.getInteger("page") ?? 1) - 1,
+					);
 				},
 			},
 			{
 				name: "nowplaying",
 				description: "Shows the track that is playing.",
 				aliases: ["np"],
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					const track = currentTrack(session.queue);
-					if (track === null) throw new UserFacingError("Nothing is playing.");
-
-					await showPanel(interaction, session);
+				async run(interaction, client) {
+					const snapshot = playerOf(interaction, client);
+					if (snapshot.current === null) throw new UserFacingError("Nothing is playing.");
+					await showNativePanel(interaction, snapshot);
 				},
 			},
-			{
-				name: "skip",
-				description: "Skips the current track.",
-				aliases: ["s"],
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					await showPanel(interaction, session, skipTrack(session));
+			...(["skip", "pause", "resume", "stop", "shuffle", "clear", "leave"] as const).map((name) => ({
+				name,
+				...(name === "skip" ? { aliases: ["s"] } : name === "leave" ? { aliases: ["disconnect", "dc"] } : {}),
+				description: {
+					skip: "Skips the current track.",
+					pause: "Pauses playback.",
+					resume: "Resumes playback.",
+					stop: "Stops playing and clears the queue.",
+					shuffle: "Shuffles what has not played yet.",
+					clear: "Clears everything after the current track.",
+					leave: "Stops and leaves the voice channel.",
+				}[name],
+				async run(interaction: CommandInput, client: TestifyClient) {
+					playerOf(interaction, client);
+					const engine = requireMusicEngine(client);
+					const guildId = inGuild(interaction).id;
+					const result = await engine[name === "leave" ? "stop" : name](guildId);
+					await showNativePanel(interaction, result);
 				},
-			},
-			{
-				name: "pause",
-				description: "Pauses playback.",
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					await showPanel(interaction, session, pausePlayer(session));
-				},
-			},
-			{
-				name: "resume",
-				description: "Resumes playback.",
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					await showPanel(interaction, session, resumePlayer(session));
-				},
-			},
-			{
-				name: "stop",
-				description: "Stops playing and clears the queue.",
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					await showPanel(interaction, session, stopPlayer(session));
-				},
-			},
+			})),
 			{
 				name: "loop",
 				description: "Repeats the track, the queue, or nothing.",
@@ -144,19 +112,16 @@ export default recordsSettings(
 						choices: LOOP_MODES.map((mode) => ({ name: mode, value: mode })),
 					},
 				],
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					const mode = interaction.options.getString("mode", true) as LoopMode;
-
-					await showPanel(interaction, session, loopPlayer(session, mode));
-				},
-			},
-			{
-				name: "shuffle",
-				description: "Shuffles what has not played yet.",
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					await showPanel(interaction, session, shufflePlayer(session));
+				async run(interaction, client) {
+					playerOf(interaction, client);
+					const mode = interaction.options.getString("mode", true);
+					await showNativePanel(
+						interaction,
+						await requireMusicEngine(client).loop(
+							inGuild(interaction).id,
+							mode === "off" ? "none" : (mode as "track" | "queue"),
+						),
+					);
 				},
 			},
 			{
@@ -165,27 +130,16 @@ export default recordsSettings(
 				options: [
 					{ name: "position", description: "Its number in the queue.", type: "integer", required: true, min: 1 },
 				],
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					const offset = interaction.options.getInteger("position", true);
-					const at = session.queue.index + offset;
-					const track = session.queue.tracks[at];
-
+				async run(interaction, client) {
+					const snapshot = playerOf(interaction, client);
+					const position = interaction.options.getInteger("position", true);
+					const track = snapshot.queue.at(position - 1);
 					if (track === undefined) throw new UserFacingError("There is no track at that position.");
-
-					session.queue = removeAt(session.queue, at);
-					await showPanel(interaction, session, `Removed **${track.title}**.`);
-				},
-			},
-			{
-				name: "clear",
-				description: "Clears everything after the current track.",
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					const removed = upcomingPage(session.queue, 0, Number.MAX_SAFE_INTEGER).entries.length;
-
-					session.queue = clearUpcoming(session.queue);
-					await showPanel(interaction, session, `Cleared **${String(removed)}** queued tracks.`);
+					await showNativePanel(
+						interaction,
+						await requireMusicEngine(client).remove(snapshot.guildId, position),
+						`Removed **${track.title}**.`,
+					);
 				},
 			},
 			{
@@ -201,16 +155,13 @@ export default recordsSettings(
 						max: MAX_VOLUME,
 					},
 				],
-				async run(interaction) {
-					const session = sessionOf(interaction);
+				async run(interaction, client) {
+					const snapshot = playerOf(interaction, client);
 					const wanted = interaction.options.getInteger("percent");
-
-					if (wanted === null) {
-						await showPanel(interaction, session, `Volume is **${String(session.volume)}%**.`);
-						return;
-					}
-
-					await showPanel(interaction, session, setPlayerVolume(session, wanted));
+					await showNativePanel(
+						interaction,
+						wanted === null ? snapshot : await requireMusicEngine(client).volume(snapshot.guildId, wanted),
+					);
 				},
 			},
 			{
@@ -229,19 +180,15 @@ export default recordsSettings(
 				async run(interaction) {
 					const guild = inGuild(interaction);
 					const action = interaction.options.getString("action");
-
 					if (action === null || action === SYSTEM_ACTIONS.roles) {
 						await reply(interaction, musicSystemPanel(await readMusicSettings(guild.id), interaction.user.id));
 						return;
 					}
-
 					if (action !== SYSTEM_ACTIONS.enable && action !== SYSTEM_ACTIONS.disable) {
-						throw new UserFacingError("Pick one of the options the box offers — `enable`, `disable` or `roles`.");
+						throw new UserFacingError("Pick `enable`, `disable` or `roles`.");
 					}
-
 					const enabled = action === SYSTEM_ACTIONS.enable;
 					const settings = await applyMusicSettings(guild.id, { enabled }, interaction.user.id);
-
 					await reply(
 						interaction,
 						musicSystemPanel(settings, interaction.user.id, enabled ? "Music is on." : "Music is off."),
@@ -249,23 +196,16 @@ export default recordsSettings(
 				},
 			},
 			{
-				name: "leave",
-				description: "Stops and leaves the voice channel.",
-				aliases: ["disconnect", "dc"],
-				async run(interaction) {
-					const session = sessionOf(interaction);
-					session.destroy();
-
-					await reply(interaction, { content: "Left the voice channel." });
-				},
-			},
-			{
 				name: "status",
 				private: true,
 				description: "Shows where music comes from, and which players the host has installed.",
 				async run(interaction, client) {
-					const lines = statusLines(musicBinaries(client));
-					await reply(interaction, { content: [...lines, sourcesLine(await readMusicSources())].join("\n") });
+					await reply(interaction, {
+						content: [
+							client.musicManager === null ? "Audio nodes are not configured." : "Audio nodes are configured.",
+							sourcesLine(await readMusicSources()),
+						].join("\n"),
+					});
 				},
 			},
 		],

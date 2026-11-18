@@ -71,7 +71,7 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 			sources: {
 				disabledSources: ["jiosaavn", "soundcloud", "deezer", "pornhub", "soundgasm", "hentai", "nsfw", "tts"],
 			},
-			defaultPlayer: { selfDeaf: true, autoPlay: false, historySize: 10 },
+			defaultPlayer: { selfDeaf: true, autoPlay: false, volume: 50, historySize: 10 },
 			playerHealth: {
 				checkInterval: 30_000,
 				silenceTimeout: 120_000,

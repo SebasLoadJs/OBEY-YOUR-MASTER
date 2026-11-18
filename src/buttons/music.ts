@@ -3,45 +3,41 @@ import { type ComponentInteraction, defineButton } from "@core/button";
 import { UserFacingError } from "@core/errors";
 import {
 	applyMusicSettings,
-	clampVolume,
-	type LoopMode,
-	loopPlayer,
 	MUSIC_ID,
 	MUSIC_LIMITS,
+	musicLivePanel,
 	musicSystemPanel,
-	pausePlayer,
 	readMusicSettings,
-	requireSession,
-	resumePlayer,
-	sameChannelAs,
-	setPlayerVolume,
-	shufflePlayer,
-	skipTrack,
-	stopPlayer,
+	requireMusicEngine,
+	sameNativeChannel,
 } from "@lib/music";
 import { recordsSettings } from "@lib/settings";
 
-const NEXT_LOOP: Record<LoopMode, LoopMode> = { off: "track", track: "queue", queue: "off" };
-
 const SYSTEM_ACTIONS = new Set(["system-on", "system-off", "djroles"]);
-
-function requireManager(member: GuildMember): void {
-	if (member.permissions.has(PermissionFlagsBits.ManageGuild)) return;
-
-	throw new UserFacingError("You need the Manage Server permission to change the music system.");
-}
+const PLAYER_ACTIONS = new Set([
+	"pause",
+	"resume",
+	"previous",
+	"skip",
+	"stop",
+	"loop",
+	"shuffle",
+	"volume",
+	"page",
+	"refresh",
+]);
+const NEXT_LOOP = { none: "track", track: "queue", queue: "none" } as const;
 
 async function runSystemAction(interaction: ComponentInteraction, action: string): Promise<void> {
 	const guild = interaction.guild;
 	if (guild === null || !interaction.isMessageComponent()) return;
-
-	requireManager(interaction.member as GuildMember);
-
+	const member = interaction.member as GuildMember;
+	if (!member.permissions.has(PermissionFlagsBits.ManageGuild)) {
+		throw new UserFacingError("You need the Manage Server permission to change the music system.");
+	}
 	let note: string;
-
 	if (action === "djroles") {
 		if (!interaction.isRoleSelectMenu()) return;
-
 		const djRoleIds = interaction.values.slice(0, MUSIC_LIMITS.maxDjRoles);
 		await applyMusicSettings(guild.id, { djRoleIds }, interaction.user.id);
 		note = djRoleIds.length === 0 ? "Opened the player up to everybody." : "Updated the DJ roles.";
@@ -50,7 +46,6 @@ async function runSystemAction(interaction: ComponentInteraction, action: string
 		await applyMusicSettings(guild.id, { enabled }, interaction.user.id);
 		note = enabled ? "Music is on." : "Music is off.";
 	}
-
 	await interaction.update(musicSystemPanel(await readMusicSettings(guild.id), interaction.user.id, note));
 }
 
@@ -59,75 +54,59 @@ export default recordsSettings(
 	defineButton({
 		id: MUSIC_ID,
 		ownerOnly: true,
-
-		async run(interaction, context) {
+		async run(interaction, { client, action, args }) {
 			const guild = interaction.guild;
 			if (guild === null) return;
-
-			// The system settings do not need a player, and refusing them for want of one would be a trap.
-			if (SYSTEM_ACTIONS.has(context.action)) {
-				await runSystemAction(interaction, context.action);
+			if (SYSTEM_ACTIONS.has(action)) {
+				await runSystemAction(interaction, action);
 				return;
 			}
-
 			if (!interaction.isButton()) return;
-
-			const session = requireSession(guild);
-			sameChannelAs(session, interaction.member as GuildMember);
-
-			let note: string | undefined;
+			if (!PLAYER_ACTIONS.has(action)) return;
+			const engine = requireMusicEngine(client);
+			const snapshot = engine.snapshot(guild.id);
+			if (action !== "refresh" && action !== "page") {
+				if (snapshot.voiceChannelId === null || snapshot.status === "disconnected") {
+					throw new UserFacingError("Nothing is playing. Use `/play` to start something.");
+				}
+				sameNativeChannel(snapshot, interaction.member as GuildMember);
+			}
 			let page = 0;
-
-			switch (context.action) {
+			await interaction.deferUpdate();
+			switch (action) {
 				case "pause":
-					note = pausePlayer(session);
+					await engine.pause(guild.id);
 					break;
 				case "resume":
-					note = resumePlayer(session);
+					await engine.resume(guild.id);
 					break;
-				case "previous": {
-					if (session.queue.tracks.length === 0) throw new UserFacingError("Nothing has been played yet.");
-					session.previous();
-					note = session.queue.index === 0 ? "Started this one again." : "Back a track.";
+				case "previous":
+					await engine.previous(guild.id);
 					break;
-				}
 				case "skip":
-					note = skipTrack(session);
+					await engine.skip(guild.id);
 					break;
 				case "stop":
-					note = stopPlayer(session);
+					await engine.stop(guild.id);
 					break;
 				case "loop":
-					note = loopPlayer(session, NEXT_LOOP[session.queue.loop]);
+					await engine.loop(guild.id, NEXT_LOOP[snapshot.loop]);
 					break;
 				case "shuffle":
-					note = shufflePlayer(session);
+					await engine.shuffle(guild.id);
 					break;
 				case "volume":
-					note = setPlayerVolume(session, clampVolume(Number(context.args.at(0))));
+					await engine.volume(guild.id, Number(args.at(0)));
 					break;
-				case "refresh": {
+				case "page":
+					page = Number(args.at(0) ?? 0);
 					break;
-				}
-				case "page": {
-					page = Number(context.args.at(0) ?? 0);
+				case "refresh":
 					break;
-				}
 				default:
 					return;
 			}
-
-			const shown = Number.isFinite(page) ? page : 0;
-			// Deferred, because a track that has just changed may still be drawing its card when the three seconds run out.
-			await interaction.deferUpdate();
-			const { payload, cardFor } = await session.panelMessage(interaction.user.id, note, shown);
-			session.rememberCard(cardFor, await interaction.editReply(payload));
-			// The live panel follows whichever page was last looked at, so a tick cannot snap it back.
-			session.watchPanel({
-				userId: interaction.user.id,
-				page: shown,
-				edit: async (payload) => interaction.message.edit(payload),
-			});
+			await interaction.editReply(musicLivePanel(engine.snapshot(guild.id), interaction.user.id, page));
 		},
 	}),
 );
