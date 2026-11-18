@@ -110,5 +110,8 @@ describe("the music page", () => {
 
 		await user.click(screen.getByRole("tab", { name: "Lyrics" }));
 		expect(await screen.findByText(/no lyrics found/i)).toBeInTheDocument();
+
+		await user.click(screen.getByRole("tab", { name: "Playlists" }));
+		expect(await screen.findByText(/no playlists saved yet/i)).toBeInTheDocument();
 	});
 });

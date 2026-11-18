@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { customId } from "@core/button";
 import { button, row } from "@lib/discord/components.util";
@@ -29,10 +30,10 @@ export function balancePanel(view: BalanceView, ownerId: string): ContainerMessa
 		`## ${view.username}'s balance\n` +
 		`${theme.emoji.wallet} **Wallet** ${formatNumber(view.wallet)}\n` +
 		`${theme.emoji.bank} **Bank** ${formatNumber(view.bank)}\n` +
-		`${theme.emoji.coin} **Total** ${formatNumber(total)}`;
+		`${emojiText("coin")} **Total** ${formatNumber(total)}`;
 
 	const parts: ContainerPart[] = [
-		view.note !== undefined ? text(`✅ ${view.note}`) : undefined,
+		view.note !== undefined ? text(`${emojiText("success")} ${view.note}`) : undefined,
 		view.note !== undefined ? divider() : undefined,
 		sectionWithThumbnail(body, view.avatarUrl, `${view.username}'s avatar`),
 	].filter((part) => part !== undefined);

@@ -159,3 +159,44 @@ export function useMusicHistory(guildId: string, enabled = true): UseQueryResult
 		enabled,
 	});
 }
+
+export interface PlaylistItem {
+	name: string;
+	tracks: { url: string; info?: { title?: string; author?: string } | null }[];
+}
+
+export function useMusicPlaylists(guildId: string, enabled = true): UseQueryResult<{ playlists: PlaylistItem[] }> {
+	return useQuery({
+		queryKey: [...playerKey(guildId), "playlists"],
+		queryFn: () => api.get<{ playlists: PlaylistItem[] }>(`/guilds/${guildId}/music/player/playlists`),
+		enabled,
+	});
+}
+
+export function useAddPlaylistTrack(
+	guildId: string,
+): UseMutationResult<
+	{ playlist: PlaylistItem | null },
+	Error,
+	{ name: string; track: LibraryTrackItem & { trackId: string } }
+> {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: (body) =>
+			api.post<{ playlist: PlaylistItem | null }>(`/guilds/${guildId}/music/player/playlists`, body),
+		onSuccess: () => {
+			void queryClient.invalidateQueries({ queryKey: [...playerKey(guildId), "playlists"] });
+		},
+	});
+}
+
+export function useDeletePlaylist(guildId: string): UseMutationResult<{ deleted: boolean }, Error, string> {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: (name: string) =>
+			api.delete<{ deleted: boolean }>(`/guilds/${guildId}/music/player/playlists/${encodeURIComponent(name)}`),
+		onSuccess: () => {
+			void queryClient.invalidateQueries({ queryKey: [...playerKey(guildId), "playlists"] });
+		},
+	});
+}

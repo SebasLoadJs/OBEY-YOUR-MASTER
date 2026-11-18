@@ -7,6 +7,7 @@ import {
 	HIDDEN_CATEGORIES,
 	isCategory,
 } from "@config/categories";
+import { emojiComponent } from "@config/emojis";
 import { theme } from "@config/theme";
 import { botName } from "@core/brand";
 import { customId } from "@core/button";
@@ -211,7 +212,7 @@ export function categoryControls(
 		button({
 			// The slot keeps Previous and Next apart when both clamp to the same page, as on a one-page category.
 			id: customId("help", "page", surface, category, Math.max(0, page - 1), "prev", ownerId),
-			emoji: theme.emoji.previous,
+			emoji: emojiComponent("previous"),
 			disabled: page <= 0,
 		}),
 		button({
@@ -221,7 +222,7 @@ export function categoryControls(
 		}),
 		button({
 			id: customId("help", "page", surface, category, Math.min(totalPages - 1, page + 1), "next", ownerId),
-			emoji: theme.emoji.next,
+			emoji: emojiComponent("skip"),
 			disabled: page >= totalPages - 1,
 		}),
 		button({

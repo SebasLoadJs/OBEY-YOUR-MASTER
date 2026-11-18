@@ -202,6 +202,7 @@ export const handlers = [
 		}),
 	),
 	http.get("/api/guilds/:guildId/music/player/likes", () => HttpResponse.json({ likes: [] })),
+	http.get("/api/guilds/:guildId/music/player/playlists", () => HttpResponse.json({ playlists: [] })),
 	http.get("/api/guilds/:guildId/music/player/history", () => HttpResponse.json({ history: [] })),
 	http.get("/api/guilds/:guildId/music/player/lyrics", () =>
 		HttpResponse.json({ synced: false, lines: [], plain: null, source: null }),

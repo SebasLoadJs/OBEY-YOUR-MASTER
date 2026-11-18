@@ -3,16 +3,19 @@ import { useState } from "react";
 import { Refusal } from "@/components/form";
 import { Badge, Button, Card } from "@/components/primitives";
 import {
+	useAddPlaylistTrack,
+	useDeletePlaylist,
 	useMusicAction,
 	useMusicHistory,
 	useMusicLikes,
 	useMusicLyrics,
 	useMusicPlayer,
+	useMusicPlaylists,
 	useToggleMusicLike,
 } from "@/features/music/useMusic";
 import { ApiError } from "@/lib/api";
 
-type PlayerTab = "queue" | "lyrics" | "likes" | "history";
+type PlayerTab = "queue" | "lyrics" | "likes" | "playlists" | "history";
 
 function formatMs(ms: number): string {
 	const totalSeconds = Math.max(0, Math.floor(ms / 1_000));
@@ -40,13 +43,17 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 	const player = useMusicPlayer(guildId);
 	const action = useMusicAction(guildId);
 	const toggleLike = useToggleMusicLike(guildId);
+	const addPlaylistTrack = useAddPlaylistTrack(guildId);
+	const deletePlaylist = useDeletePlaylist(guildId);
 	const [tab, setTab] = useState<PlayerTab>("queue");
 	const [query, setQuery] = useState("");
+	const [playlistName, setPlaylistName] = useState("");
 	const [voiceChannelId, setVoiceChannelId] = useState("");
 
 	const current = player.data?.current ?? null;
 	const lyrics = useMusicLyrics(guildId, tab === "lyrics" ? current?.title : undefined, current?.author);
 	const likes = useMusicLikes(guildId, tab === "likes" || current !== null);
+	const playlists = useMusicPlaylists(guildId, tab === "playlists");
 	const history = useMusicHistory(guildId, tab === "history");
 
 	if (player.isError) {
@@ -215,7 +222,7 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 			</form>
 
 			<div role="tablist" aria-label="Player sections" className="border-border flex flex-wrap gap-2 border-t pt-3">
-				{(["queue", "lyrics", "likes", "history"] as const).map((item) => (
+				{(["queue", "lyrics", "likes", "playlists", "history"] as const).map((item) => (
 					<Button
 						key={item}
 						role="tab"
@@ -229,7 +236,9 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 								? "Lyrics"
 								: item === "likes"
 									? "Likes"
-									: "History"}
+									: item === "playlists"
+										? "Playlists"
+										: "History"}
 					</Button>
 				))}
 			</div>
@@ -318,6 +327,88 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 				) : (
 					<p className="text-muted-foreground text-sm">No liked songs yet.</p>
 				)
+			) : null}
+
+			{tab === "playlists" ? (
+				<div className="space-y-3">
+					{current ? (
+						<form
+							onSubmit={(event) => {
+								event.preventDefault();
+								const name = playlistName.trim();
+								if (!name) return;
+								addPlaylistTrack.mutate(
+									{
+										name,
+										track: {
+											trackId: currentId,
+											uri: current.uri ?? "",
+											title: current.title,
+											author: current.author,
+											artworkUrl: current.artworkUrl,
+											length: current.length,
+											sourceName: current.sourceName,
+										},
+									},
+									{ onSuccess: () => setPlaylistName("") },
+								);
+							}}
+							className="flex flex-wrap gap-2"
+						>
+							<label className="sr-only" htmlFor="music-playlist-name">
+								Playlist name
+							</label>
+							<input
+								id="music-playlist-name"
+								type="text"
+								value={playlistName}
+								onChange={(e) => setPlaylistName(e.target.value)}
+								placeholder="Save current track to playlist…"
+								className="border-border bg-background min-w-[200px] flex-1 rounded-card border px-3 py-2 text-sm"
+							/>
+							<Button type="submit" disabled={addPlaylistTrack.isPending || playlistName.trim().length === 0}>
+								Save to playlist
+							</Button>
+						</form>
+					) : null}
+					{playlists.data && playlists.data.playlists.length > 0 ? (
+						<ul className="divide-border divide-y text-sm">
+							{playlists.data.playlists.map((pl) => (
+								<li key={pl.name} className="flex items-center justify-between gap-2 py-1.5">
+									<span className="truncate font-medium">
+										{pl.name} ({String(pl.tracks.length)} tracks)
+									</span>
+									<div className="flex gap-1">
+										{pl.tracks[0] ? (
+											<Button
+												variant="ghost"
+												disabled={busy}
+												onClick={() =>
+													action.mutate({
+														action: "play",
+														query: pl.tracks[0]!.url,
+														...(state.voiceChannelId ? { voiceChannelId: state.voiceChannelId } : {}),
+													})
+												}
+											>
+												Play first
+											</Button>
+										) : null}
+										<Button
+											variant="ghost"
+											disabled={deletePlaylist.isPending}
+											onClick={() => deletePlaylist.mutate(pl.name)}
+										>
+											Delete
+										</Button>
+									</div>
+								</li>
+							))}
+						</ul>
+					) : (
+						<p className="text-muted-foreground text-sm">No playlists saved yet.</p>
+					)}
+				</div>
 			) : null}
 
 			{tab === "history" ? (
