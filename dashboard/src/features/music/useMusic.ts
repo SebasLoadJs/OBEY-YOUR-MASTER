@@ -63,14 +63,12 @@ export function useMusicPlayer(guildId: string): UseQueryResult<MusicPlayerSnaps
 		source.addEventListener("tick", (event) => {
 			try {
 				const tick = JSON.parse((event as MessageEvent<string>).data) as MusicPlayerTick;
-				let needsRefresh = false;
 				queryClient.setQueryData<MusicPlayerSnapshot>(key, (current) => {
 					const result = applyMusicTick(current ?? null, tick);
 					if (result.kind === "applied") return result.snapshot;
-					needsRefresh = true;
+					queueMicrotask(() => void queryClient.invalidateQueries({ queryKey: key }));
 					return current;
 				});
-				if (needsRefresh) void queryClient.invalidateQueries({ queryKey: key });
 			} catch {
 				// Ignore malformed tick payloads.
 			}
