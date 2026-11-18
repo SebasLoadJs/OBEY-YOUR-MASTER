@@ -1,4 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
 import { isIP } from "node:net";
+import path from "node:path";
 import { type Client } from "discord.js";
 import { Connectors, Manager, type IManagerNodeConfig } from "nyxlink";
 import { z } from "zod";
@@ -38,6 +40,16 @@ export function parseMusicNodes(value: string): MusicNodeConfig[] {
 	}
 	if (result.data.every((node) => node.enabled === false)) throw new Error("no_audio_nodes_configured");
 	return result.data;
+}
+
+/** Loads audio nodes from `nodes.json` at the project root, falling back to `MUSIC_NODES_JSON` if provided. */
+export function loadMusicNodes(
+	envJson?: string,
+	filePath = path.resolve(process.cwd(), "nodes.json"),
+): MusicNodeConfig[] | null {
+	if (existsSync(filePath)) return parseMusicNodes(readFileSync(filePath, "utf8"));
+	if (envJson !== undefined) return parseMusicNodes(envJson);
+	return null;
 }
 
 export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Manager {

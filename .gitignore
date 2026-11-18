@@ -8,6 +8,7 @@ coverage/
 # Environment
 .env
 .env.*
+nodes.json
 !.env.example
 !.env.development.example
 
