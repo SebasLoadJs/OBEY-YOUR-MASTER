@@ -1,5 +1,5 @@
 import { AttachmentBuilder } from "discord.js";
-import { renderMusicTemplate, renderWelcomeTemplate } from "@lib/canvas/templates.util";
+import { renderMusicTemplate, renderProfileTemplate, renderWelcomeTemplate } from "@lib/canvas/templates.util";
 
 const UNREACHABLE = "http://127.0.0.1:1/avatar.png";
 
@@ -39,5 +39,18 @@ describe("Canvas templates", () => {
 		});
 		expect(buffer).not.toBeNull();
 		expect([...buffer!.subarray(0, 2)]).toEqual([0xff, 0xd8]);
+	});
+
+	it("renders the profile card template as a PNG attachment", async () => {
+		const card = await renderProfileTemplate({
+			username: "Sebas",
+			handle: "@sebas",
+			serverName: "OBEY",
+			description: "Music lover",
+			avatarUrl: UNREACHABLE,
+		});
+		expect(card).toBeInstanceOf(AttachmentBuilder);
+		const bytes = card?.attachment as Buffer;
+		expect([...bytes.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
 	});
 });

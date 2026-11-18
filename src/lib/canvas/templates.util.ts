@@ -42,6 +42,16 @@ interface MusicLayout {
 	queue: RectSpec;
 }
 
+interface ProfileLayout {
+	width: number;
+	height: number;
+	avatar: RectSpec;
+	username: RectSpec;
+	handle: RectSpec;
+	serverName: RectSpec;
+	description: RectSpec;
+}
+
 function readJson<T>(filePath: string): T | null {
 	if (!existsSync(filePath)) return null;
 	try {
@@ -158,4 +168,41 @@ export async function renderMusicTemplate(data: {
 	drawInRect(ctx, `${String(data.queueTotal)}`, layout.queue, { weight: 700, align: "center" });
 
 	return canvas.toBuffer("image/jpeg", 90);
+}
+
+/** Renders the user profile card template when assets are present on disk. */
+export async function renderProfileTemplate(data: {
+	username: string;
+	handle: string;
+	serverName: string;
+	description: string;
+	avatarUrl: string;
+}): Promise<AttachmentBuilder | null> {
+	const dir = path.join(TEMPLATE_ROOT, "profile/canvas/user-profile");
+	const basePath = path.join(dir, "obey_profile_base.png");
+	const overlayPath = path.join(dir, "obey_profile_avatar_overlay.png");
+	const layoutPath = path.join(dir, "obey_profile_layout.json");
+
+	const layout = readJson<ProfileLayout>(layoutPath);
+	if (layout === null || !existsSync(basePath)) return null;
+
+	const baseImage = await loadImage(readFileSync(basePath));
+	const canvas = createCanvas(layout.width, layout.height);
+	const ctx = canvas.getContext("2d");
+	ctx.drawImage(baseImage, 0, 0, layout.width, layout.height);
+
+	const [ax, ay, aw] = layout.avatar.rect;
+	await drawAvatarOrInitial(ctx, data.avatarUrl, ax, ay, aw, data.username, "#be123c");
+
+	if (existsSync(overlayPath)) {
+		const overlay = await loadImage(readFileSync(overlayPath));
+		ctx.drawImage(overlay, 0, 0, layout.width, layout.height);
+	}
+
+	drawInRect(ctx, data.username, layout.username, { family: DISPLAY, weight: 700 });
+	drawInRect(ctx, data.handle, layout.handle, { weight: 500, colour: "#f4d6dc" });
+	drawInRect(ctx, data.serverName, layout.serverName, { weight: 500, colour: "#e4e4e7" });
+	drawInRect(ctx, data.description, layout.description, { weight: 500, colour: "#f4f4f5" });
+
+	return toAttachment(canvas, "profile.png");
 }

@@ -2,6 +2,7 @@ import { strings } from "@config/strings";
 import { defineCommand } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { deleteProfile, getProfile } from "@database/repositories/profileRepository";
+import { renderProfileTemplate } from "@lib/canvas";
 import { embed, reply, successEmbed } from "@lib/discord";
 import { discordTime } from "@lib/format";
 import { type ProfileProblem, profileProblem, saveOwnProfile } from "@lib/info";
@@ -27,7 +28,17 @@ export default defineCommand({
 				const profile = await getProfile(target.id);
 				if (!profile) throw new UserFacingError(`${target.username} has not set up a profile yet.`);
 
+				const avatarUrl = target.displayAvatarURL({ size: 512 });
+				const card = await renderProfileTemplate({
+					username: target.displayName,
+					handle: `@${target.username}`,
+					serverName: interaction.guild?.name ?? "Direct Message",
+					description: profile.about,
+					avatarUrl,
+				}).catch(() => null);
+
 				await reply(interaction, {
+					...(card !== null ? { files: [card] } : {}),
 					embeds: [
 						embed({
 							category: "info",
@@ -44,7 +55,8 @@ export default defineCommand({
 								},
 								{ name: "Profile created", value: discordTime(profile.createdAt, "R"), inline: true },
 							],
-							thumbnail: target.displayAvatarURL({ size: 512 }),
+							thumbnail: avatarUrl,
+							...(card !== null ? { image: "attachment://profile.png" } : {}),
 						}),
 					],
 				});
