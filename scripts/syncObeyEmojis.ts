@@ -138,10 +138,11 @@ export function matchCatalogWithDiscord(
 
 async function main(): Promise<void> {
 	const paint = painter();
-	const env = loadEnv();
-	const rest = new REST({ version: "10" }).setToken(env.DISCORD_TOKEN);
+	const token = process.env.DISCORD_TOKEN ?? process.env.BOT_TOKEN ?? loadEnv().DISCORD_TOKEN;
+	const clientId = process.env.DISCORD_CLIENT_ID ?? loadEnv().DISCORD_CLIENT_ID;
+	const rest = new REST({ version: "10" }).setToken(token);
 
-	const response = (await rest.get(Routes.applicationEmojis(env.DISCORD_CLIENT_ID))) as {
+	const response = (await rest.get(Routes.applicationEmojis(clientId))) as {
 		items?: DiscordAppEmoji[];
 	};
 	const discordEmojis = Array.isArray(response.items) ? response.items : [];

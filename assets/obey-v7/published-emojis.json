@@ -1,0 +1,2036 @@
+{
+  "icon.ticket": {
+    "id": "1571042380390334484",
+    "name": "obey_ticket_eee9d2de",
+    "animated": false,
+    "fallback": "🎫"
+  },
+  "ticket.icon.abrir": {
+    "id": "1571042381782843523",
+    "name": "obey_ticket_abrir_2ebe33eb",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.play": {
+    "id": "1571042382882021396",
+    "name": "obey_play_70b55157",
+    "animated": false,
+    "fallback": "▶️"
+  },
+  "icon.shuffle": {
+    "id": "1571042384417132658",
+    "name": "obey_shuffle_8ec6a5d9",
+    "animated": false,
+    "fallback": "🔀"
+  },
+  "icon.loop": {
+    "id": "1571042385667035217",
+    "name": "obey_repeat_76ed2352",
+    "animated": false,
+    "fallback": "🔁"
+  },
+  "icon.autoplay": {
+    "id": "1571042386975395940",
+    "name": "obey_autoplay_3a0ee8b4",
+    "animated": false,
+    "fallback": "♾"
+  },
+  "icon.shield": {
+    "id": "1571042388422561872",
+    "name": "obey_shield_edffd8c9",
+    "animated": false,
+    "fallback": "🛡️"
+  },
+  "icon.bell": {
+    "id": "1571042389450170509",
+    "name": "obey_bell_4349fa13",
+    "animated": false,
+    "fallback": "🔔"
+  },
+  "icon.export": {
+    "id": "1571042390477897738",
+    "name": "obey_export_c36d6bac",
+    "animated": false,
+    "fallback": "📂"
+  },
+  "icon.image": {
+    "id": "1571042391572488223",
+    "name": "obey_image_924f9b44",
+    "animated": false,
+    "fallback": "🖼️"
+  },
+  "icon.success": {
+    "id": "1571042392226668576",
+    "name": "obey_success_ebdc2124",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "icon.verify": {
+    "id": "1571042401026572450",
+    "name": "obey_verify_45c0ad84",
+    "animated": false,
+    "fallback": "🔰"
+  },
+  "icon.previous": {
+    "id": "1571042402133741598",
+    "name": "obey_previous_b20a89a8",
+    "animated": false,
+    "fallback": "⏮️"
+  },
+  "icon.skip": {
+    "id": "1571042403081658440",
+    "name": "obey_skip_19b89073",
+    "animated": false,
+    "fallback": "⏭️"
+  },
+  "icon.stop": {
+    "id": "1571042404440739956",
+    "name": "obey_stop_c0f90250",
+    "animated": false,
+    "fallback": "⏹️"
+  },
+  "icon.volume-down": {
+    "id": "1571042406000762910",
+    "name": "obey_vol_down_ea1c3ab1",
+    "animated": false,
+    "fallback": "🔉"
+  },
+  "icon.volume-up": {
+    "id": "1571042407124836382",
+    "name": "obey_vol_up_7da49c92",
+    "animated": false,
+    "fallback": "🔊"
+  },
+  "icon.mute": {
+    "id": "1571042408085463073",
+    "name": "obey_mute_a25d1eda",
+    "animated": false,
+    "fallback": "🔇"
+  },
+  "icon.queue": {
+    "id": "1571042409461325915",
+    "name": "obey_queue_99a7a04b",
+    "animated": false,
+    "fallback": "📋"
+  },
+  "icon.lyrics": {
+    "id": "1571042410610303017",
+    "name": "obey_lyrics_61a10991",
+    "animated": false,
+    "fallback": "🎤"
+  },
+  "icon.search": {
+    "id": "1571042411722055861",
+    "name": "obey_search_a5ceffdd",
+    "animated": false,
+    "fallback": "🔎"
+  },
+  "icon.album": {
+    "id": "1571042412850192444",
+    "name": "obey_album_35f12b60",
+    "animated": false,
+    "fallback": "📀"
+  },
+  "icon.radio": {
+    "id": "1571042414041366649",
+    "name": "obey_radio_ed0727c9",
+    "animated": false,
+    "fallback": "📻"
+  },
+  "icon.repeat-one": {
+    "id": "1571042415194673282",
+    "name": "obey_repeat_one_0820d9c7",
+    "animated": false,
+    "fallback": "🔂"
+  },
+  "icon.claim": {
+    "id": "1571042416343916656",
+    "name": "obey_claim_5893bb24",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.close": {
+    "id": "1571042419854811249",
+    "name": "obey_close_f4f0f746",
+    "animated": false,
+    "fallback": "✖️"
+  },
+  "icon.reopen": {
+    "id": "1571042421037334628",
+    "name": "obey_reopen_4df79012",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.transcript": {
+    "id": "1571042422211874836",
+    "name": "obey_transcript_fa71bfae",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.archive": {
+    "id": "1571042426120962081",
+    "name": "obey_archive_74bf15ce",
+    "animated": false,
+    "fallback": "🗃"
+  },
+  "ticket.icon.valoracion": {
+    "id": "1571042426993377422",
+    "name": "obey_ticket_valoracion_96f8c4ba",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "ticket.icon.reporte": {
+    "id": "1571042431086891019",
+    "name": "obey_ticket_reporte_909f6072",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "ticket.icon.ayuda": {
+    "id": "1571042432064299121",
+    "name": "obey_ticket_ayuda_b558a60f",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "ticket.icon.tecnico": {
+    "id": "1571042433817382974",
+    "name": "obey_ticket_tecnico_c538e853",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "ticket.icon.espera": {
+    "id": "1571042434920488970",
+    "name": "obey_ticket_espera_f1ec326d",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.error": {
+    "id": "1571042436275249342",
+    "name": "obey_error_c779ac6d",
+    "animated": false,
+    "fallback": "❌"
+  },
+  "icon.warning": {
+    "id": "1571042437382537297",
+    "name": "obey_warning_4ed9af58",
+    "animated": false,
+    "fallback": "🚫"
+  },
+  "icon.info": {
+    "id": "1571042438343041034",
+    "name": "obey_info_255e94ec",
+    "animated": false,
+    "fallback": "ℹ️"
+  },
+  "icon.lock": {
+    "id": "1571042439408652420",
+    "name": "obey_lock_b9373e3f",
+    "animated": false,
+    "fallback": "🔒"
+  },
+  "icon.connection": {
+    "id": "1571042441212067840",
+    "name": "obey_connection_caf10775",
+    "animated": false,
+    "fallback": "🏓"
+  },
+  "icon.join": {
+    "id": "1571042442478887033",
+    "name": "obey_join_713f3565",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.exit": {
+    "id": "1571042443170816032",
+    "name": "obey_exit_5cb17bda",
+    "animated": false,
+    "fallback": "🚪"
+  },
+  "icon.roles": {
+    "id": "1571042444982747196",
+    "name": "obey_roles_25ff1cca",
+    "animated": false,
+    "fallback": "👥"
+  },
+  "icon.gavel": {
+    "id": "1571042446282989628",
+    "name": "obey_gavel_3137154c",
+    "animated": false,
+    "fallback": "🔨"
+  },
+  "icon.document": {
+    "id": "1571042447541280880",
+    "name": "obey_document_b8f68bdd",
+    "animated": false,
+    "fallback": "📃"
+  },
+  "icon.levels": {
+    "id": "1571042451186127102",
+    "name": "obey_levels_af52c92e",
+    "animated": false,
+    "fallback": "💯"
+  },
+  "icon.profile": {
+    "id": "1571042452935282838",
+    "name": "obey_profile_a9df4e85",
+    "animated": false,
+    "fallback": "👤"
+  },
+  "icon.coins": {
+    "id": "1571042454025670656",
+    "name": "obey_coins_6954e0a4",
+    "animated": false,
+    "fallback": "🪙"
+  },
+  "icon.gift": {
+    "id": "1571042455048945824",
+    "name": "obey_gift_8c719ea6",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.game": {
+    "id": "1571042455871291435",
+    "name": "obey_game_59c4b439",
+    "animated": false,
+    "fallback": "👾"
+  },
+  "icon.medal": {
+    "id": "1571042457070600213",
+    "name": "obey_medal_22603cc9",
+    "animated": false,
+    "fallback": "🥇"
+  },
+  "icon.idea": {
+    "id": "1571042458404393020",
+    "name": "obey_idea_cd6b84bb",
+    "animated": false,
+    "fallback": "💡"
+  },
+  "icon.calendar": {
+    "id": "1571042459499110543",
+    "name": "obey_calendar_35d691ce",
+    "animated": false,
+    "fallback": "🗓"
+  },
+  "icon.conversation": {
+    "id": "1571042460610723951",
+    "name": "obey_conversation_bc191be2",
+    "animated": false,
+    "fallback": "💬"
+  },
+  "icon.automation": {
+    "id": "1571042461898506400",
+    "name": "obey_automation_6dadc9a0",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.feed": {
+    "id": "1571042463005544458",
+    "name": "obey_feed_b53528da",
+    "animated": false,
+    "fallback": "🗞"
+  },
+  "icon.chart": {
+    "id": "1571042464029085696",
+    "name": "obey_chart_b8df2071",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.blueprint": {
+    "id": "1571042465237176446",
+    "name": "obey_blueprint_0752a650",
+    "animated": false,
+    "fallback": "👷"
+  },
+  "icon.template": {
+    "id": "1571042466906509313",
+    "name": "obey_template_519cc08f",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.settings": {
+    "id": "1571042470966337636",
+    "name": "obey_settings_55159a47",
+    "animated": false,
+    "fallback": "⚙️"
+  },
+  "icon.edit": {
+    "id": "1571042472136671383",
+    "name": "obey_edit_b7d835f7",
+    "animated": false,
+    "fallback": "📝"
+  },
+  "icon.save": {
+    "id": "1571042473185386597",
+    "name": "obey_save_8975ac59",
+    "animated": false,
+    "fallback": "🔖"
+  },
+  "icon.delete": {
+    "id": "1571042474569244722",
+    "name": "obey_delete_49f92ebb",
+    "animated": false,
+    "fallback": "🗑"
+  },
+  "icon.microphone": {
+    "id": "1571042475793981602",
+    "name": "obey_microphone_4e6f1804",
+    "animated": false,
+    "fallback": "🎤"
+  },
+  "icon.channel": {
+    "id": "1571042478952550400",
+    "name": "obey_channel_aba018b7",
+    "animated": false,
+    "fallback": "📢"
+  },
+  "icon.notify-off": {
+    "id": "1571042479963373659",
+    "name": "obey_notify_off_408778d8",
+    "animated": false,
+    "fallback": "🔕"
+  },
+  "icon.page-previous": {
+    "id": "1571042481750151249",
+    "name": "obey_page_previous_bccfb64d",
+    "animated": false,
+    "fallback": "◀️"
+  },
+  "icon.page-next": {
+    "id": "1571042482991403100",
+    "name": "obey_page_next_ec96bd72",
+    "animated": false,
+    "fallback": "➡️"
+  },
+  "icon.globe": {
+    "id": "1571042484253888532",
+    "name": "obey_globe_1adb49fe",
+    "animated": false,
+    "fallback": "🎌"
+  },
+  "icon.send": {
+    "id": "1571042485382287480",
+    "name": "obey_send_514515a8",
+    "animated": false,
+    "fallback": "📨"
+  },
+  "icon.help": {
+    "id": "1571042486762217502",
+    "name": "obey_help_1d1307e6",
+    "animated": false,
+    "fallback": "❓"
+  },
+  "icon.brush": {
+    "id": "1571042495045963899",
+    "name": "obey_brush_36ef66f2",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.case": {
+    "id": "1571042496232824842",
+    "name": "obey_case_a44a02d8",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.like": {
+    "id": "1571042497314955305",
+    "name": "obey_heart_3371665b",
+    "animated": false,
+    "fallback": "💛"
+  },
+  "icon.loading": {
+    "id": "1571042498422374511",
+    "name": "obey_loading_7d479fd2",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.pause": {
+    "id": "1571042500523720775",
+    "name": "obey_pause_ec6d2936",
+    "animated": false,
+    "fallback": "⏸️"
+  },
+  "icon.star": {
+    "id": "1559654855851909280",
+    "name": "obey_star_ccec2e16",
+    "animated": false,
+    "fallback": "🌟"
+  },
+  "icon.undo": {
+    "id": "1571042501878484992",
+    "name": "obey_undo_9e70d5d1",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.voice": {
+    "id": "1571042503438630922",
+    "name": "obey_voice_4e6f1804",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.volume": {
+    "id": "1571042504625881131",
+    "name": "obey_volume_7da49c92",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.wallet": {
+    "id": "1571042505678389380",
+    "name": "obey_wallet_6954e0a4",
+    "animated": false,
+    "fallback": "💰"
+  },
+  "ticket.icon.atencion": {
+    "id": "1571042506794082378",
+    "name": "obey_ticket_atencion_52aa4792",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "ticket.icon.cierre": {
+    "id": "1571042508287250462",
+    "name": "obey_ticket_cierre_b0de8bb7",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.bank": {
+    "id": "1571042509591683102",
+    "name": "obey_bank_d7c40b72",
+    "animated": false,
+    "fallback": "🏦"
+  },
+  "icon.vote-up": {
+    "id": "1571042510694776922",
+    "name": "obey_vote_up_025905fa",
+    "animated": false,
+    "fallback": "👍"
+  },
+  "icon.vote-down": {
+    "id": "1571042511810465863",
+    "name": "obey_vote_down_f275a736",
+    "animated": false,
+    "fallback": "👎"
+  },
+  "icon.music": {
+    "id": "1571042512758509570",
+    "name": "obey_music_451936d8",
+    "animated": false,
+    "fallback": "🎵"
+  },
+  "icon.link": {
+    "id": "1571042514104885288",
+    "name": "obey_link_61e65be2",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "icon.clock": {
+    "id": "1571042515241541762",
+    "name": "obey_clock_a40d8fb1",
+    "animated": false,
+    "fallback": "⌛"
+  },
+  "icon.bot": {
+    "id": "1571042516407427152",
+    "name": "obey_bot_f6911fa4",
+    "animated": false,
+    "fallback": "🤖"
+  },
+  "icon.code": {
+    "id": "1571042517489553509",
+    "name": "obey_code_e5cd9a28",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.crown": {
+    "id": "1560097327597887629",
+    "name": "obey_crown_937621a7",
+    "animated": false,
+    "fallback": "👑"
+  },
+  "icon.boost": {
+    "id": "1560097328738861106",
+    "name": "obey_boost_0cc0959d",
+    "animated": false,
+    "fallback": "⚡"
+  },
+  "icon.rewind": {
+    "id": "1571042518630408232",
+    "name": "obey_rewind_9df998f3",
+    "animated": false,
+    "fallback": "⏪"
+  },
+  "icon.forward": {
+    "id": "1571042520023044176",
+    "name": "obey_forward_511df200",
+    "animated": false,
+    "fallback": "⏩"
+  },
+  "icon.headphones": {
+    "id": "1571042521386188850",
+    "name": "obey_headphones_fd95263f",
+    "animated": false,
+    "fallback": "🎧"
+  },
+  "icon.equalizer": {
+    "id": "1571042523021844661",
+    "name": "obey_equalizer_1af05dc8",
+    "animated": false,
+    "fallback": "🎚"
+  },
+  "icon.home": {
+    "id": "1571042524208955463",
+    "name": "obey_home_c909cb53",
+    "animated": false,
+    "fallback": "🏠"
+  },
+  "icon.pin": {
+    "id": "1571042524997353605",
+    "name": "obey_pin_2d304bac",
+    "animated": false,
+    "fallback": "📌"
+  },
+  "icon.live": {
+    "id": "1571042526587129928",
+    "name": "obey_live_fb744422",
+    "animated": false,
+    "fallback": "📡"
+  },
+  "icon.cake": {
+    "id": "1560097340616867990",
+    "name": "obey_cake_6381d7cd",
+    "animated": false,
+    "fallback": "🎂"
+  },
+  "icon.shirt": {
+    "id": "1571042527799156827",
+    "name": "obey_shirt_6552c650",
+    "animated": false,
+    "fallback": "👕"
+  },
+  "icon.shoe": {
+    "id": "1571042540499501128",
+    "name": "obey_shoe_4ee92177",
+    "animated": false,
+    "fallback": "👟"
+  },
+  "icon.car": {
+    "id": "1571042541711663194",
+    "name": "obey_car_6ef78cd9",
+    "animated": false,
+    "fallback": "🚗"
+  },
+  "icon.bike": {
+    "id": "1571042542957371423",
+    "name": "obey_bike_9e1572db",
+    "animated": false,
+    "fallback": "🚲"
+  },
+  "icon.boat": {
+    "id": "1571042544488288286",
+    "name": "obey_boat_364ef29a",
+    "animated": false,
+    "fallback": "🛥️"
+  },
+  "icon.dog": {
+    "id": "1571042545574879292",
+    "name": "obey_dog_28f70018",
+    "animated": false,
+    "fallback": "🐕"
+  },
+  "icon.fish": {
+    "id": "1571042546761736302",
+    "name": "obey_fish_9d4badda",
+    "animated": false,
+    "fallback": "🐟"
+  },
+  "icon.hamster": {
+    "id": "1571042547785138236",
+    "name": "obey_hamster_418f4772",
+    "animated": false,
+    "fallback": "🐹"
+  },
+  "icon.cat": {
+    "id": "1571042549064532018",
+    "name": "obey_cat_5f06d135",
+    "animated": false,
+    "fallback": "😺"
+  },
+  "icon.bear": {
+    "id": "1571042550268305418",
+    "name": "obey_bear_9f4fff83",
+    "animated": false,
+    "fallback": "🧸"
+  },
+  "icon.dice": {
+    "id": "1571042551472070746",
+    "name": "obey_dice_f194ed47",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.cards": {
+    "id": "1571042552327438489",
+    "name": "obey_cards_707d73e0",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.game-cross": {
+    "id": "1571042553875271851",
+    "name": "obey_game_cross_a2cd89a7",
+    "animated": false,
+    "fallback": "✖️"
+  },
+  "icon.game-ring": {
+    "id": "1571042555217453126",
+    "name": "obey_game_ring_68946de3",
+    "animated": false,
+    "fallback": "⭕"
+  },
+  "icon.game-empty": {
+    "id": "1571042556484132945",
+    "name": "obey_game_empty_a511d312",
+    "animated": false,
+    "fallback": "⚫️"
+  },
+  "icon.progress-filled": {
+    "id": "1571042557335568407",
+    "name": "obey_progress_filled_3891ac37",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.progress-empty": {
+    "id": "1571042558878945351",
+    "name": "obey_progress_empty_8efc585f",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.leaf": {
+    "id": "1571042559881650317",
+    "name": "obey_leaf_0bbddda9",
+    "animated": false,
+    "fallback": "🍃"
+  },
+  "icon.gem": {
+    "id": "1571042560980426822",
+    "name": "obey_gem_532dcd0c",
+    "animated": false,
+    "fallback": "💎"
+  },
+  "icon.book": {
+    "id": "1571042561944981565",
+    "name": "obey_book_6d3c0c6d",
+    "animated": false,
+    "fallback": "📕"
+  },
+  "icon.moon": {
+    "id": "1571042563291349014",
+    "name": "obey_moon_a5d6f858",
+    "animated": false,
+    "fallback": "🌑"
+  },
+  "icon.sun": {
+    "id": "1571042564356841532",
+    "name": "obey_sun_ce95513a",
+    "animated": false,
+    "fallback": "☀️"
+  },
+  "icon.fire": {
+    "id": "1571042566135087114",
+    "name": "obey_fire_d10b9771",
+    "animated": false,
+    "fallback": "🔥"
+  },
+  "icon.coffee": {
+    "id": "1571042568727306351",
+    "name": "obey_coffee_6ce2aa45",
+    "animated": false,
+    "fallback": "☕"
+  },
+  "icon.flower": {
+    "id": "1571042569838919690",
+    "name": "obey_flower_b532297a",
+    "animated": false,
+    "fallback": "🌸"
+  },
+  "icon.plane": {
+    "id": "1571042570899816589",
+    "name": "obey_plane_8a3cc685",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.keyboard": {
+    "id": "1571042571961110630",
+    "name": "obey_keyboard_ba7018b7",
+    "animated": false,
+    "fallback": "⌨️"
+  },
+  "icon.phone": {
+    "id": "1571042573492162590",
+    "name": "obey_phone_59dc957d",
+    "animated": false,
+    "fallback": "📳"
+  },
+  "icon.monitor": {
+    "id": "1571042574591066225",
+    "name": "obey_monitor_153c40ba",
+    "animated": false,
+    "fallback": "💻"
+  },
+  "icon.arrow-up": {
+    "id": "1571042576054747226",
+    "name": "obey_arrow_up_fed592cb",
+    "animated": false,
+    "fallback": "⬆️"
+  },
+  "icon.arrow-down": {
+    "id": "1571042577157984346",
+    "name": "obey_arrow_down_8cd904a0",
+    "animated": false,
+    "fallback": "⬇️"
+  },
+  "icon.arrow-left": {
+    "id": "1571042578332123177",
+    "name": "obey_arrow_left_7c7aadd4",
+    "animated": false,
+    "fallback": "⬅️"
+  },
+  "icon.arrow-right": {
+    "id": "1571042579678625933",
+    "name": "obey_arrow_right_ca732c57",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.eye": {
+    "id": "1571042581167738881",
+    "name": "obey_eye_226f850e",
+    "animated": false,
+    "fallback": "👀"
+  },
+  "icon.palette": {
+    "id": "1571042582488817674",
+    "name": "obey_palette_9ca8ab72",
+    "animated": false,
+    "fallback": "🎨"
+  },
+  "icon.skull": {
+    "id": "1571042583667548210",
+    "name": "obey_skull_3d881b36",
+    "animated": false,
+    "fallback": "💀"
+  },
+  "icon.ghost": {
+    "id": "1571042584829100225",
+    "name": "obey_ghost_322a2841",
+    "animated": false,
+    "fallback": "👻"
+  },
+  "icon.heart-broken": {
+    "id": "1571042585978605618",
+    "name": "obey_heart_broken_c093399f",
+    "animated": false,
+    "fallback": "💔"
+  },
+  "icon.badge-id": {
+    "id": "1571042587022983188",
+    "name": "obey_badge_id_0baf8696",
+    "animated": false,
+    "fallback": "🪪"
+  },
+  "icon.bag": {
+    "id": "1571042588096602134",
+    "name": "obey_bag_aa209db0",
+    "animated": false,
+    "fallback": "💼"
+  },
+  "icon.hat": {
+    "id": "1571042589249900648",
+    "name": "obey_hat_59f3a405",
+    "animated": false,
+    "fallback": "🎩"
+  },
+  "icon.swords": {
+    "id": "1571042590298603540",
+    "name": "obey_swords_f2ccd0df",
+    "animated": false,
+    "fallback": "⚔️"
+  },
+  "icon.wave": {
+    "id": "1571042591250845696",
+    "name": "obey_wave_db9d6124",
+    "animated": false,
+    "fallback": "🌊"
+  },
+  "icon.rocket": {
+    "id": "1571042592013951038",
+    "name": "obey_rocket_a7aa1ab5",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.location": {
+    "id": "1571042593352192010",
+    "name": "obey_location_d6d4b7c1",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.food": {
+    "id": "1571042594471940096",
+    "name": "obey_food_8aab2f98",
+    "animated": false,
+    "fallback": "🍔"
+  },
+  "icon.hand": {
+    "id": "1571042595528900649",
+    "name": "obey_hand_b0197343",
+    "animated": false,
+    "fallback": "🤘"
+  },
+  "icon.kiss": {
+    "id": "1571042596619554947",
+    "name": "obey_kiss_6b431002",
+    "animated": false,
+    "fallback": "💋"
+  },
+  "icon.dance": {
+    "id": "1571042597810475018",
+    "name": "obey_dance_aeeeabe2",
+    "animated": false,
+    "fallback": "💃"
+  },
+  "icon.bed": {
+    "id": "1571042598880149594",
+    "name": "obey_bed_9bb303c1",
+    "animated": false,
+    "fallback": "🛏️"
+  },
+  "icon.bat": {
+    "id": "1571042600335446027",
+    "name": "obey_bat_0dbcea14",
+    "animated": false,
+    "fallback": "🦇"
+  },
+  "icon.guitar": {
+    "id": "1571042601287557153",
+    "name": "obey_guitar_950a88e5",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.piano": {
+    "id": "1571042602684383363",
+    "name": "obey_piano_e9263785",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ball": {
+    "id": "1571042603686690846",
+    "name": "obey_ball_4bd7f3e2",
+    "animated": false,
+    "fallback": "🎱"
+  },
+  "icon.crystal": {
+    "id": "1571042604781543604",
+    "name": "obey_crystal_14b1bc93",
+    "animated": false,
+    "fallback": "🔮"
+  },
+  "icon.leaf-palm": {
+    "id": "1571042606379573409",
+    "name": "obey_leaf_palm_6b38a182",
+    "animated": false,
+    "fallback": "🌴"
+  },
+  "icon.no-mention": {
+    "id": "1571042607704965150",
+    "name": "obey_no_mention_c320e34d",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.slot-tomato": {
+    "id": "1571042608803881080",
+    "name": "obey_slot_tomato_24c65bb5",
+    "animated": false,
+    "fallback": "🍅"
+  },
+  "icon.slot-avocado": {
+    "id": "1571042609873551412",
+    "name": "obey_slot_avocado_86d8c2f4",
+    "animated": false,
+    "fallback": "🥑"
+  },
+  "icon.slot-cucumber": {
+    "id": "1571042611039436820",
+    "name": "obey_slot_cucumber_f991a3e3",
+    "animated": false,
+    "fallback": "🥒"
+  },
+  "icon.slot-eggplant": {
+    "id": "1571042612108861460",
+    "name": "obey_slot_eggplant_ca1439ed",
+    "animated": false,
+    "fallback": "🍆"
+  },
+  "icon.slot-kiwi": {
+    "id": "1571042612909973595",
+    "name": "obey_slot_kiwi_1b4a6300",
+    "animated": false,
+    "fallback": "🥝"
+  },
+  "icon.slot-grapes": {
+    "id": "1571042614642479154",
+    "name": "obey_slot_grapes_0f650d3e",
+    "animated": false,
+    "fallback": "🍇"
+  },
+  "icon.slot-watermelon": {
+    "id": "1571042615976132632",
+    "name": "obey_slot_watermelon_eb7e194b",
+    "animated": false,
+    "fallback": "🍉"
+  },
+  "icon.slot-orange": {
+    "id": "1571042617397874829",
+    "name": "obey_slot_orange_923501db",
+    "animated": false,
+    "fallback": "🍊"
+  },
+  "icon.slot-apple-green": {
+    "id": "1571042619327516692",
+    "name": "obey_slot_apple_green_d1d1faf7",
+    "animated": false,
+    "fallback": "🍏"
+  },
+  "icon.slot-bomb": {
+    "id": "1571042620778749953",
+    "name": "obey_slot_bomb_ba20ef5c",
+    "animated": false,
+    "fallback": "💣"
+  },
+  "icon.slot-strawberry": {
+    "id": "1571042622016065556",
+    "name": "obey_slot_strawberry_05771633",
+    "animated": false,
+    "fallback": "🍓"
+  },
+  "icon.slot-apple-red": {
+    "id": "1571042623991455754",
+    "name": "obey_slot_apple_red_9f74aa9d",
+    "animated": false,
+    "fallback": "🍎"
+  },
+  "icon.slot-cherry": {
+    "id": "1571042625190887474",
+    "name": "obey_slot_cherry_da16df85",
+    "animated": false,
+    "fallback": "🍒"
+  },
+  "icon.slot-melon": {
+    "id": "1571042626403311618",
+    "name": "obey_slot_melon_bb77c821",
+    "animated": false,
+    "fallback": "🍈"
+  },
+  "icon.slot-lemon": {
+    "id": "1571042627749548102",
+    "name": "obey_slot_lemon_b39e95c5",
+    "animated": false,
+    "fallback": "🍋"
+  },
+  "icon.slot-banana": {
+    "id": "1571042628835737741",
+    "name": "obey_slot_banana_7ac79f80",
+    "animated": false,
+    "fallback": "🍌"
+  },
+  "icon.piece-red": {
+    "id": "1571042629955756062",
+    "name": "obey_piece_red_c4c60b11",
+    "animated": false,
+    "fallback": "🔴"
+  },
+  "icon.piece-yellow": {
+    "id": "1571042630995943426",
+    "name": "obey_piece_yellow_26b4b312",
+    "animated": false,
+    "fallback": "🟠"
+  },
+  "icon.piece-blue": {
+    "id": "1571042632422137886",
+    "name": "obey_piece_blue_91025a3a",
+    "animated": false,
+    "fallback": "🔵"
+  },
+  "icon.piece-green": {
+    "id": "1571042633445539911",
+    "name": "obey_piece_green_7283603c",
+    "animated": false,
+    "fallback": "🟢"
+  },
+  "icon.face-smile": {
+    "id": "1571042634472890519",
+    "name": "obey_face_smile_f42c22ba",
+    "animated": false,
+    "fallback": "😀"
+  },
+  "icon.face-sad": {
+    "id": "1571042635781509170",
+    "name": "obey_face_sad_95109373",
+    "animated": false,
+    "fallback": "😟"
+  },
+  "icon.face-cry": {
+    "id": "1571042637228548297",
+    "name": "obey_face_cry_37d33746",
+    "animated": false,
+    "fallback": "😓"
+  },
+  "icon.face-angry": {
+    "id": "1571042638294028419",
+    "name": "obey_face_angry_7075ef2b",
+    "animated": false,
+    "fallback": "😤"
+  },
+  "icon.face-wink": {
+    "id": "1571042638960922635",
+    "name": "obey_face_wink_0c29cd92",
+    "animated": false,
+    "fallback": "😉"
+  },
+  "icon.face-love": {
+    "id": "1571042643155222678",
+    "name": "obey_face_love_4017141a",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.face-surprise": {
+    "id": "1571042644317048893",
+    "name": "obey_face_surprise_d0b5454c",
+    "animated": false,
+    "fallback": "😳"
+  },
+  "icon.face-thinking": {
+    "id": "1571042645550309530",
+    "name": "obey_face_thinking_ccd6256a",
+    "animated": false,
+    "fallback": "🤔"
+  },
+  "icon.face-cool": {
+    "id": "1571042646627975280",
+    "name": "obey_face_cool_95adfa2c",
+    "animated": false,
+    "fallback": "😎"
+  },
+  "icon.face-sleep": {
+    "id": "1571042648129806487",
+    "name": "obey_face_sleep_88295998",
+    "animated": false,
+    "fallback": "💤"
+  },
+  "icon.face-neutral": {
+    "id": "1571042649014538291",
+    "name": "obey_face_neutral_444379a6",
+    "animated": false,
+    "fallback": "💩"
+  },
+  "icon.face-laugh": {
+    "id": "1571042650461708489",
+    "name": "obey_face_laugh_25b7ecd8",
+    "animated": false,
+    "fallback": "😂"
+  },
+  "icon.face-fear": {
+    "id": "1571042651468337255",
+    "name": "obey_face_fear_15172fd6",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.locale-gb": {
+    "id": "1571042652735152271",
+    "name": "obey_locale_gb_fa10eb6c",
+    "animated": false,
+    "fallback": "🇬🇧"
+  },
+  "icon.locale-de": {
+    "id": "1571042654278647858",
+    "name": "obey_locale_de_66f7d60c",
+    "animated": false,
+    "fallback": "🇩🇪"
+  },
+  "icon.locale-fr": {
+    "id": "1571042655335354428",
+    "name": "obey_locale_fr_7065b192",
+    "animated": false,
+    "fallback": "🇫🇷"
+  },
+  "icon.locale-it": {
+    "id": "1571042656417620129",
+    "name": "obey_locale_it_f9237aae",
+    "animated": false,
+    "fallback": "🇮🇹"
+  },
+  "icon.locale-es": {
+    "id": "1571042657705394216",
+    "name": "obey_locale_es_395d0c42",
+    "animated": false,
+    "fallback": "🇪🇸"
+  },
+  "icon.locale-in": {
+    "id": "1571042658980335626",
+    "name": "obey_locale_in_949eadde",
+    "animated": false,
+    "fallback": "🇮🇳"
+  },
+  "icon.locale-nl": {
+    "id": "1571042660003876954",
+    "name": "obey_locale_nl_7a9015a3",
+    "animated": false,
+    "fallback": "🇳🇱"
+  },
+  "icon.locale-tr": {
+    "id": "1571042661022961774",
+    "name": "obey_locale_tr_a1fb8c1d",
+    "animated": false,
+    "fallback": "🇹🇷"
+  },
+  "icon.locale-ir": {
+    "id": "1571042662637903893",
+    "name": "obey_locale_ir_233ba4df",
+    "animated": false,
+    "fallback": "🇮🇷"
+  },
+  "icon.locale-us": {
+    "id": "1571042664202113054",
+    "name": "obey_locale_us_3d677d1a",
+    "animated": false,
+    "fallback": "🇺🇸"
+  },
+  "icon.locale-at": {
+    "id": "1571042665250955470",
+    "name": "obey_locale_at_d86701d6",
+    "animated": false,
+    "fallback": "🇦🇹"
+  },
+  "icon.locale-be": {
+    "id": "1571042679167385601",
+    "name": "obey_locale_be_3f81032c",
+    "animated": false,
+    "fallback": "🇧🇪"
+  },
+  "icon.locale-ba": {
+    "id": "1571042683907219507",
+    "name": "obey_locale_ba_78ff0c16",
+    "animated": false,
+    "fallback": "🇧🇦"
+  },
+  "icon.locale-cz": {
+    "id": "1571042685026836560",
+    "name": "obey_locale_cz_08537c43",
+    "animated": false,
+    "fallback": "🇨🇿"
+  },
+  "icon.locale-dk": {
+    "id": "1571042686125871204",
+    "name": "obey_locale_dk_2241d569",
+    "animated": false,
+    "fallback": "🇩🇰"
+  },
+  "icon.locale-hu": {
+    "id": "1571042687509995643",
+    "name": "obey_locale_hu_2b0ad901",
+    "animated": false,
+    "fallback": "🇭🇺"
+  },
+  "icon.locale-ie": {
+    "id": "1571042688755826719",
+    "name": "obey_locale_ie_892d83b6",
+    "animated": false,
+    "fallback": "🇮🇪"
+  },
+  "icon.locale-lu": {
+    "id": "1571042690085167184",
+    "name": "obey_locale_lu_57ed7212",
+    "animated": false,
+    "fallback": "🇱🇺"
+  },
+  "icon.locale-ro": {
+    "id": "1571042691238858892",
+    "name": "obey_locale_ro_94440dbc",
+    "animated": false,
+    "fallback": "🇷🇴"
+  },
+  "icon.locale-rs": {
+    "id": "1571042692492820571",
+    "name": "obey_locale_rs_7ec54350",
+    "animated": false,
+    "fallback": "🇷🇸"
+  },
+  "icon.locale-se": {
+    "id": "1571042693520433154",
+    "name": "obey_locale_se_3961a394",
+    "animated": false,
+    "fallback": "🇸🇪"
+  },
+  "icon.locale-ua": {
+    "id": "1571042695147954297",
+    "name": "obey_locale_ua_9e2c6aa2",
+    "animated": false,
+    "fallback": "🇺🇦"
+  },
+  "icon.ordinal-0": {
+    "id": "1571042696238469139",
+    "name": "obey_ordinal_0_a25c4f1d",
+    "animated": false,
+    "fallback": "0️⃣"
+  },
+  "icon.ordinal-1": {
+    "id": "1571042697614073916",
+    "name": "obey_ordinal_1_02bc9118",
+    "animated": false,
+    "fallback": "1️⃣"
+  },
+  "icon.ordinal-2": {
+    "id": "1571042698599604231",
+    "name": "obey_ordinal_2_4a27f69e",
+    "animated": false,
+    "fallback": "2️⃣"
+  },
+  "icon.ordinal-3": {
+    "id": "1571042700101288027",
+    "name": "obey_ordinal_3_a165ba46",
+    "animated": false,
+    "fallback": "3️⃣"
+  },
+  "icon.ordinal-4": {
+    "id": "1571042701074235444",
+    "name": "obey_ordinal_4_923dbb05",
+    "animated": false,
+    "fallback": "4️⃣"
+  },
+  "icon.ordinal-5": {
+    "id": "1571042702294917160",
+    "name": "obey_ordinal_5_a6c41582",
+    "animated": false,
+    "fallback": "5️⃣"
+  },
+  "icon.ordinal-6": {
+    "id": "1571042703305740308",
+    "name": "obey_ordinal_6_17aabede",
+    "animated": false,
+    "fallback": "6️⃣"
+  },
+  "icon.ordinal-7": {
+    "id": "1571042704476078090",
+    "name": "obey_ordinal_7_f7b2d8ac",
+    "animated": false,
+    "fallback": "7️⃣"
+  },
+  "icon.ordinal-8": {
+    "id": "1571042705675391046",
+    "name": "obey_ordinal_8_d19f6555",
+    "animated": false,
+    "fallback": "8️⃣"
+  },
+  "icon.ordinal-9": {
+    "id": "1571042706694873238",
+    "name": "obey_ordinal_9_ce0e81dc",
+    "animated": false,
+    "fallback": "9️⃣"
+  },
+  "icon.ordinal-10": {
+    "id": "1571042707860889694",
+    "name": "obey_ordinal_10_53bf5d91",
+    "animated": false,
+    "fallback": "🔟"
+  },
+  "icon.ordinal-11": {
+    "id": "1571042711195226113",
+    "name": "obey_ordinal_11_2b0abb86",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-12": {
+    "id": "1571042712734662756",
+    "name": "obey_ordinal_12_fcee45a2",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-13": {
+    "id": "1571042714173046844",
+    "name": "obey_ordinal_13_eeeeac17",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-14": {
+    "id": "1571042715553103872",
+    "name": "obey_ordinal_14_3fe7944f",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-15": {
+    "id": "1571042716618457108",
+    "name": "obey_ordinal_15_1c8a8247",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-16": {
+    "id": "1571042717679616102",
+    "name": "obey_ordinal_16_51c315e6",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-17": {
+    "id": "1571042718870933564",
+    "name": "obey_ordinal_17_ee6e1355",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-18": {
+    "id": "1571042720112443553",
+    "name": "obey_ordinal_18_bab3ec27",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-19": {
+    "id": "1571042721169285220",
+    "name": "obey_ordinal_19_96864ca5",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-20": {
+    "id": "1571042722725241004",
+    "name": "obey_ordinal_20_647fdaa1",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-21": {
+    "id": "1571042723870544012",
+    "name": "obey_ordinal_21_05f288eb",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-22": {
+    "id": "1571042724944019486",
+    "name": "obey_ordinal_22_ac5dabee",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-23": {
+    "id": "1571042726131269703",
+    "name": "obey_ordinal_23_47263b9b",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-24": {
+    "id": "1571042727292960941",
+    "name": "obey_ordinal_24_93b167de",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.ordinal-25": {
+    "id": "1571042728337219624",
+    "name": "obey_ordinal_25_afd63bac",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.drop": {
+    "id": "1571042729490780190",
+    "name": "obey_drop_cbb056b1",
+    "animated": false,
+    "fallback": "🩸"
+  },
+  "icon.slow": {
+    "id": "1571042730077855809",
+    "name": "obey_slow_a3458306",
+    "animated": false,
+    "fallback": "🐢"
+  },
+  "icon.cloud": {
+    "id": "1571042731612966993",
+    "name": "obey_cloud_d1feee2d",
+    "animated": false,
+    "fallback": "☁️"
+  },
+  "icon.new": {
+    "id": "1571042732825256017",
+    "name": "obey_new_389f775a",
+    "animated": false,
+    "fallback": "🆕"
+  },
+  "icon.ordinal": {
+    "id": "1571042734112907334",
+    "name": "obey_ordinal_00bdf4f7",
+    "animated": false,
+    "fallback": "🔢"
+  },
+  "icon.cut": {
+    "id": "1571042735194902668",
+    "name": "obey_cut_1da46c40",
+    "animated": false,
+    "fallback": "✂️"
+  },
+  "icon.dot": {
+    "id": "1571042736180568084",
+    "name": "obey_dot_80246059",
+    "animated": false,
+    "fallback": "🔘"
+  },
+  "icon.masks": {
+    "id": "1571042737275281448",
+    "name": "obey_masks_55f7cd21",
+    "animated": false,
+    "fallback": "🎭"
+  },
+  "icon.resize": {
+    "id": "1571042738349015100",
+    "name": "obey_resize_f824254b",
+    "animated": false,
+    "fallback": "↔"
+  },
+  "icon.tooth": {
+    "id": "1571042739708231720",
+    "name": "obey_tooth_3715adbf",
+    "animated": false,
+    "fallback": "🦷"
+  },
+  "icon.rob": {
+    "id": "1571042741570502677",
+    "name": "obey_rob_0a99151b",
+    "animated": false,
+    "fallback": "🦹"
+  },
+  "icon.target": {
+    "id": "1571042743122395277",
+    "name": "obey_target_f893eb75",
+    "animated": false,
+    "fallback": "🎯"
+  },
+  "icon.piece-purple": {
+    "id": "1571042744590401557",
+    "name": "obey_piece_purple_84a146af",
+    "animated": false,
+    "fallback": "🟣"
+  },
+  "icon.move": {
+    "id": "1571042745810690068",
+    "name": "obey_move_08f03fd9",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "icon.bird": {
+    "id": "1571042746922176532",
+    "name": "obey_bird_4c9ae0b9",
+    "animated": false,
+    "fallback": "🐦"
+  },
+  "icon.video": {
+    "id": "1571042748004311090",
+    "name": "obey_video_bf8b1a5f",
+    "animated": false,
+    "fallback": "🎥"
+  },
+  "icon.baby": {
+    "id": "1571042749283569705",
+    "name": "obey_baby_2c55c9e7",
+    "animated": false,
+    "fallback": "🍼"
+  },
+  "icon.letter-a": {
+    "id": "1571042750768353301",
+    "name": "obey_letter_a_d3ee183f",
+    "animated": false,
+    "fallback": "🅰️"
+  },
+  "icon.letter-b": {
+    "id": "1571042751653482617",
+    "name": "obey_letter_b_9cdb7a47",
+    "animated": false,
+    "fallback": "🅱️"
+  },
+  "icon.letter-m": {
+    "id": "1571042753209704450",
+    "name": "obey_letter_m_93411cd4",
+    "animated": false,
+    "fallback": "Ⓜ️"
+  },
+  "icon.letter-o": {
+    "id": "1571042754744811530",
+    "name": "obey_letter_o_10aa257c",
+    "animated": false,
+    "fallback": "🅾️"
+  },
+  "icon.letter-p": {
+    "id": "1571042755898114149",
+    "name": "obey_letter_p_083062a2",
+    "animated": false,
+    "fallback": "🅿️"
+  },
+  "brand.spotify": {
+    "id": "1571042757529706598",
+    "name": "obey_brand_spotify_0957b520",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.youtube": {
+    "id": "1571042758980800532",
+    "name": "obey_brand_youtube_7f2a2b0d",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.youtubemusic": {
+    "id": "1571042760100945963",
+    "name": "obey_brand_youtubemusic_0461decf",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.applemusic": {
+    "id": "1571042761346515094",
+    "name": "obey_brand_applemusic_21b7f45c",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.soundcloud": {
+    "id": "1571042762470457344",
+    "name": "obey_brand_soundcloud_f7e66778",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.deezer": {
+    "id": "1571042763603185674",
+    "name": "obey_brand_deezer_cb0c40cb",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.twitch": {
+    "id": "1571042765184434217",
+    "name": "obey_brand_twitch_aa610e9a",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.bandcamp": {
+    "id": "1571042766895579146",
+    "name": "obey_brand_bandcamp_97f6ca64",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.discord": {
+    "id": "1571042768233570404",
+    "name": "obey_brand_discord_035171d9",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.github": {
+    "id": "1571042769105850472",
+    "name": "obey_brand_github_66bbac5f",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.tiktok": {
+    "id": "1571042770464936076",
+    "name": "obey_brand_tiktok_13fbbb0a",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.x": {
+    "id": "1571042771672899584",
+    "name": "obey_brand_x_d732740f",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.paypal": {
+    "id": "1571042772830650399",
+    "name": "obey_brand_paypal_8d512940",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "brand.patreon": {
+    "id": "1571042773954732042",
+    "name": "obey_brand_patreon_16e17ea9",
+    "animated": false,
+    "fallback": "🔗"
+  },
+  "emoji.ayuda": {
+    "id": "1559654876391153757",
+    "name": "obey_char_ayuda_7903a247",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.bienvenida": {
+    "id": "1559654877393715453",
+    "name": "obey_char_bienvenida_c9b81826",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.espera": {
+    "id": "1559654879075766323",
+    "name": "obey_char_espera_4d6ed1b9",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.exito": {
+    "id": "1559654880585580605",
+    "name": "obey_char_exito_d31398db",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.moderacion": {
+    "id": "1559654882578006116",
+    "name": "obey_char_moderacion_ab836ce9",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.musica": {
+    "id": "1559654883777446060",
+    "name": "obey_char_musica_140bf397",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.colecciones": {
+    "id": "1559654884939145357",
+    "name": "obey_char_colecciones_afbe4a4d",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.configuracion": {
+    "id": "1559654886445027361",
+    "name": "obey_char_configuracion_551d6873",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.sobre": {
+    "id": "1559654887896387687",
+    "name": "obey_char_sobre_b02aebd9",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "emoji.gracias": {
+    "id": "1559654888957550664",
+    "name": "obey_char_gracias_16e8bd94",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "motion.cargando": {
+    "id": "1559654890362634301",
+    "name": "obey_motion_cargando_bc5d0145",
+    "animated": true,
+    "fallback": "⏳"
+  },
+  "motion.carta-especial": {
+    "id": "1559654891905876088",
+    "name": "obey_motion_carta_espec_107ff923",
+    "animated": true,
+    "fallback": "▫️"
+  },
+  "motion.exito": {
+    "id": "1559654893243867176",
+    "name": "obey_motion_exito_6ffcbc50",
+    "animated": true,
+    "fallback": "🎉"
+  },
+  "motion.favorito": {
+    "id": "1559654902840692736",
+    "name": "obey_motion_favorito_1bb961e6",
+    "animated": true,
+    "fallback": "▫️"
+  },
+  "motion.reproduciendo": {
+    "id": "1559654904153505962",
+    "name": "obey_motion_reproducien_5b3b93c6",
+    "animated": true,
+    "fallback": "🎶"
+  },
+  "motion.ticket-espera": {
+    "id": "1559654905726369932",
+    "name": "obey_motion_ticket_espe_47ebadbd",
+    "animated": true,
+    "fallback": "▫️"
+  },
+  "motion.ticket-atencion": {
+    "id": "1559654907068293180",
+    "name": "obey_motion_ticket_aten_6ce0e34e",
+    "animated": true,
+    "fallback": "▫️"
+  },
+  "motion.ticket-confirmado": {
+    "id": "1559654908481773638",
+    "name": "obey_motion_ticket_conf_abeae545",
+    "animated": true,
+    "fallback": "▫️"
+  },
+  "motion.m11": {
+    "id": "1571042775368073323",
+    "name": "obey_m11_42f29304",
+    "animated": true,
+    "fallback": "Miembro entró"
+  },
+  "motion.m12": {
+    "id": "1571042776454402138",
+    "name": "obey_m12_35669f2e",
+    "animated": true,
+    "fallback": "Miembro salió"
+  },
+  "motion.m13": {
+    "id": "1571042777620414475",
+    "name": "obey_m13_9274e74d",
+    "animated": true,
+    "fallback": "Entró a voz"
+  },
+  "motion.m14": {
+    "id": "1571042779193278506",
+    "name": "obey_m14_949ffcde",
+    "animated": true,
+    "fallback": "Salió de voz"
+  },
+  "motion.m15": {
+    "id": "1571042780279611398",
+    "name": "obey_m15_855941ee",
+    "animated": true,
+    "fallback": "Micrófono silenciado"
+  },
+  "motion.m16": {
+    "id": "1571042782150398033",
+    "name": "obey_m16_cbf60b61",
+    "animated": true,
+    "fallback": "Micrófono habilitado"
+  },
+  "motion.m17": {
+    "id": "1571042783244976172",
+    "name": "obey_m17_0baea718",
+    "animated": true,
+    "fallback": "Transmisión iniciada"
+  },
+  "motion.m18": {
+    "id": "1571042784943804437",
+    "name": "obey_m18_4254ec3e",
+    "animated": true,
+    "fallback": "Transmisión terminada"
+  },
+  "motion.m19": {
+    "id": "1571042786134982656",
+    "name": "obey_m19_f330ace3",
+    "animated": true,
+    "fallback": "Mensaje editado"
+  },
+  "motion.m20": {
+    "id": "1571042787510587482",
+    "name": "obey_m20_ed4bfcf1",
+    "animated": true,
+    "fallback": "Mensaje borrado"
+  },
+  "motion.m21": {
+    "id": "1571042788710031460",
+    "name": "obey_m21_f4ae71c6",
+    "animated": true,
+    "fallback": "Rol concedido"
+  },
+  "motion.m22": {
+    "id": "1571042789918122084",
+    "name": "obey_m22_ba4a0d0c",
+    "animated": true,
+    "fallback": "Rol retirado"
+  },
+  "motion.m23": {
+    "id": "1571042794288713748",
+    "name": "obey_m23_8240153b",
+    "animated": true,
+    "fallback": "Attention"
+  },
+  "motion.m24": {
+    "id": "1571042795962241034",
+    "name": "obey_m24_cce382ad",
+    "animated": true,
+    "fallback": "Log recording"
+  },
+  "motion.m25": {
+    "id": "1571042798076039178",
+    "name": "obey_m25_172b3ac2",
+    "animated": true,
+    "fallback": "Reconnect"
+  },
+  "motion.m26": {
+    "id": "1571042799585857576",
+    "name": "obey_m26_63b95f8d",
+    "animated": true,
+    "fallback": "Security scan"
+  },
+  "motion.m27": {
+    "id": "1571042800856993914",
+    "name": "obey_m27_239e6031",
+    "animated": true,
+    "fallback": "Sync"
+  },
+  "motion.m28": {
+    "id": "1571042802295504968",
+    "name": "obey_m28_13b0d2a9",
+    "animated": true,
+    "fallback": "Upload"
+  },
+  "motion.m29": {
+    "id": "1571042803494944798",
+    "name": "obey_m29_3a398458",
+    "animated": true,
+    "fallback": "Traspaso de sesión"
+  },
+  "state.a01.motion": {
+    "id": "1571042804514291815",
+    "name": "obey_st_a01_gif_a2bc0776",
+    "animated": true,
+    "fallback": "Abriendo"
+  },
+  "state.a02.motion": {
+    "id": "1571042806342881291",
+    "name": "obey_st_a02_gif_9e86b19e",
+    "animated": true,
+    "fallback": "Guardando"
+  },
+  "state.a02.result": {
+    "id": "1571042812328411196",
+    "name": "obey_st_a02_res_440463df",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a03.motion": {
+    "id": "1571042816316936223",
+    "name": "obey_st_a03_gif_438dccbe",
+    "animated": true,
+    "fallback": "Reproduciendo"
+  },
+  "state.a04.motion": {
+    "id": "1571042817604583434",
+    "name": "obey_st_a04_gif_22f9ac73",
+    "animated": true,
+    "fallback": "Cambiando"
+  },
+  "state.a04.result": {
+    "id": "1571042818770731148",
+    "name": "obey_st_a04_res_a0201b5f",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a05.motion": {
+    "id": "1571042820062445668",
+    "name": "obey_st_a05_gif_39fbb122",
+    "animated": true,
+    "fallback": "Cambiando"
+  },
+  "state.a05.result": {
+    "id": "1571042821392179251",
+    "name": "obey_st_a05_res_69da3c92",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a06.motion": {
+    "id": "1571042822445076533",
+    "name": "obey_st_a06_gif_0b32d43e",
+    "animated": true,
+    "fallback": "Cambiando"
+  },
+  "state.a06.result": {
+    "id": "1571042823661289552",
+    "name": "obey_st_a06_res_363f6db5",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a07.motion": {
+    "id": "1571042824827306136",
+    "name": "obey_st_a07_gif_78e53bf3",
+    "animated": true,
+    "fallback": "Revisando"
+  },
+  "state.a07.result": {
+    "id": "1571042825934606447",
+    "name": "obey_st_a07_res_658fe317",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a08.motion": {
+    "id": "1571042826995638343",
+    "name": "obey_st_a08_gif_1dd32b25",
+    "animated": true,
+    "fallback": "Enviando"
+  },
+  "state.a08.result": {
+    "id": "1571042828551987251",
+    "name": "obey_st_a08_res_ca5b31a3",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a09.motion": {
+    "id": "1571042829474603010",
+    "name": "obey_st_a09_gif_8a172f85",
+    "animated": true,
+    "fallback": "Preparando"
+  },
+  "state.a09.result": {
+    "id": "1571042831064113192",
+    "name": "obey_st_a09_res_c9cf334b",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a10.motion": {
+    "id": "1571042832045707477",
+    "name": "obey_st_a10_gif_c8171d5d",
+    "animated": true,
+    "fallback": "Generando"
+  },
+  "state.a10.result": {
+    "id": "1571042833153138802",
+    "name": "obey_st_a10_res_f6ea2505",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "state.a11.motion": {
+    "id": "1571042834658631783",
+    "name": "obey_st_a11_gif_ef618e2c",
+    "animated": true,
+    "fallback": "Confirmado"
+  },
+  "state.a12.motion": {
+    "id": "1571042836323762217",
+    "name": "obey_st_a12_gif_9491eb82",
+    "animated": true,
+    "fallback": "Sincronizando"
+  },
+  "state.a12.result": {
+    "id": "1571042838240559176",
+    "name": "obey_st_a12_res_47e9584f",
+    "animated": false,
+    "fallback": "✅"
+  },
+  "cap.b27": {
+    "id": "1571042839805042749",
+    "name": "obey_cap_b27_ico_cf27861f",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "cap.b28": {
+    "id": "1571042840958472313",
+    "name": "obey_cap_b28_ico_4c062518",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "cap.b29": {
+    "id": "1571042842040737932",
+    "name": "obey_cap_b29_ico_c1dc02ea",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "cap.b48": {
+    "id": "1571042843051434039",
+    "name": "obey_cap_b48_ico_ed82d49d",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "cap.b57": {
+    "id": "1571042844808839259",
+    "name": "obey_cap_b57_ico_4deb80ba",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "cap.b62": {
+    "id": "1571042845899489341",
+    "name": "obey_cap_b62_ico_5b4d8abf",
+    "animated": false,
+    "fallback": "▫️"
+  },
+  "cap.b64": {
+    "id": "1571042846763520142",
+    "name": "obey_cap_b64_ico_47f75258",
+    "animated": false,
+    "fallback": "▫️"
+  }
+}
