@@ -68,7 +68,7 @@ export async function nativeMusicAutocomplete(
 	}
 	const targets =
 		sources === "both" && query.named !== true
-			? ["youtubemusic"]
+			? ["youtubemusic", "soundcloud"]
 			: [query.source === "youtube" ? "youtubemusic" : query.source];
 	const abort = new AbortController();
 	let timer: ReturnType<typeof setTimeout> | undefined;
