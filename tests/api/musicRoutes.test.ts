@@ -6,6 +6,21 @@ import { music } from "@api/routes/music";
 import { type TestifyClient } from "@core/client";
 import { type MusicPlayerSnapshot } from "@testify/shared";
 
+jest.mock("@database/repositories/musicLibraryRepository", () => ({
+	listGuildHistory: jest.fn(() => Promise.resolve([{ title: "Past Song", plays: 3 }])),
+	listLikedSongs: jest.fn(() => Promise.resolve([{ trackId: "t-1", title: "Liked Song" }])),
+	toggleLikedSong: jest.fn(() => Promise.resolve({ liked: true })),
+	listUserPlaylists: jest.fn(() => Promise.resolve([{ name: "Chill", tracks: [] }])),
+	addTrackToPlaylist: jest.fn(() => Promise.resolve({ name: "Chill", tracks: [{ url: "https://example.com/a" }] })),
+	deleteUserPlaylist: jest.fn(() => Promise.resolve(true)),
+}));
+
+jest.mock("@lib/music/musicLyrics.util", () => ({
+	fetchTrackLyrics: jest.fn(() =>
+		Promise.resolve({ synced: true, lines: [{ ms: 1000, text: "Line 1" }], plain: "Line 1", source: "lrclib" }),
+	),
+}));
+
 const GUILD = "900000000000000001";
 const OWNER = "100000000000000001";
 const VOICE = "400000000000000001";
@@ -154,5 +169,34 @@ describe("music player API routes", () => {
 		expect(errRes.status).toBe(409);
 		const errBody = (await errRes.json()) as { error: { code: string } };
 		expect(errBody.error.code).toBe("music_no_player");
+	});
+
+	it("serves history, likes, playlists, and lyrics", async () => {
+		const { instance } = makeApp(true);
+
+		const historyRes = await instance.request(`/guilds/${GUILD}/music/player/history`);
+		expect(historyRes.status).toBe(200);
+		expect(((await historyRes.json()) as { history: unknown[] }).history).toHaveLength(1);
+
+		const toggleRes = await instance.request(`/guilds/${GUILD}/music/player/likes/toggle`, {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({ trackId: "t-1", title: "Liked Song" }),
+		});
+		expect(toggleRes.status).toBe(200);
+		expect(await toggleRes.json()).toEqual({ liked: true });
+
+		const playlistRes = await instance.request(`/guilds/${GUILD}/music/player/playlists`, {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({ name: "Chill", track: { trackId: "t-1", title: "Song A" } }),
+		});
+		expect(playlistRes.status).toBe(200);
+
+		const lyricsRes = await instance.request(`/guilds/${GUILD}/music/player/lyrics`);
+		expect(lyricsRes.status).toBe(200);
+		const lyricsBody = (await lyricsRes.json()) as { synced: boolean; source: string };
+		expect(lyricsBody.synced).toBe(true);
+		expect(lyricsBody.source).toBe("lrclib");
 	});
 });

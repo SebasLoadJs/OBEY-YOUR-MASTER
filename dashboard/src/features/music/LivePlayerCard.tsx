@@ -2,8 +2,17 @@ import { type MusicPlayerSnapshot } from "@testify/shared";
 import { useState } from "react";
 import { Refusal } from "@/components/form";
 import { Badge, Button, Card } from "@/components/primitives";
-import { useMusicAction, useMusicPlayer } from "@/features/music/useMusic";
+import {
+	useMusicAction,
+	useMusicHistory,
+	useMusicLikes,
+	useMusicLyrics,
+	useMusicPlayer,
+	useToggleMusicLike,
+} from "@/features/music/useMusic";
 import { ApiError } from "@/lib/api";
+
+type PlayerTab = "queue" | "lyrics" | "likes" | "history";
 
 function formatMs(ms: number): string {
 	const totalSeconds = Math.max(0, Math.floor(ms / 1_000));
@@ -18,11 +27,27 @@ function nextLoopMode(loop: MusicPlayerSnapshot["loop"]): "none" | "track" | "qu
 	return "none";
 }
 
+function activeLyricIndex(lines: { ms: number; text: string }[], elapsed: number): number {
+	let active = -1;
+	for (let i = 0; i < lines.length; i += 1) {
+		const line = lines[i];
+		if (line && line.ms <= elapsed) active = i;
+	}
+	return active;
+}
+
 export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Element {
 	const player = useMusicPlayer(guildId);
 	const action = useMusicAction(guildId);
+	const toggleLike = useToggleMusicLike(guildId);
+	const [tab, setTab] = useState<PlayerTab>("queue");
 	const [query, setQuery] = useState("");
 	const [voiceChannelId, setVoiceChannelId] = useState("");
+
+	const current = player.data?.current ?? null;
+	const lyrics = useMusicLyrics(guildId, tab === "lyrics" ? current?.title : undefined, current?.author);
+	const likes = useMusicLikes(guildId, tab === "likes" || current !== null);
+	const history = useMusicHistory(guildId, tab === "history");
 
 	if (player.isError) {
 		const unavailable = player.error instanceof ApiError && player.error.code === "music_unavailable";
@@ -50,8 +75,11 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 	}
 
 	const state = player.data;
-	const current = state.current;
 	const busy = action.isPending;
+	const currentId = current ? (current.uri ?? current.title) : "";
+	const isLiked = Boolean(
+		current && likes.data?.likes.some((item) => item.trackId === currentId || item.uri === current.uri),
+	);
 
 	const submitPlay = (event: React.FormEvent) => {
 		event.preventDefault();
@@ -69,6 +97,8 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 			},
 		);
 	};
+
+	const activeLine = lyrics.data?.synced ? activeLyricIndex(lyrics.data.lines, current?.elapsed ?? 0) : -1;
 
 	return (
 		<Card className="mb-6 space-y-4">
@@ -93,6 +123,23 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 							{current.author} · {formatMs(current.elapsed)} / {formatMs(current.length)}
 						</p>
 					</div>
+					<Button
+						variant="secondary"
+						disabled={toggleLike.isPending}
+						onClick={() =>
+							toggleLike.mutate({
+								trackId: currentId,
+								uri: current.uri ?? "",
+								title: current.title,
+								author: current.author,
+								artworkUrl: current.artworkUrl,
+								length: current.length,
+								sourceName: current.sourceName,
+							})
+						}
+					>
+						{isLiked ? "Liked" : "Like"}
+					</Button>
 				</div>
 			) : (
 				<p className="text-muted-foreground text-sm">Nothing is playing right now.</p>
@@ -167,9 +214,28 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 				</Button>
 			</form>
 
-			{state.queue.length > 0 ? (
-				<div className="space-y-1">
-					<p className="text-muted-foreground text-xs font-medium">Up next ({state.queueTotal})</p>
+			<div role="tablist" aria-label="Player sections" className="border-border flex flex-wrap gap-2 border-t pt-3">
+				{(["queue", "lyrics", "likes", "history"] as const).map((item) => (
+					<Button
+						key={item}
+						role="tab"
+						aria-selected={tab === item}
+						variant={tab === item ? "primary" : "ghost"}
+						onClick={() => setTab(item)}
+					>
+						{item === "queue"
+							? `Queue (${String(state.queueTotal)})`
+							: item === "lyrics"
+								? "Lyrics"
+								: item === "likes"
+									? "Likes"
+									: "History"}
+					</Button>
+				))}
+			</div>
+
+			{tab === "queue" ? (
+				state.queue.length > 0 ? (
 					<ul className="divide-border divide-y text-sm">
 						{state.queue.slice(0, 10).map((track, index) => (
 							<li key={`${track.title}-${String(index)}`} className="flex items-center justify-between gap-2 py-1.5">
@@ -186,7 +252,101 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 							</li>
 						))}
 					</ul>
+				) : (
+					<p className="text-muted-foreground text-sm">Queue is empty.</p>
+				)
+			) : null}
+
+			{tab === "lyrics" ? (
+				<div className="border-border relative overflow-hidden rounded-card border p-4">
+					{current?.artworkUrl ? (
+						<div
+							aria-hidden="true"
+							className={`pointer-events-none absolute inset-0 bg-cover bg-center opacity-20 blur-2xl ${
+								state.status === "playing" ? "motion-safe:animate-pulse" : ""
+							}`}
+							style={{ backgroundImage: `url(${current.artworkUrl})` }}
+						/>
+					) : null}
+					<div className="relative max-h-64 space-y-1.5 overflow-y-auto text-sm">
+						{!current ? (
+							<p className="text-muted-foreground">Play a track to load lyrics.</p>
+						) : lyrics.isPending ? (
+							<p className="text-muted-foreground">Loading lyrics…</p>
+						) : lyrics.data?.synced && lyrics.data.lines.length > 0 ? (
+							lyrics.data.lines.map((line, index) => (
+								<p
+									key={`${String(line.ms)}-${String(index)}`}
+									className={index === activeLine ? "text-foreground font-semibold" : "text-muted-foreground"}
+								>
+									{line.text}
+								</p>
+							))
+						) : lyrics.data?.plain ? (
+							<pre className="whitespace-pre-wrap font-sans text-sm">{lyrics.data.plain}</pre>
+						) : (
+							<p className="text-muted-foreground">No lyrics found for this track.</p>
+						)}
+					</div>
 				</div>
+			) : null}
+
+			{tab === "likes" ? (
+				likes.data && likes.data.likes.length > 0 ? (
+					<ul className="divide-border divide-y text-sm">
+						{likes.data.likes.slice(0, 15).map((item, index) => (
+							<li key={`${item.uri}-${String(index)}`} className="flex items-center justify-between gap-2 py-1.5">
+								<span className="truncate">
+									{item.title} — {item.author}
+								</span>
+								<Button
+									variant="ghost"
+									disabled={busy || (!item.uri && !item.title)}
+									onClick={() =>
+										action.mutate({
+											action: "play",
+											query: item.uri || item.title,
+											...(state.voiceChannelId ? { voiceChannelId: state.voiceChannelId } : {}),
+										})
+									}
+								>
+									Play
+								</Button>
+							</li>
+						))}
+					</ul>
+				) : (
+					<p className="text-muted-foreground text-sm">No liked songs yet.</p>
+				)
+			) : null}
+
+			{tab === "history" ? (
+				history.data && history.data.history.length > 0 ? (
+					<ul className="divide-border divide-y text-sm">
+						{history.data.history.slice(0, 15).map((item, index) => (
+							<li key={`${item.uri}-${String(index)}`} className="flex items-center justify-between gap-2 py-1.5">
+								<span className="truncate">
+									{item.title} — {item.author} ({String(item.plays ?? 1)}×)
+								</span>
+								<Button
+									variant="ghost"
+									disabled={busy || (!item.uri && !item.title)}
+									onClick={() =>
+										action.mutate({
+											action: "play",
+											query: item.uri || item.title,
+											...(state.voiceChannelId ? { voiceChannelId: state.voiceChannelId } : {}),
+										})
+									}
+								>
+									Play
+								</Button>
+							</li>
+						))}
+					</ul>
+				) : (
+					<p className="text-muted-foreground text-sm">No playback history yet.</p>
+				)
 			) : null}
 
 			<Refusal error={action.error} />

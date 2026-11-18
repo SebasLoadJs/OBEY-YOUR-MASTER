@@ -1,6 +1,7 @@
 import { type Logger } from "pino";
 import { type TestifyClient } from "@core/client";
 import { toError } from "@core/errors";
+import { recordMusicPlay } from "@database/repositories/musicLibraryRepository";
 import {
 	clearMusicSession,
 	findRecoverableMusicSessions,
@@ -11,8 +12,31 @@ import { type MusicEngine } from "@lib/music/musicEngine.util";
 /** Persists active NyxLink sessions on state transitions and clears ended ones. */
 export function attachMusicSessionPersistence(engine: MusicEngine, logger: Logger): () => void {
 	const pending = new Map<string, Promise<void>>();
+	const recordedPlaybacks = new Map<string, string>();
 
 	return engine.subscribe((snapshot) => {
+		if (
+			snapshot.status === "playing" &&
+			snapshot.playbackId !== undefined &&
+			snapshot.current !== null &&
+			recordedPlaybacks.get(snapshot.guildId) !== snapshot.playbackId
+		) {
+			recordedPlaybacks.set(snapshot.guildId, snapshot.playbackId);
+			const track = snapshot.current;
+			void recordMusicPlay(snapshot.guildId, {
+				trackId: track.uri ?? track.title,
+				uri: track.uri ?? "",
+				title: track.title,
+				author: track.author,
+				artworkUrl: track.artworkUrl,
+				length: track.length,
+				sourceName: track.sourceName,
+				...(track.requester ? { requester: track.requester } : {}),
+			}).catch((error: unknown) => {
+				logger.warn({ err: toError(error), guildId: snapshot.guildId }, "[MUSIC] Failed to record history.");
+			});
+		}
+
 		const previous = pending.get(snapshot.guildId) ?? Promise.resolve();
 		const next = previous
 			.catch(() => undefined)

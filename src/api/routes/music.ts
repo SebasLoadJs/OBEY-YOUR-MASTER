@@ -6,8 +6,37 @@ import { type ApiBindings, guildIdOf, guildOf } from "@api/context";
 import { ApiProblem, badRequest } from "@api/errors";
 import { requireGuild } from "@api/middleware/session";
 import { parseBody } from "@api/validate";
-import { applyMusicSettings, type MusicEngine, readMusicSettings } from "@lib/music";
+import {
+	addTrackToPlaylist,
+	deleteUserPlaylist,
+	listGuildHistory,
+	listLikedSongs,
+	listUserPlaylists,
+	toggleLikedSong,
+} from "@database/repositories/musicLibraryRepository";
+import { applyMusicSettings, fetchTrackLyrics, type MusicEngine, readMusicSettings } from "@lib/music";
 import { type MusicPlayerSnapshot, type MusicPlayerTick, type MusicPlayerTrack, musicPatch } from "@testify/shared";
+
+const libraryTrackSchema = z.object({
+	trackId: z.string().trim().min(1).max(500),
+	uri: z.string().trim().max(500).default(""),
+	title: z.string().trim().min(1).max(300),
+	author: z.string().trim().max(300).default(""),
+	artworkUrl: z.string().trim().max(500).nullable().default(null),
+	length: z.number().nonnegative().default(0),
+	sourceName: z.string().trim().max(60).default("unknown"),
+});
+
+const playlistAddSchema = z.object({
+	name: z.string().trim().min(1).max(80),
+	track: libraryTrackSchema,
+});
+
+function requireUserId(context: Parameters<typeof guildIdOf>[0]): string {
+	const userId = context.get("session")?.userId;
+	if (!userId) throw new ApiProblem(401, "unauthenticated", "Sign in to manage your music library.");
+	return userId;
+}
 
 const playerActionSchema = z.discriminatedUnion("action", [
 	z.object({
@@ -201,6 +230,54 @@ music.get("/player/search", async (context) => {
 		...(source ? { source } : {}),
 	});
 	return context.json({ tracks: normalizeSearchTracks(result) });
+});
+
+music.get("/player/history", async (context) => {
+	const history = await listGuildHistory(guildIdOf(context));
+	return context.json({ history });
+});
+
+music.get("/player/likes", async (context) => {
+	const likes = await listLikedSongs(requireUserId(context));
+	return context.json({ likes });
+});
+
+music.post("/player/likes/toggle", async (context) => {
+	const body = await parseBody(context, libraryTrackSchema);
+	const result = await toggleLikedSong(requireUserId(context), body);
+	return context.json(result);
+});
+
+music.get("/player/playlists", async (context) => {
+	const playlists = await listUserPlaylists(requireUserId(context));
+	return context.json({ playlists });
+});
+
+music.post("/player/playlists", async (context) => {
+	const body = await parseBody(context, playlistAddSchema);
+	const playlist = await addTrackToPlaylist(requireUserId(context), body.name, body.track);
+	return context.json({ playlist });
+});
+
+music.delete("/player/playlists/:name", async (context) => {
+	const deleted = await deleteUserPlaylist(requireUserId(context), context.req.param("name"));
+	return context.json({ deleted });
+});
+
+music.get("/player/lyrics", async (context) => {
+	const queryTitle = context.req.query("title")?.trim() ?? "";
+	const queryAuthor = context.req.query("author")?.trim() ?? "";
+	const engine = context.get("client").musicEngine;
+	const current = engine?.snapshot(guildIdOf(context)).current ?? null;
+	const title = queryTitle !== "" ? queryTitle : (current?.title ?? "");
+	const author = queryAuthor !== "" ? queryAuthor : (current?.author ?? "");
+	if (!title) throw badRequest("Provide a song title or start playing a track.");
+	const lyrics = await fetchTrackLyrics({
+		title,
+		author,
+		...(current?.length ? { durationMs: current.length } : {}),
+	});
+	return context.json(lyrics);
 });
 
 music.post("/player/action", async (context) => {

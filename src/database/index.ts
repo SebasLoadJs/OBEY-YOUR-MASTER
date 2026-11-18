@@ -36,6 +36,7 @@ export * from "./repositories/guildRepository";
 export * from "./repositories/levelRepository";
 export * from "./repositories/lotteryRepository";
 export * from "./repositories/moderationRepository";
+export * from "./repositories/musicLibraryRepository";
 export * from "./repositories/musicRepository";
 export * from "./repositories/prefixRepository";
 export * from "./repositories/profileRepository";

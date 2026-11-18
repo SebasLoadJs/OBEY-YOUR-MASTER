@@ -201,6 +201,11 @@ export const handlers = [
 			loop: "none",
 		}),
 	),
+	http.get("/api/guilds/:guildId/music/player/likes", () => HttpResponse.json({ likes: [] })),
+	http.get("/api/guilds/:guildId/music/player/history", () => HttpResponse.json({ history: [] })),
+	http.get("/api/guilds/:guildId/music/player/lyrics", () =>
+		HttpResponse.json({ synced: false, lines: [], plain: null, source: null }),
+	),
 	http.get("/api/guilds/:guildId/casino", () => HttpResponse.json(casinoSettings)),
 	http.get("/api/guilds/:guildId/tickets", () => HttpResponse.json(ticketSettings)),
 	http.get("/api/guilds/:guildId/tickets/open", () => HttpResponse.json(openTickets)),

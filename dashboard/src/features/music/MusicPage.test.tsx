@@ -107,5 +107,8 @@ describe("the music page", () => {
 		expect(await screen.findByText("Live Track")).toBeInTheDocument();
 		await user.click(screen.getByRole("button", { name: "Pause" }));
 		expect(await screen.findByRole("button", { name: "Resume" })).toBeInTheDocument();
+
+		await user.click(screen.getByRole("tab", { name: "Lyrics" }));
+		expect(await screen.findByText(/no lyrics found/i)).toBeInTheDocument();
 	});
 });

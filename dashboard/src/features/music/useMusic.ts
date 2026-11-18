@@ -26,6 +26,24 @@ export type MusicPlayerAction =
 	| { action: "volume"; percent: number }
 	| { action: "seek"; position: number };
 
+export interface LyricsResponse {
+	synced: boolean;
+	lines: { ms: number; text: string }[];
+	plain: string | null;
+	source: "lrclib" | null;
+}
+
+export interface LibraryTrackItem {
+	trackId?: string;
+	uri: string;
+	title: string;
+	author: string;
+	artworkUrl: string | null;
+	length: number;
+	sourceName: string;
+	plays?: number;
+}
+
 const playerKey = (guildId: string) => [...keys.guild(guildId).music(), "player"] as const;
 
 export function useMusic(guildId: string): UseQueryResult<MusicSettings> {
@@ -96,5 +114,48 @@ export function useMusicAction(
 		onSuccess: ({ snapshot }) => {
 			queryClient.setQueryData<MusicPlayerSnapshot>(key, (current) => newerMusicSnapshot(current ?? null, snapshot));
 		},
+	});
+}
+
+export function useMusicLyrics(guildId: string, title?: string, author?: string): UseQueryResult<LyricsResponse> {
+	return useQuery({
+		queryKey: [...playerKey(guildId), "lyrics", title ?? "", author ?? ""],
+		queryFn: () => {
+			const params = new URLSearchParams();
+			if (title) params.set("title", title);
+			if (author) params.set("author", author);
+			return api.get<LyricsResponse>(`/guilds/${guildId}/music/player/lyrics?${params.toString()}`);
+		},
+		enabled: Boolean(title),
+		retry: false,
+	});
+}
+
+export function useMusicLikes(guildId: string, enabled = true): UseQueryResult<{ likes: LibraryTrackItem[] }> {
+	return useQuery({
+		queryKey: [...playerKey(guildId), "likes"],
+		queryFn: () => api.get<{ likes: LibraryTrackItem[] }>(`/guilds/${guildId}/music/player/likes`),
+		enabled,
+	});
+}
+
+export function useToggleMusicLike(
+	guildId: string,
+): UseMutationResult<{ liked: boolean }, Error, LibraryTrackItem & { trackId: string }> {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: (track: LibraryTrackItem & { trackId: string }) =>
+			api.post<{ liked: boolean }>(`/guilds/${guildId}/music/player/likes/toggle`, track),
+		onSuccess: () => {
+			void queryClient.invalidateQueries({ queryKey: [...playerKey(guildId), "likes"] });
+		},
+	});
+}
+
+export function useMusicHistory(guildId: string, enabled = true): UseQueryResult<{ history: LibraryTrackItem[] }> {
+	return useQuery({
+		queryKey: [...playerKey(guildId), "history"],
+		queryFn: () => api.get<{ history: LibraryTrackItem[] }>(`/guilds/${guildId}/music/player/history`),
+		enabled,
 	});
 }
