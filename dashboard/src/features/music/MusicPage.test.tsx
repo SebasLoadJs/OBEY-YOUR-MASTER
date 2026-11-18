@@ -34,7 +34,78 @@ describe("the music page", () => {
 	it("has no obvious accessibility problems", async () => {
 		const { container } = renderPage();
 		await screen.findByText(/open to everybody/i);
+		await screen.findByText(/nothing is playing right now/i);
 
 		await expectNoViolations(container);
+	});
+
+	it("renders active track and triggers transport actions", async () => {
+		const user = userEvent.setup();
+		let paused = false;
+		server.use(
+			http.get(`/api/guilds/${GUILD}/music/player`, () =>
+				HttpResponse.json({
+					guildId: GUILD,
+					sessionId: "sess-live",
+					revision: 3,
+					status: paused ? "paused" : "playing",
+					active: true,
+					updatedAt: 1_700_000_000_000,
+					voiceChannelId: "400000000000000001",
+					textChannelId: null,
+					current: {
+						title: "Live Track",
+						author: "Live Artist",
+						uri: "https://example.com/live",
+						artworkUrl: null,
+						length: 120_000,
+						elapsed: 15_000,
+						sourceName: "youtube",
+					},
+					queue: [],
+					queueTotal: 0,
+					paused,
+					volume: 100,
+					loop: "none",
+					playbackId: "pb-1",
+				}),
+			),
+			http.post(`/api/guilds/${GUILD}/music/player/action`, async ({ request }) => {
+				const body = (await request.json()) as { action: string };
+				if (body.action === "pause") paused = true;
+				return HttpResponse.json({
+					snapshot: {
+						guildId: GUILD,
+						sessionId: "sess-live",
+						revision: 4,
+						status: "paused",
+						active: true,
+						updatedAt: 1_700_000_001_000,
+						voiceChannelId: "400000000000000001",
+						textChannelId: null,
+						current: {
+							title: "Live Track",
+							author: "Live Artist",
+							uri: "https://example.com/live",
+							artworkUrl: null,
+							length: 120_000,
+							elapsed: 15_000,
+							sourceName: "youtube",
+						},
+						queue: [],
+						queueTotal: 0,
+						paused: true,
+						volume: 100,
+						loop: "none",
+						playbackId: "pb-1",
+					},
+				});
+			}),
+		);
+
+		renderPage();
+		expect(await screen.findByText("Live Track")).toBeInTheDocument();
+		await user.click(screen.getByRole("button", { name: "Pause" }));
+		expect(await screen.findByRole("button", { name: "Resume" })).toBeInTheDocument();
 	});
 });

@@ -15,6 +15,7 @@ import {
 import { PageHeader, Skeleton, Summary } from "@/components/primitives";
 import { useGuildOverview } from "@/features/guild-overview/useGuildOverview";
 import { useRoles } from "@/features/levelling/useLevelling";
+import { LivePlayerCard } from "@/features/music/LivePlayerCard";
 import { accessOf, missingRoleIds } from "@/features/music/music.utils";
 import { useMusic, useSaveMusic } from "@/features/music/useMusic";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -56,6 +57,8 @@ export function MusicPage(): React.JSX.Element {
 						? t("music.stateEverybody")
 						: t("music.stateDjs", { count: settings.djRoleIds.length })}
 			</Summary>
+
+			<LivePlayerCard guildId={guildId} />
 
 			<SettingRows>
 				<Toggle

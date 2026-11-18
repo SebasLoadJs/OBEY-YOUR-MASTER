@@ -1,9 +1,11 @@
 import { ActivityType, type Client, Events } from "discord.js";
 import { DEFAULT_PREFIX, INTERVALS } from "@config/constants";
 import { type TestifyClient } from "@core/client";
+import { toError } from "@core/errors";
 import { defineEvent } from "@core/event";
 import { publishScope } from "@core/loader";
 import { printBanner } from "@lib/bot";
+import { recoverMusicSessions } from "@lib/music";
 
 export default defineEvent({
 	name: Events.ClientReady,
@@ -14,6 +16,11 @@ export default defineEvent({
 		ready.user.setStatus("online");
 		rotatePresence(client, ready);
 		client.timers.every("presence", INTERVALS.presenceRotationMs, () => rotatePresence(client, ready));
+		if (client.musicEngine !== null) {
+			void recoverMusicSessions(client.musicEngine, client).catch((error: unknown) => {
+				client.logger.warn({ err: toError(error) }, "[MUSIC] Failed to recover persisted music sessions.");
+			});
+		}
 	},
 });
 

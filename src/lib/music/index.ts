@@ -20,4 +20,5 @@ export * from "./musicNodes.util";
 export * from "./musicNativeActions.util";
 export * from "./musicNativeSearch.util";
 export * from "./musicLivePanel.util";
+export * from "./musicSessionPersistence.util";
 export * from "./musicSnapshot.util";

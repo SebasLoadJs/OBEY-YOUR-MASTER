@@ -21,6 +21,7 @@ import {
 } from "@lib/bot";
 import { MusicEngine } from "@lib/music/musicEngine.util";
 import { createMusicManager, parseMusicNodes } from "@lib/music/musicNodes.util";
+import { attachMusicSessionPersistence } from "@lib/music/musicSessionPersistence.util";
 import { BOT_FEATURE_KEYS, BOT_FEATURES, switchedOff } from "@testify/shared";
 
 async function main(): Promise<void> {
@@ -92,6 +93,7 @@ async function main(): Promise<void> {
 		const nodes = parseMusicNodes(env.MUSIC_NODES_JSON);
 		client.musicManager = createMusicManager(client, nodes);
 		client.musicEngine = new MusicEngine(client.musicManager);
+		attachMusicSessionPersistence(client.musicEngine, client.logger);
 		report.note("done", "Audio nodes", `${String(nodes.filter((node) => node.enabled !== false).length)} configured`);
 	}
 	report.note("working", "Discord", "logging in…");

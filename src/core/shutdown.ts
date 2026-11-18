@@ -7,6 +7,7 @@ import { flushCommandLog } from "@lib/bot/commandLog.util";
 import { logArchive } from "@lib/bot/logArchive.util";
 import { stopEventLoopMonitor } from "@lib/bot/performance.util";
 import { flushActivity } from "@lib/info/insights.util";
+import { flushMusicSessions } from "@lib/music/musicSessionPersistence.util";
 
 let stopping = false;
 
@@ -20,6 +21,7 @@ export async function shutdown(client: TestifyClient, reason: string, code = 0):
 	try {
 		client.timers.stopAll();
 		stopEventLoopMonitor();
+		if (client.musicEngine !== null) await flushMusicSessions(client.musicEngine, client.logger);
 		await client.musicManager?.shutdown();
 		await client.api?.close();
 		// Counted messages live in memory until a flush, so the last minute's are written before the database goes.

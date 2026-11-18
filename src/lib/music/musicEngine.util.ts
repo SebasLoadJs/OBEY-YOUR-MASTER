@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { type Manager, type Player, Track } from "nyxlink";
+import { type MusicSessionRecord } from "@database/models/musicSession.schema";
 import { type MusicPlaybackState, type MusicPlayerSnapshot, type MusicPlayerTrack } from "@testify/shared";
 
 interface EngineState {
@@ -58,6 +59,25 @@ function playableTracks(result: unknown, requesterId: string): Track[] {
 	}
 	if (rows.length === 0) throw new Error("music_no_results");
 	return rows;
+}
+
+function serializedTrack(track: Track): Record<string, unknown> {
+	const json = track.toJSON() as unknown as Record<string, unknown>;
+	return {
+		...json,
+		...(typeof track.requester === "string" ? { requester: track.requester } : {}),
+	};
+}
+
+function hydrateTrack(raw: unknown): Track | null {
+	if (raw instanceof Track) return raw;
+	if (typeof raw !== "object" || raw === null || !("encoded" in raw) || typeof raw.encoded !== "string") return null;
+	const requester = "requester" in raw && typeof raw.requester === "string" ? raw.requester : undefined;
+	try {
+		return new Track(raw, requester);
+	} catch {
+		return null;
+	}
 }
 
 /** One native NyxLink queue per guild. Every consumer reads the same snapshot and revision. */
@@ -126,6 +146,88 @@ export class MusicEngine {
 	subscribe(listener: Listener): () => void {
 		this.#listeners.add(listener);
 		return () => this.#listeners.delete(listener);
+	}
+
+	activeGuildIds(): string[] {
+		const ids: string[] = [];
+		for (const guildId of this.#states.keys()) {
+			const player = this.#manager.players.get(guildId);
+			if (player !== undefined && !player.destroyed && player.current !== null) ids.push(guildId);
+		}
+		return ids;
+	}
+
+	serializeSession(guildId: string): Partial<Omit<MusicSessionRecord, "guildId" | "createdAt" | "updatedAt">> | null {
+		const player = this.#manager.players.get(guildId);
+		if (player === undefined || player.destroyed || player.current === null) return null;
+		const state = this.#state(guildId);
+		return {
+			sessionId: state.sessionId,
+			revision: state.revision,
+			...(player.voiceChannelId ? { voiceChannelId: player.voiceChannelId } : {}),
+			...(player.textChannelId ? { textChannelId: player.textChannelId } : {}),
+			currentTrack: serializedTrack(player.current),
+			queue: player.queue.all.slice(0, 100).map((track) => serializedTrack(track)),
+			position: Math.max(0, player.lastPosition),
+			paused: player.paused,
+			volume: player.volume,
+			loop: player.loop === "off" ? "none" : player.loop,
+		};
+	}
+
+	async restore(record: MusicSessionRecord): Promise<MusicPlayerSnapshot | null> {
+		if (!record.voiceChannelId) return null;
+		const current = hydrateTrack(record.currentTrack);
+		if (current === null) return null;
+		const queue = (Array.isArray(record.queue) ? record.queue : [])
+			.map((raw) => hydrateTrack(raw))
+			.filter((track): track is Track => track !== null);
+
+		return this.#run(record.guildId, async () => {
+			const existing = this.#manager.players.get(record.guildId);
+			if (existing !== undefined && !existing.destroyed) return this.snapshot(record.guildId);
+
+			const state = this.#state(record.guildId);
+			state.sessionId = record.sessionId ?? state.sessionId;
+			state.revision = record.revision;
+			state.status = "recovering";
+			state.voiceChannelId = record.voiceChannelId ?? null;
+			state.textChannelId = record.textChannelId ?? null;
+			this.#publish(record.guildId);
+
+			const player = this.#manager.players.create({
+				guildId: record.guildId,
+				voiceChannelId: record.voiceChannelId!,
+				...(record.textChannelId ? { textChannelId: record.textChannelId } : {}),
+				selfDeaf: true,
+				autoPlay: false,
+			});
+
+			try {
+				if (!player.connected) await player.connect({ selfDeaf: true });
+				if (record.volume !== 100) await player.setVolumeAsync(Math.max(0, Math.min(200, record.volume)));
+				player.setLoop(record.loop === "none" ? "off" : record.loop);
+				player.queue.add([current, ...queue]);
+				if (!(await player.play())) throw new Error("music_playback_failed");
+				if (record.position > 0 && current.isSeekable) {
+					await player.seek(Math.min(record.position, Math.max(0, current.duration))).catch(() => undefined);
+				}
+				if (record.paused === true) {
+					await player.pause();
+					state.status = "paused";
+				} else {
+					state.status = "playing";
+				}
+				this.#publish(record.guildId);
+				return this.snapshot(record.guildId);
+			} catch {
+				await player.destroy("Music session recovery failed").catch(() => undefined);
+				state.status = "disconnected";
+				state.playbackId = undefined;
+				this.#publish(record.guildId);
+				return null;
+			}
+		});
 	}
 
 	snapshot(guildId: string): MusicPlayerSnapshot {

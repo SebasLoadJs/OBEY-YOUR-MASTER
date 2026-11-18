@@ -1,10 +1,129 @@
 import { Hono } from "hono";
+import { streamSSE } from "hono/streaming";
+import { z } from "zod";
 import { auditSettings } from "@api/audit";
-import { type ApiBindings, guildIdOf } from "@api/context";
+import { type ApiBindings, guildIdOf, guildOf } from "@api/context";
+import { ApiProblem, badRequest } from "@api/errors";
 import { requireGuild } from "@api/middleware/session";
 import { parseBody } from "@api/validate";
-import { applyMusicSettings, readMusicSettings } from "@lib/music";
-import { musicPatch } from "@testify/shared";
+import { applyMusicSettings, type MusicEngine, readMusicSettings } from "@lib/music";
+import { type MusicPlayerSnapshot, type MusicPlayerTick, type MusicPlayerTrack, musicPatch } from "@testify/shared";
+
+const playerActionSchema = z.discriminatedUnion("action", [
+	z.object({
+		action: z.literal("play"),
+		query: z.string().trim().min(1).max(500),
+		source: z.string().trim().min(1).max(40).optional(),
+		voiceChannelId: z.string().trim().min(1).optional(),
+		next: z.boolean().optional(),
+	}),
+	z.object({ action: z.literal("pause") }),
+	z.object({ action: z.literal("resume") }),
+	z.object({ action: z.literal("skip") }),
+	z.object({ action: z.literal("previous") }),
+	z.object({ action: z.literal("stop") }),
+	z.object({ action: z.literal("shuffle") }),
+	z.object({ action: z.literal("clear") }),
+	z.object({ action: z.literal("loop"), mode: z.enum(["none", "track", "queue"]) }),
+	z.object({ action: z.literal("remove"), position: z.number().int().min(1).max(500) }),
+	z.object({ action: z.literal("volume"), percent: z.number().int().min(0).max(200) }),
+	z.object({ action: z.literal("seek"), position: z.number().int().min(0) }),
+]);
+
+function requireEngine(client: ApiBindings["Variables"]["client"]): MusicEngine {
+	if (client.musicEngine === null) {
+		throw new ApiProblem(503, "music_unavailable", "Audio nodes are not configured on this bot.");
+	}
+	return client.musicEngine;
+}
+
+function tickFromSnapshot(snapshot: MusicPlayerSnapshot): MusicPlayerTick | null {
+	if (snapshot.current === null || snapshot.playbackId === undefined) return null;
+	return {
+		guildId: snapshot.guildId,
+		sessionId: snapshot.sessionId,
+		revision: snapshot.revision,
+		playbackId: snapshot.playbackId,
+		updatedAt: Date.now(),
+		elapsed: snapshot.current.elapsed,
+		length: snapshot.current.length,
+		status: snapshot.status,
+		paused: snapshot.paused,
+		clockRunning: snapshot.status === "playing",
+		playbackRate: 1,
+	};
+}
+
+function mapEngineError(error: unknown): ApiProblem {
+	if (error instanceof ApiProblem) return error;
+	const code = error instanceof Error ? error.message : "music_action_failed";
+	if (code === "music_no_player" || code === "music_not_playing" || code === "music_no_previous_track") {
+		return new ApiProblem(409, code, "No active audio player for this server.");
+	}
+	if (code === "music_other_voice_channel") {
+		return new ApiProblem(409, code, "The bot is already playing in another voice channel.");
+	}
+	if (code === "music_no_results") {
+		return new ApiProblem(404, code, "No playable tracks matched that query.");
+	}
+	if (
+		code === "music_invalid_query" ||
+		code === "music_queue_invalid" ||
+		code === "music_volume_invalid" ||
+		code === "music_seek_invalid" ||
+		code === "music_already_paused" ||
+		code === "music_not_paused"
+	) {
+		return new ApiProblem(400, code, "That player action is not valid for the current state.");
+	}
+	return new ApiProblem(502, code, "The audio node could not complete that request.");
+}
+
+function normalizeSearchTracks(result: unknown): MusicPlayerTrack[] {
+	if (typeof result !== "object" || result === null || !("tracks" in result) || !Array.isArray(result.tracks)) {
+		return [];
+	}
+	const tracks: MusicPlayerTrack[] = [];
+	for (const raw of result.tracks.slice(0, 20) as unknown[]) {
+		if (typeof raw !== "object" || raw === null) continue;
+		const item = raw as {
+			title?: unknown;
+			author?: unknown;
+			uri?: unknown;
+			artworkUrl?: unknown;
+			duration?: unknown;
+			sourceName?: unknown;
+			info?: {
+				title?: unknown;
+				author?: unknown;
+				uri?: unknown;
+				artworkUrl?: unknown;
+				length?: unknown;
+				sourceName?: unknown;
+			};
+		};
+		const title = typeof item.title === "string" ? item.title : item.info?.title;
+		const author = typeof item.author === "string" ? item.author : item.info?.author;
+		const uri = typeof item.uri === "string" || item.uri === null ? item.uri : (item.info?.uri ?? null);
+		const artworkUrl =
+			typeof item.artworkUrl === "string" || item.artworkUrl === null
+				? item.artworkUrl
+				: (item.info?.artworkUrl ?? null);
+		const length = typeof item.duration === "number" ? item.duration : (item.info?.length ?? 0);
+		const sourceName = typeof item.sourceName === "string" ? item.sourceName : (item.info?.sourceName ?? "unknown");
+		if (typeof title !== "string") continue;
+		tracks.push({
+			title,
+			author: typeof author === "string" ? author : "",
+			uri: typeof uri === "string" ? uri : null,
+			artworkUrl: typeof artworkUrl === "string" ? artworkUrl : null,
+			length: typeof length === "number" && Number.isFinite(length) ? Math.max(0, length) : 0,
+			elapsed: 0,
+			sourceName: typeof sourceName === "string" ? sourceName : "unknown",
+		});
+	}
+	return tracks;
+}
 
 export const music = new Hono<ApiBindings>();
 
@@ -21,6 +140,137 @@ music.patch("/", async (context) => {
 	await auditSettings(context, { action: "music.update", summary: summaryOf(body), before, after: settings });
 
 	return context.json(settings);
+});
+
+music.get("/player", (context) => {
+	const engine = requireEngine(context.get("client"));
+	return context.json(engine.snapshot(guildIdOf(context)));
+});
+
+music.get("/player/stream", (context) => {
+	const engine = requireEngine(context.get("client"));
+	const guildId = guildIdOf(context);
+
+	return streamSSE(context, async (stream) => {
+		const sendState = async (snapshot: MusicPlayerSnapshot) => {
+			await stream.writeSSE({
+				event: "state",
+				id: `${snapshot.sessionId}:${String(snapshot.revision)}`,
+				data: JSON.stringify(snapshot),
+			});
+		};
+
+		await sendState(engine.snapshot(guildId));
+
+		let queue = Promise.resolve();
+		const unsubscribe = engine.subscribe((snapshot) => {
+			if (snapshot.guildId !== guildId) return;
+			queue = queue.then(() => sendState(snapshot)).catch(() => undefined);
+		});
+
+		const timer = setInterval(() => {
+			const tick = tickFromSnapshot(engine.snapshot(guildId));
+			if (tick?.status !== "playing") return;
+			queue = queue.then(() => stream.writeSSE({ event: "tick", data: JSON.stringify(tick) })).catch(() => undefined);
+		}, 1_000);
+
+		await new Promise<void>((resolve) => {
+			stream.onAbort(() => {
+				clearInterval(timer);
+				unsubscribe();
+				resolve();
+			});
+		});
+	});
+});
+
+music.get("/player/search", async (context) => {
+	const client = context.get("client");
+	if (client.musicManager === null) {
+		throw new ApiProblem(503, "music_unavailable", "Audio nodes are not configured on this bot.");
+	}
+	const query = context.req.query("q")?.trim() ?? "";
+	if (query.length === 0 || query.length > 500) {
+		throw badRequest("Provide a search query between 1 and 500 characters.");
+	}
+	const source = context.req.query("source")?.trim();
+	const requester = context.get("session")?.userId ?? "dashboard";
+	const result: unknown = await client.musicManager.search({
+		query,
+		requester,
+		...(source ? { source } : {}),
+	});
+	return context.json({ tracks: normalizeSearchTracks(result) });
+});
+
+music.post("/player/action", async (context) => {
+	const engine = requireEngine(context.get("client"));
+	const guild = guildOf(context);
+	const body = await parseBody(context, playerActionSchema);
+	const requesterId = context.get("session")?.userId ?? "dashboard";
+
+	try {
+		let snapshot: MusicPlayerSnapshot;
+		switch (body.action) {
+			case "play": {
+				const voiceChannelId =
+					body.voiceChannelId ?? context.get("member")?.voice.channelId ?? engine.snapshot(guild.id).voiceChannelId;
+				if (!voiceChannelId) {
+					throw badRequest("Join a voice channel or provide a voiceChannelId to start playback.");
+				}
+				const channel = guild.channels.cache.get(voiceChannelId);
+				if (channel?.isVoiceBased() === false) {
+					throw badRequest("The selected channel is not a voice channel.");
+				}
+				snapshot = await engine.enqueue({
+					guildId: guild.id,
+					voiceChannelId,
+					textChannelId: null,
+					query: body.query,
+					requesterId,
+					...(body.source !== undefined ? { source: body.source } : {}),
+					...(body.next !== undefined ? { next: body.next } : {}),
+				});
+				break;
+			}
+			case "pause":
+				snapshot = await engine.pause(guild.id);
+				break;
+			case "resume":
+				snapshot = await engine.resume(guild.id);
+				break;
+			case "skip":
+				snapshot = await engine.skip(guild.id);
+				break;
+			case "previous":
+				snapshot = await engine.previous(guild.id);
+				break;
+			case "stop":
+				snapshot = await engine.stop(guild.id);
+				break;
+			case "shuffle":
+				snapshot = await engine.shuffle(guild.id);
+				break;
+			case "clear":
+				snapshot = await engine.clear(guild.id);
+				break;
+			case "loop":
+				snapshot = await engine.loop(guild.id, body.mode);
+				break;
+			case "remove":
+				snapshot = await engine.remove(guild.id, body.position);
+				break;
+			case "volume":
+				snapshot = await engine.volume(guild.id, body.percent);
+				break;
+			case "seek":
+				snapshot = await engine.seek(guild.id, body.position);
+				break;
+		}
+		return context.json({ snapshot });
+	} catch (error) {
+		throw mapEngineError(error);
+	}
 });
 
 function summaryOf(patch: Record<string, unknown>): string {

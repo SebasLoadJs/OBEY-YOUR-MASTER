@@ -10,3 +10,26 @@ export function findRecoverableMusicSessions(): Promise<MusicSessionRecord[]> {
 		.lean<MusicSessionRecord[]>()
 		.exec();
 }
+
+export async function saveMusicSession(
+	guildId: string,
+	data: Partial<Omit<MusicSessionRecord, "guildId" | "createdAt" | "updatedAt">>,
+): Promise<void> {
+	await MusicSessionModel.updateOne({ guildId }, { $set: { ...data, guildId } }, { upsert: true }).exec();
+}
+
+export async function clearMusicSession(guildId: string): Promise<void> {
+	await MusicSessionModel.updateOne(
+		{ guildId },
+		{
+			$set: {
+				currentTrack: null,
+				queue: [],
+				voiceChannelId: undefined,
+				textChannelId: undefined,
+				paused: false,
+				position: 0,
+			},
+		},
+	).exec();
+}
