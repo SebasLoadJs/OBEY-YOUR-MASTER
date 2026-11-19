@@ -44,19 +44,19 @@ export function StudioSidebar({
 	const { t } = useTranslation();
 
 	const navItems: Array<{ id: StudioTab; label: string; icon: typeof Home; count?: number }> = [
-		{ id: "home", label: "Inicio", icon: Home },
-		{ id: "search", label: "Explorar", icon: Search },
+		{ id: "home", label: t("studio.sidebar.home"), icon: Home },
+		{ id: "search", label: t("studio.sidebar.explore"), icon: Search },
 		{ id: "queue", label: t("music.live.tabQueue", { count: queueLength }), icon: ListMusic, count: queueLength },
 		{ id: "lyrics", label: t("music.live.tabLyrics"), icon: Mic2 },
 		{ id: "likes", label: t("music.live.tabLikes"), icon: Heart },
 		{ id: "playlists", label: t("music.live.tabPlaylists"), icon: ListPlus },
 		{ id: "history", label: t("music.live.tabHistory"), icon: Clock },
-		{ id: "nodes", label: "Nodos de audio", icon: Radio },
+		{ id: "nodes", label: t("studio.sidebar.nodes"), icon: Radio },
 	];
 
 	return (
 		<aside
-			aria-label="Navegación del estudio"
+			aria-label={t("studio.sidebar.navigation")}
 			className="flex h-full w-full flex-col justify-between border-b border-white/[0.06] bg-[#0b0b0f] p-4 lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r"
 		>
 			<div className="space-y-4">
@@ -68,7 +68,7 @@ export function StudioSidebar({
 						</div>
 						<div className="min-w-0">
 							<p className="truncate text-sm font-extrabold tracking-tight text-white">
-								OBEY <span className="text-rose-500">Studio</span>
+								{t("studio.sidebar.brandLead")} <span className="text-rose-500">{t("studio.sidebar.brandAccent")}</span>
 							</p>
 							{guildName && <p className="truncate text-[11px] text-zinc-500">{guildName}</p>}
 						</div>
@@ -76,7 +76,7 @@ export function StudioSidebar({
 				</div>
 
 				{/* Navigation Links */}
-				<div role="tablist" aria-label="Navegación del Estudio" className="flex flex-col gap-1">
+				<div role="tablist" aria-label={t("studio.sidebar.navigation")} className="flex flex-col gap-1">
 					{navItems.map((item) => {
 						const Icon = item.icon;
 						const isActive = activeTab === item.id;
@@ -124,12 +124,12 @@ export function StudioSidebar({
 						className="mb-1 flex items-center gap-1 text-[11px] font-medium text-zinc-500"
 					>
 						<Volume2 className="h-3 w-3" />
-						<span>Canal de voz</span>
+						<span>{t("studio.sidebar.voiceChannel")}</span>
 					</label>
 					{voiceChannels.length > 0 ? (
 						<select
 							id="studio-voice-select"
-							aria-label="Seleccionar canal de voz"
+							aria-label={t("studio.sidebar.selectVoice")}
 							value={selectedVoiceId}
 							onChange={(e) => onSelectVoice(e.target.value)}
 							className="h-8 w-full rounded-tile border border-white/[0.08] bg-white/[0.04] px-2 text-xs text-white focus:border-rose-500/50 focus:outline-none"
@@ -142,7 +142,7 @@ export function StudioSidebar({
 						</select>
 					) : (
 						<div className="flex h-8 items-center rounded-tile border border-white/[0.05] bg-white/[0.02] px-2 text-[11px] text-zinc-500">
-							Sin canales de voz activos
+							{t("studio.sidebar.noVoice")}
 						</div>
 					)}
 				</div>
@@ -158,7 +158,7 @@ export function StudioSidebar({
 						}`}
 					>
 						<Sliders className="h-3.5 w-3.5" />
-						<span>{isDjMode ? "Ocultar ajustes DJ" : "Ajustes y roles DJ"}</span>
+						<span>{isDjMode ? t("studio.sidebar.hideDj") : t("studio.sidebar.djSettings")}</span>
 					</button>
 				)}
 
@@ -168,7 +168,7 @@ export function StudioSidebar({
 						className="flex w-full items-center justify-center gap-2 rounded-tile border border-white/[0.06] bg-transparent px-3 py-2 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white"
 					>
 						<ArrowLeft className="h-3.5 w-3.5" />
-						<span>Volver al panel</span>
+						<span>{t("studio.sidebar.backToPanel")}</span>
 					</Link>
 				)}
 			</div>

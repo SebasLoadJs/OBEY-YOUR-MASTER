@@ -148,6 +148,14 @@ export function dashboardFields(isDev: boolean): Field[] {
 				/^https?:\/\/[^/]+$/.test(value) ? null : "A URL like https://example.com, no trailing slash.",
 		},
 		{
+			key: "DISCORD_REDIRECT_URI",
+			message: "Custom OAuth2 redirect URI",
+			hint: "Blank uses the dashboard address plus /api/auth/callback",
+			required: false,
+			check: (value) =>
+				/^https?:\/\/[^/]+\/.+$/.test(value) ? null : "A full URL with a path, like https://example.com/auth/callback.",
+		},
+		{
 			key: "DASHBOARD_PORT",
 			message: "Port for the API",
 			required: false,

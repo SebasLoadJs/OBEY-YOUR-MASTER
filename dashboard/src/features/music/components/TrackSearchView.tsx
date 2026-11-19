@@ -1,5 +1,7 @@
 import { Heart, ListPlus, Loader2, Play, Search, X } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { type TranslationKey } from "@/i18n";
 import { Card } from "@/components/primitives";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import {
@@ -17,14 +19,14 @@ function formatMs(ms: number): string {
 }
 
 const SOURCES = [
-	{ id: "auto", label: "Todo" },
-	{ id: "spotify", label: "Spotify" },
-	{ id: "ytmusic", label: "YT Music" },
-	{ id: "youtube", label: "YouTube" },
-	{ id: "deezer", label: "Deezer" },
-	{ id: "applemusic", label: "Apple Music" },
-	{ id: "soundcloud", label: "SoundCloud" },
-] as const;
+	{ id: "auto", label: "studio.search.all" },
+	{ id: "spotify", label: "studio.search.spotify" },
+	{ id: "ytmusic", label: "studio.search.ytMusic" },
+	{ id: "youtube", label: "studio.search.youtube" },
+	{ id: "deezer", label: "studio.search.deezer" },
+	{ id: "applemusic", label: "studio.search.appleMusic" },
+	{ id: "soundcloud", label: "studio.search.soundcloud" },
+] satisfies readonly { id: string; label: TranslationKey }[];
 
 export function TrackSearchView({
 	guildId,
@@ -38,6 +40,7 @@ export function TrackSearchView({
 	onEnqueue: (query: string, source?: string) => void;
 	likedTracks?: LibraryTrackItem[];
 }): React.JSX.Element {
+	const { t } = useTranslation();
 	const [inputQuery, setInputQuery] = useState("");
 	const [activeQuery, setActiveQuery] = useState("");
 	const [source, setSource] = useState<string>("auto");
@@ -82,7 +85,7 @@ export function TrackSearchView({
 						type="search"
 						value={inputQuery}
 						onChange={(e) => setInputQuery(e.target.value)}
-						placeholder="Buscar canciones, artistas, álbumes o pegar enlace…"
+						placeholder={t("studio.search.placeholder")}
 						className="h-11 w-full rounded-field border border-white/10 bg-zinc-900/80 pl-10 pr-9 text-sm text-white placeholder-zinc-500 shadow-inner focus:border-rose-500/50 focus:outline-none focus:ring-1 focus:ring-rose-500/50"
 					/>
 					{inputQuery && (
@@ -104,12 +107,8 @@ export function TrackSearchView({
 					disabled={!inputQuery.trim() || searchQuery.isFetching}
 					className="flex h-11 items-center justify-center gap-2 rounded-field bg-gradient-to-r from-rose-600 to-rose-700 px-6 text-sm font-semibold text-white shadow-md transition-all hover:from-rose-500 hover:to-rose-600 disabled:opacity-50"
 				>
-					{searchQuery.isFetching ? (
-						<Loader2 className="h-4 w-4 animate-spin" />
-					) : (
-						<Search className="h-4 w-4" />
-					)}
-					<span>Buscar</span>
+					{searchQuery.isFetching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+					<span>{t("studio.search.action")}</span>
 				</button>
 			</form>
 
@@ -135,7 +134,7 @@ export function TrackSearchView({
 							}`}
 						>
 							{s.id !== "auto" && <PlatformIcon source={s.id} className="h-3.5 w-3.5" />}
-							<span>{s.label}</span>
+							<span>{t(s.label)}</span>
 						</button>
 					);
 				})}
@@ -145,21 +144,19 @@ export function TrackSearchView({
 			{searchQuery.isFetching ? (
 				<Card className="flex flex-col items-center justify-center py-16 text-center">
 					<Loader2 className="mb-3 h-8 w-8 text-rose-500 animate-spin" />
-					<p className="text-sm font-medium text-zinc-300">Buscando pistas en {source}…</p>
+					<p className="text-sm font-medium text-zinc-300">{t("studio.search.searching", { source })}</p>
 				</Card>
 			) : activeQuery && tracks.length === 0 ? (
 				<Card className="flex flex-col items-center justify-center py-16 text-center">
 					<Search className="mb-3 h-8 w-8 text-zinc-600" />
-					<h4 className="text-base font-semibold text-white">No se encontraron resultados</h4>
-					<p className="mt-1 text-xs text-zinc-500">
-						Prueba con otros términos de búsqueda o cambia de proveedor musical arriba.
-					</p>
+					<h4 className="text-base font-semibold text-white">{t("studio.search.noResults")}</h4>
+					<p className="mt-1 text-xs text-zinc-500">{t("studio.search.noResultsBody")}</p>
 				</Card>
 			) : tracks.length > 0 ? (
 				<div className="space-y-2">
 					<div className="flex items-center justify-between text-xs text-zinc-400 px-1">
-						<span>Resultados ({tracks.length})</span>
-						<span>Haz clic en reproducir o añadir a la cola</span>
+						<span>{t("studio.search.results", { count: tracks.length })}</span>
+						<span>{t("studio.search.resultsHint")}</span>
 					</div>
 
 					<div className="grid gap-2">
@@ -194,9 +191,7 @@ export function TrackSearchView({
 											<div className="flex items-center gap-2 text-xs text-zinc-400">
 												<span className="truncate">{track.author}</span>
 												<span>·</span>
-												<span className="font-mono text-[11px] text-zinc-500">
-													{formatMs(track.length)}
-												</span>
+												<span className="font-mono text-[11px] text-zinc-500">{formatMs(track.length)}</span>
 												<span className="inline-flex items-center gap-1 rounded-chip bg-white/5 px-1.5 py-0.5 text-[10px] text-zinc-400">
 													<PlatformIcon source={track.sourceName} className="h-3 w-3" />
 													<span className="capitalize">{track.sourceName}</span>
@@ -210,7 +205,7 @@ export function TrackSearchView({
 										<button
 											type="button"
 											onClick={() => handleToggleLike(track)}
-											title={liked ? "Quitar de favoritos" : "Guardar en favoritos"}
+											title={liked ? t("studio.dock.unfavorite") : t("studio.dock.favorite")}
 											className={`flex h-9 w-9 items-center justify-center rounded-chip border transition-colors ${
 												liked
 													? "border-rose-500/40 bg-rose-500/10 text-rose-500"
@@ -223,21 +218,21 @@ export function TrackSearchView({
 										<button
 											type="button"
 											onClick={() => onEnqueue(trackQuery, source === "auto" ? undefined : source)}
-											title="Añadir a la cola"
+											title={t("studio.search.enqueue")}
 											className="flex h-9 items-center gap-2 rounded-chip border border-white/10 bg-white/5 px-3 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white"
 										>
 											<ListPlus className="h-3.5 w-3.5" />
-											<span className="hidden sm:inline">Encolar</span>
+											<span className="hidden sm:inline">{t("studio.search.queue")}</span>
 										</button>
 
 										<button
 											type="button"
 											onClick={() => onPlay(trackQuery, source === "auto" ? undefined : source)}
-											title="Reproducir ahora"
+											title={t("studio.search.playNow")}
 											className="flex h-9 items-center gap-2 rounded-chip bg-rose-600 px-3 text-xs font-semibold text-white shadow-sm hover:bg-rose-500"
 										>
 											<Play className="h-3.5 w-3.5 fill-current" />
-											<span>Reproducir</span>
+											<span>{t("studio.search.play")}</span>
 										</button>
 									</div>
 								</div>
@@ -248,10 +243,8 @@ export function TrackSearchView({
 			) : (
 				<Card className="flex flex-col items-center justify-center py-12 text-center text-zinc-500">
 					<Search className="mb-2 h-7 w-7 text-zinc-600" />
-					<p className="text-sm font-medium text-zinc-400">Escribe una canción o pega un enlace para buscar</p>
-					<p className="mt-1 text-xs text-zinc-600">
-						Soporta Spotify, YouTube, YouTube Music, Apple Music, Deezer y SoundCloud.
-					</p>
+					<p className="text-sm font-medium text-zinc-400">{t("studio.search.idle")}</p>
+					<p className="mt-1 text-xs text-zinc-600">{t("studio.search.idleBody")}</p>
 				</Card>
 			)}
 		</div>

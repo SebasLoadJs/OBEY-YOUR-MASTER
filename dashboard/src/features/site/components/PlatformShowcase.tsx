@@ -1,61 +1,51 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Activity, CheckCircle2, Disc3, LayoutDashboard, Radio, Shield, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Card } from "@/components/primitives";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { type TranslationKey } from "@/i18n";
 
 type ShowcaseTab = "music" | "logs" | "community";
 
 const TABS: Record<
 	ShowcaseTab,
 	{
-		label: string;
-		badge: string;
-		title: string;
-		subtitle: string;
-		items: readonly string[];
-		accent: string;
+		label: TranslationKey;
+		badge: TranslationKey;
+		title: TranslationKey;
+		subtitle: TranslationKey;
+		items: readonly TranslationKey[];
+		footnote: TranslationKey;
 		icon: typeof Disc3;
 	}
 > = {
 	music: {
-		label: "Estudio Musical",
-		badge: "NyxLink · Multi-Nodo",
-		title: "Audio sin cortes ni reinicios",
-		subtitle: "Spotify · YouTube Music · Apple Music · SoundCloud",
-		items: [
-			"Cola sincronizada en tiempo real por Socket.IO con drag & drop",
-			"Letras LRC sincronizadas línea por línea y filtros de audio en vivo",
-			"Playlists personales, favoritos e historial compartidos por servidor",
-		],
-		accent: "Controla reproducción, volumen, filtros y nodos desde Discord o el navegador.",
+		label: "site.platform.musicLabel",
+		badge: "site.platform.musicBadge",
+		title: "site.platform.musicTitle",
+		subtitle: "site.platform.musicSubtitle",
+		items: ["site.platform.musicItem1", "site.platform.musicItem2", "site.platform.musicItem3"],
+		footnote: "site.platform.musicFootnote",
 		icon: Disc3,
 	},
 	logs: {
-		label: "Logs y Auditoría",
-		badge: "Cobertura por categoría",
-		title: "Auditoría detallada en tu servidor",
-		subtitle: "Mensajes · Miembros · Moderación · Voz",
-		items: [
-			"Rutas dedicadas por categoría con verificación de permisos de canal",
-			"Casos de moderación ordenables y búsqueda instantánea con Ctrl+K",
-			"Control granular de eventos y canales excluidos desde el panel",
-		],
-		accent: "Cada acción queda registrada con autor, motivo y contexto completo.",
+		label: "site.platform.logsLabel",
+		badge: "site.platform.logsBadge",
+		title: "site.platform.logsTitle",
+		subtitle: "site.platform.logsSubtitle",
+		items: ["site.platform.logsItem1", "site.platform.logsItem2", "site.platform.logsItem3"],
+		footnote: "site.platform.logsFootnote",
 		icon: Shield,
 	},
 	community: {
-		label: "Comunidad y Panel",
-		badge: "Canvas V6 · MongoDB",
-		title: "Gestión completa en segundos",
-		subtitle: "Bienvenida · Tickets · Niveles · Economía",
-		items: [
-			"Vista previa en vivo de tarjetas Canvas V6 de bienvenida y despedida",
-			"Directorio virtualizado de miembros, tickets, AutoMod y sorteos",
-			"Interfaz adaptable a escritorio y móvil con guardado validado",
-		],
-		accent: "Administra todo tu servidor desde un único panel en tiempo real.",
+		label: "site.platform.communityLabel",
+		badge: "site.platform.communityBadge",
+		title: "site.platform.communityTitle",
+		subtitle: "site.platform.communitySubtitle",
+		items: ["site.platform.communityItem1", "site.platform.communityItem2", "site.platform.communityItem3"],
+		footnote: "site.platform.communityFootnote",
 		icon: LayoutDashboard,
 	},
 };
@@ -63,6 +53,7 @@ const TABS: Record<
 const EQ_HEIGHTS = [0.45, 0.9, 0.6, 1, 0.5, 0.85, 0.4];
 
 export function PlatformShowcase(): React.JSX.Element {
+	const { t } = useTranslation();
 	const [active, setActive] = useState<ShowcaseTab>("music");
 	const reduced = usePrefersReducedMotion();
 	const current = TABS[active];
@@ -72,16 +63,16 @@ export function PlatformShowcase(): React.JSX.Element {
 		<section aria-labelledby="platform-showcase-heading" className="flex flex-col gap-6 py-8">
 			<div className="flex flex-wrap items-center justify-between gap-4">
 				<div className="flex flex-col gap-1">
-					<span className="text-primary inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
+					<span className="text-accent inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
 						<Sparkles size={14} aria-hidden="true" />
-						Plataforma OBEY V7
+						{t("site.platform.eyebrow")}
 					</span>
 					<h2 id="platform-showcase-heading" className="font-display text-2xl leading-tight font-bold tracking-tight">
-						Una sola plataforma para música, moderación y comunidad
+						{t("site.platform.heading")}
 					</h2>
 				</div>
 
-				<div role="tablist" aria-label="Vistas de plataforma" className="flex flex-wrap gap-2">
+				<div role="tablist" aria-label={t("site.platform.tabsLabel")} className="flex flex-wrap gap-2">
 					{(Object.keys(TABS) as ShowcaseTab[]).map((key) => {
 						const tab = TABS[key];
 						const Icon = tab.icon;
@@ -102,7 +93,7 @@ export function PlatformShowcase(): React.JSX.Element {
 								}`}
 							>
 								<Icon size={15} aria-hidden="true" />
-								{tab.label}
+								{t(tab.label)}
 							</button>
 						);
 					})}
@@ -122,36 +113,36 @@ export function PlatformShowcase(): React.JSX.Element {
 					>
 						<div className="flex flex-col gap-4">
 							<div className="flex flex-wrap items-center gap-2">
-								<span className="bg-primary/15 text-primary rounded-chip inline-flex items-center gap-2 px-2.5 py-0.5 text-xs font-semibold">
+								<span className="bg-primary/15 text-accent rounded-chip inline-flex items-center gap-2 px-2.5 py-0.5 text-xs font-semibold">
 									<Radio size={12} aria-hidden="true" />
-									{current.badge}
+									{t(current.badge)}
 								</span>
-								<span className="text-muted-foreground text-xs">{current.subtitle}</span>
+								<span className="text-muted-foreground text-xs">{t(current.subtitle)}</span>
 							</div>
 
-							<h3 className="font-display text-xl font-bold tracking-tight sm:text-2xl">{current.title}</h3>
+							<h3 className="font-display text-xl font-bold tracking-tight sm:text-2xl">{t(current.title)}</h3>
 
 							<ul className="flex flex-col gap-2">
 								{current.items.map((item) => (
 									<li key={item} className="text-muted-foreground flex items-start gap-2 text-sm">
-										<CheckCircle2 size={16} aria-hidden="true" className="text-primary mt-0.5 shrink-0" />
-										<span>{item}</span>
+										<CheckCircle2 size={16} aria-hidden="true" className="text-accent mt-0.5 shrink-0" />
+										<span>{t(item)}</span>
 									</li>
 								))}
 							</ul>
 
-							<p className="text-foreground/90 text-sm font-medium">{current.accent}</p>
+							<p className="text-foreground/90 text-sm font-medium">{t(current.footnote)}</p>
 						</div>
 
 						<div className="border-border bg-muted/40 rounded-card flex flex-col gap-4 border p-4">
 							<div className="flex items-center justify-between gap-2">
 								<span className="inline-flex items-center gap-2 text-sm font-semibold">
-									<CurrentIcon size={16} aria-hidden="true" className="text-primary" />
-									{current.label}
+									<CurrentIcon size={16} aria-hidden="true" className="text-accent" />
+									{t(current.label)}
 								</span>
 								<span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
-									<Activity size={12} aria-hidden="true" className="text-primary" />
-									En vivo
+									<Activity size={12} aria-hidden="true" className="text-accent" />
+									{t("site.platform.live")}
 								</span>
 							</div>
 
@@ -185,19 +176,19 @@ export function PlatformShowcase(): React.JSX.Element {
 									to="/commands"
 									className="border-border bg-card hover:bg-muted rounded-chip border px-3 py-1.5 text-xs font-medium transition-colors"
 								>
-									Explorar comandos
+									{t("site.platform.exploreCommands")}
 								</Link>
 								<Link
 									to="/status"
 									className="border-border bg-card hover:bg-muted rounded-chip border px-3 py-1.5 text-xs font-medium transition-colors"
 								>
-									Estado del bot
+									{t("site.platform.botStatus")}
 								</Link>
 								<Link
 									to="/docs"
 									className="border-border bg-card hover:bg-muted rounded-chip border px-3 py-1.5 text-xs font-medium transition-colors"
 								>
-									Documentación
+									{t("site.platform.docs")}
 								</Link>
 							</div>
 						</div>

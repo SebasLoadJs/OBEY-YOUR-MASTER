@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { type TranslationKey } from "@/i18n";
 import { Refusal } from "@/components/form";
 import { Badge, Button, Card } from "@/components/primitives";
 import { useChannels } from "@/features/levelling/useLevelling";
@@ -60,18 +61,18 @@ function nextLoopMode(loop: MusicPlayerSnapshot["loop"]): "none" | "track" | "qu
 }
 
 const FILTER_PRESETS = [
-	{ id: "clear", label: "Sin filtro" },
-	{ id: "bassboost-low", label: "Bass Boost (Suave)" },
-	{ id: "bassboost-medium", label: "Bass Boost (Medio)" },
-	{ id: "bassboost-high", label: "Bass Boost (Fuerte)" },
-	{ id: "nightcore", label: "Nightcore" },
-	{ id: "vaporwave", label: "Vaporwave" },
-	{ id: "8d", label: "Audio 8D" },
-	{ id: "karaoke", label: "Karaoke" },
-	{ id: "soft", label: "Suave" },
-	{ id: "pop", label: "Pop" },
-	{ id: "treblebass", label: "Treble Bass" },
-] as const;
+	{ id: "clear", label: "studio.filter.clear" },
+	{ id: "bassboost-low", label: "studio.filter.bassLow" },
+	{ id: "bassboost-medium", label: "studio.filter.bassMedium" },
+	{ id: "bassboost-high", label: "studio.filter.bassHigh" },
+	{ id: "nightcore", label: "studio.filter.nightcore" },
+	{ id: "vaporwave", label: "studio.filter.vaporwave" },
+	{ id: "8d", label: "studio.filter.eightD" },
+	{ id: "karaoke", label: "studio.filter.karaoke" },
+	{ id: "soft", label: "studio.filter.soft" },
+	{ id: "pop", label: "studio.filter.pop" },
+	{ id: "treblebass", label: "studio.filter.trebleBass" },
+] satisfies readonly { id: string; label: TranslationKey }[];
 
 export function LivePlayerCard({
 	guildId,
@@ -256,17 +257,17 @@ export function LivePlayerCard({
 						<div className="flex items-center gap-2">
 							<span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400">
 								<span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-								{player.realtime === "connected" ? "En vivo" : t("music.live.connecting")}
+								{player.realtime === "connected" ? t("studio.live.onAir") : t("music.live.connecting")}
 							</span>
 
 							<button
 								type="button"
 								onClick={() => setTab("nodes")}
 								className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:bg-white/[0.08]"
-								title="Ver estado de nodos de audio"
+								title={t("studio.live.nodeStatus")}
 							>
 								<Radio className="h-3 w-3 text-rose-400" />
-								<span>{onlineNodesCount} nodos</span>
+								<span>{t("studio.live.nodes", { count: onlineNodesCount })}</span>
 							</button>
 
 							<Badge>{state.status}</Badge>
@@ -324,16 +325,14 @@ export function LivePlayerCard({
 															className="h-4"
 														/>
 														<span className="text-[11px] font-bold uppercase tracking-widest text-rose-400">
-															Ahora suena
+															{t("studio.live.nowPlaying")}
 														</span>
 													</div>
 
 													<h1 className="mt-2 truncate text-2xl font-black tracking-tight text-white sm:text-4xl">
 														{current.title}
 													</h1>
-													<p className="mt-1 truncate text-sm font-medium text-zinc-300">
-														{current.author}
-													</p>
+													<p className="mt-1 truncate text-sm font-medium text-zinc-300">{current.author}</p>
 
 													<div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs sm:justify-start">
 														<span className="inline-flex items-center gap-1 rounded-full bg-white/[0.08] px-2.5 py-0.5 font-medium capitalize text-zinc-200">
@@ -344,7 +343,7 @@ export function LivePlayerCard({
 															{formatMs(current.elapsed)} / {formatMs(current.length)}
 														</span>
 														{current.requester && (
-															<span className="text-zinc-400">por @{current.requester}</span>
+															<span className="text-zinc-400">{t("studio.queue.by", { name: current.requester })}</span>
 														)}
 													</div>
 												</div>
@@ -430,11 +429,7 @@ export function LivePlayerCard({
 																: "text-zinc-300 hover:bg-white/10 hover:text-white"
 														}`}
 													>
-														{state.loop === "track" ? (
-															<Repeat1 className="h-4 w-4" />
-														) : (
-															<Repeat className="h-4 w-4" />
-														)}
+														{state.loop === "track" ? <Repeat1 className="h-4 w-4" /> : <Repeat className="h-4 w-4" />}
 													</button>
 
 													<button
@@ -482,13 +477,13 @@ export function LivePlayerCard({
 															className="flex h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/10"
 														>
 															<SlidersHorizontal className="h-3.5 w-3.5 text-rose-400" />
-															<span>FX</span>
+															<span>{t("studio.dock.fx")}</span>
 														</button>
 
 														{filtersOpen && (
 															<div className="absolute bottom-11 right-0 z-50 w-52 space-y-1 rounded-card border border-white/10 bg-zinc-900 p-2 text-xs shadow-2xl backdrop-blur-xl">
 																<div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-																	Efectos de Audio
+																	{t("studio.dock.audioEffects")}
 																</div>
 																{FILTER_PRESETS.map((p) => {
 																	const active =
@@ -508,7 +503,7 @@ export function LivePlayerCard({
 																					: "text-zinc-300 hover:bg-white/10 hover:text-white"
 																			}`}
 																		>
-																			<span>{p.label}</span>
+																			<span>{t(p.label)}</span>
 																			{active && <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />}
 																		</button>
 																	);
@@ -526,28 +521,18 @@ export function LivePlayerCard({
 											</div>
 											<h2 className="text-lg font-bold text-white">{t("music.live.heading")}</h2>
 											<p className="mt-1 text-sm text-zinc-300">{t("music.live.nothingPlaying")}</p>
-											<p className="mt-1 text-xs text-zinc-500">
-												Usa el buscador superior o explora el catálogo para comenzar.
-											</p>
+											<p className="mt-1 text-xs text-zinc-500">{t("studio.live.emptyHint")}</p>
 										</div>
 									)}
 								</motion.section>
 
-								<DiscoveryView
-									guildId={guildId}
-									onPlay={handlePlayTrack}
-									onEnqueue={handleEnqueueTrack}
-								/>
+								<DiscoveryView guildId={guildId} onPlay={handlePlayTrack} onEnqueue={handleEnqueueTrack} />
 							</div>
 						)}
 
 						{/* Search View */}
 						{tab === "search" && (
-							<TrackSearchView
-								guildId={guildId}
-								onPlay={handlePlayTrack}
-								onEnqueue={handleEnqueueTrack}
-							/>
+							<TrackSearchView guildId={guildId} onPlay={handlePlayTrack} onEnqueue={handleEnqueueTrack} />
 						)}
 
 						{/* Queue View (with dnd-kit drag & drop) */}
@@ -578,7 +563,7 @@ export function LivePlayerCard({
 						{tab === "likes" && (
 							<div className="space-y-3">
 								<h2 className="px-1 text-base font-bold text-white">
-									Canciones favoritas ({likes.data?.likes.length ?? 0})
+									{t("studio.live.favoriteSongs", { count: likes.data?.likes.length ?? 0 })}
 								</h2>
 								{likes.data && likes.data.likes.length > 0 ? (
 									<div className="divide-y divide-white/[0.04] rounded-card bg-white/[0.02]">
@@ -704,7 +689,7 @@ export function LivePlayerCard({
 						{tab === "history" && (
 							<div className="space-y-3">
 								<h2 className="px-1 text-base font-bold text-white">
-									Historial de reproducción ({history.data?.history.length ?? 0})
+									{t("studio.live.playHistory", { count: history.data?.history.length ?? 0 })}
 								</h2>
 								{history.data && history.data.history.length > 0 ? (
 									<div className="divide-y divide-white/[0.04] rounded-card bg-white/[0.02]">

@@ -1,4 +1,5 @@
 import { Disc3, Heart, ListMusic, Mic2, Music2, Sparkles } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import { WaveformBars } from "@/features/music/components/WaveformBars";
 import { type LyricsResponse } from "@/features/music/useMusic";
@@ -26,6 +27,7 @@ export function NowPlayingSidePanel({
 	onOpenLyrics: () => void;
 	onOpenQueue: () => void;
 }): React.JSX.Element {
+	const { t } = useTranslation();
 	const track = state?.current;
 	const isPlaying = state?.status === "playing" && !state?.paused;
 	const nextTrack = state?.queue?.[0];
@@ -33,16 +35,14 @@ export function NowPlayingSidePanel({
 	if (!state || !state.active || !track) {
 		return (
 			<aside
-				aria-label="Detalles de la pista en reproducción"
+				aria-label={t("studio.side.trackDetails")}
 				className="hidden xl:flex w-80 shrink-0 flex-col items-center justify-center border-l border-white/[0.06] bg-[#0b0b0f] p-6 text-center"
 			>
 				<div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.04] text-zinc-600">
 					<Music2 className="h-7 w-7" />
 				</div>
-				<p className="mt-3 text-sm font-semibold text-white">Sala en silencio</p>
-				<p className="mt-1 text-xs text-zinc-500">
-					Elige una canción desde el buscador o la cola para activar el reproductor.
-				</p>
+				<p className="mt-3 text-sm font-semibold text-white">{t("studio.side.silent")}</p>
+				<p className="mt-1 text-xs text-zinc-500">{t("studio.side.silentBody")}</p>
 			</aside>
 		);
 	}
@@ -52,13 +52,13 @@ export function NowPlayingSidePanel({
 
 	return (
 		<aside
-			aria-label="Detalles de la pista en reproducción"
+			aria-label={t("studio.side.trackDetails")}
 			className="hidden xl:flex w-80 shrink-0 flex-col gap-4 overflow-y-auto border-l border-white/[0.06] bg-[#0b0b0f] p-4"
 		>
 			<div className="flex items-center justify-between pb-1">
 				<div className="flex items-center gap-2 text-xs font-semibold text-zinc-300">
 					<Sparkles className="h-3.5 w-3.5 text-rose-400" />
-					<span>Ahora suena</span>
+					<span>{t("studio.live.nowPlaying")}</span>
 				</div>
 				{isPlaying && <WaveformBars playing={true} />}
 			</div>
@@ -88,7 +88,7 @@ export function NowPlayingSidePanel({
 					<button
 						type="button"
 						onClick={onToggleLike}
-						title={isLiked ? "Quitar de favoritos" : "Guardar en favoritos"}
+						title={isLiked ? t("studio.dock.unfavorite") : t("studio.dock.favorite")}
 						className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
 							isLiked ? "text-rose-500" : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
 						}`}
@@ -101,19 +101,19 @@ export function NowPlayingSidePanel({
 			{/* Metadata Pills */}
 			<div className="space-y-2 rounded-tile bg-white/[0.03] p-3 text-xs">
 				<div className="flex items-center justify-between text-zinc-400">
-					<span>Fuente</span>
+					<span>{t("studio.side.source")}</span>
 					<span className="inline-flex items-center gap-1 font-medium capitalize text-white">
 						<PlatformIcon source={track.sourceName} className="h-3.5 w-3.5" />
 						{track.sourceName}
 					</span>
 				</div>
 				<div className="flex items-center justify-between text-zinc-400">
-					<span>Duración</span>
+					<span>{t("studio.side.duration")}</span>
 					<span className="font-mono text-white">{formatMs(track.length)}</span>
 				</div>
 				{track.requester && (
 					<div className="flex items-center justify-between text-zinc-400">
-						<span>Añadido por</span>
+						<span>{t("studio.side.addedBy")}</span>
 						<span className="font-semibold text-rose-300">@{track.requester}</span>
 					</div>
 				)}
@@ -124,18 +124,18 @@ export function NowPlayingSidePanel({
 				<div className="flex items-center justify-between text-xs font-medium text-zinc-300">
 					<div className="flex items-center gap-2">
 						<Mic2 className="h-3.5 w-3.5 text-rose-400" />
-						<span>Letras</span>
+						<span>{t("studio.side.lyrics")}</span>
 					</div>
 					<button
 						type="button"
 						onClick={onOpenLyrics}
 						className="text-[11px] font-semibold text-rose-400 hover:text-rose-300"
 					>
-						Ampliar
+						{t("studio.side.expand")}
 					</button>
 				</div>
 				<p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-400">
-					{previewLine ? `“${previewLine}”` : "Letras sincronizadas disponibles durante la reproducción."}
+					{previewLine ? `“${previewLine}”` : t("studio.side.lyricsHint")}
 				</p>
 			</div>
 
@@ -145,14 +145,14 @@ export function NowPlayingSidePanel({
 					<div className="flex items-center justify-between text-xs font-medium text-zinc-300">
 						<div className="flex items-center gap-2">
 							<ListMusic className="h-3.5 w-3.5 text-zinc-400" />
-							<span>A continuación</span>
+							<span>{t("studio.queue.upNext")}</span>
 						</div>
 						<button
 							type="button"
 							onClick={onOpenQueue}
 							className="text-[11px] font-semibold text-zinc-400 hover:text-white"
 						>
-							Ver cola ({state.queue.length})
+							{t("studio.side.viewQueue", { count: state.queue.length })}
 						</button>
 					</div>
 

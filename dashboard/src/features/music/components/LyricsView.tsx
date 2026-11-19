@@ -54,9 +54,7 @@ export function LyricsView({
 	}, [activeIdx, autoScroll]);
 
 	const copyToClipboard = () => {
-		const text = isSynced
-			? lines.map((l) => l.text).join("\n")
-			: lyrics?.plain ?? "";
+		const text = isSynced ? lines.map((l) => l.text).join("\n") : (lyrics?.plain ?? "");
 		if (!text) return;
 		void navigator.clipboard.writeText(text).then(() => {
 			setCopied(true);
@@ -68,12 +66,8 @@ export function LyricsView({
 		return (
 			<Card className="flex flex-col items-center justify-center py-16 text-center">
 				<Disc3 className="mb-3 h-10 w-10 text-zinc-600 animate-spin" />
-				<h4 className="text-base font-semibold text-white">
-					{t("music.live.lyricsNeedTrack", "Reproduce una pista para cargar la letra.")}
-				</h4>
-				<p className="mt-1 text-xs text-zinc-500">
-					Las letras sincronizadas se mostrarán aquí en tiempo real tan pronto inicies la reproducción.
-				</p>
+				<h4 className="text-base font-semibold text-white">{t("music.live.lyricsNeedTrack")}</h4>
+				<p className="mt-1 text-xs text-zinc-500">{t("studio.lyrics.needTrackBody")}</p>
 			</Card>
 		);
 	}
@@ -82,12 +76,8 @@ export function LyricsView({
 		return (
 			<Card className="flex flex-col items-center justify-center py-16 text-center">
 				<Mic2 className="mb-3 h-10 w-10 text-rose-500 animate-bounce" />
-				<h4 className="text-base font-semibold text-white">
-					{t("music.live.lyricsLoading", "Cargando letra…")}
-				</h4>
-				<p className="mt-1 text-xs text-zinc-500">
-					Buscando la letra sincronizada para &ldquo;{currentTrack.title}&rdquo;…
-				</p>
+				<h4 className="text-base font-semibold text-white">{t("music.live.lyricsLoading")}</h4>
+				<p className="mt-1 text-xs text-zinc-500">{t("studio.lyrics.searching", { title: currentTrack.title })}</p>
 			</Card>
 		);
 	}
@@ -96,12 +86,8 @@ export function LyricsView({
 		return (
 			<Card className="flex flex-col items-center justify-center py-16 text-center">
 				<Music2 className="mb-3 h-10 w-10 text-zinc-600" />
-				<h4 className="text-base font-semibold text-white">
-					{t("music.live.lyricsEmpty", "No se encontró letra para esta pista.")}
-				</h4>
-				<p className="mt-1 text-xs text-zinc-500">
-					No pudimos encontrar la letra oficial para &ldquo;{currentTrack.title}&rdquo;.
-				</p>
+				<h4 className="text-base font-semibold text-white">{t("music.live.lyricsEmpty")}</h4>
+				<p className="mt-1 text-xs text-zinc-500">{t("studio.lyrics.emptyBody", { title: currentTrack.title })}</p>
 			</Card>
 		);
 	}
@@ -130,7 +116,7 @@ export function LyricsView({
 									: "border-white/10 bg-white/5 text-zinc-400 hover:bg-white/10"
 							}`}
 						>
-							Auto-scroll: {autoScroll ? "ON" : "OFF"}
+							{t("studio.lyrics.autoScroll", { state: autoScroll ? t("studio.lyrics.on") : t("studio.lyrics.off") })}
 						</button>
 					)}
 
@@ -140,7 +126,7 @@ export function LyricsView({
 						className="flex items-center gap-2 rounded-chip border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10"
 					>
 						{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-						<span>{copied ? "Copiado" : "Copiar"}</span>
+						<span>{copied ? t("studio.lyrics.copied") : t("studio.lyrics.copy")}</span>
 					</button>
 				</div>
 			</div>
@@ -170,15 +156,13 @@ export function LyricsView({
 							>
 								<span className="block">{line.text || "♪ ♪ ♪"}</span>
 								<span className="mt-0.5 block text-[10px] font-mono text-zinc-600 opacity-0 group-hover:opacity-100 transition-opacity">
-									{formatMs(line.ms)} · Click para saltar
+									{t("studio.lyrics.clickToSkip", { time: formatMs(line.ms) })}
 								</span>
 							</button>
 						);
 					})
 				) : (
-					<div className="whitespace-pre-line text-sm leading-relaxed text-zinc-300">
-						{lyrics.plain}
-					</div>
+					<div className="whitespace-pre-line text-sm leading-relaxed text-zinc-300">{lyrics.plain}</div>
 				)}
 			</div>
 		</div>

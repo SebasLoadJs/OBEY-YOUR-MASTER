@@ -46,6 +46,7 @@ function SortableQueueRow({
 	onRemove: (position: number) => void;
 	removeLabel: string;
 }): React.JSX.Element {
+	const { t } = useTranslation();
 	const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
 
 	const style = {
@@ -69,8 +70,8 @@ function SortableQueueRow({
 					type="button"
 					{...attributes}
 					{...listeners}
-					title="Arrastrar para reordenar"
-					aria-label="Arrastrar para reordenar"
+					title={t("studio.queue.dragToReorder")}
+					aria-label={t("studio.queue.dragToReorder")}
 					className="flex h-7 w-6 shrink-0 cursor-grab items-center justify-center rounded-chip text-zinc-600 hover:text-zinc-300 active:cursor-grabbing"
 				>
 					<GripVertical className="h-4 w-4" />
@@ -101,7 +102,7 @@ function SortableQueueRow({
 						<span className="font-mono text-[11px] text-zinc-500">{formatMs(track.length)}</span>
 						{track.requester && (
 							<span className="rounded-chip bg-white/5 px-1.5 py-0.5 text-[10px] text-zinc-400">
-								por @{track.requester}
+								{t("studio.queue.by", { name: track.requester })}
 							</span>
 						)}
 					</div>
@@ -113,7 +114,7 @@ function SortableQueueRow({
 					<button
 						type="button"
 						onClick={() => onMove(position, position - 1)}
-						title="Subir en la cola"
+						title={t("studio.queue.moveUp")}
 						className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
 					>
 						<ArrowUp className="h-3.5 w-3.5" />
@@ -124,7 +125,7 @@ function SortableQueueRow({
 					<button
 						type="button"
 						onClick={() => onMove(position, position + 1)}
-						title="Bajar en la cola"
+						title={t("studio.queue.moveDown")}
 						className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
 					>
 						<ArrowDown className="h-3.5 w-3.5" />
@@ -134,11 +135,11 @@ function SortableQueueRow({
 				<button
 					type="button"
 					onClick={() => onJump(position)}
-					title="Saltar a esta canción"
+					title={t("studio.queue.jumpTo")}
 					className="flex h-8 items-center gap-1 rounded-chip border border-white/10 bg-white/5 px-2 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white"
 				>
 					<Play className="h-3 w-3 fill-current" />
-					<span className="hidden sm:inline">Saltar</span>
+					<span className="hidden sm:inline">{t("studio.queue.jump")}</span>
 				</button>
 
 				<button
@@ -194,17 +195,15 @@ export function QueueView({
 		return (
 			<Card className="flex flex-col items-center justify-center py-16 text-center">
 				<ListMusic className="mb-3 h-10 w-10 text-zinc-600" />
-				<h4 className="text-base font-semibold text-white">{t("music.live.emptyQueue", "La cola está vacía.")}</h4>
-				<p className="mt-1 max-w-sm text-xs text-zinc-500">
-					Busca canciones en el catálogo o reproduce recomendaciones para llenar la sala musical.
-				</p>
+				<h4 className="text-base font-semibold text-white">{t("music.live.emptyQueue")}</h4>
+				<p className="mt-1 max-w-sm text-xs text-zinc-500">{t("studio.queue.emptyBody")}</p>
 				{onExplore && (
 					<button
 						type="button"
 						onClick={onExplore}
 						className="mt-4 rounded-tile bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/15"
 					>
-						Explorar catálogo
+						{t("studio.queue.explore")}
 					</button>
 				)}
 			</Card>
@@ -215,8 +214,8 @@ export function QueueView({
 		<div className="space-y-3">
 			<div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
 				<div className="flex items-center gap-2">
-					<span className="font-semibold text-white">A continuación</span>
-					<Badge tone="muted">{queue.length} pistas</Badge>
+					<span className="font-semibold text-white">{t("studio.queue.upNext")}</span>
+					<Badge tone="muted">{t("studio.queue.tracks", { count: queue.length })}</Badge>
 					{totalDurationMs > 0 && <span className="font-mono text-zinc-500">· {formatMs(totalDurationMs)}</span>}
 				</div>
 
@@ -226,7 +225,7 @@ export function QueueView({
 					className="flex items-center gap-2 rounded-chip border border-rose-500/20 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
 				>
 					<Trash2 className="h-3.5 w-3.5" />
-					<span>Vaciar cola</span>
+					<span>{t("studio.queue.clear")}</span>
 				</button>
 			</div>
 
@@ -243,7 +242,7 @@ export function QueueView({
 								onMove={onMove}
 								onJump={onJump}
 								onRemove={onRemove}
-								removeLabel={t("music.live.remove", "Quitar")}
+								removeLabel={t("music.live.remove")}
 							/>
 						))}
 					</div>

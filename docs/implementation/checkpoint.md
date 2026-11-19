@@ -1,4 +1,4 @@
-# OBEY V7 — F0 Checkpoint
+# OBEY V7 — Checkpoint
 
 **Fecha:** 2026-11-19
 
@@ -6,147 +6,126 @@
 
 ## Repositorio
 
-| Campo | Valor |
-|-------|-------|
-| HEAD | `d29ff0793f102a1326255b4b6ed70f9aa8caa620` |
-| Rama | `master` |
+| Campo                 | Valor                                      |
+| --------------------- | ------------------------------------------ |
+| HEAD                  | `001f49a1b5e737c14ddca1e314a2467f39ca7109` |
+| Rama                  | `master`                                   |
+| Cambios sin commitear | Sí (árbol de trabajo; ver abajo)           |
 
 ---
 
-## Tarea activa
+## Entorno
 
-**F0 — Inventario, checkpoint y reconciliación**
+| Dato     | Valor                              |
+| -------- | ---------------------------------- |
+| nvm      | `0.40.3` en `$HOME/.nvm`           |
+| Node     | `v24.22.3` (alias `default -> 24`) |
+| npm      | `11.19.1`                          |
+| `.nvmrc` | `24`                               |
 
 ---
 
 ## Estado del build
 
 ```
-npm run build → exit 0
+npm run build → exit 0   (Node v24.22.3)
 ```
 
-Salida clave:
+Salida clave de `verify:bundle`:
 
 - shared → tsup → dist/ → dashboard (Vite)
-- `verify:bundle`: un único React 19.3.1, `light-dark()` intacto, 20 ficheros de dashboard/public presentes, owner console en chunk propio, sin source maps, Zod sin eval
+- Un único React 19.3.1
+- `light-dark()` intacto
+- 20 ficheros de `dashboard/public` presentes
+- Owner console en chunk propio, cargado bajo demanda
+- Sin source maps
+- Zod sin `eval`
 
 ---
 
 ## Estado de los tests
 
 ```
-npm test (con --forceExit) → exit 0
+npm test → exit 0   (Node v24.22.3)
 ```
 
-| Suites | Tests |
-|--------|-------|
-| 3 fallidas (pre-existentes) | 6 fallidos (pre-existentes) |
-| 396 pasadas | 3256 pasados |
-| **399 total** | **3262 total** |
+| Suites      | Tests        |
+| ----------- | ------------ |
+| 595 pasadas | 4347 pasados |
+| 0 fallidas  | 0 fallidos   |
 
-**Fallos pre-existentes confirmados** (verificado con `git stash` — fallan igual en base sin cambios):
+Los 3 fallos pre-existentes registrados en el checkpoint anterior (`conventions.test.ts`, `untranslated.test.ts`, `setupFiles.test.ts`) están resueltos:
 
-- `tests/core/conventions.test.ts`
-- `tests/core/untranslated.test.ts`
-- `tests/config/setupFiles.test.ts` — falta `DISCORD_REDIRECT_URI` en `.env.example` y `docker-compose.yml`
+- `conventions.test.ts`: `src/lib/community/index.ts` creado y reexportado desde `src/lib/index.ts`.
+- `untranslated.test.ts`: i18n real en componentes de música y site (`studio.*`, `site.platform.*`), sin usar la lista `ALLOWED` para ocultar copia.
+- `setupFiles.test.ts`: `DISCORD_REDIRECT_URI` añadido a `.env.development.example`, `docker-compose.yml` y validado en `scripts/setupEnv.ts`.
 
 ---
 
 ## Estado del typecheck
 
 ```
-npx tsc --noEmit → exit 0
+npm run typecheck → exit 0   (raíz + workspace @testify/dashboard)
 ```
 
 ---
 
-## Resumen de la matriz de requisitos (tras reconciliación F0)
+## Trabajo de i18n completado en esta sesión
 
-| Estado | Cantidad |
-|--------|----------|
-| `verificado automáticamente` | 7 |
-| `implementado sin probar` | 4 |
-| `en ejecución` | 10 |
-| `pendiente` | 24 |
-| `bloqueado` | 0 |
-| `no aplica justificado` | 0 |
-| `descartado aprobado` | 0 |
-| **Total** | **47** |
+- 9 componentes de música convertidos a `studio.*` (PlayerDock, TrackSearchView, QueueView, LyricsView, LivePlayerCard, NowPlayingSidePanel, DiscoveryView, AudioNodesView, StudioSidebar).
+- `PlatformShowcase.tsx` convertido a `site.platform.*`.
+- 123 claves `studio.*` (filtros, dock, búsqueda, cola, letras, live, panel lateral, descubrimiento, nodos, sidebar) más `site.platform.*` añadidas a los 8 idiomas (`en, de, es, fr, it, nl, ru, ja`) con traducciones reales y placeholders coherentes.
+- `locales.test.ts` (39/39) y `untranslated.test.ts` (2/2) verdes.
+- Colisión de nombres accesibles detectada al traducir PlayerDock: el botón de pausa del dock ahora usa "Pause playback"/"Resume playback" (`studio.dock.pausePlayback`/`resumePlayback`) para distinguirse del control de la tarjeta.
 
-**Cambios de estado aplicados en F0:**
+---
 
-| ID | Estado anterior | Estado nuevo | Motivo |
-|----|-----------------|--------------|--------|
-| F2-01 | `pendiente` | `implementado sin probar` | src/config/theme.ts existe con marca OBEY completa |
-| F2-02 | `pendiente` | `verificado automáticamente` | src/core/command.ts existe; build y tests lo verifican en cada run |
-| F2-04 | `pendiente` | `implementado sin probar` | src/lib/discord/containers.util.ts existe; build pasa |
-| F4-01 | `pendiente` | `implementado sin probar` | Motor nyxlink activo; sin ficheros legacy @discordjs/voice |
-| F4-02 | `en ejecución` | `en ejecución` | targetPath actualizado (musicNodes.util.ts, no nyxlinkManager.util.ts) |
-| F5-01 | `pendiente` | `implementado sin probar` | src/api/oauth.ts y routes/auth.ts existen; authRoutes.test.ts pasa |
-| F6-01 | `pendiente` | `en ejecución` | dashboard/src/app/ existe con AppShell; nota: Vite no Next.js |
-| F8-01 | `pendiente` | `en ejecución` | src/lib/community/community.util.ts existe; community.test.ts (5/5) |
+## Resumen de la matriz de requisitos
+
+| Estado                       | Cantidad |
+| ---------------------------- | -------- |
+| `verificado automáticamente` | 9        |
+| `implementado sin probar`    | 4        |
+| `en ejecución`               | 8        |
+| `pendiente`                  | 26       |
+| `bloqueado`                  | 0        |
+| `no aplica justificado`      | 0        |
+| `descartado aprobado`        | 0        |
+| **Total**                    | **47**   |
+
+Cambios aplicados en esta sesión:
+
+| ID    | Estado anterior | Estado nuevo                 | Motivo                                                                                        |
+| ----- | --------------- | ---------------------------- | --------------------------------------------------------------------------------------------- |
+| F1-02 | `en ejecución`  | `verificado automáticamente` | Node v24.22.3 vía nvm: typecheck, build y 4347 tests verdes                                   |
+| F6-02 | `en ejecución`  | `verificado automáticamente` | @tanstack/react-virtual y @floating-ui/react ya conectados; tokens y a11y cubiertos por tests |
 
 ---
 
 ## Bloqueadores conocidos
 
-### Node 22 vs >=24.11.0
-
-- Runtime actual: `v22.23.2`
-- `.nvmrc`: `24`
-- `package.json` `engines.node`: `>=24.11.0`
-- El build y los tests pasan en Node 22, pero F1-02 no queda verificado hasta ejecutar en Node ≥ 24.11.
-- Ver: `docs/verification/F1-02-node24.md`
-
-### Fallos de test pre-existentes (no relacionados con la versión de Node)
-
-- `tests/config/setupFiles.test.ts`: `DISCORD_REDIRECT_URI` no figura en `.env.example` ni en `docker-compose.yml` (falta añadirlo a ambas plantillas).
-- `tests/core/conventions.test.ts` y `tests/core/untranslated.test.ts`: fallos previos al trabajo F0, sin cambios en base.
+Ninguno por versión de Node. Queda abierta la decisión de stack para F6-01:
 
 ### F6-01 — Stack Vite vs Next.js
 
 - El criterio original habla de "Next.js layouts", pero el dashboard actual es Vite + React SPA.
 - Requiere decisión explícita: migrar a Next.js o actualizar el criterio al stack real.
-
----
-
-## `--testPathPattern` en scripts
-
-Revisado `package.json` scripts — no se encontró ninguna ocurrencia de `--testPathPattern` (singular). No fue necesaria ninguna corrección.
-
----
-
-## Assets inventory
-
-`docs/implementation/assets-manifest.json` (generado 2026-11-19T05:57:15Z) cubre 11 ítems del directorio `AB_Produccion`. Los directorios `Adicionales`, `G`, `GIF`, `INTEGRACION_TESTIFY_V7`, `fonts`, `T` están presentes en `assets/obey-v7/` pero no figuran en el manifest actual. El manifest necesita regeneración para cubrir todos los directorios V7. El script generador está en el proyecto (`npm run docs:images` gestiona imágenes; el manifest de assets sería un script propio).
-
----
-
-## Lo que se hizo en esta sesión F0
-
-1. Build y test de línea base verificados (exit 0 en ambos).
-2. `docs/verification/F1-02-node24.md` creado con bloqueador Node 22 vs 24, pasos de resolución y nota de que F0 está desbloqueado.
-3. `--testPathPattern` revisado en package.json scripts — no encontrado, no requirió corrección.
-4. `docs/implementation/requirements.json` reconciliado: 8 ítems actualizados de `pendiente` a su estado real; targetPaths corregidos en F4-02.
-5. `docs/implementation/REQUIREMENTS.md` regenerado desde el JSON actualizado con resumen por estado y tabla por fase.
-6. Assets inventory verificado: manifest cubre AB_Produccion (11 ítems); nota añadida sobre directorios no cubiertos.
-7. Este fichero `checkpoint.md` creado.
+- Ver `docs/implementation/requirements.json` (F6-01).
 
 ---
 
 ## Verificación final
 
 ```
-npm run build → exit 0  (2026-11-19)
-npm test      → exit 0, 399 suites, 3262 tests (6 fallos pre-existentes, no relacionados con F0)
+npm run typecheck → exit 0
+npm run build     → exit 0
+npm test          → exit 0, 595 suites, 4347 tests (2026-11-19, Node v24.22.3)
 ```
 
 ---
 
 ## Próxima acción
 
-1. Resolver bloqueador Node 24: `nvm install 24 && nvm use 24`
-2. Ejecutar `npm run build` y `npm test` en Node ≥ 24.11 y actualizar F1-02 a `verificado automáticamente`
-3. Corregir `DISCORD_REDIRECT_URI` en `.env.example` y `docker-compose.yml` para resolver los 2 fallos de `setupFiles.test.ts`
-4. Decidir stack F6-01 (Vite vs Next.js) y actualizar criterio o iniciar migración
-5. Proceder a F1-02 con Node 24 instalado
+1. Decidir stack F6-01 (Vite vs Next.js) y actualizar criterio o iniciar migración.
+2. Continuar con los requisitos `pendiente` / `en ejecución` de la matriz.
+3. Regenerar `assets-manifest.json` para cubrir los directorios V7 restantes (Adicionales, G, GIF, INTEGRACION_TESTIFY_V7, fonts, T).

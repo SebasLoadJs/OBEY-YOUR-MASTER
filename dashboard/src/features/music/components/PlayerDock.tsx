@@ -16,6 +16,8 @@ import {
 	VolumeX,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { type TranslationKey } from "@/i18n";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import { type MusicPlayerSnapshot } from "@testify/shared";
 
@@ -27,18 +29,18 @@ function formatMs(ms: number): string {
 }
 
 const FILTER_PRESETS = [
-	{ id: "clear", label: "Sin filtro" },
-	{ id: "bassboost-low", label: "Bass Boost (Suave)" },
-	{ id: "bassboost-medium", label: "Bass Boost (Medio)" },
-	{ id: "bassboost-high", label: "Bass Boost (Fuerte)" },
-	{ id: "nightcore", label: "Nightcore" },
-	{ id: "vaporwave", label: "Vaporwave" },
-	{ id: "8d", label: "Audio 8D" },
-	{ id: "karaoke", label: "Karaoke" },
-	{ id: "soft", label: "Suave" },
-	{ id: "pop", label: "Pop" },
-	{ id: "treblebass", label: "Treble Bass" },
-] as const;
+	{ id: "clear", label: "studio.filter.clear" },
+	{ id: "bassboost-low", label: "studio.filter.bassLow" },
+	{ id: "bassboost-medium", label: "studio.filter.bassMedium" },
+	{ id: "bassboost-high", label: "studio.filter.bassHigh" },
+	{ id: "nightcore", label: "studio.filter.nightcore" },
+	{ id: "vaporwave", label: "studio.filter.vaporwave" },
+	{ id: "8d", label: "studio.filter.eightD" },
+	{ id: "karaoke", label: "studio.filter.karaoke" },
+	{ id: "soft", label: "studio.filter.soft" },
+	{ id: "pop", label: "studio.filter.pop" },
+	{ id: "treblebass", label: "studio.filter.trebleBass" },
+] satisfies readonly { id: string; label: TranslationKey }[];
 
 export function PlayerDock({
 	state,
@@ -73,6 +75,7 @@ export function PlayerDock({
 	isLiked?: boolean;
 	activeTab?: string;
 }): React.JSX.Element | null {
+	const { t } = useTranslation();
 	const track = state?.current;
 	const isPlaying = state?.status === "playing" && !state?.paused;
 	const currentVolume = state?.volume ?? 100;
@@ -124,18 +127,16 @@ export function PlayerDock({
 
 				<div className="min-w-0 flex-1">
 					<p className="truncate text-sm font-semibold text-white">
-						{track ? `♪ ${track.title}` : "Sin reproducción"}
+						{track ? `♪ ${track.title}` : t("studio.dock.nothingPlaying")}
 					</p>
-					<p className="truncate text-xs text-zinc-400">
-						{track?.author ?? "Elige una pista para comenzar"}
-					</p>
+					<p className="truncate text-xs text-zinc-400">{track?.author ?? t("studio.dock.pickTrack")}</p>
 				</div>
 
 				{track && onToggleLike && (
 					<button
 						type="button"
 						onClick={onToggleLike}
-						title={isLiked ? "Quitar de favoritos" : "Guardar en favoritos"}
+						title={isLiked ? t("studio.dock.unfavorite") : t("studio.dock.favorite")}
 						className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-chip transition-colors ${
 							isLiked ? "text-rose-500" : "text-zinc-500 hover:text-white"
 						}`}
@@ -152,7 +153,7 @@ export function PlayerDock({
 					<button
 						type="button"
 						onClick={onShuffle}
-						title="Mezclar cola"
+						title={t("studio.dock.shuffleQueue")}
 						className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
 					>
 						<Shuffle className="h-3.5 w-3.5" />
@@ -161,7 +162,7 @@ export function PlayerDock({
 					<button
 						type="button"
 						onClick={onPrevious}
-						title="Pista anterior"
+						title={t("studio.dock.previousTrack")}
 						className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-300 hover:bg-white/10 hover:text-white"
 					>
 						<SkipBack className="h-4 w-4" />
@@ -170,20 +171,16 @@ export function PlayerDock({
 					<button
 						type="button"
 						onClick={onPlayPause}
-						title={isPlaying ? "Pausar" : "Reanudar"}
+						title={isPlaying ? t("studio.dock.pausePlayback") : t("studio.dock.resumePlayback")}
 						className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg transition-transform hover:scale-105 hover:bg-rose-500 active:scale-95"
 					>
-						{isPlaying ? (
-							<Pause className="h-4 w-4 fill-current" />
-						) : (
-							<Play className="h-4 w-4 fill-current ml-0.5" />
-						)}
+						{isPlaying ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 fill-current ml-0.5" />}
 					</button>
 
 					<button
 						type="button"
 						onClick={onSkip}
-						title="Saltar pista"
+						title={t("studio.dock.skipTrack")}
 						className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-300 hover:bg-white/10 hover:text-white"
 					>
 						<SkipForward className="h-4 w-4" />
@@ -192,22 +189,20 @@ export function PlayerDock({
 					<button
 						type="button"
 						onClick={onLoop}
-						title={`Bucle: ${state.loop}`}
+						title={t("studio.dock.loop", { mode: state.loop })}
 						className={`flex h-8 w-8 items-center justify-center rounded-chip transition-colors ${
-							state.loop !== "none" ? "text-rose-400 bg-rose-500/10" : "text-zinc-400 hover:bg-white/10 hover:text-white"
+							state.loop !== "none"
+								? "text-rose-400 bg-rose-500/10"
+								: "text-zinc-400 hover:bg-white/10 hover:text-white"
 						}`}
 					>
-						{state.loop === "track" ? (
-							<Repeat1 className="h-3.5 w-3.5" />
-						) : (
-							<Repeat className="h-3.5 w-3.5" />
-						)}
+						{state.loop === "track" ? <Repeat1 className="h-3.5 w-3.5" /> : <Repeat className="h-3.5 w-3.5" />}
 					</button>
 
 					<button
 						type="button"
 						onClick={onReplay}
-						title="Repetir pista desde el inicio"
+						title={t("studio.dock.replayTrack")}
 						className="hidden sm:flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
 					>
 						<RotateCcw className="h-3.5 w-3.5" />
@@ -217,10 +212,7 @@ export function PlayerDock({
 				{/* Progress Scrubber Bar */}
 				<div className="flex w-full items-center gap-2 text-[11px] font-mono text-zinc-400">
 					<span>{formatMs(elapsedMs)}</span>
-					<div
-						onClick={handleScrub}
-						className="group relative flex h-4 flex-1 items-center cursor-pointer"
-					>
+					<div onClick={handleScrub} className="group relative flex h-4 flex-1 items-center cursor-pointer">
 						<div className="h-1.5 w-full rounded-full bg-zinc-800 transition-all group-hover:h-2">
 							<div
 								style={{ width: `${progressPct}%` }}
@@ -241,7 +233,7 @@ export function PlayerDock({
 					<button
 						type="button"
 						onClick={() => setFiltersOpen((prev) => !prev)}
-						title="Filtros de audio y ecualizador"
+						title={t("studio.dock.filtersTitle")}
 						className={`flex h-8 w-8 items-center justify-center rounded-chip border transition-colors ${
 							filtersOpen
 								? "border-rose-500/40 bg-rose-500/15 text-rose-300"
@@ -254,10 +246,11 @@ export function PlayerDock({
 					{filtersOpen && (
 						<div className="absolute right-0 bottom-12 z-50 w-52 rounded-card border border-white/10 bg-zinc-900 p-2 shadow-2xl backdrop-blur-xl space-y-1 text-xs">
 							<div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-								Efectos de Audio
+								{t("studio.dock.audioEffects")}
 							</div>
 							{FILTER_PRESETS.map((p) => {
-								const active = state.filters?.includes(p.id) || (p.id === "clear" && (!state.filters || state.filters.length === 0));
+								const active =
+									state.filters?.includes(p.id) || (p.id === "clear" && (!state.filters || state.filters.length === 0));
 								return (
 									<button
 										key={p.id}
@@ -267,12 +260,10 @@ export function PlayerDock({
 											setFiltersOpen(false);
 										}}
 										className={`flex w-full items-center justify-between rounded-chip px-2.5 py-1.5 text-left font-medium transition-colors ${
-											active
-												? "bg-rose-500/20 text-rose-300"
-												: "text-zinc-300 hover:bg-white/10 hover:text-white"
+											active ? "bg-rose-500/20 text-rose-300" : "text-zinc-300 hover:bg-white/10 hover:text-white"
 										}`}
 									>
-										<span>{p.label}</span>
+										<span>{t(p.label)}</span>
 										{active && <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />}
 									</button>
 								);
@@ -285,7 +276,7 @@ export function PlayerDock({
 				<button
 					type="button"
 					onClick={onToggleLyrics}
-					title="Ver letras sincronizadas"
+					title={t("studio.dock.viewLyrics")}
 					className={`flex h-8 w-8 items-center justify-center rounded-chip border transition-colors ${
 						activeTab === "lyrics"
 							? "border-rose-500/40 bg-rose-500/15 text-rose-300"
@@ -299,7 +290,7 @@ export function PlayerDock({
 				<button
 					type="button"
 					onClick={onToggleQueue}
-					title="Ver cola de reproducción"
+					title={t("studio.dock.viewQueue")}
 					className={`flex h-8 items-center gap-2 rounded-chip border px-2.5 text-xs font-medium transition-colors ${
 						activeTab === "queue"
 							? "border-rose-500/40 bg-rose-500/15 text-rose-300"
