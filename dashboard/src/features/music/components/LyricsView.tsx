@@ -1,0 +1,186 @@
+import { Copy, Check, Disc3, Mic2, Music2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Card } from "@/components/primitives";
+import { type LyricsResponse } from "@/features/music/useMusic";
+
+function formatMs(ms: number): string {
+	const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+	const minutes = Math.floor(totalSeconds / 60);
+	const seconds = totalSeconds % 60;
+	return `${String(minutes)}:${String(seconds).padStart(2, "0")}`;
+}
+
+export function LyricsView({
+	lyrics,
+	isLoading,
+	currentTrack,
+	elapsedMs,
+	onSeek,
+}: {
+	lyrics: LyricsResponse | null | undefined;
+	isLoading: boolean;
+	currentTrack: { title: string; author: string } | null;
+	elapsedMs: number;
+	onSeek?: (ms: number) => void;
+}): React.JSX.Element {
+	const { t } = useTranslation();
+	const [copied, setCopied] = useState(false);
+	const [autoScroll, setAutoScroll] = useState(true);
+	const scrollRef = useRef<HTMLDivElement | null>(null);
+	const activeLineRef = useRef<HTMLButtonElement | null>(null);
+
+	const lines = lyrics?.lines ?? [];
+	const isSynced = Boolean(lyrics?.synced && lines.length > 0);
+
+	// Find the current active line index
+	let activeIdx = -1;
+	if (isSynced) {
+		for (let i = 0; i < lines.length; i += 1) {
+			const line = lines[i];
+			if (line && line.ms <= elapsedMs) {
+				activeIdx = i;
+			}
+		}
+	}
+
+	// Auto-scroll to active lyric line
+	useEffect(() => {
+		if (!autoScroll || !activeLineRef.current || !scrollRef.current) return;
+		activeLineRef.current.scrollIntoView({
+			behavior: "smooth",
+			block: "center",
+		});
+	}, [activeIdx, autoScroll]);
+
+	const copyToClipboard = () => {
+		const text = isSynced
+			? lines.map((l) => l.text).join("\n")
+			: lyrics?.plain ?? "";
+		if (!text) return;
+		void navigator.clipboard.writeText(text).then(() => {
+			setCopied(true);
+			setTimeout(() => setCopied(false), 2000);
+		});
+	};
+
+	if (!currentTrack) {
+		return (
+			<Card className="flex flex-col items-center justify-center py-16 text-center">
+				<Disc3 className="mb-3 h-10 w-10 text-zinc-600 animate-spin" />
+				<h4 className="text-base font-semibold text-white">
+					{t("music.live.lyricsNeedTrack", "Reproduce una pista para cargar la letra.")}
+				</h4>
+				<p className="mt-1 text-xs text-zinc-500">
+					Las letras sincronizadas se mostrarán aquí en tiempo real tan pronto inicies la reproducción.
+				</p>
+			</Card>
+		);
+	}
+
+	if (isLoading) {
+		return (
+			<Card className="flex flex-col items-center justify-center py-16 text-center">
+				<Mic2 className="mb-3 h-10 w-10 text-rose-500 animate-bounce" />
+				<h4 className="text-base font-semibold text-white">
+					{t("music.live.lyricsLoading", "Cargando letra…")}
+				</h4>
+				<p className="mt-1 text-xs text-zinc-500">
+					Buscando la letra sincronizada para &ldquo;{currentTrack.title}&rdquo;…
+				</p>
+			</Card>
+		);
+	}
+
+	if (!lyrics || (!lyrics.plain && lines.length === 0)) {
+		return (
+			<Card className="flex flex-col items-center justify-center py-16 text-center">
+				<Music2 className="mb-3 h-10 w-10 text-zinc-600" />
+				<h4 className="text-base font-semibold text-white">
+					{t("music.live.lyricsEmpty", "No se encontró letra para esta pista.")}
+				</h4>
+				<p className="mt-1 text-xs text-zinc-500">
+					No pudimos encontrar la letra oficial para &ldquo;{currentTrack.title}&rdquo;.
+				</p>
+			</Card>
+		);
+	}
+
+	return (
+		<div className="relative flex flex-col rounded-card border border-white/10 bg-[#0d0d12]/90 p-5 shadow-2xl backdrop-blur-md">
+			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+				<div className="flex items-center gap-3">
+					<div className="flex h-10 w-10 items-center justify-center rounded-tile bg-rose-500/10 text-rose-400">
+						<Mic2 className="h-5 w-5" />
+					</div>
+					<div>
+						<h3 className="text-base font-bold text-white">{currentTrack.title}</h3>
+						<p className="text-xs text-zinc-400">{currentTrack.author}</p>
+					</div>
+				</div>
+
+				<div className="flex items-center gap-2">
+					{isSynced && (
+						<button
+							type="button"
+							onClick={() => setAutoScroll((prev) => !prev)}
+							className={`rounded-chip border px-2.5 py-1 text-xs font-medium transition-colors ${
+								autoScroll
+									? "border-rose-500/40 bg-rose-500/10 text-rose-300"
+									: "border-white/10 bg-white/5 text-zinc-400 hover:bg-white/10"
+							}`}
+						>
+							Auto-scroll: {autoScroll ? "ON" : "OFF"}
+						</button>
+					)}
+
+					<button
+						type="button"
+						onClick={copyToClipboard}
+						className="flex items-center gap-2 rounded-chip border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10"
+					>
+						{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+						<span>{copied ? "Copiado" : "Copiar"}</span>
+					</button>
+				</div>
+			</div>
+
+			<div
+				ref={scrollRef}
+				className="mt-4 max-h-[500px] overflow-y-auto px-2 py-4 space-y-3 font-sans text-center transition-all select-none"
+			>
+				{isSynced ? (
+					lines.map((line, idx) => {
+						const isActive = idx === activeIdx;
+						const isPast = activeIdx !== -1 && idx < activeIdx;
+
+						return (
+							<button
+								key={idx}
+								ref={isActive ? activeLineRef : null}
+								type="button"
+								onClick={() => onSeek?.(line.ms)}
+								className={`group w-full rounded-card px-4 py-2 text-center transition-all duration-300 cursor-pointer ${
+									isActive
+										? "scale-105 bg-rose-500/20 font-bold text-rose-200 shadow-md ring-1 ring-rose-500/30 text-lg sm:text-xl"
+										: isPast
+											? "text-zinc-500 text-sm hover:text-zinc-300"
+											: "text-zinc-300 text-base hover:text-white"
+								}`}
+							>
+								<span className="block">{line.text || "♪ ♪ ♪"}</span>
+								<span className="mt-0.5 block text-[10px] font-mono text-zinc-600 opacity-0 group-hover:opacity-100 transition-opacity">
+									{formatMs(line.ms)} · Click para saltar
+								</span>
+							</button>
+						);
+					})
+				) : (
+					<div className="whitespace-pre-line text-sm leading-relaxed text-zinc-300">
+						{lyrics.plain}
+					</div>
+				)}
+			</div>
+		</div>
+	);
+}

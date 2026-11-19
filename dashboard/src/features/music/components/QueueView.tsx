@@ -1,0 +1,174 @@
+import { ArrowDown, ArrowUp, ListMusic, Play, Trash2, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Badge, Card } from "@/components/primitives";
+import { PlatformIcon } from "@/features/music/components/PlatformIcons";
+import { type MusicPlayerSnapshot } from "@testify/shared";
+
+function formatMs(ms: number): string {
+	const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+	const minutes = Math.floor(totalSeconds / 60);
+	const seconds = totalSeconds % 60;
+	return `${String(minutes)}:${String(seconds).padStart(2, "0")}`;
+}
+
+export function QueueView({
+	queue,
+	onRemove,
+	onJump,
+	onMove,
+	onClear,
+	onExplore,
+}: {
+	queue: MusicPlayerSnapshot["queue"];
+	queueTotal?: number;
+	onRemove: (position: number) => void;
+	onJump: (position: number) => void;
+	onMove: (from: number, to: number) => void;
+	onClear: () => void;
+	onExplore?: () => void;
+}): React.JSX.Element {
+	const { t } = useTranslation();
+
+	const totalDurationMs = queue.reduce((acc, t) => acc + (t.length || 0), 0);
+
+	if (queue.length === 0) {
+		return (
+			<Card className="flex flex-col items-center justify-center py-16 text-center">
+				<ListMusic className="mb-3 h-10 w-10 text-zinc-600" />
+				<h4 className="text-base font-semibold text-white">
+					{t("music.live.emptyQueue", "La cola está vacía.")}
+				</h4>
+				<p className="mt-1 max-w-sm text-xs text-zinc-500">
+					Busca canciones en el catálogo o reproduce recomendaciones para llenar la sala musical.
+				</p>
+				{onExplore && (
+					<button
+						type="button"
+						onClick={onExplore}
+						className="mt-4 rounded-tile bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/15"
+					>
+						Explorar catálogo
+					</button>
+				)}
+			</Card>
+		);
+	}
+
+	return (
+		<div className="space-y-3">
+			<div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
+				<div className="flex items-center gap-2">
+					<span className="font-semibold text-white">A continuación</span>
+					<Badge tone="muted">{queue.length} pistas</Badge>
+					{totalDurationMs > 0 && (
+						<span className="text-zinc-500 font-mono">· {formatMs(totalDurationMs)}</span>
+					)}
+				</div>
+
+				<button
+					type="button"
+					onClick={onClear}
+					className="flex items-center gap-2 rounded-chip border border-rose-500/20 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
+				>
+					<Trash2 className="h-3.5 w-3.5" />
+					<span>Vaciar cola</span>
+				</button>
+			</div>
+
+			<div className="grid gap-2">
+				{queue.map((track, idx) => {
+					const position = idx + 1;
+					const canMoveUp = position > 1;
+					const canMoveDown = position < queue.length;
+
+					return (
+						<div
+							key={`${track.uri ?? track.title}-${idx}`}
+							className="group flex items-center justify-between gap-3 rounded-card border border-white/5 bg-zinc-900/60 p-2.5 transition-all hover:border-white/15 hover:bg-zinc-800/80"
+						>
+							<div className="flex min-w-0 flex-1 items-center gap-3">
+								<span className="flex h-6 w-6 shrink-0 items-center justify-center font-mono text-xs font-semibold text-zinc-500 group-hover:text-zinc-300">
+									#{position}
+								</span>
+
+								{track.artworkUrl ? (
+									<img
+										src={track.artworkUrl}
+										alt={track.title}
+										className="h-10 w-10 shrink-0 rounded-tile object-cover shadow"
+										loading="lazy"
+									/>
+								) : (
+									<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-tile bg-zinc-800 text-zinc-500">
+										<PlatformIcon source={track.sourceName} className="h-5 w-5" />
+									</div>
+								)}
+
+								<div className="min-w-0 flex-1">
+									<h4 className="truncate text-sm font-medium text-white group-hover:text-rose-200">
+										{track.title}
+									</h4>
+									<div className="flex items-center gap-2 text-xs text-zinc-400">
+										<span className="truncate">{track.author}</span>
+										<span>·</span>
+										<span className="font-mono text-[11px] text-zinc-500">
+											{formatMs(track.length)}
+										</span>
+										{track.requester && (
+											<span className="rounded-chip bg-white/5 px-1.5 py-0.5 text-[10px] text-zinc-400">
+												por @{track.requester}
+											</span>
+										)}
+									</div>
+								</div>
+							</div>
+
+							<div className="flex items-center gap-1 shrink-0">
+								{canMoveUp && (
+									<button
+										type="button"
+										onClick={() => onMove(position, position - 1)}
+										title="Subir en la cola"
+										className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
+									>
+										<ArrowUp className="h-3.5 w-3.5" />
+									</button>
+								)}
+
+								{canMoveDown && (
+									<button
+										type="button"
+										onClick={() => onMove(position, position + 1)}
+										title="Bajar en la cola"
+										className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
+									>
+										<ArrowDown className="h-3.5 w-3.5" />
+									</button>
+								)}
+
+								<button
+									type="button"
+									onClick={() => onJump(position)}
+									title="Saltar a esta canción"
+									className="flex h-8 items-center gap-1 rounded-chip border border-white/10 bg-white/5 px-2 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white"
+								>
+									<Play className="h-3 w-3 fill-current" />
+									<span className="hidden sm:inline">Saltar</span>
+								</button>
+
+								<button
+									type="button"
+									onClick={() => onRemove(position)}
+									title={t("music.live.remove", "Quitar")}
+									className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-500 hover:bg-rose-500/10 hover:text-rose-400"
+								>
+									<X className="h-4 w-4" />
+								</button>
+							</div>
+						</div>
+					);
+				})}
+			</div>
+		</div>
+	);
+}

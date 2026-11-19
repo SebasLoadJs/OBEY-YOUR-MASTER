@@ -198,6 +198,33 @@ music.get("/player/search", async (context) => {
 	return context.json({ tracks: normalizeSearchTracks(result) });
 });
 
+music.get("/player/nodes", (context) => {
+	const client = context.get("client");
+	const manager = client.musicManager;
+	if (!manager) {
+		return context.json({ nodes: [] });
+	}
+	const nodes = [...manager.nodes.values()].map((node) => ({
+		id: node.identifier,
+		host: node.host,
+		port: node.port,
+		secure: node.secure,
+		online: Boolean(node.connected),
+		isNodeLink: Boolean(node.isNodeLink),
+		stats: node.stats
+			? {
+					players: node.stats.players,
+					playingPlayers: node.stats.playingPlayers,
+					uptime: node.stats.uptime,
+					memory: node.stats.memory,
+					cpu: node.stats.cpu,
+				}
+			: null,
+		latency: typeof node.latency === "number" && Number.isFinite(node.latency) ? Math.round(node.latency) : null,
+	}));
+	return context.json({ nodes });
+});
+
 music.get("/player/history", async (context) => {
 	const history = await listGuildHistory(guildIdOf(context));
 	return context.json({ history });

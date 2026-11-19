@@ -20,12 +20,16 @@ import { api, readCsrfCookie } from "@/lib/api";
 import { keys } from "@/lib/queries";
 
 export type MusicPlayerAction =
-	| { action: "play"; query: string; voiceChannelId?: string; next?: boolean }
-	| { action: "pause" | "resume" | "skip" | "previous" | "stop" | "shuffle" | "clear" }
+	| { action: "play"; query: string; source?: string; voiceChannelId?: string; next?: boolean }
+	| { action: "pause" | "resume" | "skip" | "previous" | "stop" | "shuffle" | "clear" | "replay" }
 	| { action: "loop"; mode: "none" | "track" | "queue" }
 	| { action: "remove"; position: number }
 	| { action: "volume"; percent: number }
-	| { action: "seek"; position: number };
+	| { action: "seek"; position: number }
+	| { action: "jump"; position: number }
+	| { action: "move"; from: number; to: number }
+	| { action: "autoplay"; enabled?: boolean }
+	| { action: "filter"; preset: string };
 
 export interface LyricsResponse {
 	synced: boolean;
@@ -207,5 +211,68 @@ export function useDeletePlaylist(guildId: string): UseMutationResult<{ deleted:
 		onSuccess: () => {
 			void queryClient.invalidateQueries({ queryKey: [...playerKey(guildId), "playlists"] });
 		},
+	});
+}
+
+export interface SearchTrackItem {
+	title: string;
+	author: string;
+	uri: string | null;
+	artworkUrl: string | null;
+	length: number;
+	elapsed: number;
+	sourceName: string;
+}
+
+export function useMusicSearch(
+	guildId: string,
+	query: string,
+	source?: string,
+): UseQueryResult<{ tracks: SearchTrackItem[] }> {
+	const trimmed = query.trim();
+	return useQuery({
+		queryKey: [...playerKey(guildId), "search", trimmed, source ?? "auto"],
+		queryFn: () => {
+			const params = new URLSearchParams();
+			params.set("q", trimmed);
+			if (source && source !== "auto") params.set("source", source);
+			return api.get<{ tracks: SearchTrackItem[] }>(`/guilds/${guildId}/music/player/search?${params.toString()}`);
+		},
+		enabled: trimmed.length > 0,
+		staleTime: 60_000,
+	});
+}
+
+export interface AudioNodeInfo {
+	id: string;
+	host: string;
+	port: number;
+	secure: boolean;
+	online: boolean;
+	isNodeLink: boolean;
+	stats: {
+		players: number;
+		playingPlayers: number;
+		uptime: number;
+		memory?: {
+			used: number;
+			free: number;
+			allocated: number;
+			reservable: number;
+		};
+		cpu?: {
+			cores: number;
+			systemLoad: number;
+			lavalinkLoad: number;
+		};
+	} | null;
+	latency: number | null;
+}
+
+export function useMusicNodes(guildId: string): UseQueryResult<{ nodes: AudioNodeInfo[] }> {
+	return useQuery({
+		queryKey: [...playerKey(guildId), "nodes"],
+		queryFn: () => api.get<{ nodes: AudioNodeInfo[] }>(`/guilds/${guildId}/music/player/nodes`),
+		refetchInterval: 15_000,
 	});
 }
