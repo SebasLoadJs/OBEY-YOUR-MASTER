@@ -1,5 +1,6 @@
 import { type Image, loadImage } from "@napi-rs/canvas";
 import { createCanvas, fetchPicture, roundedRect, type SKRSContext2D } from "@lib/canvas/canvas.util";
+import { renderMusicTemplate } from "@lib/canvas/templates.util";
 import { DISPLAY, drawText, measureText, type TextStyle, wrapLines } from "@lib/canvas/text.util";
 import { coverRect } from "@lib/canvas/welcomeCard.util";
 import { formatClock } from "@lib/format/format.util";
@@ -151,7 +152,22 @@ function paintText(ctx: SKRSContext2D, copy: MusicCardText): void {
 }
 
 /** A JPEG, because the blurred artwork behind the text is a photograph and a PNG of it runs to megabytes. */
-export async function renderMusicCard(track: Track, artwork: Buffer | null): Promise<Buffer> {
+export async function renderMusicCard(
+	track: Track,
+	artwork: Buffer | null,
+	queueTotal = 0,
+	requesterName?: string,
+): Promise<Buffer> {
+	const templated = await renderMusicTemplate({
+		title: track.title.trim() === "" ? "Untitled" : track.title.trim(),
+		author: track.author?.trim() ?? "",
+		requester: requesterName ?? (track.requestedBy ? `@${track.requestedBy}` : "OBEY"),
+		sourceName: track.source,
+		queueTotal,
+		artwork,
+	}).catch(() => null);
+	if (templated !== null) return templated;
+
 	const canvas = createCanvas(WIDTH, HEIGHT);
 	const ctx = canvas.getContext("2d");
 	const art = await decode(artwork);

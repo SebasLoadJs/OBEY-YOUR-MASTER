@@ -27,8 +27,8 @@ describe("navigationFor", () => {
 		expect(paths.filter((path) => path.startsWith(prefix)).map((path) => path.slice(prefix.length) || "/")).toEqual([
 			"/",
 			"/members",
-			"/bans",
 			"/giveaways",
+			"/bans",
 		]);
 		expect(paths).toContain("/commands");
 	});
@@ -130,7 +130,7 @@ describe("navigationFor", () => {
 		);
 
 		expect(sections).toEqual({
-			"nav.community": ["/birthdays", "/ideas", "/levelling", "/role-menus", "/starboard", "/temp-voice", "/welcome"],
+			"nav.community": ["/birthdays", "/giveaways", "/ideas", "/levelling", "/role-menus", "/starboard", "/temp-voice", "/welcome"],
 			"nav.messages": ["/announcements", "/auto-responders", "/scheduled-messages", "/sticky"],
 			"nav.moderation": [
 				"/appeals",
@@ -147,7 +147,6 @@ describe("navigationFor", () => {
 			],
 			"nav.stats": ["/bot-stats", "/insights", "/invites", "/member-count"],
 			"nav.economy": ["/casino", "/economy", "/lottery", "/treasure"],
-			"nav.entertainment": ["/giveaways", "/music"],
 		});
 	});
 

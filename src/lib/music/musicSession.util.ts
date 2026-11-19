@@ -480,7 +480,8 @@ export class MusicSession {
 
 	async #drawCard(track: Track): Promise<Buffer | null> {
 		try {
-			return await renderMusicCard(track, await fetchArtwork(track.thumbnail));
+			const upcoming = Math.max(0, this.queue.tracks.length - this.queue.index - 1);
+			return await renderMusicCard(track, await fetchArtwork(track.thumbnail), upcoming);
 		} catch (error) {
 			// Without a card the panel falls back to the thumbnail beside the title, which is still a working player.
 			this.#logger.debug(

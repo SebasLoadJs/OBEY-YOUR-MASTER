@@ -49,7 +49,6 @@ import {
 	KeyRound,
 	Gift,
 	Gem,
-	Sparkles,
 	Star,
 	Volume2,
 	Wallet,
@@ -128,6 +127,7 @@ export function navigationFor({ guild, isOwner, mayGrant = false, featuresOff }:
 			guildId: guild.id,
 			items: [
 				{ to: at(""), labelKey: "nav.overview", icon: Server, hintKey: "nav.overviewHint" },
+				{ to: at("/music"), labelKey: "nav.music", icon: Music, hintKey: "nav.musicHint" },
 				{
 					to: at("/inbox"),
 					labelKey: "nav.inbox",
@@ -154,6 +154,7 @@ export function navigationFor({ guild, isOwner, mayGrant = false, featuresOff }:
 						{ to: at("/ideas"), labelKey: "nav.ideas", icon: Lightbulb, hintKey: "nav.ideasHint" },
 						{ to: at("/starboard"), labelKey: "nav.starboard", icon: Star, hintKey: "nav.starboardHint" },
 						{ to: at("/temp-voice"), labelKey: "nav.tempVoice", icon: Volume2, hintKey: "nav.tempVoiceHint" },
+						{ to: at("/giveaways"), labelKey: "nav.giveaways", icon: Gift, hintKey: "nav.giveawaysHint" },
 					],
 				},
 				{
@@ -221,14 +222,6 @@ export function navigationFor({ guild, isOwner, mayGrant = false, featuresOff }:
 						{ to: at("/treasure"), labelKey: "nav.treasure", icon: Gem, hintKey: "nav.treasureHint" },
 						{ to: at("/lottery"), labelKey: "nav.lottery", icon: Ticket, hintKey: "nav.lotteryHint" },
 						{ to: at("/casino"), labelKey: "nav.casino", icon: Dices, hintKey: "nav.casinoHint" },
-					],
-				},
-				{
-					labelKey: "nav.entertainment",
-					icon: Sparkles,
-					items: [
-						{ to: at("/music"), labelKey: "nav.music", icon: Music, hintKey: "nav.musicHint" },
-						{ to: at("/giveaways"), labelKey: "nav.giveaways", icon: Gift, hintKey: "nav.giveawaysHint" },
 					],
 				},
 			],

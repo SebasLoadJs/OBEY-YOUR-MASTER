@@ -1,4 +1,5 @@
 import {
+	ArrowLeft,
 	Clock,
 	Headphones,
 	Heart,
@@ -11,10 +12,12 @@ import {
 	Sliders,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 
 export type StudioTab = "home" | "search" | "queue" | "lyrics" | "likes" | "playlists" | "history" | "nodes";
 
 export function StudioSidebar({
+	guildId,
 	activeTab,
 	onSelectTab,
 	queueLength,
@@ -24,6 +27,7 @@ export function StudioSidebar({
 	isDjMode,
 	onToggleDjMode,
 }: {
+	guildId?: string;
 	activeTab: StudioTab;
 	onSelectTab: (tab: StudioTab) => void;
 	queueLength: number;
@@ -136,6 +140,16 @@ export function StudioSidebar({
 					<div className="flex h-8 items-center rounded-chip border border-white/5 bg-white/[0.02] px-2 text-[11px] text-zinc-500">
 						Sin canales de voz activos
 					</div>
+				)}
+
+				{guildId && (
+					<Link
+						to={`/guilds/${guildId}`}
+						className="mt-3 flex items-center justify-center gap-2 rounded-chip border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+					>
+						<ArrowLeft className="h-3.5 w-3.5" />
+						<span>Volver al panel</span>
+					</Link>
 				)}
 			</div>
 		</aside>

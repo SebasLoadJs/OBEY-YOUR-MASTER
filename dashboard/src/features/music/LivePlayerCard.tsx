@@ -242,6 +242,7 @@ export function LivePlayerCard({
 				{/* Column 1: Studio Sidebar Navigation */}
 				<div className="lg:col-span-3">
 					<StudioSidebar
+						guildId={guildId}
 						activeTab={tab}
 						onSelectTab={setTab}
 						queueLength={state.queueTotal}

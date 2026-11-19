@@ -54,6 +54,8 @@ export function AppShell(): React.JSX.Element {
 		setMenuOpen(false);
 	}, [location.pathname]);
 
+	const isMusicStudio = /\/guilds\/[^/]+\/music\/?$/.test(location.pathname);
+
 	return (
 		<UndoProvider>
 			<div className="flex min-h-dvh flex-col md:flex-row">
@@ -66,24 +68,32 @@ export function AppShell(): React.JSX.Element {
 					{t("nav.skipToContent")}
 				</a>
 
-				<MobileNav
-					{...audience}
-					user={user}
-					bot={bot}
-					open={menuOpen}
-					onOpenChange={setMenuOpen}
-					onSearch={openSearch}
-				/>
-				<Sidebar {...audience} user={user} bot={bot} onSearch={openSearch} />
+				{!isMusicStudio && (
+					<>
+						<MobileNav
+							{...audience}
+							user={user}
+							bot={bot}
+							open={menuOpen}
+							onOpenChange={setMenuOpen}
+							onSearch={openSearch}
+						/>
+						<Sidebar {...audience} user={user} bot={bot} onSearch={openSearch} />
+					</>
+				)}
 				{searching && <QuickSearch {...audience} onClose={closeSearch} />}
 
 				{/* Keyed on the path so each screen mounts afresh, and `min-w-0` because a flex item will not otherwise shrink below its content. */}
 				<main
 					id="content"
 					key={location.pathname}
-					className="mx-auto flex w-full max-w-[1100px] min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6"
+					className={
+						isMusicStudio
+							? "flex min-h-dvh w-full min-w-0 flex-1 flex-col gap-4 bg-[#07070b] p-3 sm:p-5"
+							: "mx-auto flex w-full max-w-[1100px] min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6"
+					}
 				>
-					<NoticeBanner />
+					{!isMusicStudio && <NoticeBanner />}
 					<Outlet />
 				</main>
 			</div>
