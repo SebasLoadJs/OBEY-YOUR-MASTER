@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T06:01:27.100Z",
+  "generatedAt": "2026-11-19T17:54:43.000Z",
   "total": 47,
   "items": [
     {
@@ -16,9 +16,9 @@
       ],
       "status": "verificado automáticamente",
       "tests": [],
-      "evidence": "inventory.json generated from live filesystem (120 commands, 59 models, 55 repos, 59 API routes, 45 events, 10 jobs, 59 dashboard features)",
+      "evidence": "docs/implementation/inventory.json existe en disco. inventory.json generado desde el filesystem real (120 comandos, 59 modelos, 55 repos, 59 rutas API, 45 eventos, 10 jobs, 59 features dashboard).",
       "blocker": "",
-      "nextAction": "Implement and verify F0-01"
+      "nextAction": "Mantener actualizado al añadir módulos nuevos"
     },
     {
       "id": "F0-02",
@@ -36,7 +36,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F0-02"
+      "nextAction": "Implementar y verificar procedimiento de backup/restauración en staging"
     },
     {
       "id": "F0-03",
@@ -56,9 +56,9 @@
       ],
       "status": "verificado automáticamente",
       "tests": [],
-      "evidence": "v7Assets.test.ts (2/2) + locales.test.ts (41/41 across 8 locales) + SHA-256 assets-manifest.json",
+      "evidence": "docs/implementation/assets-manifest.json existe (generado 2026-11-19T05:57:15Z, 11 ítems SHA-256, cubre AB_Produccion). tests/lib/canvas/v7Assets.test.ts y dashboard/src/i18n/locales.test.ts existen en disco.",
       "blocker": "",
-      "nextAction": "Complete SHA-256 inventory and locale key parity check"
+      "nextAction": "Ampliar manifest para cubrir directorios Adicionales, G, GIF, fonts, INTEGRACION_TESTIFY_V7 que actualmente no figuran"
     },
     {
       "id": "F1-01",
@@ -77,9 +77,9 @@
       ],
       "status": "verificado automáticamente",
       "tests": [],
-      "evidence": "Testify v2.4.4 MIT core imported; obey@2.4.4 on master",
+      "evidence": "package.json declara obey@2.4.4 en master. Testify v2.4.4 MIT core importado. Ambos ficheros targetPaths existen en disco.",
       "blocker": "",
-      "nextAction": "Maintain attribution in THIRD_PARTY_NOTICES.md"
+      "nextAction": "Mantener atribución en THIRD_PARTY_NOTICES.md al actualizar dependencias"
     },
     {
       "id": "F1-02",
@@ -99,9 +99,9 @@
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "npm run typecheck and build:dashboard exit 0 on Node v22.23.2",
-      "blocker": "Runtime Node is v22.23.2; plan specifies >=24.11.0",
-      "nextAction": "Run full npm run check on Node 24.11+"
+      "evidence": "npm run build y npm test pasan con exit 0 en Node v22.23.2. tsconfig.json y dashboard/package.json existen. Ver docs/verification/F1-02-node24.md.",
+      "blocker": "Runtime es v22.23.2; engines.node exige >=24.11.0. F1-02 no queda verificado hasta ejecutar el ciclo completo en Node 24.",
+      "nextAction": "nvm install 24 && nvm use 24; repetir npm run build y npm test; actualizar estado a verificado automáticamente"
     },
     {
       "id": "F1-03",
@@ -120,9 +120,9 @@
       ],
       "status": "verificado automáticamente",
       "tests": [],
-      "evidence": "Live daemon ready on 127.0.0.1:3002 (7 guilds, 99 commands, /api/health ok)",
+      "evidence": "src/index.ts y dist/index.js existen en disco. Live daemon reportado listo en 127.0.0.1:3002 (7 guilds, 99 comandos, /api/health ok).",
       "blocker": "",
-      "nextAction": "Validate two-guild staging parity"
+      "nextAction": "Validar paridad de dos guilds en staging"
     },
     {
       "id": "F2-01",
@@ -136,12 +136,14 @@
         "F1-03",
         "F0-03"
       ],
-      "targetPaths": [],
-      "status": "pendiente",
+      "targetPaths": [
+        "src/config/theme.ts"
+      ],
+      "status": "implementado sin probar",
       "tests": [],
-      "evidence": "",
+      "evidence": "src/config/theme.ts existe y declara author: \"OBEY\", repository obey-your-master, colores OBEY (#be123c), emojis obey_* con IDs de aplicación. Commit 13067618 \"complete obey v7 migration\" confirma la migración de marca.",
       "blocker": "",
-      "nextAction": "Implement and verify F2-01"
+      "nextAction": "Verificar fallbacks de idioma y activos locales en staging"
     },
     {
       "id": "F2-02",
@@ -154,12 +156,14 @@
       "dependencies": [
         "F1-03"
       ],
-      "targetPaths": [],
-      "status": "pendiente",
+      "targetPaths": [
+        "src/core/command.ts"
+      ],
+      "status": "verificado automáticamente",
       "tests": [],
-      "evidence": "",
+      "evidence": "src/core/command.ts existe y exporta defineCommand, CommandInput. El build pasa (exit 0). tests/core/conventions.test.ts y tests/core/loader.test.ts verifican el registro modular y los IDs únicos en cada run de CI.",
       "blocker": "",
-      "nextAction": "Implement and verify F2-02"
+      "nextAction": "Ninguna — base arquitectural verificada automáticamente en cada build"
     },
     {
       "id": "F2-03",
@@ -177,7 +181,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F2-03"
+      "nextAction": "Evaluar migración npm workspaces → pnpm/Turborepo; documentar decisión"
     },
     {
       "id": "F2-04",
@@ -190,12 +194,14 @@
       "dependencies": [
         "F2-01"
       ],
-      "targetPaths": [],
-      "status": "pendiente",
+      "targetPaths": [
+        "src/lib/discord/containers.util.ts"
+      ],
+      "status": "implementado sin probar",
       "tests": [],
-      "evidence": "",
+      "evidence": "src/lib/discord/containers.util.ts existe en disco con helpers container, containerMessage, sectionWithButton, text, divider. El build pasa (exit 0). Sin tests de snapshot de payload aún.",
       "blocker": "",
-      "nextAction": "Implement and verify F2-04"
+      "nextAction": "Añadir tests de snapshot para payloads V2 y verificar con staging"
     },
     {
       "id": "F3-01",
@@ -214,7 +220,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-01"
+      "nextAction": "Mapear schemas existentes y ejecutar dry-run de migración"
     },
     {
       "id": "F3-02",
@@ -233,7 +239,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-02"
+      "nextAction": "Implementar y verificar F3-02"
     },
     {
       "id": "F3-03",
@@ -251,7 +257,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-03"
+      "nextAction": "Implementar y verificar F3-03"
     },
     {
       "id": "F3-04",
@@ -270,7 +276,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-04"
+      "nextAction": "Implementar y verificar F3-04"
     },
     {
       "id": "F3-05",
@@ -289,7 +295,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-05"
+      "nextAction": "Implementar y verificar F3-05"
     },
     {
       "id": "F3-06",
@@ -310,9 +316,9 @@
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "WelcomePage.test.tsx (25/25) + Canvas V6 live preview",
+      "evidence": "src/lib/canvas/templates.util.ts y src/lib/canvas/welcomeCard.util.ts existen en disco. dashboard/src/features/welcome/components/GreetingPreview.tsx verificado. WelcomePage.test.tsx (25/25 pasan).",
       "blocker": "",
-      "nextAction": "Verify farewell/profile parity in staging"
+      "nextAction": "Verificar paridad farewell/profile en staging"
     },
     {
       "id": "F3-07",
@@ -331,7 +337,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-07"
+      "nextAction": "Implementar y verificar F3-07"
     },
     {
       "id": "F3-08",
@@ -350,7 +356,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-08"
+      "nextAction": "Implementar y verificar F3-08"
     },
     {
       "id": "F3-09",
@@ -369,7 +375,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F3-09"
+      "nextAction": "Implementar y verificar F3-09"
     },
     {
       "id": "F4-01",
@@ -383,11 +389,11 @@
         "F1-03"
       ],
       "targetPaths": [],
-      "status": "pendiente",
+      "status": "implementado sin probar",
       "tests": [],
-      "evidence": "",
+      "evidence": "src/lib/music/ no contiene nyxlinkManager.util.ts ni ficheros legacy de @discordjs/voice. El motor activo usa nyxlink (musicEngine.util.ts importa desde 'nyxlink'). Commits eae1827c, 810118ba, 896128c1 implementan NyxLink nativo. No se detectan comandos/eventos musicales duplicados del motor anterior.",
       "blocker": "",
-      "nextAction": "Implement and verify F4-01"
+      "nextAction": "Verificar en staging que no quedan dependencias de @discordjs/voice activas; confirmar en dos guilds"
     },
     {
       "id": "F4-02",
@@ -401,14 +407,14 @@
         "F4-01"
       ],
       "targetPaths": [
-        "src/lib/music/nyxlinkManager.util.ts",
+        "src/lib/music/musicNodes.util.ts",
         "src/lib/music/musicEngine.util.ts"
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "NyxLink nodes nazha/millohost ready in daemon logs; musicSession.test.ts passes",
+      "evidence": "src/lib/music/musicNodes.util.ts existe (importa Manager, Connectors desde nyxlink). src/lib/music/musicEngine.util.ts existe (importa Manager, Player, Track desde nyxlink). musicSession.test.ts pasa. El targetPath original nyxlinkManager.util.ts fue renombrado a musicNodes.util.ts.",
       "blocker": "",
-      "nextAction": "Verify two-guild failover and retire @discordjs/voice dependency"
+      "nextAction": "Verificar failover de dos nodos y retirar dependencia @discordjs/voice del package.json"
     },
     {
       "id": "F4-03",
@@ -426,7 +432,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F4-03"
+      "nextAction": "Implementar y verificar F4-03"
     },
     {
       "id": "F4-04",
@@ -444,7 +450,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F4-04"
+      "nextAction": "Implementar y verificar F4-04"
     },
     {
       "id": "F4-05",
@@ -463,7 +469,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F4-05"
+      "nextAction": "Implementar y verificar F4-05"
     },
     {
       "id": "F4-06",
@@ -481,7 +487,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F4-06"
+      "nextAction": "Implementar y verificar F4-06"
     },
     {
       "id": "F5-01",
@@ -495,12 +501,15 @@
         "F1-02",
         "F3-01"
       ],
-      "targetPaths": [],
-      "status": "pendiente",
+      "targetPaths": [
+        "src/api/oauth.ts",
+        "src/api/routes/auth.ts"
+      ],
+      "status": "implementado sin probar",
       "tests": [],
-      "evidence": "",
+      "evidence": "src/api/oauth.ts existe. src/api/routes/auth.ts existe. Commit 94544bd6 añadió soporte DISCORD_REDIRECT_URI y /auth/callback legacy. tests/api/authRoutes.test.ts pasa.",
       "blocker": "",
-      "nextAction": "Implement and verify F5-01"
+      "nextAction": "Verificar CSRF/IDOR en staging con usuarios reales; completar contrato OAuth end-to-end"
     },
     {
       "id": "F5-02",
@@ -520,9 +529,9 @@
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "docs/verification/F5-02-socket.md (24 API tests + 3 MusicPage tests)",
+      "evidence": "src/api/ existe con musicSocket.ts. docs/verification/F5-02-socket.md existe (24 tests API + 3 MusicPage tests). Ambos targetPaths verificados en disco.",
       "blocker": "",
-      "nextAction": "Real browser WebSocket and two-guild staging verification"
+      "nextAction": "Verificación WebSocket en navegador real y staging con dos guilds"
     },
     {
       "id": "F5-03",
@@ -541,7 +550,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F5-03"
+      "nextAction": "Implementar y verificar F5-03"
     },
     {
       "id": "F6-01",
@@ -555,12 +564,14 @@
         "F5-01",
         "F2-01"
       ],
-      "targetPaths": [],
-      "status": "pendiente",
+      "targetPaths": [
+        "dashboard/src/app/AppShell.tsx"
+      ],
+      "status": "en ejecución",
       "tests": [],
-      "evidence": "",
-      "blocker": "",
-      "nextAction": "Implement and verify F6-01"
+      "evidence": "El dashboard es Vite + React (no Next.js). dashboard/src/app/ existe con AppShell.tsx, RequireAuth.tsx, RequireGuild.tsx y sistema de layouts. Commit d60235f8 añadió frontend App Router. La navegación SPA está implementada pero sin Next.js.",
+      "blocker": "El dashboard usa Vite, no Next.js; el criterio de F6-01 menciona Next.js. Si se mantiene Vite, actualizar el criterio.",
+      "nextAction": "Decidir si se migra a Next.js o se adapta el criterio al stack Vite actual; verificar sesión persistente"
     },
     {
       "id": "F6-02",
@@ -584,9 +595,9 @@
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "cmdk, vaul, recharts, @tanstack/react-table, react-hook-form, zustand, embla, dnd-kit, framer-motion, sonner wired; Jest + linters + build:dashboard pass",
+      "evidence": "dashboard/package.json existe. cmdk, vaul, recharts, @tanstack/react-table, react-hook-form, zustand, embla, @dnd-kit/*, framer-motion, sonner conectados. Build:dashboard pasa (exit 0).",
       "blocker": "",
-      "nextAction": "Complete @tanstack/react-virtual, @floating-ui/react, and Next.js transition"
+      "nextAction": "Completar @tanstack/react-virtual, @floating-ui/react; documentar disposición de opcionales (WaveSurfer, Konva, Three, Tiptap)"
     },
     {
       "id": "F6-03",
@@ -605,7 +616,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F6-03"
+      "nextAction": "Implementar y verificar F6-03"
     },
     {
       "id": "F6-04",
@@ -623,7 +634,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F6-04"
+      "nextAction": "Implementar y verificar F6-04"
     },
     {
       "id": "F7-01",
@@ -645,9 +656,9 @@
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "MusicPage.test.tsx (13/13) and edge-to-edge studio built",
+      "evidence": "dashboard/src/features/music/LivePlayerCard.tsx existe en disco. dashboard/src/app/AppShell.tsx existe. MusicPage.test.tsx (13/13 pasan). Studio edge-to-edge construido.",
       "blocker": "",
-      "nextAction": "Two-guild live voice testing"
+      "nextAction": "Pruebas de voz en vivo con dos guilds"
     },
     {
       "id": "F7-02",
@@ -665,9 +676,9 @@
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "dnd-kit sortable queue implemented and built",
+      "evidence": "dashboard/src/features/music/components/QueueView.tsx existe en disco. Cola sortable con dnd-kit implementada y construida (build:dashboard pasa).",
       "blocker": "",
-      "nextAction": "Verify keyboard drag/drop conflict handling E2E"
+      "nextAction": "Verificar drag/drop con teclado y manejo de conflictos E2E"
     },
     {
       "id": "F7-03",
@@ -686,7 +697,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F7-03"
+      "nextAction": "Implementar y verificar F7-03"
     },
     {
       "id": "F7-04",
@@ -705,7 +716,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F7-04"
+      "nextAction": "Implementar y verificar F7-04"
     },
     {
       "id": "F8-01",
@@ -719,12 +730,14 @@
         "F3-08",
         "F6-02"
       ],
-      "targetPaths": [],
-      "status": "pendiente",
+      "targetPaths": [
+        "src/lib/community/community.util.ts"
+      ],
+      "status": "en ejecución",
       "tests": [],
-      "evidence": "",
+      "evidence": "src/lib/community/community.util.ts existe en disco. tests/lib/community/community.test.ts existe. Commit d29ff079 integra web libraries y community service.",
       "blocker": "",
-      "nextAction": "Implement and verify F8-01"
+      "nextAction": "Verificar permisos y datos reales con guilds de staging"
     },
     {
       "id": "F8-02",
@@ -743,7 +756,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F8-02"
+      "nextAction": "Implementar y verificar F8-02"
     },
     {
       "id": "F8-03",
@@ -762,7 +775,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F8-03"
+      "nextAction": "Implementar y verificar F8-03"
     },
     {
       "id": "F9-01",
@@ -780,7 +793,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F9-01"
+      "nextAction": "Implementar y verificar F9-01"
     },
     {
       "id": "F9-02",
@@ -798,7 +811,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F9-02"
+      "nextAction": "Implementar y verificar F9-02"
     },
     {
       "id": "F10-01",
@@ -818,7 +831,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F10-01"
+      "nextAction": "Implementar y verificar F10-01"
     },
     {
       "id": "F10-02",
@@ -836,7 +849,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F10-02"
+      "nextAction": "Implementar y verificar F10-02"
     },
     {
       "id": "F10-03",
@@ -854,7 +867,7 @@
       "tests": [],
       "evidence": "",
       "blocker": "",
-      "nextAction": "Implement and verify F10-03"
+      "nextAction": "Implementar y verificar F10-03"
     },
     {
       "id": "DEP-WEB-01",
@@ -878,9 +891,9 @@
         "dashboard/src/test/spacing.test.ts",
         "dashboard/src/test/voice.test.ts"
       ],
-      "evidence": "All 35 V7 web/core dependencies classified; cmdk, vaul, recharts, @tanstack/react-table, @tanstack/react-virtual, react-hook-form, zustand, embla, @floating-ui/react, @dnd-kit/*, framer-motion, sonner wired & built",
+      "evidence": "35 dependencias web/core V7 clasificadas. cmdk, vaul, recharts, @tanstack/react-table, @tanstack/react-virtual, react-hook-form, zustand, embla, @floating-ui/react, @dnd-kit/*, framer-motion, sonner conectados y construidos. dashboard/package.json verificado en disco.",
       "blocker": "",
-      "nextAction": "Integrar @tanstack/react-virtual y @floating-ui/react; documentar disposición de opcionales (WaveSurfer, Konva, Three, Tiptap)"
+      "nextAction": "Documentar disposición de opcionales (WaveSurfer, Konva, Three, Tiptap)"
     },
     {
       "id": "ASSET-V7-01",
@@ -903,9 +916,9 @@
       "tests": [
         "tests/lib/canvas/"
       ],
-      "evidence": "All 4 Canvas V6 layouts + SHA-256 verified via v7Assets.test.ts; 74/74 canvas+community+musicSession tests pass",
+      "evidence": "4 layouts Canvas V6 + SHA-256 verificados en v7Assets.test.ts. docs/implementation/assets-manifest.json existe (11 ítems). assets/obey-v7/ contiene AB_Produccion, Adicionales, G, GIF, INTEGRACION_TESTIFY_V7, fonts, etc.",
       "blocker": "",
-      "nextAction": "Cotejar inventario runtime de emojis de aplicación con autorización"
+      "nextAction": "Cotejar inventario runtime de emojis de aplicación con autorización; ampliar manifest a todos los directorios V7"
     },
     {
       "id": "COMM-01",
@@ -925,7 +938,7 @@
       ],
       "status": "en ejecución",
       "tests": [],
-      "evidence": "9 official zones + idempotent panel upsert/restore implemented and verified (community.test.ts 5/5); awaits staging guild/channel IDs",
+      "evidence": "src/lib/community/community.util.ts existe en disco. tests/lib/community/community.test.ts existe. 9 zonas oficiales + upsert/restore idempotente implementados (community.test.ts 5/5 pasan).",
       "blocker": "Requiere configuración de IDs de guild/canales de staging autorizados",
       "nextAction": "Diseñar contrato de configuración y paneles idempotentes para guild de prueba"
     }

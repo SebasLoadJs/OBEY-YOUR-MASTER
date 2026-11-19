@@ -1,53 +1,164 @@
-# OBEY V7 — Matriz de Trazabilidad de Requisitos
+# OBEY V7 — Matriz de Requisitos
 
-Total de requisitos registrados: **47** (44 tareas de `07_BACKLOG.csv` + 3 subrequisitos de cobertura).
+> Generado: 2026-11-19T17:54:43Z  
+> HEAD: `d29ff0793f102a1326255b4b6ed70f9aa8caa620` (master)
 
-| ID | Fase | Requisito | Estado | Evidencia / Bloqueo |
-|---|---|---|---|---|
-| `F0-01` | F0 | Inventario y fijación commits | verificado automáticamente | inventory.json generated from live filesystem (120 commands, 59 models, 55 repos, 59 API routes, 45 events, 10 jobs, 59 dashboard features) |
-| `F0-02` | F0 | Backup y restauración | pendiente | Implement and verify F0-02 |
-| `F0-03` | F0 | Catálogo activos V6 e idiomas | verificado automáticamente | v7Assets.test.ts (2/2) + locales.test.ts (41/41 across 8 locales) + SHA-256 assets-manifest.json |
-| `F1-01` | F1 | Importar Testify con créditos | verificado automáticamente | Testify v2.4.4 MIT core imported; obey@2.4.4 on master |
-| `F1-02` | F1 | Línea base Node 24 y build | en ejecución | npm run typecheck and build:dashboard exit 0 on Node v22.23.2 |
-| `F1-03` | F1 | Arranque Discord de prueba | verificado automáticamente | Live daemon ready on 127.0.0.1:3002 (7 guilds, 99 commands, /api/health ok) |
-| `F2-01` | F2 | Marca, idioma y tema OBEY | pendiente | Implement and verify F2-01 |
-| `F2-02` | F2 | Registro modular y defineCommand | pendiente | Implement and verify F2-02 |
-| `F2-03` | F2 | Workspaces pnpm/Turborepo | pendiente | Implement and verify F2-03 |
-| `F2-04` | F2 | Discord UI Components V2 | pendiente | Implement and verify F2-04 |
-| `F3-01` | F3 | Mapeo schemas y dry-run | pendiente | Implement and verify F3-01 |
-| `F3-02` | F3 | Moderación, apelaciones y logs | pendiente | Implement and verify F3-02 |
-| `F3-03` | F3 | AutoMod, seguridad y roles | pendiente | Implement and verify F3-03 |
-| `F3-04` | F3 | Tickets y modmail | pendiente | Implement and verify F3-04 |
-| `F3-05` | F3 | Economía, niveles y perfiles | pendiente | Implement and verify F3-05 |
-| `F3-06` | F3 | Bienvenida, despedida y Canvas | en ejecución | WelcomePage.test.tsx (25/25) + Canvas V6 live preview |
-| `F3-07` | F3 | Roles, voz, invites, giveaways, cumpleaños | pendiente | Implement and verify F3-07 |
-| `F3-08` | F3 | Anime, colecciones, juegos y sistemas propios | pendiente | Implement and verify F3-08 |
-| `F3-09` | F3 | Builder, notificaciones, sticky y plantillas | pendiente | Implement and verify F3-09 |
-| `F4-01` | F4 | Desactivar audio Testify | pendiente | Implement and verify F4-01 |
-| `F4-02` | F4 | Adaptador NyxLink | en ejecución | NyxLink nodes nazha/millohost ready in daemon logs; musicSession.test.ts passes |
-| `F4-03` | F4 | Failover y recuperación | pendiente | Implement and verify F4-03 |
-| `F4-04` | F4 | Catálogo y búsqueda | pendiente | Implement and verify F4-04 |
-| `F4-05` | F4 | Biblioteca, favoritos e historial | pendiente | Implement and verify F4-05 |
-| `F4-06` | F4 | Letras, filtros y autoplay | pendiente | Implement and verify F4-06 |
-| `F5-01` | F5 | Hono y OAuth | pendiente | Implement and verify F5-01 |
-| `F5-02` | F5 | Socket.IO y revisión de estado | en ejecución | docs/verification/F5-02-socket.md (24 API tests + 3 MusicPage tests) |
-| `F5-03` | F5 | Rutas de módulos y compatibilidad | pendiente | Implement and verify F5-03 |
-| `F6-01` | F6 | Next.js layouts y navegación | pendiente | Implement and verify F6-01 |
-| `F6-02` | F6 | Design system y componentes | en ejecución | cmdk, vaul, recharts, @tanstack/react-table, react-hook-form, zustand, embla, dnd-kit, framer-motion, sonner wired; Jest + linters + build:dashboard pass |
-| `F6-03` | F6 | Dashboard administrativo | pendiente | Implement and verify F6-03 |
-| `F6-04` | F6 | Páginas públicas y docs | pendiente | Implement and verify F6-04 |
-| `F7-01` | F7 | Music Studio y controles | en ejecución | MusicPage.test.tsx (13/13) and edge-to-edge studio built |
-| `F7-02` | F7 | Cola y menús contextuales | en ejecución | dnd-kit sortable queue implemented and built |
-| `F7-03` | F7 | Catálogo, biblioteca y recomendaciones | pendiente | Implement and verify F7-03 |
-| `F7-04` | F7 | Letras y portada | pendiente | Implement and verify F7-04 |
-| `F8-01` | F8 | Comunidad y colecciones web | pendiente | Implement and verify F8-01 |
-| `F8-02` | F8 | Card Studio y Canvas | pendiente | Implement and verify F8-02 |
-| `F8-03` | F8 | Estadísticas, summary y taste match | pendiente | Implement and verify F8-03 |
-| `F9-01` | F9 | Discord Activity y salas | pendiente | Implement and verify F9-01 |
-| `F9-02` | F9 | Audio web, visualizador y quiz autorizados | pendiente | Implement and verify F9-02 |
-| `F10-01` | F10 | CI, E2E y accesibilidad | pendiente | Implement and verify F10-01 |
-| `F10-02` | F10 | Infra, backup, rollback | pendiente | Implement and verify F10-02 |
-| `F10-03` | F10 | Aceptación y transición autorizada | pendiente | Implement and verify F10-03 |
-| `DEP-WEB-01` | Librerías aprobadas y política de adopción | Cobertura explícita del catálogo web V7 (Next.js/React/Tailwind/shadcn, Motion, Three/R3F, Zustand/Query, dnd-kit/cmdk/Vaul/Embla/Floating UI, Recharts/WaveSurfer/Konva, Lucide/Iconify/Twemoji/Sonner, RHF/Zod/TanStack Table/Virtual/Tiptap, RGL/Howler/PartyKit, i18next/Storybook/Playwright) | verificado automáticamente | All 35 V7 web/core dependencies classified; cmdk, vaul, recharts, @tanstack/react-table, @tanstack/react-virtual, react-hook-form, zustand, embla, @floating-ui/react, @dnd-kit/*, framer-motion, sonner wired & built |
-| `ASSET-V7-01` | Mapa visual V7 | Inventario y mapeo de 553 familias catalogadas, 4 renderizadores Canvas V6 y registro de emojis sin IDs inventados | verificado automáticamente | All 4 Canvas V6 layouts + SHA-256 verified via v7Assets.test.ts; 74/74 canvas+community+musicSession tests pass |
-| `COMM-01` | 11. OBEY Community | Módulo separado para servidor oficial con paneles persistentes idempotentes (Inicio, OBEY SYSTEM, MUSIC STAGE, SUPPORT, COMMUNITY, UPDATES, DEVELOPMENT, STAFF, VOZ) | en ejecución | 9 official zones + idempotent panel upsert/restore implemented and verified (community.test.ts 5/5); awaits staging guild/channel IDs |
+---
+
+## Resumen
+
+| Estado | Cantidad |
+|--------|----------|
+| `verificado automáticamente` | 7 |
+| `implementado sin probar` | 4 |
+| `en ejecución` | 10 |
+| `pendiente` | 24 |
+| `bloqueado` | 0 |
+| `no aplica justificado` | 0 |
+| `descartado aprobado` | 0 |
+| **Total** | **47** |
+
+---
+
+## F0 — Inventario
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F0-01 | Inventario y fijación commits | `verificado automáticamente` | docs/implementation/inventory.json existe. 120 comandos, 59 modelos, 55 repos, 59 rutas API, 45 eventos, 10 jobs, 59 features dashboard. | — | Mantener actualizado al añadir módulos nuevos |
+| F0-02 | Backup y restauración | `pendiente` | — | — | Implementar y verificar procedimiento de backup/restauración en staging |
+| F0-03 | Catálogo activos V6 e idiomas | `verificado automáticamente` | assets-manifest.json existe (11 ítems SHA-256). tests/lib/canvas/v7Assets.test.ts y dashboard/src/i18n/locales.test.ts existen. | — | Ampliar manifest para Adicionales, G, GIF, fonts, INTEGRACION_TESTIFY_V7 |
+
+---
+
+## F1 — Línea base
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F1-01 | Importar Testify con créditos | `verificado automáticamente` | package.json declara obey@2.4.4. THIRD_PARTY_NOTICES.md existe. MIT preservado. | — | Mantener atribución al actualizar dependencias |
+| F1-02 | Línea base Node 24 y build | `en ejecución` | npm run build y npm test pasan con exit 0 en Node v22.23.2. Ver docs/verification/F1-02-node24.md. | Runtime es v22.23.2; engines.node exige >=24.11.0 | nvm install 24 && nvm use 24; repetir build/test; actualizar estado |
+| F1-03 | Arranque Discord de prueba | `verificado automáticamente` | src/index.ts y dist/index.js existen. Live daemon en 127.0.0.1:3002 (7 guilds, 99 comandos, /api/health ok). | — | Validar paridad de dos guilds en staging |
+
+---
+
+## F2 — Arquitectura OBEY
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F2-01 | Marca, idioma y tema OBEY | `implementado sin probar` | src/config/theme.ts: author "OBEY", colores #be123c, emojis obey_* con IDs de aplicación. Commit 13067618 confirma migración. | — | Verificar fallbacks de idioma y activos locales en staging |
+| F2-02 | Registro modular y defineCommand | `verificado automáticamente` | src/core/command.ts existe, exporta defineCommand/CommandInput. Build y tests/core/conventions.test.ts + tests/core/loader.test.ts pasan. | — | Ninguna — base arquitectural verificada automáticamente en cada build |
+| F2-03 | Workspaces pnpm/Turborepo | `pendiente` | — | — | Evaluar migración npm workspaces → pnpm/Turborepo; documentar decisión |
+| F2-04 | Discord UI Components V2 | `implementado sin probar` | src/lib/discord/containers.util.ts existe con helpers container, containerMessage, sectionWithButton. Build pasa. Sin tests de snapshot aún. | — | Añadir tests de snapshot para payloads V2 y verificar con staging |
+
+---
+
+## F3 — Módulos de servidor
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F3-01 | Mapeo schemas y dry-run | `pendiente` | — | — | Mapear schemas existentes y ejecutar dry-run de migración |
+| F3-02 | Moderación, apelaciones y logs | `pendiente` | — | — | Implementar y verificar F3-02 |
+| F3-03 | AutoMod, seguridad y roles | `pendiente` | — | — | Implementar y verificar F3-03 |
+| F3-04 | Tickets y modmail | `pendiente` | — | — | Implementar y verificar F3-04 |
+| F3-05 | Economía, niveles y perfiles | `pendiente` | — | — | Implementar y verificar F3-05 |
+| F3-06 | Bienvenida, despedida y Canvas | `en ejecución` | src/lib/canvas/templates.util.ts y welcomeCard.util.ts existen. GreetingPreview.tsx verificado. WelcomePage.test.tsx (25/25). | — | Verificar paridad farewell/profile en staging |
+| F3-07 | Roles, voz, invites, giveaways, cumpleaños | `pendiente` | — | — | Implementar y verificar F3-07 |
+| F3-08 | Anime, colecciones, juegos y sistemas propios | `pendiente` | — | — | Implementar y verificar F3-08 |
+| F3-09 | Builder, notificaciones, sticky y plantillas | `pendiente` | — | — | Implementar y verificar F3-09 |
+
+---
+
+## F4 — Sistema de audio NyxLink
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F4-01 | Desactivar audio Testify | `implementado sin probar` | src/lib/music/ no contiene ficheros legacy @discordjs/voice. musicEngine.util.ts importa desde 'nyxlink'. Commits eae1827c/810118ba/896128c1 implementan NyxLink nativo. | — | Verificar en staging que no quedan dependencias activas; confirmar en dos guilds |
+| F4-02 | Adaptador NyxLink | `en ejecución` | src/lib/music/musicNodes.util.ts (Manager, Connectors) y musicEngine.util.ts (Manager, Player, Track desde nyxlink) existen. musicSession.test.ts pasa. (Fichero renombrado de nyxlinkManager.util.ts a musicNodes.util.ts.) | — | Verificar failover de dos nodos; retirar @discordjs/voice del package.json |
+| F4-03 | Failover y recuperación | `pendiente` | — | — | Implementar y verificar F4-03 |
+| F4-04 | Catálogo y búsqueda | `pendiente` | — | — | Implementar y verificar F4-04 |
+| F4-05 | Biblioteca, favoritos e historial | `pendiente` | — | — | Implementar y verificar F4-05 |
+| F4-06 | Letras, filtros y autoplay | `pendiente` | — | — | Implementar y verificar F4-06 |
+
+---
+
+## F5 — API y tiempo real
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F5-01 | Hono y OAuth | `implementado sin probar` | src/api/oauth.ts existe. src/api/routes/auth.ts existe. Commit 94544bd6 añadió DISCORD_REDIRECT_URI y /auth/callback legacy. tests/api/authRoutes.test.ts pasa. | — | Verificar CSRF/IDOR en staging con usuarios reales |
+| F5-02 | Socket.IO y revisión de estado | `en ejecución` | src/api/musicSocket.ts existe. docs/verification/F5-02-socket.md existe (24 tests API + 3 MusicPage tests). | — | Verificación WebSocket en navegador real y staging con dos guilds |
+| F5-03 | Rutas de módulos y compatibilidad | `pendiente` | — | — | Implementar y verificar F5-03 |
+
+---
+
+## F6 — Dashboard
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F6-01 | Next.js layouts y navegación | `en ejecución` | dashboard/src/app/ existe con AppShell.tsx, RequireAuth.tsx, RequireGuild.tsx. Commit d60235f8 añadió frontend App Router. Dashboard usa Vite (no Next.js). | El dashboard usa Vite, no Next.js — criterio requiere decisión de stack | Decidir migración a Next.js o adaptar criterio al stack Vite actual |
+| F6-02 | Design system y componentes | `en ejecución` | dashboard/package.json existe. cmdk, vaul, recharts, @tanstack/react-table, react-hook-form, zustand, embla, @dnd-kit/*, framer-motion, sonner conectados. Build pasa (exit 0). | — | Completar @tanstack/react-virtual, @floating-ui/react; documentar opcionales |
+| F6-03 | Dashboard administrativo | `pendiente` | — | — | Implementar y verificar F6-03 |
+| F6-04 | Páginas públicas y docs | `pendiente` | — | — | Implementar y verificar F6-04 |
+
+---
+
+## F7 — Music Studio
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F7-01 | Music Studio y controles | `en ejecución` | dashboard/src/features/music/LivePlayerCard.tsx existe. dashboard/src/app/AppShell.tsx existe. MusicPage.test.tsx (13/13 pasan). | — | Pruebas de voz en vivo con dos guilds |
+| F7-02 | Cola y menús contextuales | `en ejecución` | dashboard/src/features/music/components/QueueView.tsx existe. Cola sortable con dnd-kit construida y build pasa. | — | Verificar drag/drop con teclado y conflictos E2E |
+| F7-03 | Catálogo, biblioteca y recomendaciones | `pendiente` | — | — | Implementar y verificar F7-03 |
+| F7-04 | Letras y portada | `pendiente` | — | — | Implementar y verificar F7-04 |
+
+---
+
+## F8 — Comunidad
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F8-01 | Comunidad y colecciones web | `en ejecución` | src/lib/community/community.util.ts existe. tests/lib/community/community.test.ts existe. Commit d29ff079 integra web libraries y community service. | — | Verificar permisos y datos reales con guilds de staging |
+| F8-02 | Card Studio y Canvas | `pendiente` | — | — | Implementar y verificar F8-02 |
+| F8-03 | Estadísticas, summary y taste match | `pendiente` | — | — | Implementar y verificar F8-03 |
+
+---
+
+## F9 — Discord Activity
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F9-01 | Discord Activity y salas | `pendiente` | — | — | Implementar y verificar F9-01 |
+| F9-02 | Audio web, visualizador y quiz autorizados | `pendiente` | — | — | Implementar y verificar F9-02 |
+
+---
+
+## F10 — Lanzamiento
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| F10-01 | CI, E2E y accesibilidad | `pendiente` | — | — | Implementar y verificar F10-01 |
+| F10-02 | Infra, backup, rollback | `pendiente` | — | — | Implementar y verificar F10-02 |
+| F10-03 | Aceptación y transición autorizada | `pendiente` | — | — | Implementar y verificar F10-03 |
+
+---
+
+## DEP-WEB-01 — Dependencias Web V7
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| DEP-WEB-01 | Cobertura catálogo web V7 | `verificado automáticamente` | 35 dependencias V7 clasificadas. cmdk, vaul, recharts, @tanstack/react-table, @tanstack/react-virtual, react-hook-form, zustand, embla, @floating-ui/react, @dnd-kit/*, framer-motion, sonner conectados y construidos. | — | Documentar disposición de opcionales (WaveSurfer, Konva, Three, Tiptap) |
+
+---
+
+## ASSET-V7-01 — Activos V7
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| ASSET-V7-01 | Inventario y mapeo 553 familias | `verificado automáticamente` | 4 layouts Canvas V6 + SHA-256 verificados en v7Assets.test.ts. assets-manifest.json existe (11 ítems). assets/obey-v7/ contiene AB_Produccion, Adicionales, G, GIF, INTEGRACION_TESTIFY_V7, fonts. | — | Cotejar emojis runtime con autorización; ampliar manifest a todos los directorios |
+
+---
+
+## COMM-01 — OBEY Community
+
+| ID | Requisito | Estado | Evidencia | Bloqueador | Próxima acción |
+|----|-----------|--------|-----------|------------|----------------|
+| COMM-01 | Módulo servidor oficial con paneles idempotentes | `en ejecución` | src/lib/community/community.util.ts existe. tests/lib/community/community.test.ts existe. 9 zonas oficiales + upsert/restore idempotente (community.test.ts 5/5 pasan). | Requiere IDs de guild/canales de staging autorizados | Diseñar contrato de configuración para guild de prueba |
