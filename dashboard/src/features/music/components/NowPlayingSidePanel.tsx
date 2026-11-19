@@ -32,8 +32,11 @@ export function NowPlayingSidePanel({
 
 	if (!state || !state.active || !track) {
 		return (
-			<aside aria-label="Detalles de la pista en reproducción" className="flex flex-col items-center justify-center rounded-card border border-white/10 bg-[#0d0d12]/95 p-6 text-center shadow-xl backdrop-blur-md">
-				<div className="flex h-14 w-14 items-center justify-center rounded-tile bg-white/5 text-zinc-600">
+			<aside
+				aria-label="Detalles de la pista en reproducción"
+				className="hidden xl:flex w-80 shrink-0 flex-col items-center justify-center border-l border-white/[0.06] bg-[#0b0b0f] p-6 text-center"
+			>
+				<div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.04] text-zinc-600">
 					<Music2 className="h-7 w-7" />
 				</div>
 				<p className="mt-3 text-sm font-semibold text-white">Sala en silencio</p>
@@ -48,9 +51,12 @@ export function NowPlayingSidePanel({
 	const previewLine = syncedLines.find((l) => l.ms >= (track.elapsed ?? 0))?.text || syncedLines[0]?.text;
 
 	return (
-		<aside aria-label="Detalles de la pista en reproducción" className="flex flex-col gap-4 rounded-card border border-white/10 bg-[#0d0d12]/95 p-4 shadow-xl backdrop-blur-md">
-			<div className="flex items-center justify-between border-b border-white/10 pb-2">
-				<div className="flex items-center gap-2 text-xs font-semibold text-white">
+		<aside
+			aria-label="Detalles de la pista en reproducción"
+			className="hidden xl:flex w-80 shrink-0 flex-col gap-4 overflow-y-auto border-l border-white/[0.06] bg-[#0b0b0f] p-4"
+		>
+			<div className="flex items-center justify-between pb-1">
+				<div className="flex items-center gap-2 text-xs font-semibold text-zinc-300">
 					<Sparkles className="h-3.5 w-3.5 text-rose-400" />
 					<span>Ahora suena</span>
 				</div>
@@ -58,7 +64,7 @@ export function NowPlayingSidePanel({
 			</div>
 
 			{/* Artwork + Title */}
-			<div className="relative group overflow-hidden rounded-card border border-white/10 bg-zinc-900 shadow-lg">
+			<div className="group relative overflow-hidden rounded-tile bg-zinc-900 shadow-2xl">
 				{track.artworkUrl ? (
 					<img
 						src={track.artworkUrl}
@@ -66,58 +72,55 @@ export function NowPlayingSidePanel({
 						className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
 					/>
 				) : (
-					<div className="flex aspect-square w-full items-center justify-center bg-zinc-800 text-zinc-600">
-						<Disc3 className="h-16 w-16 animate-spin" />
+					<div className="flex aspect-square w-full items-center justify-center bg-gradient-to-br from-rose-950/60 to-zinc-900 text-zinc-600">
+						<Disc3 className={`h-16 w-16 ${isPlaying ? "animate-spin" : ""}`} />
 					</div>
 				)}
+			</div>
 
-				<div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+			{/* Title & Like */}
+			<div className="flex items-start justify-between gap-2">
+				<div className="min-w-0 flex-1">
+					<p className="truncate text-base font-bold text-white">♪ {track.title}</p>
+					<p className="truncate text-xs text-zinc-400">{track.author}</p>
+				</div>
+				{onToggleLike && (
+					<button
+						type="button"
+						onClick={onToggleLike}
+						title={isLiked ? "Quitar de favoritos" : "Guardar en favoritos"}
+						className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+							isLiked ? "text-rose-500" : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
+						}`}
+					>
+						<Heart className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`} />
+					</button>
+				)}
+			</div>
 
-				<div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-					<div className="min-w-0 flex-1">
-						<span className="inline-flex items-center gap-1 rounded-chip bg-black/60 px-2 py-0.5 text-[10px] text-zinc-300 backdrop-blur-sm">
-							<PlatformIcon source={track.sourceName} className="h-3 w-3" />
-							<span className="capitalize">{track.sourceName}</span>
-						</span>
-						<h3 className="mt-1 truncate text-base font-bold text-white drop-shadow">
-							♪ {track.title}
-						</h3>
-						<p className="truncate text-xs text-zinc-300 drop-shadow">
-							{track.author}
-						</p>
+			{/* Metadata Pills */}
+			<div className="space-y-2 rounded-tile bg-white/[0.03] p-3 text-xs">
+				<div className="flex items-center justify-between text-zinc-400">
+					<span>Fuente</span>
+					<span className="inline-flex items-center gap-1 font-medium capitalize text-white">
+						<PlatformIcon source={track.sourceName} className="h-3.5 w-3.5" />
+						{track.sourceName}
+					</span>
+				</div>
+				<div className="flex items-center justify-between text-zinc-400">
+					<span>Duración</span>
+					<span className="font-mono text-white">{formatMs(track.length)}</span>
+				</div>
+				{track.requester && (
+					<div className="flex items-center justify-between text-zinc-400">
+						<span>Añadido por</span>
+						<span className="font-semibold text-rose-300">@{track.requester}</span>
 					</div>
-
-					{onToggleLike && (
-						<button
-							type="button"
-							onClick={onToggleLike}
-							title={isLiked ? "Quitar de favoritos" : "Guardar en favoritos"}
-							className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-chip border backdrop-blur-md transition-colors ${
-								isLiked
-									? "border-rose-500/40 bg-rose-500/20 text-rose-400"
-									: "border-white/10 bg-black/40 text-zinc-300 hover:text-white"
-							}`}
-						>
-							<Heart className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`} />
-						</button>
-					)}
-				</div>
+				)}
 			</div>
 
-			{/* Track Details & Requester */}
-			<div className="flex items-center justify-between text-xs text-zinc-400 px-1">
-				<span>Duración total</span>
-				<span className="font-mono text-white">{formatMs(track.length)}</span>
-			</div>
-			{track.requester && (
-				<div className="flex items-center justify-between text-xs text-zinc-400 px-1">
-					<span>Añadido por</span>
-					<span className="font-semibold text-rose-300">@{track.requester}</span>
-				</div>
-			)}
-
-			{/* Mini Lyrics Preview Card */}
-			<div className="rounded-card border border-white/5 bg-zinc-900/50 p-3">
+			{/* Mini Lyrics Preview */}
+			<div className="rounded-tile bg-white/[0.03] p-3">
 				<div className="flex items-center justify-between text-xs font-medium text-zinc-300">
 					<div className="flex items-center gap-2">
 						<Mic2 className="h-3.5 w-3.5 text-rose-400" />
@@ -126,28 +129,28 @@ export function NowPlayingSidePanel({
 					<button
 						type="button"
 						onClick={onOpenLyrics}
-						className="text-[11px] text-rose-400 hover:text-rose-300"
+						className="text-[11px] font-semibold text-rose-400 hover:text-rose-300"
 					>
-						Ver completas
+						Ampliar
 					</button>
 				</div>
-				<p className="mt-2 line-clamp-2 text-xs italic text-zinc-400">
-					{previewLine ? `“${previewLine}”` : "Letras disponibles durante la reproducción."}
+				<p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-400">
+					{previewLine ? `“${previewLine}”` : "Letras sincronizadas disponibles durante la reproducción."}
 				</p>
 			</div>
 
 			{/* Next Up Card */}
 			{nextTrack && (
-				<div className="rounded-card border border-white/5 bg-zinc-900/50 p-3">
+				<div className="rounded-tile bg-white/[0.03] p-3">
 					<div className="flex items-center justify-between text-xs font-medium text-zinc-300">
 						<div className="flex items-center gap-2">
 							<ListMusic className="h-3.5 w-3.5 text-zinc-400" />
-							<span>Siguiente en cola</span>
+							<span>A continuación</span>
 						</div>
 						<button
 							type="button"
 							onClick={onOpenQueue}
-							className="text-[11px] text-zinc-400 hover:text-zinc-200"
+							className="text-[11px] font-semibold text-zinc-400 hover:text-white"
 						>
 							Ver cola ({state.queue.length})
 						</button>
@@ -158,10 +161,10 @@ export function NowPlayingSidePanel({
 							<img
 								src={nextTrack.artworkUrl}
 								alt={nextTrack.title}
-								className="h-9 w-9 shrink-0 rounded-tile object-cover shadow"
+								className="h-10 w-10 shrink-0 rounded-chip object-cover shadow"
 							/>
 						) : (
-							<div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-tile bg-zinc-800 text-zinc-500">
+							<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-zinc-800 text-zinc-500">
 								<PlatformIcon source={nextTrack.sourceName} className="h-4 w-4" />
 							</div>
 						)}

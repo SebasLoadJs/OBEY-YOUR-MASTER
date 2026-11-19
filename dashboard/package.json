@@ -13,6 +13,7 @@
 		"@testify/shared": "*",
 		"clsx": "2.1.1",
 		"dompurify": "3.4.17",
+		"framer-motion": "14.14.0",
 		"highlight.js": "11.12.0",
 		"i18next": "26.7.2",
 		"i18next-browser-languagedetector": "8.3.0",
@@ -25,6 +26,7 @@
 		"react-i18next": "17.1.13",
 		"react-router": "7.18.2",
 		"socket.io-client": "4.8.4",
+		"sonner": "2.0.8",
 		"tailwind-merge": "3.7.0",
 		"tippy.js": "6.3.7",
 		"zod": "4.6.7"

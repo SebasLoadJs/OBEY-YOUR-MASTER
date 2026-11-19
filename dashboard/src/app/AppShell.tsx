@@ -89,7 +89,7 @@ export function AppShell(): React.JSX.Element {
 					key={location.pathname}
 					className={
 						isMusicStudio
-							? "flex min-h-dvh w-full min-w-0 flex-1 flex-col gap-4 bg-[#07070b] p-3 sm:p-5"
+							? "flex h-dvh w-full min-w-0 flex-1 flex-col overflow-hidden bg-[#09090d]"
 							: "mx-auto flex w-full max-w-[1100px] min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6"
 					}
 				>
