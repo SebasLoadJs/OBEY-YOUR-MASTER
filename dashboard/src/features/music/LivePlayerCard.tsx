@@ -1,11 +1,8 @@
 import { type MusicPlayerSnapshot } from "@testify/shared";
 import { motion } from "framer-motion";
 import {
-	ArrowDown,
-	ArrowUp,
 	Disc3,
 	Heart,
-	ListMusic,
 	Pause,
 	Play,
 	Radio,
@@ -30,6 +27,7 @@ import { LyricsView } from "@/features/music/components/LyricsView";
 import { NowPlayingSidePanel } from "@/features/music/components/NowPlayingSidePanel";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import { PlayerDock } from "@/features/music/components/PlayerDock";
+import { QueueView } from "@/features/music/components/QueueView";
 import { StudioSidebar, type StudioTab } from "@/features/music/components/StudioSidebar";
 import { TrackSearchView } from "@/features/music/components/TrackSearchView";
 import { WaveformBars } from "@/features/music/components/WaveformBars";
@@ -547,132 +545,17 @@ export function LivePlayerCard({
 							/>
 						)}
 
-						{/* Queue View */}
+						{/* Queue View (with dnd-kit drag & drop) */}
 						{tab === "queue" && (
-							<div className="space-y-3">
-								<div className="flex items-center justify-between px-1">
-									<h2 className="text-base font-bold text-white">
-										Cola de reproducción ({state.queue.length})
-									</h2>
-									{state.queue.length > 0 && (
-										<button
-											type="button"
-											disabled={busy}
-											onClick={() => action.mutate({ action: "clear" })}
-											className="flex items-center gap-2 rounded-full border border-rose-500/20 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
-										>
-											<Trash2 className="h-3.5 w-3.5" />
-											<span>Vaciar cola</span>
-										</button>
-									)}
-								</div>
-
-								{state.queue.length > 0 ? (
-									<div className="divide-y divide-white/[0.04] rounded-card bg-white/[0.02]">
-										{state.queue.map((track, idx) => {
-											const position = idx + 1;
-											const canMoveUp = position > 1;
-											const canMoveDown = position < state.queue.length;
-
-											return (
-												<div
-													key={`${track.uri ?? track.title}-${idx}`}
-													className="group flex items-center justify-between gap-3 px-3 py-2 transition-colors hover:bg-white/[0.05]"
-												>
-													<div className="flex min-w-0 flex-1 items-center gap-3">
-														<span className="w-6 shrink-0 text-center font-mono text-xs text-zinc-500 group-hover:text-white">
-															{position}
-														</span>
-
-														{track.artworkUrl ? (
-															<img
-																src={track.artworkUrl}
-																alt={track.title}
-																className="h-10 w-10 shrink-0 rounded-chip object-cover"
-																loading="lazy"
-															/>
-														) : (
-															<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-zinc-800 text-zinc-500">
-																<PlatformIcon source={track.sourceName} className="h-5 w-5" />
-															</div>
-														)}
-
-														<div className="min-w-0 flex-1">
-															<p className="truncate text-sm font-medium text-white group-hover:text-rose-200">
-																{track.title}
-															</p>
-															<div className="flex items-center gap-2 text-xs text-zinc-400">
-																<span className="truncate">{track.author}</span>
-																<span>·</span>
-																<span className="font-mono text-[11px] text-zinc-500">
-																	{formatMs(track.length)}
-																</span>
-																{track.requester && (
-																	<span className="text-[11px] text-zinc-500">@{track.requester}</span>
-																)}
-															</div>
-														</div>
-													</div>
-
-													<div className="flex shrink-0 items-center gap-1">
-														{canMoveUp && (
-															<button
-																type="button"
-																onClick={() => action.mutate({ action: "move", from: position, to: position - 1 })}
-																title="Subir"
-																className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
-															>
-																<ArrowUp className="h-3.5 w-3.5" />
-															</button>
-														)}
-														{canMoveDown && (
-															<button
-																type="button"
-																onClick={() => action.mutate({ action: "move", from: position, to: position + 1 })}
-																title="Bajar"
-																className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
-															>
-																<ArrowDown className="h-3.5 w-3.5" />
-															</button>
-														)}
-														<button
-															type="button"
-															onClick={() => action.mutate({ action: "jump", position })}
-															title="Reproducir ahora"
-															className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 hover:bg-rose-500 hover:text-white"
-														>
-															<Play className="h-3.5 w-3.5 fill-current" />
-														</button>
-														<button
-															type="button"
-															onClick={() => action.mutate({ action: "remove", position })}
-															title={t("music.live.remove")}
-															className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-500 hover:bg-rose-500/20 hover:text-rose-400"
-														>
-															<Trash2 className="h-3.5 w-3.5" />
-														</button>
-													</div>
-												</div>
-											);
-										})}
-									</div>
-								) : (
-									<Card className="flex flex-col items-center justify-center py-16 text-center">
-										<ListMusic className="mb-3 h-10 w-10 text-zinc-600" />
-										<p className="text-base font-semibold text-white">{t("music.live.emptyQueue")}</p>
-										<p className="mt-1 max-w-sm text-xs text-zinc-500">
-											Busca canciones en el catálogo o reproduce recomendaciones para llenar la sala.
-										</p>
-										<button
-											type="button"
-											onClick={() => setTab("search")}
-											className="mt-4 rounded-full bg-white px-5 py-2 text-xs font-bold text-black hover:bg-zinc-200"
-										>
-											Explorar catálogo
-										</button>
-									</Card>
-								)}
-							</div>
+							<QueueView
+								queue={state.queue}
+								queueTotal={state.queueTotal}
+								onRemove={(position) => action.mutate({ action: "remove", position })}
+								onJump={(position) => action.mutate({ action: "jump", position })}
+								onMove={(from, to) => action.mutate({ action: "move", from, to })}
+								onClear={() => action.mutate({ action: "clear" })}
+								onExplore={() => setTab("search")}
+							/>
 						)}
 
 						{/* Lyrics View */}

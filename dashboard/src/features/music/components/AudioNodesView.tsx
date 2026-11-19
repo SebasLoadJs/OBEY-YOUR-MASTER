@@ -1,4 +1,5 @@
 import { Cpu, HardDrive, Radio, RefreshCw, Server, Users } from "lucide-react";
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card } from "@/components/primitives";
 import { useMusicNodes } from "@/features/music/useMusic";
 
@@ -50,7 +51,34 @@ export function AudioNodesView({ guildId }: { guildId: string }): React.JSX.Elem
 					</p>
 				</Card>
 			) : (
-				<div className="grid gap-4 sm:grid-cols-2">
+				<div className="space-y-4">
+					<Card className="border border-white/10 bg-zinc-950/80">
+						<p className="mb-3 text-xs font-semibold text-zinc-300">Latencia de Nodos (ms)</p>
+						<div className="h-40 w-full">
+							<ResponsiveContainer width="100%" height="100%">
+								<BarChart
+									data={nodes.map((n) => ({
+										name: n.id,
+										latency: n.latency ?? 0,
+									}))}
+								>
+									<XAxis dataKey="name" stroke="#71717a" fontSize={11} tickLine={false} axisLine={false} />
+									<YAxis stroke="#71717a" fontSize={11} tickLine={false} axisLine={false} unit="ms" />
+									<Tooltip
+										contentStyle={{
+											backgroundColor: "#111117",
+											border: "1px solid rgba(255,255,255,0.1)",
+											borderRadius: "12px",
+											fontSize: "12px",
+										}}
+									/>
+									<Bar dataKey="latency" fill="#e11d48" radius={[6, 6, 0, 0]} />
+								</BarChart>
+							</ResponsiveContainer>
+						</div>
+					</Card>
+
+					<div className="grid gap-4 sm:grid-cols-2">
 					{nodes.map((node) => {
 						const isOnline = node.online;
 						const ping = node.latency;
@@ -139,6 +167,7 @@ export function AudioNodesView({ guildId }: { guildId: string }): React.JSX.Elem
 							</Card>
 						);
 					})}
+					</div>
 				</div>
 			)}
 		</div>
