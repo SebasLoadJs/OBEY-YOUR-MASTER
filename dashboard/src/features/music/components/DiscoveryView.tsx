@@ -77,10 +77,10 @@ export function DiscoveryView({
 				<div className="space-y-3">
 					<div className="flex items-center justify-between px-1">
 						<div>
-							<h4 className="text-sm font-bold text-white flex items-center gap-2">
+							<p className="text-sm font-bold text-white flex items-center gap-2">
 								<Sparkles className="h-4 w-4 text-rose-400" />
 								<span>Actividad reciente en el servidor</span>
-							</h4>
+							</p>
 							<p className="text-xs text-zinc-400">Pistas reproducidas anteriormente en este servidor</p>
 						</div>
 					</div>
@@ -138,10 +138,10 @@ export function DiscoveryView({
 				<div className="space-y-3">
 					<div className="flex items-center justify-between px-1">
 						<div>
-							<h4 className="text-sm font-bold text-white flex items-center gap-2">
+							<p className="text-sm font-bold text-white flex items-center gap-2">
 								<Heart className="h-4 w-4 text-rose-500 fill-current" />
 								<span>Tus canciones favoritas</span>
-							</h4>
+							</p>
 							<p className="text-xs text-zinc-400">Canciones que has guardado con ❤️</p>
 						</div>
 					</div>
@@ -199,10 +199,10 @@ export function DiscoveryView({
 				<div className="space-y-3">
 					<div className="flex items-center justify-between px-1">
 						<div>
-							<h4 className="text-sm font-bold text-white flex items-center gap-2">
+							<p className="text-sm font-bold text-white flex items-center gap-2">
 								<ListMusic className="h-4 w-4 text-purple-400" />
 								<span>Tus playlists guardadas</span>
-							</h4>
+							</p>
 							<p className="text-xs text-zinc-400">Colecciones personales de música</p>
 						</div>
 					</div>

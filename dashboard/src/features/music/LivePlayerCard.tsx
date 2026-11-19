@@ -15,6 +15,7 @@ import {
 	SkipBack,
 	SkipForward,
 	SlidersHorizontal,
+	Trash2,
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,8 +23,12 @@ import { Refusal } from "@/components/form";
 import { Badge, Button, Card } from "@/components/primitives";
 import { useChannels } from "@/features/levelling/useLevelling";
 import { AudioNodesView } from "@/features/music/components/AudioNodesView";
+import { DiscoveryView } from "@/features/music/components/DiscoveryView";
+import { LyricsView } from "@/features/music/components/LyricsView";
+import { NowPlayingSidePanel } from "@/features/music/components/NowPlayingSidePanel";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import { PlayerDock } from "@/features/music/components/PlayerDock";
+import { StudioSidebar, type StudioTab } from "@/features/music/components/StudioSidebar";
 import { TrackSearchView } from "@/features/music/components/TrackSearchView";
 import { WaveformBars } from "@/features/music/components/WaveformBars";
 import {
@@ -40,8 +45,6 @@ import {
 } from "@/features/music/useMusic";
 import { ApiError } from "@/lib/api";
 
-type PlayerTab = "queue" | "search" | "lyrics" | "likes" | "playlists" | "history" | "nodes";
-
 function formatMs(ms: number): string {
 	const totalSeconds = Math.max(0, Math.floor(ms / 1_000));
 	const minutes = Math.floor(totalSeconds / 60);
@@ -53,15 +56,6 @@ function nextLoopMode(loop: MusicPlayerSnapshot["loop"]): "none" | "track" | "qu
 	if (loop === "none") return "track";
 	if (loop === "track") return "queue";
 	return "none";
-}
-
-function activeLyricIndex(lines: { ms: number; text: string }[], elapsed: number): number {
-	let active = -1;
-	for (let i = 0; i < lines.length; i += 1) {
-		const line = lines[i];
-		if (line && line.ms <= elapsed) active = i;
-	}
-	return active;
 }
 
 const FILTER_PRESETS = [
@@ -78,7 +72,15 @@ const FILTER_PRESETS = [
 	{ id: "treblebass", label: "Treble Bass" },
 ] as const;
 
-export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Element {
+export function LivePlayerCard({
+	guildId,
+	isDjMode = false,
+	onToggleDjMode,
+}: {
+	guildId: string;
+	isDjMode?: boolean;
+	onToggleDjMode?: () => void;
+}): React.JSX.Element {
 	const { t } = useTranslation();
 	const player = useMusicPlayer(guildId);
 	const action = useMusicAction(guildId);
@@ -88,7 +90,7 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 	const channels = useChannels(guildId);
 	const nodesQuery = useMusicNodes(guildId);
 
-	const [tab, setTab] = useState<PlayerTab>("queue");
+	const [tab, setTab] = useState<StudioTab>("home");
 	const [query, setQuery] = useState("");
 	const [playlistName, setPlaylistName] = useState("");
 	const [voiceChannelId, setVoiceChannelId] = useState("");
@@ -133,8 +135,10 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 		current && likes.data?.likes.some((item) => item.trackId === currentId || item.uri === current.uri),
 	);
 
-	const voiceChannels = channels.data?.filter((c) => c.kind === "voice") ?? [];
-	const activeVoiceChannel = voiceChannels.find((c) => c.id === state.voiceChannelId);
+	const voiceChannels = (channels.data?.filter((c) => c.kind === "voice") ?? []).map((c) => ({
+		id: c.id,
+		name: c.name ?? c.id,
+	}));
 
 	const submitPlay = (event: React.FormEvent) => {
 		event.preventDefault();
@@ -192,11 +196,9 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 	const nodes = nodesQuery.data?.nodes ?? [];
 	const onlineNodesCount = nodes.filter((n) => n.online).length;
 
-	const activeLine = lyrics.data?.synced ? activeLyricIndex(lyrics.data.lines, current?.elapsed ?? 0) : -1;
-
 	return (
-		<div className="mb-6 space-y-4">
-			{/* Top Studio Header Banner */}
+		<div className="mb-6 flex flex-col gap-4">
+			{/* Top Studio Bar */}
 			<div className="flex flex-wrap items-center justify-between gap-3 rounded-tile border border-white/10 bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 p-4 shadow-xl backdrop-blur-md">
 				<div className="flex items-center gap-3">
 					<div className="flex h-10 w-10 items-center justify-center rounded-card bg-rose-500/10 text-rose-500 shadow-inner">
@@ -217,28 +219,6 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2">
-					{/* Voice Channel Picker / Status */}
-					{voiceChannels.length > 0 ? (
-						<div className="flex items-center gap-2 rounded-card border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-zinc-300">
-							<span className="text-zinc-500">Canal:</span>
-							<select
-								aria-label="Seleccionar canal de voz"
-								value={voiceChannelId || state.voiceChannelId || ""}
-								onChange={(e) => setVoiceChannelId(e.target.value)}
-								className="bg-transparent font-medium text-white focus:outline-none cursor-pointer"
-							>
-								<option value="" className="bg-zinc-900 text-zinc-400">
-									{state.voiceChannelId ? `Canal actual (${activeVoiceChannel?.name ?? state.voiceChannelId})` : "Seleccionar canal de voz…"}
-								</option>
-								{voiceChannels.map((c) => (
-									<option key={c.id} value={c.id} className="bg-zinc-900 text-white">
-										{c.name}
-									</option>
-								))}
-							</select>
-						</div>
-					) : null}
-
 					{/* Node Telemetry Pill */}
 					<button
 						type="button"
@@ -254,652 +234,663 @@ export function LivePlayerCard({ guildId }: { guildId: string }): React.JSX.Elem
 				</div>
 			</div>
 
-			{/* Center Hero Player Card */}
-			<Card className="relative overflow-hidden border border-white/10 bg-gradient-to-br from-zinc-900/90 via-[#0d0d12]/95 to-zinc-950/95 shadow-2xl backdrop-blur-xl">
-				{/* Ambient Glow Backdrop */}
-				{current?.artworkUrl && (
-					<div
-						aria-hidden="true"
-						className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-rose-600/15 blur-3xl"
+			{/* Refusal error if any */}
+			<Refusal error={action.error} />
+
+			{/* 3-Column Studio Workspace */}
+			<div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
+				{/* Column 1: Studio Sidebar Navigation */}
+				<div className="lg:col-span-3">
+					<StudioSidebar
+						activeTab={tab}
+						onSelectTab={setTab}
+						queueLength={state.queueTotal}
+						voiceChannels={voiceChannels}
+						selectedVoiceId={voiceChannelId || state.voiceChannelId || ""}
+						onSelectVoice={(id) => {
+							setVoiceChannelId(id);
+						}}
+						isDjMode={isDjMode}
+						onToggleDjMode={onToggleDjMode}
 					/>
-				)}
+				</div>
 
-				{current ? (
-					<div className="relative z-10 flex flex-col gap-4">
-						<div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-							{/* Track Artwork with Neon Edge */}
-							<div className="relative group shrink-0">
-								{current.artworkUrl ? (
-									<img
-										src={current.artworkUrl}
-										alt={current.title}
-										className="h-28 w-28 rounded-tile object-cover shadow-2xl ring-1 ring-white/15"
-									/>
-								) : (
-									<div className="flex h-28 w-28 items-center justify-center rounded-tile bg-zinc-800 text-zinc-500 shadow-2xl ring-1 ring-white/10">
-										<PlatformIcon source={current.sourceName} className="h-12 w-12" />
-									</div>
-								)}
-								<div className="absolute bottom-2 right-2 rounded-card bg-black/60 p-1 backdrop-blur-md">
-									<PlatformIcon source={current.sourceName} className="h-4 w-4 text-white" />
-								</div>
-							</div>
-
-							{/* Track Metadata & Equalizer */}
-							<div className="min-w-0 flex-1 text-center sm:text-left">
-								<div className="flex items-center justify-center sm:justify-start gap-2">
-									<WaveformBars playing={state.status === "playing" && !state.paused} barCount={4} className="h-4" />
-									<span className="text-[11px] font-bold uppercase tracking-wider text-rose-400">
-										Ahora Suena
-									</span>
-								</div>
-
-								<h3 className="mt-1 truncate text-lg sm:text-xl font-bold text-white tracking-tight">
-									{current.title}
-								</h3>
-								<p className="truncate text-sm text-zinc-400 mt-0.5">{current.author}</p>
-
-								{/* Badges / Extras */}
-								<div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
-									<span className="font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded-chip border border-white/5">
-										{formatMs(current.elapsed)} / {formatMs(current.length)}
-									</span>
-									<span className="capitalize text-zinc-400 bg-white/5 px-2 py-0.5 rounded-chip border border-white/5">
-										{current.sourceName}
-									</span>
-									{current.requester && (
-										<span className="text-zinc-500 text-[11px]">
-											por @{current.requester}
-										</span>
-									)}
-								</div>
-							</div>
-
-							{/* Like Button */}
-							<div className="shrink-0">
-								<Button
-									variant={isLiked ? "primary" : "secondary"}
-									disabled={toggleLike.isPending}
-									onClick={() =>
-										toggleLike.mutate({
-											trackId: currentId,
-											uri: current.uri ?? "",
-											title: current.title,
-											author: current.author,
-											artworkUrl: current.artworkUrl,
-											length: current.length,
-											sourceName: current.sourceName,
-										})
-									}
-									className="flex items-center gap-2"
-								>
-									<Heart className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`} />
-									<span>{isLiked ? t("music.live.liked") : t("music.live.like")}</span>
-								</Button>
-							</div>
-						</div>
-
-						{/* Scrubber Progress Bar */}
-						<div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
-							<span>{formatMs(elapsedMs)}</span>
-							<div
-								onClick={handleScrub}
-								className="group relative flex h-5 flex-1 items-center cursor-pointer"
-								title="Click para saltar en la canción"
-							>
-								<div className="h-2 w-full rounded-full bg-zinc-800 transition-all group-hover:h-2.5">
+				{/* Column 2: Central Active Stage */}
+				<main className="min-w-0 lg:col-span-6 space-y-4">
+					{/* When on Home: Hero Player Card + Discovery Feed */}
+					{tab === "home" && (
+						<div className="space-y-4">
+							<Card className="relative overflow-hidden border border-white/10 bg-gradient-to-br from-zinc-900/90 via-[#0d0d12]/95 to-zinc-950/95 shadow-2xl backdrop-blur-xl">
+								{/* Ambient Glow */}
+								{current?.artworkUrl && (
 									<div
-										style={{ width: `${progressPct}%` }}
-										className="h-full rounded-full bg-gradient-to-r from-rose-500 to-rose-600 relative transition-all"
-									>
-										<span className="absolute right-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-white opacity-0 shadow-lg group-hover:opacity-100 transition-opacity" />
-									</div>
-								</div>
-							</div>
-							<span>{formatMs(totalMs)}</span>
-						</div>
-
-						{/* Primary Transport Controls */}
-						<div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-4">
-							<div className="flex flex-wrap items-center gap-2">
-								<Button
-									variant="secondary"
-									disabled={busy || !current}
-									onClick={() => action.mutate({ action: "previous" })}
-								>
-									<SkipBack className="h-4 w-4 mr-1" />
-									{t("music.live.previous")}
-								</Button>
-
-								<Button
-									variant="primary"
-									disabled={busy || !current}
-									onClick={() => action.mutate({ action: state.paused ? "resume" : "pause" })}
-									className="bg-rose-600 hover:bg-rose-500 text-white font-bold px-5"
-								>
-									{state.paused ? (
-										<>
-											<Play className="h-4 w-4 fill-current mr-1" />
-											{t("music.live.resume")}
-										</>
-									) : (
-										<>
-											<Pause className="h-4 w-4 fill-current mr-1" />
-											{t("music.live.pause")}
-										</>
-									)}
-								</Button>
-
-								<Button
-									variant="secondary"
-									disabled={busy || !current}
-									onClick={() => action.mutate({ action: "skip" })}
-								>
-									<SkipForward className="h-4 w-4 mr-1" />
-									{t("music.live.skip")}
-								</Button>
-
-								<Button
-									variant="secondary"
-									disabled={busy || state.status === "disconnected"}
-									onClick={() => action.mutate({ action: "loop", mode: nextLoopMode(state.loop) })}
-								>
-									{state.loop === "track" ? (
-										<Repeat1 className="h-4 w-4 mr-1 text-rose-400" />
-									) : (
-										<Repeat className="h-4 w-4 mr-1" />
-									)}
-									{t("music.live.loopLabel", { mode: state.loop })}
-								</Button>
-
-								<Button
-									variant="secondary"
-									disabled={busy || state.queueTotal < 2}
-									onClick={() => action.mutate({ action: "shuffle" })}
-								>
-									<Shuffle className="h-4 w-4 mr-1" />
-									{t("music.live.shuffle")}
-								</Button>
-
-								<Button
-									variant="destructive"
-									disabled={busy || state.status === "disconnected"}
-									onClick={() => action.mutate({ action: "stop" })}
-								>
-									{t("music.live.stop")}
-								</Button>
-							</div>
-
-							{/* Audio Filters Preset Dropdown */}
-							<div className="relative">
-								<button
-									type="button"
-									onClick={() => setFiltersOpen((prev) => !prev)}
-									className="flex items-center gap-2 rounded-card border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10"
-								>
-									<SlidersHorizontal className="h-3.5 w-3.5 text-rose-400" />
-									<span>Filtros / FX</span>
-								</button>
-
-								{filtersOpen && (
-									<div className="absolute right-0 bottom-10 z-50 w-52 rounded-card border border-white/10 bg-zinc-900 p-2 shadow-2xl backdrop-blur-xl space-y-1 text-xs">
-										<div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-											Efectos de Audio
-										</div>
-										{FILTER_PRESETS.map((p) => {
-											const active =
-												state.filters?.includes(p.id) ||
-												(p.id === "clear" && (!state.filters || state.filters.length === 0));
-											return (
-												<button
-													key={p.id}
-													type="button"
-													onClick={() => {
-														action.mutate({ action: "filter", preset: p.id });
-														setFiltersOpen(false);
-													}}
-													className={`flex w-full items-center justify-between rounded-chip px-2.5 py-1.5 text-left font-medium transition-colors ${
-														active
-															? "bg-rose-500/20 text-rose-300"
-															: "text-zinc-300 hover:bg-white/10 hover:text-white"
-													}`}
-												>
-													<span>{p.label}</span>
-													{active && <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />}
-												</button>
-											);
-										})}
-									</div>
+										aria-hidden="true"
+										className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-rose-600/15 blur-3xl"
+									/>
 								)}
-							</div>
-						</div>
-					</div>
-				) : (
-					<div className="py-8 text-center space-y-2">
-						<Disc3 className="mx-auto h-12 w-12 text-zinc-600 animate-spin" />
-						<p className="text-muted-foreground text-sm">{t("music.live.nothingPlaying")}</p>
-						<p className="text-xs text-zinc-500 max-w-sm mx-auto">
-							Escribe el nombre de una canción o pega un enlace abajo para empezar a sonar en la sala.
-						</p>
-					</div>
-				)}
 
-				{/* Quick Play Input Bar */}
-				<form onSubmit={submitPlay} className="mt-4 flex flex-wrap gap-2 border-t border-white/5 pt-4">
-					<label className="sr-only" htmlFor="music-play-query">
-						{t("music.live.queryLabel")}
-					</label>
-					<div className="relative min-w-[200px] flex-1">
-						<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-						<input
-							id="music-play-query"
-							type="text"
-							value={query}
-							onChange={(e) => setQuery(e.target.value)}
-							placeholder={t("music.live.queryPlaceholder")}
-							className="h-10 w-full rounded-field border border-white/10 bg-zinc-950/80 pl-9 pr-3 text-sm text-white placeholder-zinc-500 focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500"
-						/>
-					</div>
-
-					{!state.voiceChannelId ? (
-						<>
-							<label className="sr-only" htmlFor="music-voice-channel">
-								{t("music.live.voiceChannelLabel")}
-							</label>
-							<input
-								id="music-voice-channel"
-								type="text"
-								value={voiceChannelId}
-								onChange={(e) => setVoiceChannelId(e.target.value)}
-								placeholder={t("music.live.voiceChannelLabel")}
-								className="h-10 w-44 rounded-field border border-white/10 bg-zinc-950/80 px-3 text-sm text-white placeholder-zinc-500 focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500"
-							/>
-						</>
-					) : null}
-
-					<Button
-						type="submit"
-						disabled={busy || query.trim().length === 0}
-						className="h-10 bg-rose-600 hover:bg-rose-500 text-white font-semibold"
-					>
-						{t("music.live.play")}
-					</Button>
-				</form>
-			</Card>
-
-			{/* Studio Tabs Navigation */}
-			<div
-				role="tablist"
-				aria-label={t("music.live.tabsLabel")}
-				className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3"
-			>
-				{(["queue", "search", "lyrics", "likes", "playlists", "history", "nodes"] as const).map((item) => {
-					const isActive = tab === item;
-					return (
-						<Button
-							key={item}
-							role="tab"
-							aria-selected={isActive}
-							variant={isActive ? "primary" : "ghost"}
-							onClick={() => setTab(item)}
-							className={`h-9 rounded-card px-3.5 text-xs font-semibold transition-all ${
-								isActive
-									? "bg-rose-600 text-white shadow-md shadow-rose-600/20"
-									: "text-zinc-400 hover:bg-white/5 hover:text-white"
-							}`}
-						>
-							{item === "queue" ? (
-								t("music.live.tabQueue", { count: state.queueTotal })
-							) : item === "search" ? (
-								<span className="flex items-center gap-2">
-									<Search className="h-3.5 w-3.5" />
-									<span>Búsqueda</span>
-								</span>
-							) : item === "lyrics" ? (
-								t("music.live.tabLyrics")
-							) : item === "likes" ? (
-								t("music.live.tabLikes")
-							) : item === "playlists" ? (
-								t("music.live.tabPlaylists")
-							) : item === "history" ? (
-								t("music.live.tabHistory")
-							) : (
-								<span className="flex items-center gap-2">
-									<Radio className="h-3.5 w-3.5" />
-									<span>Nodos</span>
-								</span>
-							)}
-						</Button>
-					);
-				})}
-			</div>
-
-			{/* Tab Panel Content */}
-			{tab === "queue" ? (
-				<Card>
-					<div className="space-y-4">
-						{state.queue.length > 0 ? (
-							<ul className="divide-y divide-white/5 text-sm">
-								{state.queue.map((track, index) => (
-									<li
-										key={`${track.title}-${String(index)}`}
-										className="group flex items-center justify-between gap-3 py-2.5 transition-colors hover:bg-white/[0.02] px-2 rounded-card"
-									>
-										<div className="flex min-w-0 flex-1 items-center gap-3">
-											<span className="font-mono text-xs text-zinc-500 w-5">#{index + 1}</span>
-											{track.artworkUrl ? (
-												<img
-													src={track.artworkUrl}
-													alt=""
-													className="h-9 w-9 rounded-chip object-cover shadow"
-												/>
-											) : (
-												<div className="flex h-9 w-9 items-center justify-center rounded-chip bg-zinc-800 text-zinc-500">
-													<PlatformIcon source={track.sourceName} className="h-4 w-4" />
+								{current ? (
+									<div className="relative z-10 flex flex-col gap-4">
+										<div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+											{/* Track Artwork */}
+											<div className="relative group shrink-0">
+												{current.artworkUrl ? (
+													<img
+														src={current.artworkUrl}
+														alt={current.title}
+														className="h-28 w-28 rounded-tile object-cover shadow-2xl ring-1 ring-white/15"
+													/>
+												) : (
+													<div className="flex h-28 w-28 items-center justify-center rounded-tile bg-zinc-800 text-zinc-500 shadow-2xl ring-1 ring-white/10">
+														<PlatformIcon source={current.sourceName} className="h-12 w-12" />
+													</div>
+												)}
+												<div className="absolute bottom-2 right-2 rounded-card bg-black/60 p-1 backdrop-blur-md">
+													<PlatformIcon source={current.sourceName} className="h-4 w-4 text-white" />
 												</div>
-											)}
-											<div className="min-w-0 flex-1">
-												<p className="truncate font-medium text-white group-hover:text-rose-200">
-													{track.title}
-												</p>
-												<p className="truncate text-xs text-zinc-400">
-													{track.author} · {formatMs(track.length)}
-												</p>
+											</div>
+
+											{/* Track Metadata & Equalizer */}
+											<div className="min-w-0 flex-1 text-center sm:text-left">
+												<div className="flex items-center justify-center sm:justify-start gap-2">
+													<WaveformBars playing={state.status === "playing" && !state.paused} barCount={4} className="h-4" />
+													<span className="text-[11px] font-bold uppercase tracking-wider text-rose-400">
+														Ahora Suena
+													</span>
+												</div>
+
+												<h3 className="mt-1 truncate text-lg sm:text-xl font-bold text-white tracking-tight">
+													{current.title}
+												</h3>
+												<p className="truncate text-sm text-zinc-400 mt-0.5">{current.author}</p>
+
+												<div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+													<span className="font-mono text-zinc-400 bg-white/5 px-2 py-0.5 rounded-chip border border-white/5">
+														{formatMs(current.elapsed)} / {formatMs(current.length)}
+													</span>
+													<span className="capitalize text-zinc-400 bg-white/5 px-2 py-0.5 rounded-chip border border-white/5">
+														{current.sourceName}
+													</span>
+													{current.requester && (
+														<span className="text-zinc-500 text-[11px]">
+															por @{current.requester}
+														</span>
+													)}
+												</div>
+											</div>
+
+											{/* Like Button */}
+											<div className="shrink-0">
+												<Button
+													variant={isLiked ? "primary" : "secondary"}
+													disabled={busy}
+													onClick={() =>
+														toggleLike.mutate({
+															trackId: current.uri ?? current.title,
+															title: current.title,
+															author: current.author,
+															uri: current.uri ?? "",
+															artworkUrl: current.artworkUrl,
+															length: current.length,
+															sourceName: current.sourceName,
+														})
+													}
+													title={isLiked ? t("music.live.liked") : t("music.live.like")}
+													className="rounded-chip"
+												>
+													<Heart className={`h-4 w-4 mr-1 ${isLiked ? "fill-current text-rose-500" : ""}`} />
+													<span>{isLiked ? t("music.live.liked") : t("music.live.like")}</span>
+												</Button>
 											</div>
 										</div>
 
-										<div className="flex items-center gap-1">
-											{index > 0 && (
+										{/* Progress Scrubber */}
+										<div className="mt-2 space-y-1">
+											<div
+												onClick={handleScrub}
+												className="group relative flex h-4 w-full cursor-pointer items-center"
+											>
+												<div className="h-2 w-full rounded-full bg-zinc-800 transition-all group-hover:h-2.5">
+													<div
+														style={{ width: `${progressPct}%` }}
+														className="h-full rounded-full bg-rose-600 relative transition-all"
+													>
+														<span className="absolute right-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-white opacity-0 shadow-md group-hover:opacity-100 transition-opacity" />
+													</div>
+												</div>
+											</div>
+											<div className="flex justify-between text-[11px] font-mono text-zinc-500">
+												<span>{formatMs(elapsedMs)}</span>
+												<span>{formatMs(totalMs)}</span>
+											</div>
+										</div>
+
+										{/* Transport Action Controls */}
+										<div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+											<div className="flex flex-wrap items-center gap-2">
+												<Button
+													variant="secondary"
+													disabled={busy || !current}
+													onClick={() => action.mutate({ action: "previous" })}
+												>
+													<SkipBack className="h-4 w-4 mr-1" />
+													{t("music.live.previous")}
+												</Button>
+
+												<Button
+													variant="primary"
+													disabled={busy || !current}
+													onClick={() => action.mutate({ action: state.paused ? "resume" : "pause" })}
+													className="bg-rose-600 hover:bg-rose-500 text-white font-bold px-5"
+												>
+													{state.paused ? (
+														<>
+															<Play className="h-4 w-4 fill-current mr-1" />
+															{t("music.live.resume")}
+														</>
+													) : (
+														<>
+															<Pause className="h-4 w-4 fill-current mr-1" />
+															{t("music.live.pause")}
+														</>
+													)}
+												</Button>
+
+												<Button
+													variant="secondary"
+													disabled={busy || !current}
+													onClick={() => action.mutate({ action: "skip" })}
+												>
+													<SkipForward className="h-4 w-4 mr-1" />
+													{t("music.live.skip")}
+												</Button>
+
+												<Button
+													variant="secondary"
+													disabled={busy || state.status === "disconnected"}
+													onClick={() => action.mutate({ action: "loop", mode: nextLoopMode(state.loop) })}
+												>
+													{state.loop === "track" ? (
+														<Repeat1 className="h-4 w-4 mr-1 text-rose-400" />
+													) : (
+														<Repeat className="h-4 w-4 mr-1" />
+													)}
+													{t("music.live.loopLabel", { mode: state.loop })}
+												</Button>
+
+												<Button
+													variant="secondary"
+													disabled={busy || state.queueTotal < 2}
+													onClick={() => action.mutate({ action: "shuffle" })}
+												>
+													<Shuffle className="h-4 w-4 mr-1" />
+													{t("music.live.shuffle")}
+												</Button>
+
+												<Button
+													variant="destructive"
+													disabled={busy || state.status === "disconnected"}
+													onClick={() => action.mutate({ action: "stop" })}
+												>
+													{t("music.live.stop")}
+												</Button>
+											</div>
+
+											{/* Audio Filters Preset Dropdown */}
+											<div className="relative">
 												<button
 													type="button"
-													onClick={() => action.mutate({ action: "move", from: index + 1, to: index })}
-													title="Subir"
-													className="p-1.5 text-zinc-400 hover:text-white rounded-chip hover:bg-white/5"
+													onClick={() => setFiltersOpen((prev) => !prev)}
+													className="flex items-center gap-2 rounded-card border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10"
 												>
-													<ArrowUp className="h-3.5 w-3.5" />
+													<SlidersHorizontal className="h-3.5 w-3.5 text-rose-400" />
+													<span>Filtros / FX</span>
 												</button>
-											)}
-											{index < state.queue.length - 1 && (
-												<button
-													type="button"
-													onClick={() => action.mutate({ action: "move", from: index + 1, to: index + 2 })}
-													title="Bajar"
-													className="p-1.5 text-zinc-400 hover:text-white rounded-chip hover:bg-white/5"
+
+												{filtersOpen && (
+													<div className="absolute right-0 bottom-10 z-50 w-52 rounded-card border border-white/10 bg-zinc-900 p-2 shadow-2xl backdrop-blur-xl space-y-1 text-xs">
+														<div className="px-2 py-1 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
+															Efectos de Audio
+														</div>
+														{FILTER_PRESETS.map((p) => {
+															const active =
+																state.filters?.includes(p.id) ||
+																(p.id === "clear" && (!state.filters || state.filters.length === 0));
+															return (
+																<button
+																	key={p.id}
+																	type="button"
+																	onClick={() => {
+																		action.mutate({ action: "filter", preset: p.id });
+																		setFiltersOpen(false);
+																	}}
+																	className={`flex w-full items-center justify-between rounded-chip px-2.5 py-1.5 text-left font-medium transition-colors ${
+																		active
+																			? "bg-rose-500/20 text-rose-300"
+																			: "text-zinc-300 hover:bg-white/10 hover:text-white"
+																	}`}
+																>
+																	<span>{p.label}</span>
+																	{active && <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />}
+																</button>
+															);
+														})}
+													</div>
+												)}
+											</div>
+										</div>
+									</div>
+								) : (
+									<div className="flex flex-col items-center justify-center py-10 text-center">
+										<div className="flex h-16 w-16 items-center justify-center rounded-tile bg-white/5 text-zinc-600 mb-3">
+											<Disc3 className="h-8 w-8" />
+										</div>
+										<p className="text-muted-foreground text-sm">{t("music.live.nothingPlaying")}</p>
+										<p className="mt-1 text-xs text-zinc-500">
+											Escribe una canción abajo o explora el catálogo para comenzar.
+										</p>
+									</div>
+								)}
+
+								{/* Quick Play Input Form */}
+								<form onSubmit={submitPlay} className="mt-4 flex flex-col sm:flex-row gap-2 border-t border-white/10 pt-4">
+									<input
+										type="text"
+										value={query}
+										onChange={(event) => setQuery(event.target.value)}
+										placeholder={t("music.live.queryPlaceholder")}
+										aria-label={t("music.live.queryLabel")}
+										className="flex-1 rounded-card border border-white/10 bg-zinc-900/80 px-3 py-2 text-sm text-white placeholder-zinc-500 shadow-inner focus:border-rose-500/50 focus:outline-none"
+									/>
+									<Button variant="primary" type="submit" disabled={busy || !query.trim()} className="bg-rose-600 hover:bg-rose-500 text-white font-semibold">
+										<Search className="h-4 w-4 mr-1" />
+										{t("music.live.play")}
+									</Button>
+								</form>
+							</Card>
+
+							{/* Discovery Feed */}
+							<DiscoveryView
+								guildId={guildId}
+								onPlay={handlePlayTrack}
+								onEnqueue={handleEnqueueTrack}
+							/>
+						</div>
+					)}
+
+					{/* When on Search */}
+					{tab === "search" && (
+						<TrackSearchView
+							guildId={guildId}
+							onPlay={handlePlayTrack}
+							onEnqueue={handleEnqueueTrack}
+						/>
+					)}
+
+					{/* When on Queue */}
+					{tab === "queue" && (
+						<div className="space-y-4">
+							<div className="flex items-center justify-between px-1">
+								<h3 className="text-sm font-bold text-white">Cola de reproducción ({state.queue.length})</h3>
+								{state.queue.length > 0 && (
+									<Button
+										variant="destructive"
+										disabled={busy}
+										onClick={() => action.mutate({ action: "clear" })}
+										className="rounded-chip text-xs"
+									>
+										<Trash2 className="h-3.5 w-3.5 mr-1" />
+										Vaciar cola
+									</Button>
+								)}
+							</div>
+
+							{state.queue.length > 0 ? (
+								<div className="grid gap-2">
+									{state.queue.map((track, idx) => {
+										const position = idx + 1;
+										const canMoveUp = position > 1;
+										const canMoveDown = position < state.queue.length;
+
+										return (
+											<div
+												key={`${track.uri ?? track.title}-${idx}`}
+												className="group flex items-center justify-between gap-3 rounded-card border border-white/5 bg-zinc-900/60 p-2.5 transition-all hover:border-white/15 hover:bg-zinc-800/80"
+											>
+												<div className="flex min-w-0 flex-1 items-center gap-3">
+													<span className="flex h-6 w-6 shrink-0 items-center justify-center font-mono text-xs font-semibold text-zinc-500 group-hover:text-zinc-300">
+														#{position}
+													</span>
+
+													{track.artworkUrl ? (
+														<img
+															src={track.artworkUrl}
+															alt={track.title}
+															className="h-10 w-10 shrink-0 rounded-tile object-cover shadow"
+															loading="lazy"
+														/>
+													) : (
+														<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-tile bg-zinc-800 text-zinc-500">
+															<PlatformIcon source={track.sourceName} className="h-5 w-5" />
+														</div>
+													)}
+
+													<div className="min-w-0 flex-1">
+														<h4 className="truncate text-sm font-medium text-white group-hover:text-rose-200">
+															{track.title}
+														</h4>
+														<div className="flex items-center gap-2 text-xs text-zinc-400">
+															<span className="truncate">{track.author}</span>
+															<span>·</span>
+															<span className="font-mono text-[11px] text-zinc-500">
+																{formatMs(track.length)}
+															</span>
+															{track.requester && (
+																<span className="rounded-chip bg-white/5 px-1.5 py-0.5 text-[10px] text-zinc-400">
+																	por @{track.requester}
+																</span>
+															)}
+														</div>
+													</div>
+												</div>
+
+												<div className="flex items-center gap-1 shrink-0">
+													{canMoveUp && (
+														<button
+															type="button"
+															onClick={() => action.mutate({ action: "move", from: position, to: position - 1 })}
+															title="Subir en la cola"
+															className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
+														>
+															<ArrowUp className="h-3.5 w-3.5" />
+														</button>
+													)}
+
+													{canMoveDown && (
+														<button
+															type="button"
+															onClick={() => action.mutate({ action: "move", from: position, to: position + 1 })}
+															title="Bajar en la cola"
+															className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-400 hover:bg-white/10 hover:text-white"
+														>
+															<ArrowDown className="h-3.5 w-3.5" />
+														</button>
+													)}
+
+													<button
+														type="button"
+														onClick={() => action.mutate({ action: "jump", position })}
+														title="Saltar a esta canción"
+														className="flex h-8 items-center gap-1 rounded-chip border border-white/10 bg-white/5 px-2 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white"
+													>
+														<Play className="h-3 w-3 fill-current" />
+														<span className="hidden sm:inline">Saltar</span>
+													</button>
+
+													<button
+														type="button"
+														onClick={() => action.mutate({ action: "remove", position })}
+														title={t("music.live.remove")}
+														className="flex h-8 w-8 items-center justify-center rounded-chip text-zinc-500 hover:bg-rose-500/10 hover:text-rose-400"
+													>
+														<Trash2 className="h-4 w-4" />
+													</button>
+												</div>
+											</div>
+										);
+									})}
+								</div>
+							) : (
+								<Card className="flex flex-col items-center justify-center py-16 text-center">
+									<ListMusic className="mb-3 h-10 w-10 text-zinc-600" />
+									<h4 className="text-base font-semibold text-white">
+										{t("music.live.emptyQueue")}
+									</h4>
+									<p className="mt-1 max-w-sm text-xs text-zinc-500">
+										Busca canciones en el catálogo o reproduce recomendaciones para llenar la sala musical.
+									</p>
+									<Button
+										variant="primary"
+										onClick={() => setTab("search")}
+										className="mt-4 rounded-tile"
+									>
+										Explorar catálogo
+									</Button>
+								</Card>
+							)}
+						</div>
+					)}
+
+					{/* When on Lyrics */}
+					{tab === "lyrics" && (
+						<LyricsView
+							lyrics={lyrics.data}
+							isLoading={lyrics.isPending}
+							currentTrack={current}
+							elapsedMs={current?.elapsed ?? 0}
+							onSeek={(pos) => action.mutate({ action: "seek", position: pos })}
+						/>
+					)}
+
+					{/* When on Likes */}
+					{tab === "likes" && (
+						<div className="space-y-3">
+							<div className="flex items-center justify-between px-1">
+								<h3 className="text-sm font-bold text-white">Canciones favoritas ({likes.data?.likes.length ?? 0})</h3>
+							</div>
+
+							{likes.data && likes.data.likes.length > 0 ? (
+								<div className="grid gap-2">
+									{likes.data.likes.map((like) => (
+										<div
+											key={like.trackId}
+											className="group flex items-center justify-between gap-3 rounded-card border border-white/5 bg-zinc-900/60 p-2.5 transition-all hover:border-white/15 hover:bg-zinc-800/80"
+										>
+											<div className="min-w-0 flex-1">
+												<h4 className="truncate text-sm font-medium text-white group-hover:text-rose-200">
+													{like.title}
+												</h4>
+												<p className="truncate text-xs text-zinc-400">{like.author}</p>
+											</div>
+
+											<div className="flex items-center gap-2">
+												<Button
+													variant="primary"
+													disabled={busy}
+													onClick={() => handlePlayTrack(like.uri ?? `${like.title} ${like.author}`)}
+													className="rounded-chip text-xs"
 												>
-													<ArrowDown className="h-3.5 w-3.5" />
-												</button>
-											)}
+													<Play className="h-3.5 w-3.5 fill-current mr-1" />
+													{t("music.live.play")}
+												</Button>
+											</div>
+										</div>
+									))}
+								</div>
+							) : (
+								<Card className="flex flex-col items-center justify-center py-12 text-center text-zinc-500">
+									<Heart className="mb-2 h-7 w-7 text-zinc-600" />
+									<p className="text-sm font-medium text-zinc-400">{t("music.live.likesEmpty")}</p>
+								</Card>
+							)}
+						</div>
+					)}
+
+					{/* When on Playlists */}
+					{tab === "playlists" && (
+						<div className="space-y-4">
+							<form
+								onSubmit={(e) => {
+									e.preventDefault();
+									const trimmed = playlistName.trim();
+									if (!trimmed || !current) return;
+									addPlaylistTrack.mutate(
+										{
+											name: trimmed,
+											track: {
+												trackId: current.uri ?? current.title,
+												title: current.title,
+												author: current.author,
+												length: current.length,
+												uri: current.uri ?? "",
+												artworkUrl: current.artworkUrl,
+												sourceName: current.sourceName,
+											},
+										},
+										{ onSuccess: () => setPlaylistName("") },
+									);
+								}}
+								className="flex flex-col sm:flex-row gap-2"
+							>
+								<input
+									type="text"
+									value={playlistName}
+									onChange={(e) => setPlaylistName(e.target.value)}
+									placeholder={t("music.live.playlistPlaceholder")}
+									aria-label={t("music.live.playlistNameLabel")}
+									className="flex-1 rounded-card border border-white/10 bg-zinc-900/80 px-3 py-2 text-sm text-white placeholder-zinc-500 shadow-inner focus:border-rose-500/50 focus:outline-none"
+								/>
+								<Button variant="primary" type="submit" disabled={!playlistName.trim() || !current}>
+									{t("music.live.savePlaylist")}
+								</Button>
+							</form>
+
+							{playlists.data && playlists.data.playlists.length > 0 ? (
+								<div className="grid gap-2">
+									{playlists.data.playlists.map((pl) => (
+										<div
+											key={pl.name}
+											className="group flex items-center justify-between gap-3 rounded-card border border-white/5 bg-zinc-900/60 p-3 transition-all hover:border-white/15 hover:bg-zinc-800/80"
+										>
+											<div>
+												<h4 className="text-sm font-semibold text-white">{pl.name}</h4>
+												<p className="text-xs text-zinc-400">
+													{t("music.live.playlistTracksCount", { name: pl.name, count: pl.tracks.length })}
+												</p>
+											</div>
+
+											<div className="flex items-center gap-2">
+												{pl.tracks[0] && (
+													<Button
+														variant="primary"
+														disabled={busy}
+														onClick={() => handlePlayTrack(pl.tracks[0]?.url ?? "")}
+														className="rounded-chip text-xs"
+													>
+														<Play className="h-3.5 w-3.5 fill-current mr-1" />
+														{t("music.live.playFirst")}
+													</Button>
+												)}
+												<Button
+													variant="destructive"
+													disabled={busy}
+													onClick={() => deletePlaylist.mutate(pl.name)}
+													className="rounded-chip text-xs"
+												>
+													<Trash2 className="h-3.5 w-3.5" />
+												</Button>
+											</div>
+										</div>
+									))}
+								</div>
+							) : (
+								<Card className="flex flex-col items-center justify-center py-12 text-center text-zinc-500">
+									<p className="text-sm font-medium text-zinc-400">{t("music.live.playlistsEmpty")}</p>
+								</Card>
+							)}
+						</div>
+					)}
+
+					{/* When on History */}
+					{tab === "history" && (
+						<div className="space-y-3">
+							<div className="flex items-center justify-between px-1">
+								<h3 className="text-sm font-bold text-white">Historial de reproducción ({history.data?.history.length ?? 0})</h3>
+							</div>
+
+							{history.data && history.data.history.length > 0 ? (
+								<div className="grid gap-2">
+									{history.data.history.map((entry, idx) => (
+										<div
+											key={`${entry.title}-${idx}`}
+											className="group flex items-center justify-between gap-3 rounded-card border border-white/5 bg-zinc-900/60 p-2.5 transition-all hover:border-white/15 hover:bg-zinc-800/80"
+										>
+											<div className="min-w-0 flex-1">
+												<h4 className="truncate text-sm font-medium text-white group-hover:text-rose-200">
+													{entry.title}
+												</h4>
+												<p className="truncate text-xs text-zinc-400">{entry.author}</p>
+											</div>
+
 											<Button
-												variant="ghost"
+												variant="secondary"
 												disabled={busy}
-												onClick={() => action.mutate({ action: "jump", position: index + 1 })}
-												className="text-xs h-8 px-2 text-zinc-300 hover:text-white"
+												onClick={() => handlePlayTrack(entry.uri ?? `${entry.title} ${entry.author}`)}
+												className="rounded-chip text-xs"
 											>
-												Saltar
-											</Button>
-											<Button
-												variant="ghost"
-												disabled={busy}
-												onClick={() => action.mutate({ action: "remove", position: index + 1 })}
-												className="text-xs h-8 px-2 text-rose-400 hover:text-rose-300"
-											>
-												{t("music.live.remove")}
+												<Play className="h-3.5 w-3.5 fill-current mr-1" />
+												{t("music.live.play")}
 											</Button>
 										</div>
-									</li>
-								))}
-							</ul>
-						) : (
-							<div className="py-8 text-center space-y-2">
-								<ListMusic className="mx-auto h-8 w-8 text-zinc-600" />
-								<p className="text-muted-foreground text-sm">{t("music.live.emptyQueue")}</p>
-								<button
-									type="button"
-									onClick={() => setTab("search")}
-									className="text-xs font-semibold text-rose-400 hover:underline"
-								>
-									Explorar catálogo para añadir canciones →
-								</button>
-							</div>
-						)}
-					</div>
-				</Card>
-			) : null}
+									))}
+								</div>
+							) : (
+								<Card className="flex flex-col items-center justify-center py-12 text-center text-zinc-500">
+									<p className="text-sm font-medium text-zinc-400">{t("music.live.historyEmpty")}</p>
+								</Card>
+							)}
+						</div>
+					)}
 
-			{tab === "search" ? (
-				<TrackSearchView
-					guildId={guildId}
-					voiceChannelId={state.voiceChannelId || voiceChannelId}
-					onPlay={handlePlayTrack}
-					onEnqueue={handleEnqueueTrack}
-					likedTracks={likes.data?.likes ?? []}
-				/>
-			) : null}
+					{/* When on Nodes */}
+					{tab === "nodes" && <AudioNodesView guildId={guildId} />}
+				</main>
 
-			{tab === "lyrics" ? (
-				<div className="border-border relative overflow-hidden rounded-card border p-4">
-					{current?.artworkUrl ? (
-						<div
-							aria-hidden="true"
-							className={`pointer-events-none absolute inset-0 bg-cover bg-center opacity-20 blur-2xl ${
-								state.status === "playing" ? "motion-safe:animate-pulse" : ""
-							}`}
-							style={{ backgroundImage: `url(${current.artworkUrl})` }}
-						/>
-					) : null}
-					<div className="relative max-h-96 space-y-2 overflow-y-auto text-sm">
-						{!current ? (
-							<p className="text-muted-foreground">{t("music.live.lyricsNeedTrack")}</p>
-						) : lyrics.isPending ? (
-							<p className="text-muted-foreground">{t("music.live.lyricsLoading")}</p>
-						) : lyrics.data?.synced && lyrics.data.lines.length > 0 ? (
-							<div className="space-y-2 text-center py-4">
-								{lyrics.data.lines.map((line, index) => (
-									<button
-										key={`${String(line.ms)}-${String(index)}`}
-										type="button"
-										onClick={() => action.mutate({ action: "seek", position: line.ms })}
-										className={`block w-full py-1.5 rounded-chip transition-all cursor-pointer ${
-											index === activeLine
-												? "text-rose-200 font-bold text-base scale-105 bg-rose-500/10"
-												: "text-zinc-400 text-sm hover:text-white"
-										}`}
-									>
-										{line.text || "♪ ♪ ♪"}
-									</button>
-								))}
-							</div>
-						) : lyrics.data?.plain ? (
-							<pre className="whitespace-pre-wrap font-sans text-sm text-center py-4 text-zinc-300">
-								{lyrics.data.plain}
-							</pre>
-						) : (
-							<p className="text-muted-foreground text-center py-8">{t("music.live.lyricsEmpty")}</p>
-						)}
-					</div>
+				{/* Column 3: Now Playing Contextual Side Panel */}
+				<div className="lg:col-span-3">
+					<NowPlayingSidePanel
+						state={state}
+						lyrics={lyrics.data}
+						isLiked={isLiked}
+						onToggleLike={() =>
+							current &&
+							toggleLike.mutate({
+								trackId: current.uri ?? current.title,
+								title: current.title,
+								author: current.author,
+								uri: current.uri ?? "",
+								artworkUrl: current.artworkUrl,
+								length: current.length,
+								sourceName: current.sourceName,
+							})
+						}
+						onOpenLyrics={() => setTab("lyrics")}
+						onOpenQueue={() => setTab("queue")}
+					/>
 				</div>
-			) : null}
+			</div>
 
-			{tab === "likes" ? (
-				<Card>
-					{likes.data && likes.data.likes.length > 0 ? (
-						<ul className="divide-border divide-y text-sm">
-							{likes.data.likes.slice(0, 20).map((item, index) => (
-								<li key={`${item.uri}-${String(index)}`} className="flex items-center justify-between gap-2 py-2">
-									<div className="flex items-center gap-3 min-w-0 flex-1">
-										{item.artworkUrl ? (
-											<img src={item.artworkUrl} alt="" className="h-8 w-8 rounded-chip object-cover" />
-										) : null}
-										<span className="truncate text-white">
-											{item.title} — {item.author}
-										</span>
-									</div>
-									<Button
-										variant="ghost"
-										disabled={busy || (!item.uri && !item.title)}
-										onClick={() =>
-											action.mutate({
-												action: "play",
-												query: item.uri || item.title,
-												...(state.voiceChannelId ? { voiceChannelId: state.voiceChannelId } : {}),
-											})
-										}
-									>
-										{t("music.live.play")}
-									</Button>
-								</li>
-							))}
-						</ul>
-					) : (
-						<p className="text-muted-foreground text-sm text-center py-6">{t("music.live.likesEmpty")}</p>
-					)}
-				</Card>
-			) : null}
-
-			{tab === "playlists" ? (
-				<Card className="space-y-4">
-					{current ? (
-						<form
-							onSubmit={(event) => {
-								event.preventDefault();
-								const name = playlistName.trim();
-								if (!name) return;
-								addPlaylistTrack.mutate(
-									{
-										name,
-										track: {
-											trackId: currentId,
-											uri: current.uri ?? "",
-											title: current.title,
-											author: current.author,
-											artworkUrl: current.artworkUrl,
-											length: current.length,
-											sourceName: current.sourceName,
-										},
-									},
-									{ onSuccess: () => setPlaylistName("") },
-								);
-							}}
-							className="flex flex-wrap gap-2"
-						>
-							<label className="sr-only" htmlFor="music-playlist-name">
-								{t("music.live.playlistNameLabel")}
-							</label>
-							<input
-								id="music-playlist-name"
-								type="text"
-								value={playlistName}
-								onChange={(e) => setPlaylistName(e.target.value)}
-								placeholder={t("music.live.playlistPlaceholder")}
-								className="border-border bg-background min-w-[200px] flex-1 rounded-card border px-3 py-2 text-sm"
-							/>
-							<Button type="submit" disabled={addPlaylistTrack.isPending || playlistName.trim().length === 0}>
-								{t("music.live.savePlaylist")}
-							</Button>
-						</form>
-					) : null}
-
-					{playlists.data && playlists.data.playlists.length > 0 ? (
-						<ul className="divide-border divide-y text-sm">
-							{playlists.data.playlists.map((pl) => (
-								<li key={pl.name} className="flex items-center justify-between gap-2 py-2">
-									<span className="truncate font-medium text-white">
-										{t("music.live.playlistTracksCount", { name: pl.name, count: pl.tracks.length })}
-									</span>
-									<div className="flex gap-1">
-										{pl.tracks[0] ? (
-											<Button
-												variant="ghost"
-												disabled={busy}
-												onClick={() =>
-													action.mutate({
-														action: "play",
-														query: pl.tracks[0]!.url,
-														...(state.voiceChannelId ? { voiceChannelId: state.voiceChannelId } : {}),
-													})
-												}
-											>
-												{t("music.live.playFirst")}
-											</Button>
-										) : null}
-										<Button
-											variant="ghost"
-											disabled={deletePlaylist.isPending}
-											onClick={() => deletePlaylist.mutate(pl.name)}
-										>
-											{t("music.live.delete")}
-										</Button>
-									</div>
-								</li>
-							))}
-						</ul>
-					) : (
-						<p className="text-muted-foreground text-sm text-center py-6">{t("music.live.playlistsEmpty")}</p>
-					)}
-				</Card>
-			) : null}
-
-			{tab === "history" ? (
-				<Card>
-					{history.data && history.data.history.length > 0 ? (
-						<ul className="divide-border divide-y text-sm">
-							{history.data.history.slice(0, 20).map((item, index) => (
-								<li key={`${item.uri}-${String(index)}`} className="flex items-center justify-between gap-2 py-2">
-									<div className="flex items-center gap-3 min-w-0 flex-1">
-										{item.artworkUrl ? (
-											<img src={item.artworkUrl} alt="" className="h-8 w-8 rounded-chip object-cover" />
-										) : null}
-										<span className="truncate text-white">
-											{item.title} — {item.author} ({String(item.plays ?? 1)}×)
-										</span>
-									</div>
-									<Button
-										variant="ghost"
-										disabled={busy || (!item.uri && !item.title)}
-										onClick={() =>
-											action.mutate({
-												action: "play",
-												query: item.uri || item.title,
-												...(state.voiceChannelId ? { voiceChannelId: state.voiceChannelId } : {}),
-											})
-										}
-									>
-										{t("music.live.play")}
-									</Button>
-								</li>
-							))}
-						</ul>
-					) : (
-						<p className="text-muted-foreground text-sm text-center py-6">{t("music.live.historyEmpty")}</p>
-					)}
-				</Card>
-			) : null}
-
-			{tab === "nodes" ? <AudioNodesView guildId={guildId} /> : null}
-
-			<Refusal error={action.error} />
-
-			{/* Sticky Player Dock on Bottom */}
+			{/* Sticky Persistent Player Dock */}
 			<PlayerDock
 				state={state}
 				onPlayPause={() => action.mutate({ action: state.paused ? "resume" : "pause" })}
 				onSkip={() => action.mutate({ action: "skip" })}
 				onPrevious={() => action.mutate({ action: "previous" })}
-				onReplay={() => action.mutate({ action: "replay" })}
+				onReplay={() => action.mutate({ action: "seek", position: 0 })}
 				onShuffle={() => action.mutate({ action: "shuffle" })}
 				onLoop={() => action.mutate({ action: "loop", mode: nextLoopMode(state.loop) })}
-				onVolume={(percent) => action.mutate({ action: "volume", percent })}
-				onSeek={(position) => action.mutate({ action: "seek", position })}
+				onVolume={(val) => action.mutate({ action: "volume", percent: val })}
+				onSeek={(pos) => action.mutate({ action: "seek", position: pos })}
 				onFilter={(preset) => action.mutate({ action: "filter", preset })}
-				onToggleLyrics={() => setTab("lyrics")}
-				onToggleQueue={() => setTab("queue")}
+				onToggleLyrics={() => setTab(tab === "lyrics" ? "home" : "lyrics")}
+				onToggleQueue={() => setTab(tab === "queue" ? "home" : "queue")}
 				onToggleLike={() =>
 					current &&
 					toggleLike.mutate({
-						trackId: currentId,
-						uri: current.uri ?? "",
+						trackId: current.uri ?? current.title,
 						title: current.title,
 						author: current.author,
+						uri: current.uri ?? "",
 						artworkUrl: current.artworkUrl,
 						length: current.length,
 						sourceName: current.sourceName,

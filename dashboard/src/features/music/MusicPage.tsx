@@ -12,7 +12,7 @@ import {
 	Toggle,
 	Warning,
 } from "@/components/form";
-import { PageHeader, Skeleton, Summary } from "@/components/primitives";
+import { Disclosure, PageHeader, Skeleton, Summary } from "@/components/primitives";
 import { useGuildOverview } from "@/features/guild-overview/useGuildOverview";
 import { useRoles } from "@/features/levelling/useLevelling";
 import { LivePlayerCard } from "@/features/music/LivePlayerCard";
@@ -29,6 +29,7 @@ export function MusicPage(): React.JSX.Element {
 	const overview = useGuildOverview(guildId);
 	const save = useSaveMusic(guildId);
 	const [source, setSource] = useState<"state" | "roles">("state");
+	const [djMode, setDjMode] = useState(false);
 
 	usePageTitle(t("music.title"), overview.data?.name);
 
@@ -50,51 +51,61 @@ export function MusicPage(): React.JSX.Element {
 				action={<SavingIndicator state={savingStateOf(save.isPending, save.isSuccess)} />}
 			/>
 
-			<Summary>
-				{access === "off"
-					? t("music.stateOff")
-					: access === "everybody"
-						? t("music.stateEverybody")
-						: t("music.stateDjs", { count: settings.djRoleIds.length })}
-			</Summary>
+			{/* OBEY Complete 3-Column Music Studio */}
+			<LivePlayerCard
+				guildId={guildId}
+				isDjMode={djMode}
+				onToggleDjMode={() => setDjMode((prev) => !prev)}
+			/>
 
-			<LivePlayerCard guildId={guildId} />
+			{/* DJ & Server Access Management */}
+			<Disclosure label={t("music.djRoles")} defaultOpen={djMode}>
+				<div className="space-y-4">
+					<Summary>
+						{access === "off"
+							? t("music.stateOff")
+							: access === "everybody"
+								? t("music.stateEverybody")
+								: t("music.stateDjs", { count: settings.djRoleIds.length })}
+					</Summary>
 
-			<SettingRows>
-				<Toggle
-					label={t("music.enable")}
-					checked={settings.enabled}
-					disabled={save.isPending}
-					onChange={(enabled) => {
-						setSource("state");
-						save.mutate({ enabled });
-					}}
-				/>
-				{refusal("state")}
-			</SettingRows>
+					<SettingRows>
+						<Toggle
+							label={t("music.enable")}
+							checked={settings.enabled}
+							disabled={save.isPending}
+							onChange={(enabled) => {
+								setSource("state");
+								save.mutate({ enabled });
+							}}
+						/>
+						{refusal("state")}
+					</SettingRows>
 
-			<SettingRows title={t("music.djRoles")} description={t("music.djBody")}>
-				{roles.isError ? (
-					<ErrorState as="h2" error={roles.error} onRetry={() => void roles.refetch()} />
-				) : roles.isPending ? (
-					<Skeleton className="h-64 w-full" />
-				) : (
-					<RoleChecklist
-						roles={roles.data}
-						value={settings.djRoleIds}
-						label={t("music.djPick")}
-						hint={t("music.djHint")}
-						max={MUSIC_LIMITS.maxDjRoles}
-						onChange={(djRoleIds) => {
-							setSource("roles");
-							save.mutate({ djRoleIds });
-						}}
-					/>
-				)}
+					<SettingRows title={t("music.djRoles")} description={t("music.djBody")}>
+						{roles.isError ? (
+							<ErrorState as="h2" error={roles.error} onRetry={() => void roles.refetch()} />
+						) : roles.isPending ? (
+							<Skeleton className="h-64 w-full" />
+						) : (
+							<RoleChecklist
+								roles={roles.data}
+								value={settings.djRoleIds}
+								label={t("music.djPick")}
+								hint={t("music.djHint")}
+								max={MUSIC_LIMITS.maxDjRoles}
+								onChange={(djRoleIds) => {
+									setSource("roles");
+									save.mutate({ djRoleIds });
+								}}
+							/>
+						)}
 
-				{stale.length > 0 && <Warning>{t("music.staleRoles", { count: stale.length })}</Warning>}
-				{refusal("roles")}
-			</SettingRows>
+						{stale.length > 0 && <Warning>{t("music.staleRoles", { count: stale.length })}</Warning>}
+						{refusal("roles")}
+					</SettingRows>
+				</div>
+			</Disclosure>
 		</>
 	);
 }
