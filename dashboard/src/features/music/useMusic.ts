@@ -78,7 +78,7 @@ export function useMusicPlayer(
 		setRealtime("connecting");
 		const socket = io({
 			path: "/socket.io",
-			transports: ["websocket"],
+			transports: ["websocket", "polling"],
 			withCredentials: true,
 			auth: { guildId, csrf: readCsrfCookie() },
 		});

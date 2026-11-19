@@ -1,6 +1,15 @@
+import {
+	createColumnHelper,
+	createSortedRowModel,
+	flexRender,
+	rowSortingFeature,
+	sortFns,
+	tableFeatures,
+	useTable,
+} from "@tanstack/react-table";
 import { type CaseAction, CASE_LIMITS, type ModCase } from "@testify/shared";
-import { Gavel } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpDown, Gavel } from "lucide-react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import { ErrorState } from "@/app/ErrorState";
@@ -20,7 +29,6 @@ import {
 	Badge,
 	Card,
 	CARD_HEADING,
-	DividedList,
 	EmptyState,
 	PageHeader,
 	Pager,
@@ -169,15 +177,7 @@ function CaseList({ guildId }: { guildId: string }): React.JSX.Element {
 				) : results.items.length === 0 ? (
 					<EmptyState icon={<Gavel size={28} />} title={t("cases.emptyTitle")} body={t("cases.emptyBody")} />
 				) : (
-					<DividedList>
-						{results.items.map((modCase) => (
-							<CaseRow
-								key={`${String(modCase.number)}:${modCase.at}:${modCase.userId}`}
-								guildId={guildId}
-								modCase={modCase}
-							/>
-						))}
-					</DividedList>
+					<CasesTable guildId={guildId} items={results.items} />
 				)}
 
 				{list.data !== undefined && (
@@ -193,28 +193,113 @@ function CaseList({ guildId }: { guildId: string }): React.JSX.Element {
 	);
 }
 
-function CaseRow({ guildId, modCase }: { guildId: string; modCase: ModCase }): React.JSX.Element {
+const features = tableFeatures({
+	rowSortingFeature,
+	sortedRowModel: createSortedRowModel(),
+	sortFns,
+});
+const columnHelper = createColumnHelper<typeof features, ModCase>();
+
+function CasesTable({ guildId, items }: { guildId: string; items: readonly ModCase[] }): React.JSX.Element {
 	const { t } = useTranslation();
+	const data = useMemo(() => [...items], [items]);
+
+	const columns = useMemo(
+		() =>
+			columnHelper.columns([
+				columnHelper.accessor((row) => row.number ?? -1, {
+					id: "number",
+					header: () => t("cases.list"),
+					cell: ({ row }) => {
+						const modCase = row.original;
+						return (
+							<span className="font-semibold tabular-nums whitespace-nowrap">
+								{modCase.number === null ? t("cases.earlier") : t("cases.number", { number: modCase.number })}
+							</span>
+						);
+					},
+				}),
+				columnHelper.accessor("action", {
+					header: () => t("cases.action"),
+					cell: ({ row }) => <Badge>{t(ACTION_LABELS[row.original.action])}</Badge>,
+				}),
+				columnHelper.accessor("username", {
+					header: () => t("members.title"),
+					cell: ({ row }) => (
+						<Link
+							to={`/guilds/${guildId}/members/${row.original.userId}`}
+							className="hover:text-accent font-medium transition-colors duration-150"
+						>
+							{row.original.username}
+						</Link>
+					),
+				}),
+				columnHelper.accessor("reason", {
+					header: () => "Reason",
+					cell: ({ row }) => <span className="block max-w-md break-words">{row.original.reason}</span>,
+				}),
+				columnHelper.accessor("at", {
+					header: () => "Moderator & Date",
+					cell: ({ row }) => {
+						const modCase = row.original;
+						return (
+							<span className="text-muted-foreground text-xs whitespace-nowrap">
+								{t("cases.by", { name: personName(modCase.moderatorName, t), when: dateAndTime(modCase.at) })}
+								{modCase.durationMs !== null && ` · ${t("cases.for", { length: durationText(modCase.durationMs) })}`}
+							</span>
+						);
+					},
+				}),
+			]),
+		[guildId, t],
+	);
+
+	const table = useTable({
+		features,
+		data,
+		columns,
+		initialState: {
+			sorting: [],
+		},
+	});
 
 	return (
-		<li className="flex flex-col gap-1 px-4 py-3">
-			<div className="flex flex-wrap items-center gap-2">
-				<span className="text-sm font-semibold tabular-nums">
-					{modCase.number === null ? t("cases.earlier") : t("cases.number", { number: modCase.number })}
-				</span>
-				<Badge>{t(ACTION_LABELS[modCase.action])}</Badge>
-				<Link
-					to={`/guilds/${guildId}/members/${modCase.userId}`}
-					className="hover:text-accent text-sm font-medium transition-colors duration-150"
-				>
-					{modCase.username}
-				</Link>
-			</div>
-			<p className="text-sm break-words">{modCase.reason}</p>
-			<p className="text-muted-foreground text-xs">
-				{t("cases.by", { name: personName(modCase.moderatorName, t), when: dateAndTime(modCase.at) })}
-				{modCase.durationMs !== null && ` · ${t("cases.for", { length: durationText(modCase.durationMs) })}`}
-			</p>
-		</li>
+		<div className="border-border rounded-card overflow-x-auto border">
+			<table className="w-full border-collapse text-left text-sm">
+				<thead className="bg-muted/40 border-border border-b text-xs uppercase tracking-wider">
+					{table.getHeaderGroups().map((headerGroup) => (
+						<tr key={headerGroup.id}>
+							{headerGroup.headers.map((header) => (
+								<th key={header.id} scope="col" className="text-muted-foreground px-4 py-2.5 font-medium">
+									{header.column.getCanSort() ? (
+										<button
+											type="button"
+											onClick={header.column.getToggleSortingHandler()}
+											className="hover:text-foreground inline-flex items-center gap-1 transition-colors"
+										>
+											{flexRender(header.column.columnDef.header, header.getContext())}
+											<ArrowUpDown size={12} aria-hidden="true" />
+										</button>
+									) : (
+										flexRender(header.column.columnDef.header, header.getContext())
+									)}
+								</th>
+							))}
+						</tr>
+					))}
+				</thead>
+				<tbody className="divide-border divide-y">
+					{table.getRowModel().rows.map((row) => (
+						<tr key={row.id} className="hover:bg-muted/20 transition-colors">
+							{row.getAllCells().map((cell) => (
+								<td key={cell.id} className="px-4 py-3 align-top">
+									{flexRender(cell.column.columnDef.cell, cell.getContext())}
+								</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
 	);
 }

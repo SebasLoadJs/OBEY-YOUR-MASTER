@@ -8,12 +8,12 @@ import { type Env } from "@config/env";
  */
 const CSP = [
 	"default-src 'self'",
-	"img-src 'self' https://cdn.discordapp.com data:",
+	"img-src 'self' https: data: blob:",
 	"script-src 'self'",
 	// Tailwind and Radix set inline styles. A style injection cannot execute script under this policy.
 	"style-src 'self' 'unsafe-inline'",
 	"font-src 'self' data:",
-	"connect-src 'self'",
+	"connect-src 'self' ws: wss:",
 	"object-src 'none'",
 	"frame-src 'none'",
 	// Clickjacking matters here: one framed click can wipe a guild's economy.

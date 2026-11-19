@@ -24,6 +24,7 @@ const config: Config = {
 			"marked",
 			"lowlight",
 			"devlop",
+			"@tanstack",
 		].join("|")})/)`,
 	],
 	moduleNameMapper: {

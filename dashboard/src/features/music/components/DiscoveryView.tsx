@@ -1,5 +1,5 @@
-import { Heart, ListMusic, Play, Sparkles, Trash2 } from "lucide-react";
-import { useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { ChevronLeft, ChevronRight, Heart, ListMusic, Play, Sparkles, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/components/primitives";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
@@ -9,6 +9,7 @@ import {
 	useMusicLikes,
 	useMusicPlaylists,
 } from "@/features/music/useMusic";
+import { useMusicStudioStore } from "@/features/music/useMusicStudioStore";
 
 export function DiscoveryView({
 	guildId,
@@ -24,7 +25,9 @@ export function DiscoveryView({
 	const playlistsQuery = useMusicPlaylists(guildId);
 	const deletePlaylist = useDeletePlaylist(guildId);
 
-	const [section, setSection] = useState<"all" | "history" | "likes" | "playlists">("all");
+	const section = useMusicStudioStore((state) => state.discoverySection);
+	const setSection = useMusicStudioStore((state) => state.setDiscoverySection);
+	const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", dragFree: true });
 
 	const history = historyQuery.data?.history ?? [];
 	const likes = likesQuery.data?.likes ?? [];
@@ -83,6 +86,26 @@ export function DiscoveryView({
 							</p>
 							<p className="text-xs text-zinc-400">Pistas reproducidas anteriormente en este servidor</p>
 						</div>
+						{history.length > 0 && (
+							<div className="flex items-center gap-1">
+								<button
+									type="button"
+									aria-label="Anterior"
+									onClick={() => emblaApi?.scrollPrev()}
+									className="rounded-chip border border-white/10 bg-zinc-900/80 p-1.5 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
+								>
+									<ChevronLeft className="h-4 w-4" />
+								</button>
+								<button
+									type="button"
+									aria-label="Siguiente"
+									onClick={() => emblaApi?.scrollNext()}
+									className="rounded-chip border border-white/10 bg-zinc-900/80 p-1.5 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
+								>
+									<ChevronRight className="h-4 w-4" />
+								</button>
+							</div>
+						)}
 					</div>
 
 					{history.length === 0 ? (
@@ -90,44 +113,46 @@ export function DiscoveryView({
 							{t("music.live.historyEmpty", "Aún no hay historial de reproducción.")}
 						</Card>
 					) : (
-						<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-							{history.slice(0, 12).map((item, idx) => (
-								<div
-									key={idx}
-									className="group flex items-center justify-between gap-3 rounded-card border border-white/5 bg-zinc-900/50 p-2.5 hover:border-white/15 hover:bg-zinc-800/80 transition-all"
-								>
-									<div className="flex min-w-0 flex-1 items-center gap-2">
-										{item.artworkUrl ? (
-											<img
-												src={item.artworkUrl}
-												alt={item.title}
-												className="h-10 w-10 shrink-0 rounded-chip object-cover"
-											/>
-										) : (
-											<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-zinc-800 text-zinc-500">
-												<PlatformIcon source={item.sourceName} className="h-5 w-5" />
+						<div ref={emblaRef} className="overflow-hidden">
+							<div className="flex gap-3">
+								{history.slice(0, 12).map((item, idx) => (
+									<div
+										key={idx}
+										className="group flex min-w-[240px] flex-[0_0_82%] items-center justify-between gap-3 rounded-card border border-white/5 bg-zinc-900/50 p-2.5 transition-all hover:border-white/15 hover:bg-zinc-800/80 sm:flex-[0_0_46%] lg:flex-[0_0_32%]"
+									>
+										<div className="flex min-w-0 flex-1 items-center gap-2">
+											{item.artworkUrl ? (
+												<img
+													src={item.artworkUrl}
+													alt={item.title}
+													className="h-10 w-10 shrink-0 rounded-chip object-cover"
+												/>
+											) : (
+												<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-zinc-800 text-zinc-500">
+													<PlatformIcon source={item.sourceName} className="h-5 w-5" />
+												</div>
+											)}
+											<div className="min-w-0 flex-1">
+												<p className="truncate text-xs font-semibold text-white group-hover:text-rose-200">
+													{item.title}
+												</p>
+												<p className="truncate text-[11px] text-zinc-400">{item.author}</p>
 											</div>
-										)}
-										<div className="min-w-0 flex-1">
-											<p className="truncate text-xs font-semibold text-white group-hover:text-rose-200">
-												{item.title}
-											</p>
-											<p className="truncate text-[11px] text-zinc-400">{item.author}</p>
+										</div>
+
+										<div className="flex items-center gap-1 shrink-0">
+											<button
+												type="button"
+												onClick={() => onPlay(item.uri || `${item.title} ${item.author}`)}
+												title="Reproducir"
+												className="flex h-8 w-8 items-center justify-center rounded-chip bg-rose-600/80 text-white hover:bg-rose-500"
+											>
+												<Play className="h-3.5 w-3.5 fill-current" />
+											</button>
 										</div>
 									</div>
-
-									<div className="flex items-center gap-1 shrink-0">
-										<button
-											type="button"
-											onClick={() => onPlay(item.uri || `${item.title} ${item.author}`)}
-											title="Reproducir"
-											className="flex h-8 w-8 items-center justify-center rounded-chip bg-rose-600/80 text-white hover:bg-rose-500"
-										>
-											<Play className="h-3.5 w-3.5 fill-current" />
-										</button>
-									</div>
-								</div>
-							))}
+								))}
+							</div>
 						</div>
 					)}
 				</div>

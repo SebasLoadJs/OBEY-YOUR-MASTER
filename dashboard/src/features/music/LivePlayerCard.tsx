@@ -28,7 +28,7 @@ import { NowPlayingSidePanel } from "@/features/music/components/NowPlayingSideP
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import { PlayerDock } from "@/features/music/components/PlayerDock";
 import { QueueView } from "@/features/music/components/QueueView";
-import { StudioSidebar, type StudioTab } from "@/features/music/components/StudioSidebar";
+import { StudioSidebar } from "@/features/music/components/StudioSidebar";
 import { TrackSearchView } from "@/features/music/components/TrackSearchView";
 import { WaveformBars } from "@/features/music/components/WaveformBars";
 import {
@@ -43,6 +43,7 @@ import {
 	useMusicPlaylists,
 	useToggleMusicLike,
 } from "@/features/music/useMusic";
+import { useMusicStudioStore } from "@/features/music/useMusicStudioStore";
 import { ApiError } from "@/lib/api";
 
 function formatMs(ms: number): string {
@@ -75,16 +76,19 @@ const FILTER_PRESETS = [
 export function LivePlayerCard({
 	guildId,
 	guildName,
+	server,
 	isDjMode = false,
 	onToggleDjMode,
 	djSettings,
 }: {
 	guildId: string;
 	guildName?: string | undefined;
+	server?: { name: string } | undefined;
 	isDjMode?: boolean;
 	onToggleDjMode?: (() => void) | undefined;
 	djSettings?: ReactNode;
 }): React.JSX.Element {
+	const resolvedGuildName = server?.name ?? guildName;
 	const { t } = useTranslation();
 	const player = useMusicPlayer(guildId);
 	const action = useMusicAction(guildId);
@@ -94,7 +98,8 @@ export function LivePlayerCard({
 	const channels = useChannels(guildId);
 	const nodesQuery = useMusicNodes(guildId);
 
-	const [tab, setTab] = useState<StudioTab>("home");
+	const tab = useMusicStudioStore((state) => state.tab);
+	const setTab = useMusicStudioStore((state) => state.setTab);
 	const [query, setQuery] = useState("");
 	const [playlistName, setPlaylistName] = useState("");
 	const [voiceChannelId, setVoiceChannelId] = useState("");
@@ -211,7 +216,7 @@ export function LivePlayerCard({
 				{/* Left Rail: Studio Navigation */}
 				<StudioSidebar
 					guildId={guildId}
-					guildName={guildName}
+					guildName={resolvedGuildName}
 					activeTab={tab}
 					onSelectTab={setTab}
 					queueLength={state.queueTotal}

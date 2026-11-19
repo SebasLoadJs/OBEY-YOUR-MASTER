@@ -98,7 +98,7 @@ export function MusicPage(): React.JSX.Element {
 	return (
 		<LivePlayerCard
 			guildId={guildId}
-			guildName={overview.data?.name}
+			server={overview.data}
 			isDjMode={djMode}
 			onToggleDjMode={() => setDjMode((prev) => !prev)}
 			djSettings={djSettings}

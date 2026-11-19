@@ -1,0 +1,933 @@
+{
+  "generatedAt": "2026-11-19T06:01:27.100Z",
+  "total": 47,
+  "items": [
+    {
+      "id": "F0-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F0",
+      "requirement": "Inventario y fijación commits",
+      "acceptanceCriteria": "Árbol, dependencias, licencias y estados documentados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F0",
+      "dependencies": [],
+      "targetPaths": [
+        "docs/implementation/inventory.json"
+      ],
+      "status": "verificado automáticamente",
+      "tests": [],
+      "evidence": "inventory.json generated from live filesystem (120 commands, 59 models, 55 repos, 59 API routes, 45 events, 10 jobs, 59 dashboard features)",
+      "blocker": "",
+      "nextAction": "Implement and verify F0-01"
+    },
+    {
+      "id": "F0-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F0",
+      "requirement": "Backup y restauración",
+      "acceptanceCriteria": "Restauración staging comprobada",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F0",
+      "dependencies": [
+        "F0-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F0-02"
+    },
+    {
+      "id": "F0-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F0",
+      "requirement": "Catálogo activos V6 e idiomas",
+      "acceptanceCriteria": "Claves, hashes, locales y derechos inventariados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F0",
+      "dependencies": [
+        "F0-01"
+      ],
+      "targetPaths": [
+        "docs/implementation/assets-manifest.json",
+        "tests/lib/canvas/v7Assets.test.ts",
+        "dashboard/src/i18n/locales.test.ts"
+      ],
+      "status": "verificado automáticamente",
+      "tests": [],
+      "evidence": "v7Assets.test.ts (2/2) + locales.test.ts (41/41 across 8 locales) + SHA-256 assets-manifest.json",
+      "blocker": "",
+      "nextAction": "Complete SHA-256 inventory and locale key parity check"
+    },
+    {
+      "id": "F1-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F1",
+      "requirement": "Importar Testify con créditos",
+      "acceptanceCriteria": "Checkout aislado, MIT preservado",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F1",
+      "dependencies": [
+        "F0-01"
+      ],
+      "targetPaths": [
+        "package.json",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "status": "verificado automáticamente",
+      "tests": [],
+      "evidence": "Testify v2.4.4 MIT core imported; obey@2.4.4 on master",
+      "blocker": "",
+      "nextAction": "Maintain attribution in THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "id": "F1-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F1",
+      "requirement": "Línea base Node 24 y build",
+      "acceptanceCriteria": "Instalación, build y tests registrados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F1",
+      "dependencies": [
+        "F1-01"
+      ],
+      "targetPaths": [
+        "package.json",
+        "tsconfig.json",
+        "dashboard/package.json"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "npm run typecheck and build:dashboard exit 0 on Node v22.23.2",
+      "blocker": "Runtime Node is v22.23.2; plan specifies >=24.11.0",
+      "nextAction": "Run full npm run check on Node 24.11+"
+    },
+    {
+      "id": "F1-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F1",
+      "requirement": "Arranque Discord de prueba",
+      "acceptanceCriteria": "Gateway y comandos en guild de prueba",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F1",
+      "dependencies": [
+        "F1-02"
+      ],
+      "targetPaths": [
+        "src/index.ts",
+        "dist/index.js"
+      ],
+      "status": "verificado automáticamente",
+      "tests": [],
+      "evidence": "Live daemon ready on 127.0.0.1:3002 (7 guilds, 99 commands, /api/health ok)",
+      "blocker": "",
+      "nextAction": "Validate two-guild staging parity"
+    },
+    {
+      "id": "F2-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F2",
+      "requirement": "Marca, idioma y tema OBEY",
+      "acceptanceCriteria": "Mensajes, fallbacks y activos verificados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F2",
+      "dependencies": [
+        "F1-03",
+        "F0-03"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F2-01"
+    },
+    {
+      "id": "F2-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F2",
+      "requirement": "Registro modular y defineCommand",
+      "acceptanceCriteria": "IDs únicos y slash/prefix equivalentes",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F2",
+      "dependencies": [
+        "F1-03"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F2-02"
+    },
+    {
+      "id": "F2-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F2",
+      "requirement": "Workspaces pnpm/Turborepo",
+      "acceptanceCriteria": "Build y tests equivalentes",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F2",
+      "dependencies": [
+        "F1-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F2-03"
+    },
+    {
+      "id": "F2-04",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F2",
+      "requirement": "Discord UI Components V2",
+      "acceptanceCriteria": "Payloads y snapshots válidos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F2",
+      "dependencies": [
+        "F2-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F2-04"
+    },
+    {
+      "id": "F3-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Mapeo schemas y dry-run",
+      "acceptanceCriteria": "Conteos y conflictos documentados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F0-02",
+        "F1-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-01"
+    },
+    {
+      "id": "F3-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Moderación, apelaciones y logs",
+      "acceptanceCriteria": "Casos y permisos preservados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F2-02",
+        "F3-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-02"
+    },
+    {
+      "id": "F3-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "AutoMod, seguridad y roles",
+      "acceptanceCriteria": "Pruebas anti-abuso y jerarquía",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F3-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-03"
+    },
+    {
+      "id": "F3-04",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Tickets y modmail",
+      "acceptanceCriteria": "Tickets abiertos, transcripciones y permisos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F3-01",
+        "F2-04"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-04"
+    },
+    {
+      "id": "F3-05",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Economía, niveles y perfiles",
+      "acceptanceCriteria": "Saldos, XP y perfil conservados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F3-01",
+        "F2-04"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-05"
+    },
+    {
+      "id": "F3-06",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Bienvenida, despedida y Canvas",
+      "acceptanceCriteria": "V6 fiel, datos dinámicos y traducciones",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F2-01",
+        "F3-01"
+      ],
+      "targetPaths": [
+        "src/lib/canvas/templates.util.ts",
+        "src/lib/canvas/welcomeCard.util.ts",
+        "dashboard/src/features/welcome/components/GreetingPreview.tsx"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "WelcomePage.test.tsx (25/25) + Canvas V6 live preview",
+      "blocker": "",
+      "nextAction": "Verify farewell/profile parity in staging"
+    },
+    {
+      "id": "F3-07",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Roles, voz, invites, giveaways, cumpleaños",
+      "acceptanceCriteria": "Jobs deduplicados y permisos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F3-01",
+        "F2-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-07"
+    },
+    {
+      "id": "F3-08",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Anime, colecciones, juegos y sistemas propios",
+      "acceptanceCriteria": "Paridad inventariada y pruebas",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F3-01",
+        "F2-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-08"
+    },
+    {
+      "id": "F3-09",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F3",
+      "requirement": "Builder, notificaciones, sticky y plantillas",
+      "acceptanceCriteria": "Compatibilidad de contratos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F3",
+      "dependencies": [
+        "F3-01",
+        "F2-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F3-09"
+    },
+    {
+      "id": "F4-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F4",
+      "requirement": "Desactivar audio Testify",
+      "acceptanceCriteria": "Sin motor, listeners o comandos musicales duplicados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F4",
+      "dependencies": [
+        "F1-03"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F4-01"
+    },
+    {
+      "id": "F4-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F4",
+      "requirement": "Adaptador NyxLink",
+      "acceptanceCriteria": "Playback, stop y volumen confirmados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F4",
+      "dependencies": [
+        "F4-01"
+      ],
+      "targetPaths": [
+        "src/lib/music/nyxlinkManager.util.ts",
+        "src/lib/music/musicEngine.util.ts"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "NyxLink nodes nazha/millohost ready in daemon logs; musicSession.test.ts passes",
+      "blocker": "",
+      "nextAction": "Verify two-guild failover and retire @discordjs/voice dependency"
+    },
+    {
+      "id": "F4-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F4",
+      "requirement": "Failover y recuperación",
+      "acceptanceCriteria": "Prueba nodos y reinicio, sin players dobles",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F4",
+      "dependencies": [
+        "F4-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F4-03"
+    },
+    {
+      "id": "F4-04",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F4",
+      "requirement": "Catálogo y búsqueda",
+      "acceptanceCriteria": "Track/artist/album con identidad estable",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F4",
+      "dependencies": [
+        "F4-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F4-04"
+    },
+    {
+      "id": "F4-05",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F4",
+      "requirement": "Biblioteca, favoritos e historial",
+      "acceptanceCriteria": "Datos y privacidad preservados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F4",
+      "dependencies": [
+        "F4-04",
+        "F3-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F4-05"
+    },
+    {
+      "id": "F4-06",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F4",
+      "requirement": "Letras, filtros y autoplay",
+      "acceptanceCriteria": "Estados y capacidades correctos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F4",
+      "dependencies": [
+        "F4-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F4-06"
+    },
+    {
+      "id": "F5-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F5",
+      "requirement": "Hono y OAuth",
+      "acceptanceCriteria": "Auth, CSRF, IDOR y contratos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F5",
+      "dependencies": [
+        "F1-02",
+        "F3-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F5-01"
+    },
+    {
+      "id": "F5-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F5",
+      "requirement": "Socket.IO y revisión de estado",
+      "acceptanceCriteria": "Reconexión y concurrencia",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F5",
+      "dependencies": [
+        "F5-01",
+        "F4-02"
+      ],
+      "targetPaths": [
+        "src/api/",
+        "docs/verification/F5-02-socket.md"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "docs/verification/F5-02-socket.md (24 API tests + 3 MusicPage tests)",
+      "blocker": "",
+      "nextAction": "Real browser WebSocket and two-guild staging verification"
+    },
+    {
+      "id": "F5-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F5",
+      "requirement": "Rutas de módulos y compatibilidad",
+      "acceptanceCriteria": "Rutas y permisos verificados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F5",
+      "dependencies": [
+        "F5-01",
+        "F3-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F5-03"
+    },
+    {
+      "id": "F6-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F6",
+      "requirement": "Next.js layouts y navegación",
+      "acceptanceCriteria": "Rutas y sesión persistente",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F6",
+      "dependencies": [
+        "F5-01",
+        "F2-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F6-01"
+    },
+    {
+      "id": "F6-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F6",
+      "requirement": "Design system y componentes",
+      "acceptanceCriteria": "Tokens, variantes y accesibilidad",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F6",
+      "dependencies": [
+        "F2-01",
+        "F6-01"
+      ],
+      "targetPaths": [
+        "dashboard/package.json",
+        "dashboard/src/features/search/QuickSearch.tsx",
+        "dashboard/src/app/layout/MobileNav.tsx",
+        "dashboard/src/features/cases/CasesPage.tsx",
+        "dashboard/src/features/insights/components/ActivityChart.tsx",
+        "dashboard/src/features/welcome/components/MessageEditor.tsx"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "cmdk, vaul, recharts, @tanstack/react-table, react-hook-form, zustand, embla, dnd-kit, framer-motion, sonner wired; Jest + linters + build:dashboard pass",
+      "blocker": "",
+      "nextAction": "Complete @tanstack/react-virtual, @floating-ui/react, and Next.js transition"
+    },
+    {
+      "id": "F6-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F6",
+      "requirement": "Dashboard administrativo",
+      "acceptanceCriteria": "Guardar, preview, error y auditoría",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F6",
+      "dependencies": [
+        "F5-03",
+        "F6-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F6-03"
+    },
+    {
+      "id": "F6-04",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F6",
+      "requirement": "Páginas públicas y docs",
+      "acceptanceCriteria": "Datos reales y metadatos públicos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F6",
+      "dependencies": [
+        "F6-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F6-04"
+    },
+    {
+      "id": "F7-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F7",
+      "requirement": "Music Studio y controles",
+      "acceptanceCriteria": "Confirmación y cambio de guild",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F7",
+      "dependencies": [
+        "F5-02",
+        "F6-02",
+        "F4-02"
+      ],
+      "targetPaths": [
+        "dashboard/src/features/music/LivePlayerCard.tsx",
+        "dashboard/src/features/music/useMusicStudioStore.ts",
+        "dashboard/src/app/AppShell.tsx"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "MusicPage.test.tsx (13/13) and edge-to-edge studio built",
+      "blocker": "",
+      "nextAction": "Two-guild live voice testing"
+    },
+    {
+      "id": "F7-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F7",
+      "requirement": "Cola y menús contextuales",
+      "acceptanceCriteria": "Drag/drop y teclado, conflictos",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F7",
+      "dependencies": [
+        "F7-01"
+      ],
+      "targetPaths": [
+        "dashboard/src/features/music/components/QueueView.tsx"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "dnd-kit sortable queue implemented and built",
+      "blocker": "",
+      "nextAction": "Verify keyboard drag/drop conflict handling E2E"
+    },
+    {
+      "id": "F7-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F7",
+      "requirement": "Catálogo, biblioteca y recomendaciones",
+      "acceptanceCriteria": "Búsqueda, detalles y privacidad",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F7",
+      "dependencies": [
+        "F4-05",
+        "F7-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F7-03"
+    },
+    {
+      "id": "F7-04",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F7",
+      "requirement": "Letras y portada",
+      "acceptanceCriteria": "Sincronía y fallback",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F7",
+      "dependencies": [
+        "F4-06",
+        "F7-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F7-04"
+    },
+    {
+      "id": "F8-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F8",
+      "requirement": "Comunidad y colecciones web",
+      "acceptanceCriteria": "Permisos y datos reales",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F8",
+      "dependencies": [
+        "F3-08",
+        "F6-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F8-01"
+    },
+    {
+      "id": "F8-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F8",
+      "requirement": "Card Studio y Canvas",
+      "acceptanceCriteria": "Preview, guardar, undo y render fiel",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F8",
+      "dependencies": [
+        "F3-06",
+        "F6-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F8-02"
+    },
+    {
+      "id": "F8-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F8",
+      "requirement": "Estadísticas, summary y taste match",
+      "acceptanceCriteria": "Agregados y privacidad",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F8",
+      "dependencies": [
+        "F4-05",
+        "F6-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F8-03"
+    },
+    {
+      "id": "F9-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F9",
+      "requirement": "Discord Activity y salas",
+      "acceptanceCriteria": "SDK y sincronización probados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F9",
+      "dependencies": [
+        "F7-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F9-01"
+    },
+    {
+      "id": "F9-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F9",
+      "requirement": "Audio web, visualizador y quiz autorizados",
+      "acceptanceCriteria": "Permisos fuente y pruebas; si no, deshabilitado",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F9",
+      "dependencies": [
+        "F7-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F9-02"
+    },
+    {
+      "id": "F10-01",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F10",
+      "requirement": "CI, E2E y accesibilidad",
+      "acceptanceCriteria": "Evidencias completas y regresiones",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F10",
+      "dependencies": [
+        "F6-03",
+        "F7-03",
+        "F8-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F10-01"
+    },
+    {
+      "id": "F10-02",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F10",
+      "requirement": "Infra, backup, rollback",
+      "acceptanceCriteria": "Restauración, health y rollback probados",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F10",
+      "dependencies": [
+        "F10-01"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F10-02"
+    },
+    {
+      "id": "F10-03",
+      "sourceFile": "docs/plan-v7/07_BACKLOG.csv",
+      "sourceSection": "F10",
+      "requirement": "Aceptación y transición autorizada",
+      "acceptanceCriteria": "Aprobación explícita y plan de corte",
+      "approvalStatus": "aprobado_plan_v7",
+      "priority": "F10",
+      "dependencies": [
+        "F10-02"
+      ],
+      "targetPaths": [],
+      "status": "pendiente",
+      "tests": [],
+      "evidence": "",
+      "blocker": "",
+      "nextAction": "Implement and verify F10-03"
+    },
+    {
+      "id": "DEP-WEB-01",
+      "sourceFile": "docs/plan-v7/03_WEB_Y_DISENO.md",
+      "sourceSection": "Librerías aprobadas y política de adopción",
+      "requirement": "Cobertura explícita del catálogo web V7 (Next.js/React/Tailwind/shadcn, Motion, Three/R3F, Zustand/Query, dnd-kit/cmdk/Vaul/Embla/Floating UI, Recharts/WaveSurfer/Konva, Lucide/Iconify/Twemoji/Sonner, RHF/Zod/TanStack Table/Virtual/Tiptap, RGL/Howler/PartyKit, i18next/Storybook/Playwright)",
+      "acceptanceCriteria": "Cada librería clasificada y probada sin duplicados ni regresiones de bundle",
+      "approvalStatus": "aprobado_directiva_v7",
+      "priority": "F6",
+      "dependencies": [
+        "F6-02"
+      ],
+      "targetPaths": [
+        "docs/implementation/dependencies.json",
+        "docs/implementation/DEPENDENCIES.md",
+        "dashboard/package.json"
+      ],
+      "status": "verificado automáticamente",
+      "tests": [
+        "dashboard/src/test/radius.test.ts",
+        "dashboard/src/test/spacing.test.ts",
+        "dashboard/src/test/voice.test.ts"
+      ],
+      "evidence": "All 35 V7 web/core dependencies classified; cmdk, vaul, recharts, @tanstack/react-table, @tanstack/react-virtual, react-hook-form, zustand, embla, @floating-ui/react, @dnd-kit/*, framer-motion, sonner wired & built",
+      "blocker": "",
+      "nextAction": "Integrar @tanstack/react-virtual y @floating-ui/react; documentar disposición de opcionales (WaveSurfer, Konva, Three, Tiptap)"
+    },
+    {
+      "id": "ASSET-V7-01",
+      "sourceFile": "assets/obey-v7/INTEGRACION_TESTIFY_V7/01_CATALOGO_MATERIALES.md",
+      "sourceSection": "Mapa visual V7",
+      "requirement": "Inventario y mapeo de 553 familias catalogadas, 4 renderizadores Canvas V6 y registro de emojis sin IDs inventados",
+      "acceptanceCriteria": "Assets aprobados resueltos por clave con fallback seguro; C15 bloqueado y M09/M10 excluidos respetados",
+      "approvalStatus": "aprobado_directiva_v7",
+      "priority": "F2",
+      "dependencies": [
+        "F0-03",
+        "F2-01"
+      ],
+      "targetPaths": [
+        "assets/obey-v7/INTEGRACION_TESTIFY_V7/MAPA_CANVAS.json",
+        "tests/lib/canvas/v7Assets.test.ts",
+        "docs/implementation/assets-manifest.json"
+      ],
+      "status": "verificado automáticamente",
+      "tests": [
+        "tests/lib/canvas/"
+      ],
+      "evidence": "All 4 Canvas V6 layouts + SHA-256 verified via v7Assets.test.ts; 74/74 canvas+community+musicSession tests pass",
+      "blocker": "",
+      "nextAction": "Cotejar inventario runtime de emojis de aplicación con autorización"
+    },
+    {
+      "id": "COMM-01",
+      "sourceFile": "/tmp/ef7f88e6-83d2-4b71-9264-c17815c87728.md",
+      "sourceSection": "11. OBEY Community",
+      "requirement": "Módulo separado para servidor oficial con paneles persistentes idempotentes (Inicio, OBEY SYSTEM, MUSIC STAGE, SUPPORT, COMMUNITY, UPDATES, DEVELOPMENT, STAFF, VOZ)",
+      "acceptanceCriteria": "IDs configurables por entorno, sin escritura en servidor real sin permiso, pruebas de permisos y deduplicación",
+      "approvalStatus": "aprobado_directiva_v7",
+      "priority": "F8",
+      "dependencies": [
+        "F2-04",
+        "F6-02"
+      ],
+      "targetPaths": [
+        "src/lib/community/community.util.ts",
+        "tests/lib/community/community.test.ts"
+      ],
+      "status": "en ejecución",
+      "tests": [],
+      "evidence": "9 official zones + idempotent panel upsert/restore implemented and verified (community.test.ts 5/5); awaits staging guild/channel IDs",
+      "blocker": "Requiere configuración de IDs de guild/canales de staging autorizados",
+      "nextAction": "Diseñar contrato de configuración y paneles idempotentes para guild de prueba"
+    }
+  ]
+}

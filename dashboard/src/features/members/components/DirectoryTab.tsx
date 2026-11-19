@@ -1,3 +1,4 @@
+import { useVirtualizer } from "@tanstack/react-virtual";
 import {
 	DIRECTORY_JOINED,
 	DIRECTORY_KINDS,
@@ -6,7 +7,7 @@ import {
 	type DirectoryRow,
 } from "@testify/shared";
 import { ChevronLeft, ChevronRight, Users } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { ErrorState } from "@/app/ErrorState";
@@ -18,7 +19,6 @@ import {
 	Badge,
 	Button,
 	Card,
-	DividedList,
 	EmptyState,
 	SegmentedControl,
 	Skeleton,
@@ -243,32 +243,26 @@ export function DirectoryTab({ guildId }: { guildId: string }): React.JSX.Elemen
 				<EmptyState icon={<Users size={28} />} title={t("directory.noneTitle")} body={t("directory.noneBody")} />
 			) : (
 				<Card padding="none">
-					<DividedList aria-label={t("directory.listLabel")}>
-						{results.rows.map((row) => (
-							<MemberRow
-								key={row.userId}
-								guildId={guildId}
-								row={row}
-								page={results}
-								ticked={selected.has(row.userId)}
-								onTick={() => {
-									setSelected((current) => toggled(current, row));
-								}}
-								open={open === row.userId}
-								onOpen={() => {
-									setOpen((current) => (current === row.userId ? null : row.userId));
-									if (acting?.from === row.userId) setActing(null);
-								}}
-								acting={acting?.from === row.userId ? acting.action : null}
-								onAct={(action) => {
-									setActing({ action, targets: [row], from: row.userId });
-								}}
-								onClose={() => {
-									setActing(null);
-								}}
-							/>
-						))}
-					</DividedList>
+					<VirtualizedMemberList
+						guildId={guildId}
+						results={results}
+						selected={selected}
+						open={open}
+						acting={acting}
+						onTick={(row) => {
+							setSelected((current) => toggled(current, row));
+						}}
+						onOpen={(row) => {
+							setOpen((current) => (current === row.userId ? null : row.userId));
+							if (acting?.from === row.userId) setActing(null);
+						}}
+						onAct={(row, action) => {
+							setActing({ action, targets: [row], from: row.userId });
+						}}
+						onClose={() => {
+							setActing(null);
+						}}
+					/>
 				</Card>
 			)}
 
@@ -342,6 +336,98 @@ function BulkBar({
 	);
 }
 
+function VirtualizedMemberList({
+	guildId,
+	results,
+	selected,
+	open,
+	acting,
+	onTick,
+	onOpen,
+	onAct,
+	onClose,
+}: {
+	guildId: string;
+	results: DirectoryPage;
+	selected: Map<string, DirectoryRow>;
+	open: string | null;
+	acting: Acting | null;
+	onTick: (row: DirectoryRow) => void;
+	onOpen: (row: DirectoryRow) => void;
+	onAct: (row: DirectoryRow, action: MemberAction) => void;
+	onClose: () => void;
+}): React.JSX.Element {
+	const { t } = useTranslation();
+	const scrollRef = useRef<HTMLDivElement>(null);
+	const virtualizer = useVirtualizer({
+		count: results.rows.length,
+		getScrollElement: () => scrollRef.current,
+		estimateSize: () => 84,
+		overscan: 6,
+		initialRect: { width: 800, height: 600 },
+		observeElementRect: (instance, cb) => {
+			const el = instance.scrollElement;
+			if (el === null) {
+				cb({ width: 800, height: 600 });
+				return;
+			}
+			const measure = (): void => {
+				const rect = el.getBoundingClientRect();
+				cb(rect.height > 0 ? { width: rect.width, height: rect.height } : { width: 800, height: 600 });
+			};
+			measure();
+			const observer = new ResizeObserver(measure);
+			observer.observe(el);
+			return () => {
+				observer.disconnect();
+			};
+		},
+	});
+
+	return (
+		<div ref={scrollRef} className="max-h-[68vh] overflow-y-auto">
+			<ul
+				aria-label={t("directory.listLabel")}
+				className="divide-border relative divide-y"
+				style={{ height: `${String(virtualizer.getTotalSize())}px` }}
+			>
+				{virtualizer.getVirtualItems().map((item) => {
+					const row = results.rows[item.index];
+					if (row === undefined) return null;
+					return (
+						<li
+							key={row.userId}
+							ref={virtualizer.measureElement}
+							data-index={item.index}
+							className="border-border absolute top-0 left-0 w-full border-b"
+							style={{ transform: `translateY(${String(item.start)}px)` }}
+						>
+							<MemberRow
+								guildId={guildId}
+								row={row}
+								page={results}
+								ticked={selected.has(row.userId)}
+								onTick={() => {
+									onTick(row);
+								}}
+								open={open === row.userId}
+								onOpen={() => {
+									onOpen(row);
+								}}
+								acting={acting?.from === row.userId ? acting.action : null}
+								onAct={(action) => {
+									onAct(row, action);
+								}}
+								onClose={onClose}
+							/>
+						</li>
+					);
+				})}
+			</ul>
+		</div>
+	);
+}
+
 function MemberRow({
 	guildId,
 	row,
@@ -371,7 +457,7 @@ function MemberRow({
 	const panel = `member-actions-${row.userId}`;
 
 	return (
-		<li className="flex flex-col gap-3 px-4 py-3">
+		<div className="flex flex-col gap-3 px-4 py-3">
 			<div className="flex items-start gap-3">
 				{selectable(page) && (
 					<input
@@ -453,7 +539,7 @@ function MemberRow({
 					)}
 				</div>
 			)}
-		</li>
+		</div>
 	);
 }
 

@@ -11,6 +11,7 @@ import { useBot } from "@/features/auth/useBot";
 import { useMe } from "@/features/auth/useMe";
 import { withoutSwitchedOff } from "@/features/docs/commandList.utils";
 import { Composer } from "@/features/site/components/Composer";
+import { PlatformShowcase } from "@/features/site/components/PlatformShowcase";
 import { paletteFrom } from "@/features/site/composer.utils";
 import { FEATURES, SELF_HOST_STEPS } from "@/features/site/landing.content";
 import { useFeaturesOff } from "@/features/site/useFeaturesOff";
@@ -85,6 +86,8 @@ export function LandingPage(): React.JSX.Element {
 
 				<Composer palette={palette} featuresOff={featuresOff} />
 			</section>
+
+			<PlatformShowcase />
 
 			<section aria-labelledby="landing-features" className="flex flex-col gap-6 py-10">
 				<h2 id="landing-features" className={SECTION_TITLE}>

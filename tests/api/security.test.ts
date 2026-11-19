@@ -80,10 +80,11 @@ describe("security headers", () => {
 		expect(headers.get("cache-control")).toBe("no-store");
 	});
 
-	it("allows Discord's CDN for avatars and nothing else for images", async () => {
+	it("allows HTTPS artwork for music covers and WebSocket connections while blocking unsafe sources", async () => {
 		const csp = (await apiFor().request("/api/health")).headers.get("content-security-policy") ?? "";
 
-		expect(csp).toContain("img-src 'self' https://cdn.discordapp.com data:");
+		expect(csp).toContain("img-src 'self' https: data: blob:");
+		expect(csp).toContain("connect-src 'self' ws: wss:");
 		expect(csp).toContain("base-uri 'none'");
 		expect(csp).toContain("object-src 'none'");
 	});

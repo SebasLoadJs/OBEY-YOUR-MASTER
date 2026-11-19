@@ -1,4 +1,4 @@
-# AGENTS.md — working on Testify
+# AGENTS.md — working on OBEY (Testify v2.4.4 core)
 
 Everything needed to work on this repo: how the bot is built, how to run and test it, the conventions, and the
 rules that have been agreed over time. Read this first. It is written so that anyone — a person or a coding agent —
@@ -6,8 +6,10 @@ arriving with no memory of previous sessions can make a correct change and commi
 here, so every agent reads the same rules.
 
 > [!IMPORTANT]
-> Two companion documents, both authoritative in their own area:
+> Companion documents, authoritative in their own area:
 >
+> - [`docs/plan-v7/README.md`](docs/plan-v7/README.md) & [`docs/implementation/REQUIREMENTS.md`](docs/implementation/REQUIREMENTS.md) — OBEY V7 master plan, 44-task backlog (`docs/plan-v7/07_BACKLOG.csv`), and live traceability matrix (`docs/implementation/requirements.json`).
+> - [`assets/obey-v7/INTEGRACION_TESTIFY_V7/README.md`](assets/obey-v7/INTEGRACION_TESTIFY_V7/README.md) — visual asset catalog, command/interaction maps, and Canvas V6 contracts.
 > - [`docs/dashboard/guide.md`](docs/dashboard/guide.md) — the dashboard's practical detail: its layout, the edits
 >   a new screen takes, its components and how a screen is checked. [§24](#24-the-dashboard) wins where they overlap.
 > - [`docs/commands.md`](docs/commands.md) — the command list. **Generated. Never hand-edit it**; run
@@ -46,8 +48,7 @@ here, so every agent reads the same rules.
 
 ## 1. What this project is
 
-**Testify v2** — a multi-purpose Discord bot, written as a full TypeScript rewrite of the original JavaScript
-bot. discord.js v14, MongoDB via Mongoose, Node ≥ 24.11.
+**OBEY** (`obey@2.4.4`) — a multi-purpose Discord bot and web dashboard built on the **Testify v2.4.4** TypeScript core (MIT, Kkermit), using discord.js v14, Hono 4, Socket.IO, MongoDB via Mongoose, NyxLink audio (`MUSIC_NODES_JSON` / Lavalink / NodeLink), and React 19 + Tailwind CSS v4. Node ≥ 24.11 target (`npm` workspaces currently active in `package.json`; pnpm/Turborepo transition tracked in `F2-03`).
 
 The defining architectural decision: **one command object serves both the slash and the prefix surface.** The
 original had two near-duplicate implementations of every command; here a command is written once against the

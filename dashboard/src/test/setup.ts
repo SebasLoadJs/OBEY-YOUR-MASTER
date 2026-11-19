@@ -42,6 +42,19 @@ globalThis.ResizeObserver = class {
 };
 
 Element.prototype.scrollIntoView = jest.fn();
+Element.prototype.setPointerCapture = jest.fn();
+Element.prototype.releasePointerCapture = jest.fn();
+Element.prototype.hasPointerCapture = jest.fn().mockReturnValue(false);
+
+// jsdom returns "" for `getComputedStyle(el).transform` instead of the spec's "none", which crashes vaul's `getTranslate`.
+const originalGetComputedStyle = window.getComputedStyle.bind(window);
+window.getComputedStyle = (element, pseudoElt) => {
+	const style = originalGetComputedStyle(element, pseudoElt);
+	if (style.transform === "") {
+		Object.defineProperty(style, "transform", { value: "none", configurable: true });
+	}
+	return style;
+};
 
 // Node's fetch demands an absolute URL where a browser resolves against the document, so the harness supplies the origin.
 const nodeFetch = globalThis.fetch;
