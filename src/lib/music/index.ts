@@ -27,3 +27,4 @@ export * from "./musicLyrics.util";
 export * from "./musicLyricsView.util";
 export * from "./musicSessionPersistence.util";
 export * from "./musicSnapshot.util";
+export * from "./sponsorBlock.util";

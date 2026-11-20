@@ -74,13 +74,13 @@ export function DiscoveryView({
 
 			{/* Quick Picks Strip (Spotify / Beatra style) */}
 			{section === "all" && quickPicks.length > 0 && (
-				<div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 					{quickPicks.map((item, idx) => (
 						<button
 							key={`qp-${idx}`}
 							type="button"
 							onClick={() => onPlay(item.uri || `${item.title} ${item.author}`)}
-							className="group flex items-center gap-3 overflow-hidden rounded-lg bg-white/[0.05] pr-3 text-left transition hover:bg-white/[0.11]"
+							className="group flex items-center gap-3 overflow-hidden rounded-field bg-white/[0.05] pr-3 text-left transition hover:bg-white/[0.11]"
 						>
 							{item.artworkUrl ? (
 								<img src={item.artworkUrl} alt={item.title} className="h-12 w-12 shrink-0 object-cover" />
@@ -138,13 +138,13 @@ export function DiscoveryView({
 						<Card className="py-8 text-center text-xs text-zinc-500">{t("music.live.historyEmpty")}</Card>
 					) : (
 						<div ref={emblaRef} className="overflow-hidden">
-							<div className="flex gap-3.5">
+							<div className="flex gap-3">
 								{history.slice(0, 12).map((item, idx) => (
 									<div
 										key={idx}
-										className="group flex min-w-[160px] flex-[0_0_46%] flex-col rounded-xl bg-white/[0.03] p-3 transition hover:bg-white/[0.08] sm:flex-[0_0_28%] lg:flex-[0_0_20%]"
+										className="group flex min-w-[160px] flex-[0_0_46%] flex-col rounded-card bg-white/[0.03] p-3 transition hover:bg-white/[0.08] sm:flex-[0_0_28%] lg:flex-[0_0_20%]"
 									>
-										<div className="relative aspect-square w-full overflow-hidden rounded-lg bg-zinc-800 shadow-lg">
+										<div className="relative aspect-square w-full overflow-hidden rounded-field bg-zinc-800 shadow-lg">
 											{item.artworkUrl ? (
 												<img
 													src={item.artworkUrl}
@@ -178,12 +178,14 @@ export function DiscoveryView({
 			{/* User Liked Tracks Section — Spotify Tracklist Table (only in dedicated Likes tab) */}
 			{section === "likes" && (
 				<div className="space-y-4">
-					<div className="flex flex-wrap items-end gap-5 rounded-2xl bg-gradient-to-br from-rose-600/35 via-fuchsia-900/25 to-zinc-900/40 p-6 ring-1 ring-white/10">
-						<div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-fuchsia-600 shadow-2xl">
+					<div className="flex flex-wrap items-end gap-4 rounded-tile bg-gradient-to-br from-rose-600/35 via-fuchsia-900/25 to-zinc-900/40 p-6 ring-1 ring-white/10">
+						<div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-card bg-gradient-to-br from-rose-500 to-fuchsia-600 shadow-2xl">
 							<Heart className="h-10 w-10 fill-white text-white" />
 						</div>
 						<div className="min-w-0 flex-1">
-							<p className="text-[11px] font-bold uppercase tracking-widest text-rose-200/90">Biblioteca</p>
+							<p className="text-[11px] font-bold uppercase tracking-widest text-rose-200/90">
+								{t("studio.discovery.library")}
+							</p>
 							<h3 className="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
 								{t("studio.discovery.likedTitle")}
 							</h3>
@@ -209,11 +211,11 @@ export function DiscoveryView({
 					{likes.length === 0 ? (
 						<Card className="py-10 text-center text-xs text-zinc-500">{t("music.live.likesEmpty")}</Card>
 					) : (
-						<div className="overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.02]">
+						<div className="overflow-hidden rounded-card border border-white/[0.06] bg-white/[0.02]">
 							<div className="grid grid-cols-[36px_1fr_auto] items-center gap-3 border-b border-white/[0.06] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
 								<span className="text-center">#</span>
-								<span>Título</span>
-								<span className="pr-2">Acciones</span>
+								<span>{t("studio.discovery.titleColumn")}</span>
+								<span className="pr-2">{t("studio.discovery.actions")}</span>
 							</div>
 							<div className="divide-y divide-white/[0.04]">
 								{likes.map((item, idx) => (
@@ -236,10 +238,10 @@ export function DiscoveryView({
 												<img
 													src={item.artworkUrl}
 													alt={item.title}
-													className="h-10 w-10 shrink-0 rounded-md object-cover"
+													className="h-10 w-10 shrink-0 rounded-chip object-cover"
 												/>
 											) : (
-												<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-800 text-zinc-500">
+												<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-zinc-800 text-zinc-500">
 													<PlatformIcon source={item.sourceName} className="h-5 w-5" />
 												</div>
 											)}
@@ -257,7 +259,7 @@ export function DiscoveryView({
 												<button
 													type="button"
 													onClick={() => onEnqueue(item.uri || `${item.title} ${item.author}`)}
-													title="Añadir a la cola"
+													title={t("studio.discovery.addToQueue")}
 													className="rounded-full p-1.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
 												>
 													<Plus className="h-4 w-4" />

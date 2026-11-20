@@ -1705,7 +1705,10 @@
 			"delete": "Eliminar",
 			"playlistsEmpty": "Aún no hay playlists guardadas.",
 			"historyEmpty": "Aún no hay historial de reproducción."
-		}
+		},
+		"sponsorBlock": "SponsorBlock (omite patrocinios e intros automáticamente)",
+		"loudness": "Normalizador de volumen",
+		"fading": "Fundido suave entre pistas"
 	},
 	"casino": {
 		"title": "Casino",
@@ -2718,7 +2721,6 @@
 		"title": "Gestiona tu servidor desde el cuadro de mensajes.",
 		"lede": "{{bot}} lleva moderación, niveles, música, tickets y un casino a Discord. Escribe un comando o configura lo mismo aquí, en tu navegador.",
 		"invite": "Añadir a Discord",
-		"runYourOwn": "Ejecuta tu propia copia",
 		"featuresTitle": "Qué hace {{bot}}",
 		"features": {
 			"moderation": "Moderación",
@@ -2734,20 +2736,6 @@
 			"community": "Comunidad",
 			"communityBody": "Tarjetas de bienvenida, menús de roles, starboard, tablones de ideas, cumpleaños y recordatorios."
 		},
-		"openSource": "Código abierto",
-		"selfHost": {
-			"title": "Ejecuta tu propia copia",
-			"body": "{{bot}} es de código abierto. Estas cuatro páginas te llevan de cero a un bot en tu propio servidor.",
-			"requirements": "Comprueba lo que necesitas",
-			"setup": "Crea la aplicación de Discord",
-			"start": "Ponlo en marcha",
-			"host": "Mantenlo en marcha con Docker"
-		},
-		"source": {
-			"title": "Lee el código",
-			"body": "Cada archivo de la v{{version}}, la versión que ejecuta este sitio, con las estrellas, los forks y el tráfico del repositorio.",
-			"browse": "Explorar el código fuente"
-		},
 		"composer": {
 			"channel": "general",
 			"query": "música lofi",
@@ -2755,6 +2743,21 @@
 			"reason": "Publica enlaces de invitación",
 			"twin": "O escríbelo sin la barra:",
 			"example": "Un ejemplo de un comando escrito en Discord: {{command}}"
+		},
+		"studioSection": "OBEY Studio y control",
+		"studio": {
+			"eyebrow": "OBEY Music Studio",
+			"title": "Música en vivo, letras y biblioteca personal",
+			"body": "Controla la cola de tu servidor en tiempo real, explora tu historial y favoritos al estilo Spotify y canta con letras sincronizadas difuminadas estilo Apple Music.",
+			"lrclib": "Sincronización LRCLIB",
+			"sources": "Varias fuentes"
+		},
+		"control": {
+			"eyebrow": "Panel de comunidad",
+			"title": "Comandos, moderación y estado en un solo lugar",
+			"body": "Administra roles DJ, bienvenida, tickets, economía, niveles y auditoría de tu servidor con permisos verificados de Discord.",
+			"commands": "Explorar comandos",
+			"status": "Estado en vivo"
 		}
 	},
 	"docs": {
@@ -3304,7 +3307,9 @@
 			"viewQueue": "Ver cola de reproducción",
 			"fx": "FX",
 			"pausePlayback": "Pausar reproducción",
-			"resumePlayback": "Reanudar reproducción"
+			"resumePlayback": "Reanudar reproducción",
+			"speed": "Velocidad",
+			"pitch": "Tono"
 		},
 		"search": {
 			"all": "Todo",
@@ -3386,7 +3391,11 @@
 			"likedBody": "Canciones que has guardado con ❤️",
 			"playlistsTitle": "Tus playlists guardadas",
 			"playlistsBody": "Colecciones personales de música",
-			"tracks": "Pistas: {{count}}"
+			"tracks": "Pistas: {{count}}",
+			"library": "Biblioteca",
+			"titleColumn": "Título",
+			"actions": "Acciones",
+			"addToQueue": "Añadir a la cola"
 		},
 		"nodes": {
 			"title": "Nodos de audio Lavalink",

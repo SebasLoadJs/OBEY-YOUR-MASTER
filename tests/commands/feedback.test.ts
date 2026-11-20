@@ -1,5 +1,6 @@
 import bugReport from "@commands/developer/bugReport.command";
 import suggest from "@commands/developer/suggest.command";
+import { emojiText } from "@config/emojis";
 import { SetupError } from "@core/errors";
 import { createMockClient, createMockInteraction } from "@tests/helpers/mocks";
 
@@ -44,8 +45,8 @@ describe("/bug-report and /suggest", () => {
 		await suggest.run?.(createMockInteraction({ options: { suggestion: "Add a back button" } }), client);
 
 		expect(posted).toEqual([
-			{ channelId: BUG_CHANNEL, title: "🐛 Bug report" },
-			{ channelId: SUGGESTION_CHANNEL, title: "💡 Suggestion" },
+			{ channelId: BUG_CHANNEL, title: `${emojiText("warning")} Bug report` },
+			{ channelId: SUGGESTION_CHANNEL, title: `${emojiText("info")} Suggestion` },
 		]);
 	});
 

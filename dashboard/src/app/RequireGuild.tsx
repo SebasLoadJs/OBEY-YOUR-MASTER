@@ -59,7 +59,11 @@ function Withheld({
 	const screen = allNavItems(navigationFor({ guild, isOwner: false }))
 		.filter((item) => item.to !== `/guilds/${guild.id}` && (pathname === item.to || pathname.startsWith(`${item.to}/`)))
 		.sort((a, b) => b.to.length - a.to.length)[0];
-	const title = screen === undefined ? t("guilds.notGrantedTitle") : t(screen.labelKey);
+	const title = pathname.startsWith("/music/")
+		? t("nav.music")
+		: screen === undefined
+			? t("guilds.notGrantedTitle")
+			: t(screen.labelKey);
 
 	usePageTitle(title, guild.name);
 

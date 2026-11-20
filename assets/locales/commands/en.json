@@ -28,6 +28,7 @@
 	"architect market": "Opens the Server Market to preview and apply templates.",
 	"ask": "Answers questions about the bot, its dashboard, and setting it up.",
 	"ask --question": "What you want to know. Pick a suggestion or type your own.",
+	"audio": "Opens a simple 1-click panel for speed, chapters, song meaning, and NyxLink tools.",
 	"audit-logging": "Chooses which server events get logged, and where.",
 	"auto-responder": "Words the bot answers with a reply you write.",
 	"auto-role": "Gives roles automatically to new members.",

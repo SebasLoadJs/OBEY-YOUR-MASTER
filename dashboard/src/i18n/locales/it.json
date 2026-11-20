@@ -1705,7 +1705,10 @@
 			"delete": "Elimina",
 			"playlistsEmpty": "Nessuna playlist salvata.",
 			"historyEmpty": "Nessuna cronologia di riproduzione."
-		}
+		},
+		"sponsorBlock": "SponsorBlock (salta sponsor e intro automaticamente)",
+		"loudness": "Normalizzazione del volume",
+		"fading": "Dissolvenza morbida"
 	},
 	"casino": {
 		"title": "Casinò",
@@ -2718,7 +2721,6 @@
 		"title": "Gestisci il tuo server dalla casella dei messaggi.",
 		"lede": "{{bot}} porta moderazione, livelli, musica, ticket e un casinò su Discord. Scrivi un comando o imposta le stesse cose qui, nel browser.",
 		"invite": "Aggiungi a Discord",
-		"runYourOwn": "Fai girare la tua copia",
 		"featuresTitle": "Cosa fa {{bot}}",
 		"features": {
 			"moderation": "Moderazione",
@@ -2734,20 +2736,6 @@
 			"community": "Community",
 			"communityBody": "Schede di benvenuto, menu dei ruoli, starboard, bacheche delle idee, compleanni e promemoria."
 		},
-		"openSource": "Open source",
-		"selfHost": {
-			"title": "Fai girare la tua copia",
-			"body": "{{bot}} è open source. Queste quattro pagine ti portano da zero a un bot nel tuo server.",
-			"requirements": "Controlla cosa ti serve",
-			"setup": "Crea l’applicazione Discord",
-			"start": "Avvialo",
-			"host": "Tienilo acceso con Docker"
-		},
-		"source": {
-			"title": "Leggi il codice",
-			"body": "Ogni file della v{{version}}, la versione su cui gira questo sito, con stelle, fork e traffico del repository.",
-			"browse": "Sfoglia il codice sorgente"
-		},
 		"composer": {
 			"channel": "generale",
 			"query": "musica lofi",
@@ -2755,6 +2743,21 @@
 			"reason": "Pubblica link di invito",
 			"twin": "Oppure scrivilo senza la barra:",
 			"example": "Un esempio di comando scritto su Discord: {{command}}"
+		},
+		"studioSection": "OBEY Studio e controllo",
+		"studio": {
+			"eyebrow": "OBEY Music Studio",
+			"title": "Musica dal vivo, testi e una libreria personale",
+			"body": "Controlla la coda del tuo server in tempo reale, esplora cronologia e preferiti in stile Spotify e canta con testi sincronizzati sfocati in stile Apple Music.",
+			"lrclib": "Sincronizzazione LRCLIB",
+			"sources": "Più fonti"
+		},
+		"control": {
+			"eyebrow": "Pannello della community",
+			"title": "Comandi, moderazione e stato in un unico posto",
+			"body": "Gestisci ruoli DJ, benvenuto, ticket, economia, livelli e log di audit del tuo server con permessi Discord verificati.",
+			"commands": "Esplora i comandi",
+			"status": "Stato in tempo reale"
 		}
 	},
 	"docs": {
@@ -3304,7 +3307,9 @@
 			"viewQueue": "Mostra la coda",
 			"fx": "FX",
 			"pausePlayback": "Metti in pausa",
-			"resumePlayback": "Riprendi la riproduzione"
+			"resumePlayback": "Riprendi la riproduzione",
+			"speed": "Velocità",
+			"pitch": "Tono"
 		},
 		"search": {
 			"all": "Tutto",
@@ -3386,7 +3391,11 @@
 			"likedBody": "Brani salvati con ❤️",
 			"playlistsTitle": "Le tue playlist salvate",
 			"playlistsBody": "Raccolte musicali personali",
-			"tracks": "Brani: {{count}}"
+			"tracks": "Brani: {{count}}",
+			"library": "Libreria",
+			"titleColumn": "Titolo",
+			"actions": "Azioni",
+			"addToQueue": "Aggiungi alla coda"
 		},
 		"nodes": {
 			"title": "Nodi audio Lavalink",

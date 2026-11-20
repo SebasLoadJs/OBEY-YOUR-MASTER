@@ -59,7 +59,7 @@ export function PlatformIcon({
 	source: string;
 	className?: string;
 }): React.JSX.Element {
-	const key = (source ?? "").toLowerCase();
+	const key = source.toLowerCase();
 	if (key.includes("spotify")) return <SpotifyIcon className={className} />;
 	if (key.includes("ytmusic") || key.includes("youtube_music") || key.includes("youtubemusic")) {
 		return <YouTubeMusicIcon className={className} />;

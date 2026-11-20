@@ -488,5 +488,6 @@
 	"menu: Add to starboard": "Ajouter au tableau des étoiles",
 	"menu: Report message": "Signaler le message",
 	"menu: Time out": "Exclure temporairement",
-	"menu: Warn": "Avertir"
+	"menu: Warn": "Avertir",
+	"audio": "Panneau rapide pour vitesse, chapitres, sens de la chanson et outils NyxLink."
 }

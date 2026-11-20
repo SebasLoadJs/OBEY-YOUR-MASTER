@@ -13,14 +13,7 @@ export const COMMUNITY_ZONES = [
 	},
 	{
 		id: "support",
-		channels: [
-			"abrir-ticket",
-			"ayuda-general",
-			"reportar-errores",
-			"sugerencias",
-			"problemas-conocidos",
-			"soluciones",
-		],
+		channels: ["abrir-ticket", "ayuda-general", "reportar-errores", "sugerencias", "problemas-conocidos", "soluciones"],
 	},
 	{
 		id: "community",

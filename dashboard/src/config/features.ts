@@ -131,7 +131,7 @@ const LOOKS: Record<string, FeatureLook> = {
 	music: {
 		icon: Music,
 		tint: "text-hue-pink",
-		path: (guildId) => `/guilds/${guildId}/music`,
+		path: (guildId) => `/music/${guildId}`,
 	},
 	"anti-link": {
 		icon: LinkIcon,

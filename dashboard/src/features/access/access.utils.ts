@@ -19,7 +19,8 @@ const ANY_GUILD = { id: "0", name: "" };
 
 function choicesIn(items: readonly NavItem[]): AreaChoice[] {
 	return items.flatMap(({ to, labelKey, icon }) => {
-		const screen = to.split("/")[3] ?? "";
+		// The studio lives outside the server menu, but access to it is still granted per server.
+		const screen = to === "/music" ? "music" : (to.split("/")[3] ?? "");
 		return isAccessArea(screen) ? [{ area: screen, labelKey, icon }] : [];
 	});
 }

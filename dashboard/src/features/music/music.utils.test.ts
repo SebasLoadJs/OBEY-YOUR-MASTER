@@ -2,7 +2,15 @@ import { type MusicSettings, type RoleSummary } from "@testify/shared";
 import { accessOf, missingRoleIds } from "@/features/music/music.utils";
 
 function settings(overrides: Partial<MusicSettings> = {}): MusicSettings {
-	return { enabled: true, djRoleIds: [], configured: true, ...overrides };
+	return {
+		enabled: true,
+		djRoleIds: [],
+		sponsorBlock: true,
+		loudnessNormalizer: false,
+		fadingEnabled: false,
+		configured: true,
+		...overrides,
+	};
 }
 
 const roles: RoleSummary[] = [

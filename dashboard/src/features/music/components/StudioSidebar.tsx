@@ -35,7 +35,7 @@ export function StudioSidebar({
 	activeTab: StudioTab;
 	onSelectTab: (tab: StudioTab) => void;
 	queueLength: number;
-	voiceChannels: Array<{ id: string; name: string }>;
+	voiceChannels: { id: string; name: string }[];
 	selectedVoiceId: string;
 	onSelectVoice: (id: string) => void;
 	isDjMode: boolean;
@@ -43,7 +43,7 @@ export function StudioSidebar({
 }): React.JSX.Element {
 	const { t } = useTranslation();
 
-	const navItems: Array<{ id: StudioTab; label: string; icon: typeof Home; count?: number }> = [
+	const navItems: { id: StudioTab; label: string; icon: typeof Home; count?: number }[] = [
 		{ id: "home", label: t("studio.sidebar.home"), icon: Home },
 		{ id: "search", label: t("studio.sidebar.explore"), icon: Search },
 		{ id: "queue", label: t("music.live.tabQueue", { count: queueLength }), icon: ListMusic, count: queueLength },

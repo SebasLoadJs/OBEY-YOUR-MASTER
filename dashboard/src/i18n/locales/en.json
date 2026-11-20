@@ -1651,7 +1651,10 @@
 			"delete": "Delete",
 			"playlistsEmpty": "No playlists saved yet.",
 			"historyEmpty": "No playback history yet."
-		}
+		},
+		"sponsorBlock": "SponsorBlock (auto-skip sponsors & intros)",
+		"loudness": "Loudness normalizer",
+		"fading": "Smooth track fading"
 	},
 	"casino": {
 		"title": "Casino",
@@ -2644,7 +2647,6 @@
 		"title": "Run your server from the message box.",
 		"lede": "{{bot}} brings moderation, levels, music, tickets and a casino to Discord. Type a command, or set the same things up here in your browser.",
 		"invite": "Add to Discord",
-		"runYourOwn": "Run your own copy",
 		"featuresTitle": "What {{bot}} does",
 		"features": {
 			"moderation": "Moderation",
@@ -2660,20 +2662,6 @@
 			"community": "Community",
 			"communityBody": "Welcome cards, role menus, a starboard, idea boards, birthdays and reminders."
 		},
-		"openSource": "Open source",
-		"selfHost": {
-			"title": "Run your own copy",
-			"body": "{{bot}} is open source. These four pages take you from nothing to a bot in your own server.",
-			"requirements": "Check what you need",
-			"setup": "Create the Discord application",
-			"start": "Start it",
-			"host": "Keep it running with Docker"
-		},
-		"source": {
-			"title": "Read the code",
-			"body": "Every file of v{{version}}, the release this site runs, with the repository’s stars, forks and traffic.",
-			"browse": "Browse the source code"
-		},
 		"composer": {
 			"channel": "general",
 			"query": "lofi beats",
@@ -2681,6 +2669,21 @@
 			"reason": "Posting invite links",
 			"twin": "Or type it without the slash:",
 			"example": "An example of a command typed in Discord: {{command}}"
+		},
+		"studioSection": "OBEY Studio and control",
+		"studio": {
+			"eyebrow": "OBEY Music Studio",
+			"title": "Live music, lyrics and a personal library",
+			"body": "Control your server’s queue in real time, browse your history and favourites Spotify-style, and sing along with Apple Music-style blurred synced lyrics.",
+			"lrclib": "LRCLIB sync",
+			"sources": "Multiple sources"
+		},
+		"control": {
+			"eyebrow": "Community panel",
+			"title": "Commands, moderation and status in one place",
+			"body": "Manage DJ roles, welcome, tickets, economy, levels and audit logs for your server with verified Discord permissions.",
+			"commands": "Explore commands",
+			"status": "Live status"
 		}
 	},
 	"docs": {
@@ -3213,7 +3216,9 @@
 			"viewQueue": "View the queue",
 			"fx": "FX",
 			"pausePlayback": "Pause playback",
-			"resumePlayback": "Resume playback"
+			"resumePlayback": "Resume playback",
+			"speed": "Speed",
+			"pitch": "Pitch"
 		},
 		"search": {
 			"all": "All",
@@ -3295,7 +3300,11 @@
 			"likedBody": "Songs you have saved with ❤️",
 			"playlistsTitle": "Your saved playlists",
 			"playlistsBody": "Personal music collections",
-			"tracks": "Tracks: {{count}}"
+			"tracks": "Tracks: {{count}}",
+			"library": "Library",
+			"titleColumn": "Title",
+			"actions": "Actions",
+			"addToQueue": "Add to queue"
 		},
 		"nodes": {
 			"title": "Lavalink audio nodes",

@@ -18,12 +18,7 @@ describe("OBEY V7 Canvas & Visual Assets", () => {
 	it("verifies all 4 MAPA_CANVAS.json entries exist and have valid JSON layouts", () => {
 		expect(existsSync(MAP_PATH)).toBe(true);
 		const entries = JSON.parse(readFileSync(MAP_PATH, "utf8")) as CanvasMapEntry[];
-		expect(entries.map((e) => e.id)).toEqual([
-			"CANVAS-WELCOME",
-			"CANVAS-FAREWELL",
-			"CANVAS-MUSIC",
-			"CANVAS-PROFILE",
-		]);
+		expect(entries.map((e) => e.id)).toEqual(["CANVAS-WELCOME", "CANVAS-FAREWELL", "CANVAS-MUSIC", "CANVAS-PROFILE"]);
 
 		for (const entry of entries) {
 			for (const rel of entry.files) {

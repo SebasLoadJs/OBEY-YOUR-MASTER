@@ -9,6 +9,8 @@ services:
     container_name: obey_v2
     restart: unless-stopped
     init: true
+    stdin_open: true
+    tty: true
     env_file: .env
     environment:
       NODE_ENV: production

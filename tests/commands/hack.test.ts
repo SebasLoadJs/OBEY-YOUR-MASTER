@@ -1,5 +1,6 @@
 import { type User } from "discord.js";
 import hack from "@commands/fun/subcommands/hack.command";
+import { emojiText } from "@config/emojis";
 import { UserFacingError } from "@core/errors";
 import { HACK_STAGES } from "@lib/games/hackReport.util";
 import { createMockClient, createMockInteraction, createMockUser } from "@tests/helpers/mocks";
@@ -19,7 +20,10 @@ describe("/fun hack", () => {
 
 		expect(interaction.editReply).toHaveBeenCalledTimes(HACK_STAGES.length + 1);
 		expect(interaction.editReply).toHaveBeenLastCalledWith(
-			expect.objectContaining({ content: "✅ Mission complete.", embeds: [expect.anything()] }),
+			expect.objectContaining({
+				content: `${emojiText("successMotion")} Mission complete.`,
+				embeds: [expect.anything()],
+			}),
 		);
 	});
 

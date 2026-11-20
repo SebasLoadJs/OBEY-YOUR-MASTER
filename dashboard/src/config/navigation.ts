@@ -90,6 +90,8 @@ export interface NavAudience {
 
 /** Whether somebody given only `areas` may open this path; their overview always, and a granted screen's pages. */
 export function mayOpen(pathname: string, guildId: string, areas: readonly AccessArea[] | null | undefined): boolean {
+	// The studio is its own app, but its access is still granted per server.
+	if (pathname === `/music/${guildId}`) return areas === null || areas === undefined || areas.includes("music");
 	const base = `/guilds/${guildId}`;
 	if (areas === null || areas === undefined) return pathname === base || pathname.startsWith(`${base}/`);
 	if (pathname === base || pathname === `${base}/`) return true;
@@ -101,6 +103,8 @@ export function mayOpen(pathname: string, guildId: string, areas: readonly Acces
 
 export function navigationFor({ guild, isOwner, mayGrant = false, featuresOff }: NavAudience): NavGroup[] {
 	const guildCommands = guild !== undefined && mayOpen(`/guilds/${guild.id}/commands`, guild.id, guild.areas);
+	// The music studio is its own app, so it sits beside the servers rather than under one.
+	const musicOpen = guild === undefined || guild.areas?.includes("music") !== false;
 	const groups: NavGroup[] = [
 		{
 			items: [
@@ -111,6 +115,9 @@ export function navigationFor({ guild, isOwner, mayGrant = false, featuresOff }:
 					icon: Terminal,
 					hintKey: guildCommands ? "nav.commandsHintGuild" : "nav.commandsHintAll",
 				},
+				...(musicOpen
+					? [{ to: "/music", labelKey: "nav.music" as const, icon: Music, hintKey: "nav.musicHint" as const }]
+					: []),
 				{ to: "/status", labelKey: "nav.status", icon: Activity, hintKey: "nav.statusHint" },
 				{ to: "/notifications", labelKey: "nav.notifications", icon: Bell, hintKey: "nav.notificationsHint" },
 				{ to: "/help", labelKey: "nav.help", icon: LifeBuoy, hintKey: "nav.helpHint" },
@@ -127,7 +134,6 @@ export function navigationFor({ guild, isOwner, mayGrant = false, featuresOff }:
 			guildId: guild.id,
 			items: [
 				{ to: at(""), labelKey: "nav.overview", icon: Server, hintKey: "nav.overviewHint" },
-				{ to: at("/music"), labelKey: "nav.music", icon: Music, hintKey: "nav.musicHint" },
 				{
 					to: at("/inbox"),
 					labelKey: "nav.inbox",

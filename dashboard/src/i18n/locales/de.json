@@ -1651,7 +1651,10 @@
 			"delete": "Löschen",
 			"playlistsEmpty": "Noch keine Playlists gespeichert.",
 			"historyEmpty": "Noch kein Wiedergabeverlauf."
-		}
+		},
+		"sponsorBlock": "SponsorBlock (Sponsoren und Intros automatisch überspringen)",
+		"loudness": "Lautheitsnormalisierung",
+		"fading": "Sanftes Überblenden"
 	},
 	"casino": {
 		"title": "Casino",
@@ -2644,7 +2647,6 @@
 		"title": "Steuere deinen Server aus dem Nachrichtenfeld.",
 		"lede": "{{bot}} bringt Moderation, Level, Musik, Tickets und ein Casino zu Discord. Tippe einen Befehl oder richte dasselbe hier im Browser ein.",
 		"invite": "Zu Discord hinzufügen",
-		"runYourOwn": "Eigene Kopie betreiben",
 		"featuresTitle": "Was {{bot}} kann",
 		"features": {
 			"moderation": "Moderation",
@@ -2660,20 +2662,6 @@
 			"community": "Community",
 			"communityBody": "Willkommenskarten, Rollenmenüs, ein Starboard, Ideenboards, Geburtstage und Erinnerungen."
 		},
-		"openSource": "Open Source",
-		"selfHost": {
-			"title": "Eigene Kopie betreiben",
-			"body": "{{bot}} ist Open Source. Diese vier Seiten bringen dich vom Nichts zu einem Bot auf deinem eigenen Server.",
-			"requirements": "Prüfen, was du brauchst",
-			"setup": "Die Discord-Anwendung anlegen",
-			"start": "Starten",
-			"host": "Mit Docker dauerhaft betreiben"
-		},
-		"source": {
-			"title": "Den Code lesen",
-			"body": "Jede Datei von v{{version}}, der Version, auf der diese Seite läuft, mit den Sternen, Forks und Zugriffen des Repositorys.",
-			"browse": "Quellcode durchsuchen"
-		},
 		"composer": {
 			"channel": "allgemein",
 			"query": "Lofi-Beats",
@@ -2681,6 +2669,21 @@
 			"reason": "Postet Einladungslinks",
 			"twin": "Oder ohne Schrägstrich tippen:",
 			"example": "Ein Beispiel für einen in Discord getippten Befehl: {{command}}"
+		},
+		"studioSection": "OBEY Studio und Steuerung",
+		"studio": {
+			"eyebrow": "OBEY Music Studio",
+			"title": "Livemusik, Songtexte und eine persönliche Bibliothek",
+			"body": "Steuere die Warteschlange deines Servers in Echtzeit, durchstöbere Verlauf und Favoriten im Spotify-Stil und singe mit verschwommenen synchronisierten Songtexten im Apple-Music-Stil mit.",
+			"lrclib": "LRCLIB-Synchronisierung",
+			"sources": "Mehrere Quellen"
+		},
+		"control": {
+			"eyebrow": "Community-Panel",
+			"title": "Befehle, Moderation und Status an einem Ort",
+			"body": "Verwalte DJ-Rollen, Begrüßung, Tickets, Wirtschaft, Level und Audit-Protokolle deines Servers mit verifizierten Discord-Berechtigungen.",
+			"commands": "Befehle entdecken",
+			"status": "Live-Status"
 		}
 	},
 	"docs": {
@@ -3213,7 +3216,9 @@
 			"viewQueue": "Warteschlange anzeigen",
 			"fx": "FX",
 			"pausePlayback": "Wiedergabe pausieren",
-			"resumePlayback": "Wiedergabe fortsetzen"
+			"resumePlayback": "Wiedergabe fortsetzen",
+			"speed": "Geschwindigkeit",
+			"pitch": "Tonhöhe"
 		},
 		"search": {
 			"all": "Alle",
@@ -3295,7 +3300,11 @@
 			"likedBody": "Songs, die du mit ❤️ gespeichert hast",
 			"playlistsTitle": "Deine gespeicherten Playlists",
 			"playlistsBody": "Persönliche Musiksammlungen",
-			"tracks": "Tracks: {{count}}"
+			"tracks": "Tracks: {{count}}",
+			"library": "Bibliothek",
+			"titleColumn": "Titel",
+			"actions": "Aktionen",
+			"addToQueue": "Zur Warteschlange"
 		},
 		"nodes": {
 			"title": "Lavalink-Audio-Nodes",

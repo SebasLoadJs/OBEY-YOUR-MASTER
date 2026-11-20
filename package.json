@@ -43,7 +43,7 @@
 		"docs:images": "tsx scripts/renderDocImages.ts",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
-		"lint": "tsx scripts/lintRunner.ts",
+		"lint": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tsx scripts/lintRunner.ts",
 		"lint:fix": "tsx scripts/lintRunner.ts --fix",
 		"music:setup": "tsx scripts/setupMusic.ts",
 		"prepare": "husky && npm run build:shared",

@@ -1,5 +1,6 @@
 import { type APIEmbed } from "discord.js";
 import rob from "@commands/economy/rob.command";
+import { emojiText } from "@config/emojis";
 import type * as Economy from "@lib/economy";
 import { createMockClient, createMockInteraction, createMockUser } from "@tests/helpers/mocks";
 
@@ -61,7 +62,7 @@ describe("/rob", () => {
 
 		const built = await robbed();
 
-		expect(built.title).toBe("💰 You robbed Bob");
+		expect(built.title).toBe(`${emojiText("rob")} You robbed Bob`);
 		expect(built.description).toBe("**Bob** lost **1,000**.");
 		expect(fields(built).Target).toContain("<@300000000000000003>");
 		expect(fields(built).Result).toBe("+1,000");
@@ -75,7 +76,7 @@ describe("/rob", () => {
 
 		const built = await robbed();
 
-		expect(built.title).toBe("🚨 Your robbery of Bob failed");
+		expect(built.title).toBe(`${emojiText("warning")} Your robbery of Bob failed`);
 		expect(fields(built).Result).toBe("−100 to Bob");
 		expect(repository.adjustWallet).toHaveBeenCalledWith(expect.any(String), "300000000000000003", 100);
 	});
@@ -102,7 +103,7 @@ describe("/rob", () => {
 
 		const built = await robbed();
 
-		expect(built.title).toBe("🔒 Bob's padlock held");
+		expect(built.title).toBe(`${emojiText("lock")} Bob's padlock held`);
 		expect(planRobbery).not.toHaveBeenCalled();
 	});
 });

@@ -1,5 +1,5 @@
 import { type ComponentType, lazy, type LazyExoticComponent, Suspense } from "react";
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate, useParams } from "react-router";
 import { AppShell } from "@/app/AppShell";
 import { OwnerRouteError } from "@/app/OwnerRouteError";
 import { ReaderShell } from "@/app/ReaderShell";
@@ -15,6 +15,12 @@ import { NotFoundPage } from "@/features/not-found/NotFoundPage";
 import { SiteShell } from "@/features/site/SiteShell";
 import { followTrails } from "@/lib/trail";
 // Eager: the route error screen already needs it, so a chunk of its own would save nothing.
+
+/** The studio moved out of the server menu; old bookmarks still land in it. */
+function LegacyMusicRedirect(): React.JSX.Element {
+	const { guildId } = useParams();
+	return <Navigate to={guildId === undefined ? "/music" : `/music/${guildId}`} replace />;
+}
 
 const GuildPickerPage = page(async () => import("@/features/guilds/GuildPickerPage"), "GuildPickerPage");
 const ComparePage = page(async () => import("@/features/compare/ComparePage"), "ComparePage");
@@ -171,7 +177,6 @@ export const routes = [
 									{ path: "/guilds/:guildId/access", element: lazily(<AccessPage />) },
 									{ path: "/guilds/:guildId/access/:userId", element: lazily(<AccessPersonPage />) },
 									{ path: "/guilds/:guildId/treasure", element: lazily(<TreasurePage />) },
-									{ path: "/guilds/:guildId/music", element: lazily(<MusicPage />) },
 									{ path: "/guilds/:guildId/casino", element: lazily(<CasinoPage />) },
 									{ path: "/guilds/:guildId/tickets", element: lazily(<TicketsPage />) },
 									{ path: "/guilds/:guildId/warnings", element: lazily(<WarningsPage />) },
@@ -183,6 +188,7 @@ export const routes = [
 									{ path: "/guilds/:guildId/members", element: lazily(<MembersPage />) },
 									{ path: "/guilds/:guildId/members/:userId", element: lazily(<MemberDetailPage />) },
 									{ path: "/guilds/:guildId/commands", element: lazily(<CommandsPage />) },
+									{ path: "/guilds/:guildId/music", element: <LegacyMusicRedirect /> },
 								],
 							},
 							{ path: "/music", element: lazily(<MusicPage />) },

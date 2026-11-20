@@ -488,5 +488,6 @@
 	"menu: Add to starboard": "Aggiungi alla bacheca stelle",
 	"menu: Report message": "Segnala messaggio",
 	"menu: Time out": "Metti in timeout",
-	"menu: Warn": "Avverti"
+	"menu: Warn": "Avverti",
+	"audio": "Pannello rapido per velocità, capitoli, significato e strumenti NyxLink."
 }

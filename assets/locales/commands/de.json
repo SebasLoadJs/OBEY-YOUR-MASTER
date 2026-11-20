@@ -488,5 +488,6 @@
 	"menu: Add to starboard": "Zum Starboard hinzufügen",
 	"menu: Report message": "Nachricht melden",
 	"menu: Time out": "Timeout geben",
-	"menu: Warn": "Verwarnen"
+	"menu: Warn": "Verwarnen",
+	"audio": "Schnelles Panel für Geschwindigkeit, Kapitel, Songbedeutung und NyxLink."
 }

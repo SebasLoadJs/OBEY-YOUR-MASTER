@@ -41,6 +41,17 @@ globalThis.ResizeObserver = class {
 	disconnect = jest.fn();
 };
 
+// `whileInView` in framer-motion reads this; jsdom has no viewport to intersect with.
+globalThis.IntersectionObserver = class {
+	observe = jest.fn();
+	unobserve = jest.fn();
+	disconnect = jest.fn();
+	takeRecords = jest.fn(() => []);
+	root = null;
+	rootMargin = "";
+	thresholds = [];
+};
+
 Element.prototype.scrollIntoView = jest.fn();
 Element.prototype.setPointerCapture = jest.fn();
 Element.prototype.releasePointerCapture = jest.fn();

@@ -18,12 +18,7 @@ export function WaveformBars({
 						: idx % 2 === 0
 							? "h-3/4 animate-[pulse_0.5s_ease-in-out_infinite_0.15s]"
 							: "h-1/2 animate-[pulse_0.9s_ease-in-out_infinite_0.3s]";
-				return (
-					<span
-						key={idx}
-						className={`w-1 rounded-full bg-rose-500 transition-all duration-300 ${heightClass}`}
-					/>
-				);
+				return <span key={idx} className={`w-1 rounded-full bg-rose-500 transition-all duration-300 ${heightClass}`} />;
 			})}
 		</div>
 	);

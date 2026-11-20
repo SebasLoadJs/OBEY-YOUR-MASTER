@@ -1,9 +1,9 @@
+import { type MusicPlayerSnapshot } from "@testify/shared";
 import { Disc3, Heart, ListMusic, Mic2, Music2, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import { WaveformBars } from "@/features/music/components/WaveformBars";
 import { type LyricsResponse } from "@/features/music/useMusic";
-import { type MusicPlayerSnapshot } from "@testify/shared";
 
 function formatMs(ms: number): string {
 	const totalSeconds = Math.max(0, Math.floor(ms / 1000));
@@ -29,8 +29,8 @@ export function NowPlayingSidePanel({
 }): React.JSX.Element {
 	const { t } = useTranslation();
 	const track = state?.current;
-	const isPlaying = state?.status === "playing" && !state?.paused;
-	const nextTrack = state?.queue?.[0];
+	const isPlaying = state?.status === "playing" && !state.paused;
+	const nextTrack = state?.queue[0];
 
 	if (!state || !state.active || !track) {
 		return (
@@ -48,7 +48,7 @@ export function NowPlayingSidePanel({
 	}
 
 	const syncedLines = lyrics?.lines ?? [];
-	const previewLine = syncedLines.find((l) => l.ms >= (track.elapsed ?? 0))?.text || syncedLines[0]?.text;
+	const previewLine = syncedLines.find((l) => l.ms >= track.elapsed)?.text ?? syncedLines[0]?.text;
 
 	return (
 		<aside

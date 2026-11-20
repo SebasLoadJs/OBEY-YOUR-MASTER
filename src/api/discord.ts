@@ -42,12 +42,7 @@ export function startLogin(returnTo: string): PendingLogin {
 	};
 }
 
-export function authoriseUrl(
-	clientId: string,
-	baseUrl: string,
-	pending: PendingLogin,
-	redirectUri?: string,
-): string {
+export function authoriseUrl(clientId: string, baseUrl: string, pending: PendingLogin, redirectUri?: string): string {
 	const challenge = createHash("sha256").update(pending.verifier).digest("base64url");
 
 	const query = new URLSearchParams({

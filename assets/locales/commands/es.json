@@ -488,5 +488,6 @@
 	"menu: Add to starboard": "Añadir al tablón de estrellas",
 	"menu: Report message": "Denunciar mensaje",
 	"menu: Time out": "Aislar temporalmente",
-	"menu: Warn": "Advertir"
+	"menu: Warn": "Advertir",
+	"audio": "Panel rápido para velocidad, capítulos, significado y herramientas de NyxLink."
 }

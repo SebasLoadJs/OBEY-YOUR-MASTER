@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { type Node as MusicNode } from "nyxlink";
 import { z } from "zod";
 import { auditSettings } from "@api/audit";
 import { type ApiBindings, guildIdOf, guildOf } from "@api/context";
@@ -223,10 +224,10 @@ music.get("/player/nodes", (context) => {
 		return context.json({ nodes: [] });
 	}
 	const nodeManager = manager.nodes as unknown as {
-		nodes?: Map<string, any>;
-		values?: () => Iterable<any>;
+		nodes?: Map<string, MusicNode>;
+		values?: () => Iterable<MusicNode>;
 	};
-	const rawNodes: any[] =
+	const rawNodes: MusicNode[] =
 		nodeManager.nodes instanceof Map
 			? [...nodeManager.nodes.values()]
 			: typeof nodeManager.values === "function"
@@ -248,7 +249,7 @@ music.get("/player/nodes", (context) => {
 					cpu: node.stats.cpu,
 				}
 			: null,
-		latency: typeof node.latency === "number" && Number.isFinite(node.latency) ? Math.round(node.latency) : null,
+		latency: Number.isFinite(node.latency) ? Math.round(node.latency) : null,
 	}));
 	return context.json({ nodes });
 });
@@ -400,7 +401,7 @@ music.get("/player/chapters", async (context) => {
 music.get("/player/meaning", async (context) => {
 	const engine = requireEngine(context.get("client"));
 	const lang = context.req.query("lang")?.trim();
-	return context.json({ meaning: await engine.loadMeaning(guildIdOf(context), lang || undefined) });
+	return context.json({ meaning: await engine.loadMeaning(guildIdOf(context), lang === "" ? undefined : lang) });
 });
 
 music.get("/player/mixes", async (context) => {

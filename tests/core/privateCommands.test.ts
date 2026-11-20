@@ -38,6 +38,7 @@ describe("which commands answer privately", () => {
 				"anti-link",
 				"appeals",
 				"ask",
+				"audio",
 				"audit-logging",
 				"auto-responder",
 				"auto-role",

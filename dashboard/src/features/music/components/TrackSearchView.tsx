@@ -1,7 +1,6 @@
 import { Heart, ListPlus, Loader2, Play, Search, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type TranslationKey } from "@/i18n";
 import { Card } from "@/components/primitives";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
 import {
@@ -10,6 +9,7 @@ import {
 	useMusicSearch,
 	useToggleMusicLike,
 } from "@/features/music/useMusic";
+import { type TranslationKey } from "@/i18n";
 
 function formatMs(ms: number): string {
 	const totalSeconds = Math.max(0, Math.floor(ms / 1000));
@@ -162,7 +162,7 @@ export function TrackSearchView({
 					<div className="grid gap-2">
 						{tracks.map((track, idx) => {
 							const liked = isLiked(track);
-							const trackQuery = track.uri || `${track.title} ${track.author}`;
+							const trackQuery = track.uri ?? `${track.title} ${track.author}`;
 
 							return (
 								<div

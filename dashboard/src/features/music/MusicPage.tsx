@@ -29,7 +29,7 @@ export function MusicPage(): React.JSX.Element {
 		if (me.isPending) return <Skeleton className="h-96 w-full" />;
 		if (me.isError) return <ErrorState error={me.error} onRetry={() => void me.refetch()} />;
 		const guilds = me.data?.guilds ?? [];
-		const firstGuild = guilds.find((g) => g.botInGuild) ?? guilds[0];
+		const firstGuild = guilds.find((g) => g.botPresent) ?? guilds[0];
 		if (firstGuild) return <Navigate to={`/music/${firstGuild.id}`} replace />;
 		return <Navigate to="/guilds" replace />;
 	}
@@ -83,7 +83,7 @@ function MusicGuildPage({ guildId }: { guildId: string }): React.JSX.Element {
 						}}
 					/>
 					<Toggle
-						label="SponsorBlock (auto-skip sponsors & intros)"
+						label={t("music.sponsorBlock")}
 						checked={settings.sponsorBlock}
 						disabled={save.isPending}
 						onChange={(sponsorBlock) => {
@@ -92,7 +92,7 @@ function MusicGuildPage({ guildId }: { guildId: string }): React.JSX.Element {
 						}}
 					/>
 					<Toggle
-						label="Loudness normalizer"
+						label={t("music.loudness")}
 						checked={settings.loudnessNormalizer}
 						disabled={save.isPending}
 						onChange={(loudnessNormalizer) => {
@@ -101,7 +101,7 @@ function MusicGuildPage({ guildId }: { guildId: string }): React.JSX.Element {
 						}}
 					/>
 					<Toggle
-						label="Smooth track fading"
+						label={t("music.fading")}
 						checked={settings.fadingEnabled}
 						disabled={save.isPending}
 						onChange={(fadingEnabled) => {

@@ -41,11 +41,7 @@ export function HoursChart({ hours }: { hours: number[] }): React.JSX.Element {
 						/>
 						<Bar dataKey="count" radius={[4, 4, 0, 0]} isAnimationActive={false}>
 							{data.map((entry) => (
-								<Cell
-									key={entry.hour}
-									fill="var(--color-primary)"
-									fillOpacity={entry.isBusiest ? 0.85 : 0.3}
-								/>
+								<Cell key={entry.hour} fill="var(--color-primary)" fillOpacity={entry.isBusiest ? 0.85 : 0.3} />
 							))}
 						</Bar>
 					</BarChart>

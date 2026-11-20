@@ -488,5 +488,6 @@
 	"menu: Add to starboard": "スターボードに追加",
 	"menu: Report message": "メッセージを報告",
 	"menu: Time out": "タイムアウト",
-	"menu: Warn": "警告する"
+	"menu: Warn": "警告する",
+	"audio": "速度、チャプター、曲の意味、NyxLinkツールを操作するワンクリックパネル。"
 }

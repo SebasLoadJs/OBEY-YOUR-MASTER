@@ -1,13 +1,22 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { BOT_FEATURE_KEYS, BOT_FEATURES, screenIsOff, switchedOff } from "@testify/shared";
-import { allNavItems, navigationFor, type NavAudience, sectionHolds } from "@/config/navigation";
+import { allNavItems, mayOpen, navigationFor, type NavAudience, sectionHolds } from "@/config/navigation";
 
 const guild = { id: "900000000000000001", name: "Testify HQ" };
 
 function pathsFor(audience: NavAudience): string[] {
 	return allNavItems(navigationFor(audience)).map((item) => item.to);
 }
+
+describe("mayOpen", () => {
+	/** The studio is not under `/guilds/:id`, so it needs its own answer or its guard refuses everybody. */
+	it("lets the studio in for a manager, or for somebody given music", () => {
+		expect(mayOpen(`/music/${guild.id}`, guild.id, null)).toBe(true);
+		expect(mayOpen(`/music/${guild.id}`, guild.id, ["music"])).toBe(true);
+		expect(mayOpen(`/music/${guild.id}`, guild.id, ["members"])).toBe(false);
+	});
+});
 
 describe("navigationFor", () => {
 	/** A screen reachable only from a section would be missed by every consumer that reads this list flat. */
@@ -100,7 +109,6 @@ describe("navigationFor", () => {
 				"/member-count",
 				"/members",
 				"/modmail",
-				"/music",
 				"/raid-protection",
 				"/role-menus",
 				"/roles",
@@ -130,7 +138,16 @@ describe("navigationFor", () => {
 		);
 
 		expect(sections).toEqual({
-			"nav.community": ["/birthdays", "/giveaways", "/ideas", "/levelling", "/role-menus", "/starboard", "/temp-voice", "/welcome"],
+			"nav.community": [
+				"/birthdays",
+				"/giveaways",
+				"/ideas",
+				"/levelling",
+				"/role-menus",
+				"/starboard",
+				"/temp-voice",
+				"/welcome",
+			],
 			"nav.messages": ["/announcements", "/auto-responders", "/scheduled-messages", "/sticky"],
 			"nav.moderation": [
 				"/appeals",

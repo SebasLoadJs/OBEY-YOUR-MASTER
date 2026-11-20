@@ -1,286 +1,286 @@
 {
-  "generatedAt": "2026-11-19T05:57:41.187Z",
-  "total": 35,
-  "entries": [
-    {
-      "name": "next",
-      "layer": "Base",
-      "workspace": "apps/web (planned)",
-      "version": "not_installed",
-      "status": "adoptar cuando se implemente F6-01",
-      "notes": "Target App Router shell; Vite+React Router currently serves dashboard/"
-    },
-    {
-      "name": "react / react-dom",
-      "layer": "Base",
-      "workspace": "dashboard",
-      "version": "19.3.1",
-      "status": "presente",
-      "notes": "React 19.3.1 verified single copy in bundle"
-    },
-    {
-      "name": "tailwindcss",
-      "layer": "Base",
-      "workspace": "dashboard",
-      "version": "4.3.5",
-      "status": "presente",
-      "notes": "Tailwind CSS v4 active"
-    },
-    {
-      "name": "shadcn/ui",
-      "layer": "Base",
-      "workspace": "dashboard",
-      "version": "radix/cva primitives",
-      "status": "reutilizar",
-      "notes": "Accessible primitives + class-variance-authority in dashboard/src/components/"
-    },
-    {
-      "name": "Once UI / React Bits / Magic UI / Aceternity UI",
-      "layer": "Catálogos",
-      "workspace": "dashboard",
-      "version": "source-catalogs",
-      "status": "adoptar cuando se implemente X",
-      "notes": "Selective component adaptation only; not npm packages to bulk-install"
-    },
-    {
-      "name": "framer-motion",
-      "layer": "Movimiento",
-      "workspace": "dashboard",
-      "version": "14.14.0",
-      "status": "presente",
-      "notes": "Active in StudioSidebar.tsx & LivePlayerCard.tsx; respects prefers-reduced-motion"
-    },
-    {
-      "name": "Motion Primitives / Rive / Lottie",
-      "layer": "Movimiento",
-      "workspace": "dashboard",
-      "version": "none",
-      "status": "opcional diferida",
-      "notes": "Adopt only where specialized vector/mascot motion is justified"
-    },
-    {
-      "name": "Three.js / React Three Fiber / Drei",
-      "layer": "3D",
-      "workspace": "activity",
-      "version": "none",
-      "status": "adoptar cuando se implemente F9-01",
-      "notes": "Lazy-loaded Activity/3D scenes with 2D fallback"
-    },
-    {
-      "name": "zustand",
-      "layer": "Estado",
-      "workspace": "dashboard",
-      "version": "5.1.0",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/features/music/useMusicStudioStore.ts"
-    },
-    {
-      "name": "@tanstack/react-query",
-      "layer": "Estado",
-      "workspace": "dashboard",
-      "version": "5.107.1",
-      "status": "presente",
-      "notes": "Server API cache across all dashboard features"
-    },
-    {
-      "name": "@dnd-kit/core + sortable + utilities",
-      "layer": "Interacción",
-      "workspace": "dashboard",
-      "version": "6.3.1",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/features/music/components/QueueView.tsx"
-    },
-    {
-      "name": "cmdk",
-      "layer": "Interacción",
-      "workspace": "dashboard",
-      "version": "1.1.1",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/features/search/QuickSearch.tsx"
-    },
-    {
-      "name": "vaul",
-      "layer": "Interacción",
-      "workspace": "dashboard",
-      "version": "1.1.2",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/app/layout/MobileNav.tsx"
-    },
-    {
-      "name": "embla-carousel-react",
-      "layer": "Interacción",
-      "workspace": "dashboard",
-      "version": "8.6.0",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/features/music/components/DiscoveryView.tsx"
-    },
-    {
-      "name": "@floating-ui/react",
-      "layer": "Interacción",
-      "workspace": "dashboard",
-      "version": "0.27.20",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/components/primitives/Tooltip.tsx"
-    },
-    {
-      "name": "recharts",
-      "layer": "Gráficos",
-      "workspace": "dashboard",
-      "version": "3.11.0",
-      "status": "presente",
-      "notes": "Wired in ActivityChart.tsx, HoursChart.tsx, AudioNodesView.tsx"
-    },
-    {
-      "name": "WaveSurfer",
-      "layer": "Gráficos",
-      "workspace": "dashboard",
-      "version": "none",
-      "status": "adoptar cuando se implemente F9-02",
-      "notes": "Authorized PCM/audio waveform only when web audio access is permitted"
-    },
-    {
-      "name": "React Konva",
-      "layer": "Gráficos",
-      "workspace": "dashboard",
-      "version": "none",
-      "status": "adoptar cuando se implemente F8-02",
-      "notes": "Interactive Card Studio layer editor (/studio/cards)"
-    },
-    {
-      "name": "lucide-react",
-      "layer": "UI auxiliar",
-      "workspace": "dashboard",
-      "version": "1.71.0",
-      "status": "presente",
-      "notes": "Primary icon library"
-    },
-    {
-      "name": "Iconify / Twemoji",
-      "layer": "UI auxiliar",
-      "workspace": "dashboard",
-      "version": "none",
-      "status": "opcional diferida",
-      "notes": "Discord custom emojis use OBEY semantic registry in src/config/theme.ts"
-    },
-    {
-      "name": "sonner",
-      "layer": "UI auxiliar",
-      "workspace": "dashboard",
-      "version": "2.0.8",
-      "status": "presente",
-      "notes": "Mounted in dashboard/src/main.tsx"
-    },
-    {
-      "name": "react-hook-form + @hookform/resolvers",
-      "layer": "Formularios y datos",
-      "workspace": "dashboard",
-      "version": "7.92.0",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/features/welcome/components/MessageEditor.tsx"
-    },
-    {
-      "name": "zod",
-      "layer": "Formularios y datos",
-      "workspace": "root + dashboard",
-      "version": "4.6.7",
-      "status": "presente",
-      "notes": "Shared contracts and form validation"
-    },
-    {
-      "name": "@tanstack/react-table",
-      "layer": "Formularios y datos",
-      "workspace": "dashboard",
-      "version": "9.3.1",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/features/cases/CasesPage.tsx"
-    },
-    {
-      "name": "@tanstack/react-virtual",
-      "layer": "Formularios y datos",
-      "workspace": "dashboard",
-      "version": "3.14.26",
-      "status": "presente",
-      "notes": "Wired in dashboard/src/features/members/components/DirectoryTab.tsx"
-    },
-    {
-      "name": "Tiptap",
-      "layer": "Formularios y datos",
-      "workspace": "dashboard",
-      "version": "none",
-      "status": "opcional diferida",
-      "notes": "Adopt if rich-text announcement/docs editor is added"
-    },
-    {
-      "name": "React Grid Layout / Howler.js / PartyKit",
-      "layer": "Opcionales",
-      "workspace": "dashboard",
-      "version": "none",
-      "status": "opcional diferida",
-      "notes": "Must not duplicate Socket.IO or Discord audio"
-    },
-    {
-      "name": "i18next / react-i18next",
-      "layer": "Idiomas y calidad",
-      "workspace": "dashboard",
-      "version": "26.7.2",
-      "status": "presente",
-      "notes": "8 locales verified via locales.test.ts; next-intl adapter at Next.js migration"
-    },
-    {
-      "name": "Storybook / Playwright",
-      "layer": "Idiomas y calidad",
-      "workspace": "dashboard",
-      "version": "none",
-      "status": "adoptar cuando se implemente F10-01",
-      "notes": "Component catalog & real-browser E2E gates"
-    },
-    {
-      "name": "nyxlink",
-      "layer": "Audio Core",
-      "workspace": "root",
-      "version": "0.1.0-dev.2",
-      "status": "presente",
-      "notes": "Authoritative Discord audio client (MUSIC_NODES_JSON)"
-    },
-    {
-      "name": "@discordjs/voice",
-      "layer": "Audio Legacy",
-      "workspace": "root",
-      "version": "0.19.2",
-      "status": "reemplazar",
-      "notes": "Only in musicSession.util.ts fallback/test; retire on F4-01 completion"
-    },
-    {
-      "name": "hono + @hono/node-server",
-      "layer": "API",
-      "workspace": "root",
-      "version": "4.13.17",
-      "status": "presente",
-      "notes": "HTTP API + dashboard static serving"
-    },
-    {
-      "name": "socket.io",
-      "layer": "Realtime",
-      "workspace": "root",
-      "version": "4.8.4",
-      "status": "presente",
-      "notes": "Authenticated player:state and player:tick"
-    },
-    {
-      "name": "mongoose",
-      "layer": "Database",
-      "workspace": "root",
-      "version": "8.24.8",
-      "status": "presente",
-      "notes": "MongoDB ODM (59 models, 55 repositories)"
-    },
-    {
-      "name": "discord.js",
-      "layer": "Bot Core",
-      "workspace": "root",
-      "version": "14.28.1",
-      "status": "presente",
-      "notes": "Discord Gateway & Components V2"
-    }
-  ]
+	"generatedAt": "2026-11-19T05:57:41.187Z",
+	"total": 35,
+	"entries": [
+		{
+			"name": "next",
+			"layer": "Base",
+			"workspace": "apps/web (planned)",
+			"version": "not_installed",
+			"status": "adoptar cuando se implemente F6-01",
+			"notes": "Target App Router shell; Vite+React Router currently serves dashboard/"
+		},
+		{
+			"name": "react / react-dom",
+			"layer": "Base",
+			"workspace": "dashboard",
+			"version": "19.3.1",
+			"status": "presente",
+			"notes": "React 19.3.1 verified single copy in bundle"
+		},
+		{
+			"name": "tailwindcss",
+			"layer": "Base",
+			"workspace": "dashboard",
+			"version": "4.3.5",
+			"status": "presente",
+			"notes": "Tailwind CSS v4 active"
+		},
+		{
+			"name": "shadcn/ui",
+			"layer": "Base",
+			"workspace": "dashboard",
+			"version": "radix/cva primitives",
+			"status": "reutilizar",
+			"notes": "Accessible primitives + class-variance-authority in dashboard/src/components/"
+		},
+		{
+			"name": "Once UI / React Bits / Magic UI / Aceternity UI",
+			"layer": "Catálogos",
+			"workspace": "dashboard",
+			"version": "source-catalogs",
+			"status": "adoptar cuando se implemente X",
+			"notes": "Selective component adaptation only; not npm packages to bulk-install"
+		},
+		{
+			"name": "framer-motion",
+			"layer": "Movimiento",
+			"workspace": "dashboard",
+			"version": "14.14.0",
+			"status": "presente",
+			"notes": "Active in StudioSidebar.tsx & LivePlayerCard.tsx; respects prefers-reduced-motion"
+		},
+		{
+			"name": "Motion Primitives / Rive / Lottie",
+			"layer": "Movimiento",
+			"workspace": "dashboard",
+			"version": "none",
+			"status": "opcional diferida",
+			"notes": "Adopt only where specialized vector/mascot motion is justified"
+		},
+		{
+			"name": "Three.js / React Three Fiber / Drei",
+			"layer": "3D",
+			"workspace": "activity",
+			"version": "none",
+			"status": "adoptar cuando se implemente F9-01",
+			"notes": "Lazy-loaded Activity/3D scenes with 2D fallback"
+		},
+		{
+			"name": "zustand",
+			"layer": "Estado",
+			"workspace": "dashboard",
+			"version": "5.1.0",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/features/music/useMusicStudioStore.ts"
+		},
+		{
+			"name": "@tanstack/react-query",
+			"layer": "Estado",
+			"workspace": "dashboard",
+			"version": "5.107.1",
+			"status": "presente",
+			"notes": "Server API cache across all dashboard features"
+		},
+		{
+			"name": "@dnd-kit/core + sortable + utilities",
+			"layer": "Interacción",
+			"workspace": "dashboard",
+			"version": "6.3.1",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/features/music/components/QueueView.tsx"
+		},
+		{
+			"name": "cmdk",
+			"layer": "Interacción",
+			"workspace": "dashboard",
+			"version": "1.1.1",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/features/search/QuickSearch.tsx"
+		},
+		{
+			"name": "vaul",
+			"layer": "Interacción",
+			"workspace": "dashboard",
+			"version": "1.1.2",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/app/layout/MobileNav.tsx"
+		},
+		{
+			"name": "embla-carousel-react",
+			"layer": "Interacción",
+			"workspace": "dashboard",
+			"version": "8.6.0",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/features/music/components/DiscoveryView.tsx"
+		},
+		{
+			"name": "@floating-ui/react",
+			"layer": "Interacción",
+			"workspace": "dashboard",
+			"version": "0.27.20",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/components/primitives/Tooltip.tsx"
+		},
+		{
+			"name": "recharts",
+			"layer": "Gráficos",
+			"workspace": "dashboard",
+			"version": "3.11.0",
+			"status": "presente",
+			"notes": "Wired in ActivityChart.tsx, HoursChart.tsx, AudioNodesView.tsx"
+		},
+		{
+			"name": "WaveSurfer",
+			"layer": "Gráficos",
+			"workspace": "dashboard",
+			"version": "none",
+			"status": "adoptar cuando se implemente F9-02",
+			"notes": "Authorized PCM/audio waveform only when web audio access is permitted"
+		},
+		{
+			"name": "React Konva",
+			"layer": "Gráficos",
+			"workspace": "dashboard",
+			"version": "none",
+			"status": "adoptar cuando se implemente F8-02",
+			"notes": "Interactive Card Studio layer editor (/studio/cards)"
+		},
+		{
+			"name": "lucide-react",
+			"layer": "UI auxiliar",
+			"workspace": "dashboard",
+			"version": "1.71.0",
+			"status": "presente",
+			"notes": "Primary icon library"
+		},
+		{
+			"name": "Iconify / Twemoji",
+			"layer": "UI auxiliar",
+			"workspace": "dashboard",
+			"version": "none",
+			"status": "opcional diferida",
+			"notes": "Discord custom emojis use OBEY semantic registry in src/config/theme.ts"
+		},
+		{
+			"name": "sonner",
+			"layer": "UI auxiliar",
+			"workspace": "dashboard",
+			"version": "2.0.8",
+			"status": "presente",
+			"notes": "Mounted in dashboard/src/main.tsx"
+		},
+		{
+			"name": "react-hook-form + @hookform/resolvers",
+			"layer": "Formularios y datos",
+			"workspace": "dashboard",
+			"version": "7.92.0",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/features/welcome/components/MessageEditor.tsx"
+		},
+		{
+			"name": "zod",
+			"layer": "Formularios y datos",
+			"workspace": "root + dashboard",
+			"version": "4.6.7",
+			"status": "presente",
+			"notes": "Shared contracts and form validation"
+		},
+		{
+			"name": "@tanstack/react-table",
+			"layer": "Formularios y datos",
+			"workspace": "dashboard",
+			"version": "9.3.1",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/features/cases/CasesPage.tsx"
+		},
+		{
+			"name": "@tanstack/react-virtual",
+			"layer": "Formularios y datos",
+			"workspace": "dashboard",
+			"version": "3.14.26",
+			"status": "presente",
+			"notes": "Wired in dashboard/src/features/members/components/DirectoryTab.tsx"
+		},
+		{
+			"name": "Tiptap",
+			"layer": "Formularios y datos",
+			"workspace": "dashboard",
+			"version": "none",
+			"status": "opcional diferida",
+			"notes": "Adopt if rich-text announcement/docs editor is added"
+		},
+		{
+			"name": "React Grid Layout / Howler.js / PartyKit",
+			"layer": "Opcionales",
+			"workspace": "dashboard",
+			"version": "none",
+			"status": "opcional diferida",
+			"notes": "Must not duplicate Socket.IO or Discord audio"
+		},
+		{
+			"name": "i18next / react-i18next",
+			"layer": "Idiomas y calidad",
+			"workspace": "dashboard",
+			"version": "26.7.2",
+			"status": "presente",
+			"notes": "8 locales verified via locales.test.ts; next-intl adapter at Next.js migration"
+		},
+		{
+			"name": "Storybook / Playwright",
+			"layer": "Idiomas y calidad",
+			"workspace": "dashboard",
+			"version": "none",
+			"status": "adoptar cuando se implemente F10-01",
+			"notes": "Component catalog & real-browser E2E gates"
+		},
+		{
+			"name": "nyxlink",
+			"layer": "Audio Core",
+			"workspace": "root",
+			"version": "0.1.0-dev.2",
+			"status": "presente",
+			"notes": "Authoritative Discord audio client (MUSIC_NODES_JSON)"
+		},
+		{
+			"name": "@discordjs/voice",
+			"layer": "Audio Legacy",
+			"workspace": "root",
+			"version": "0.19.2",
+			"status": "reemplazar",
+			"notes": "Only in musicSession.util.ts fallback/test; retire on F4-01 completion"
+		},
+		{
+			"name": "hono + @hono/node-server",
+			"layer": "API",
+			"workspace": "root",
+			"version": "4.13.17",
+			"status": "presente",
+			"notes": "HTTP API + dashboard static serving"
+		},
+		{
+			"name": "socket.io",
+			"layer": "Realtime",
+			"workspace": "root",
+			"version": "4.8.4",
+			"status": "presente",
+			"notes": "Authenticated player:state and player:tick"
+		},
+		{
+			"name": "mongoose",
+			"layer": "Database",
+			"workspace": "root",
+			"version": "8.24.8",
+			"status": "presente",
+			"notes": "MongoDB ODM (59 models, 55 repositories)"
+		},
+		{
+			"name": "discord.js",
+			"layer": "Bot Core",
+			"workspace": "root",
+			"version": "14.28.1",
+			"status": "presente",
+			"notes": "Discord Gateway & Components V2"
+		}
+	]
 }

@@ -61,11 +61,11 @@ it("searches both allowed sources and keeps results that answered", async () => 
 	expect(choices).toEqual([{ name: "SoundCloud · sound — Artist", value: "https://soundcloud.com/artist/sound" }]);
 });
 
-it("rejects rows Discord cannot accept and offers typed text on failure", async () => {
+it("drops rows Discord cannot accept rather than offering typed text", async () => {
 	search.mockResolvedValue({ tracks: [track("long", `https://example.com/${"x".repeat(110)}`)] });
-	expect(await answer("another song")).toEqual([{ name: "Search: another song", value: "another song" }]);
+	expect(await answer("another song")).toEqual([]);
 	search.mockRejectedValue(new Error("offline"));
-	expect(await answer("failing song")).toEqual([{ name: "Search: failing song", value: "failing song" }]);
+	expect(await answer("failing song")).toEqual([]);
 });
 
 it("ignores an older keystroke after the same user typed a newer one", async () => {

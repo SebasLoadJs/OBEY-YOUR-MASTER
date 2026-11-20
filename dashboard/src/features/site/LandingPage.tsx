@@ -112,7 +112,7 @@ export function LandingPage(): React.JSX.Element {
 				</ul>
 			</section>
 
-			<section aria-label="OBEY Studio y Control" className="grid gap-4 py-10 lg:grid-cols-2">
+			<section aria-label={t("landing.studioSection")} className="grid gap-4 py-10 lg:grid-cols-2">
 				<motion.div
 					initial={{ opacity: 0, y: 12 }}
 					whileInView={{ opacity: 1, y: 0 }}
@@ -122,19 +122,16 @@ export function LandingPage(): React.JSX.Element {
 					<Card className="flex h-full flex-col gap-4 border-rose-500/20 bg-gradient-to-br from-rose-500/10 via-transparent to-transparent">
 						<div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-400">
 							<Disc3 size={16} aria-hidden="true" />
-							<span>OBEY Music Studio</span>
+							<span>{t("landing.studio.eyebrow")}</span>
 						</div>
-						<h2 className={SECTION_TITLE}>Música en vivo, Lyrics y Biblioteca personal</h2>
-						<p className="text-muted-foreground text-sm">
-							Controla la cola de tu servidor en tiempo real, explora tu historial y favoritos al estilo Spotify y canta
-							con letras sincronizadas difuminadas estilo Apple Music.
-						</p>
+						<h2 className={SECTION_TITLE}>{t("landing.studio.title")}</h2>
+						<p className="text-muted-foreground text-sm">{t("landing.studio.body")}</p>
 						<div className="mt-auto flex flex-wrap items-center gap-3 pt-2 text-xs text-muted-foreground">
-							<span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1">
-								<Mic2 size={13} className="text-rose-400" /> LRCLIB Sync
+							<span className="inline-flex items-center gap-2 rounded-full border border-border px-2.5 py-1">
+								<Mic2 size={13} className="text-rose-400" /> {t("landing.studio.lrclib")}
 							</span>
-							<span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1">
-								<Sparkles size={13} className="text-rose-400" /> Multi-fuente
+							<span className="inline-flex items-center gap-2 rounded-full border border-border px-2.5 py-1">
+								<Sparkles size={13} className="text-rose-400" /> {t("landing.studio.sources")}
 							</span>
 						</div>
 					</Card>
@@ -147,22 +144,19 @@ export function LandingPage(): React.JSX.Element {
 					transition={{ duration: 0.28, delay: 0.06 }}
 				>
 					<Card className="flex h-full flex-col gap-4">
-						<div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+						<div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
 							<Shield size={16} aria-hidden="true" />
-							<span>Panel de Comunidad</span>
+							<span>{t("landing.control.eyebrow")}</span>
 						</div>
-						<h2 className={SECTION_TITLE}>Comandos, moderación y estado en un solo lugar</h2>
-						<p className="text-muted-foreground text-sm">
-							Administra roles DJ, bienvenida, tickets, economía, niveles y auditoría de tu servidor con permisos
-							verificados de Discord.
-						</p>
+						<h2 className={SECTION_TITLE}>{t("landing.control.title")}</h2>
+						<p className="text-muted-foreground text-sm">{t("landing.control.body")}</p>
 						<div className="mt-auto flex flex-wrap gap-3 pt-2">
 							<Link to="/commands" className={SECONDARY}>
-								Explorar comandos
+								{t("landing.control.commands")}
 								<ArrowRight size={14} aria-hidden="true" />
 							</Link>
 							<Link to="/status" className={SECONDARY}>
-								Estado en vivo
+								{t("landing.control.status")}
 							</Link>
 						</div>
 					</Card>

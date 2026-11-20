@@ -1,3 +1,4 @@
+import { type MusicPlayerSnapshot } from "@testify/shared";
 import {
 	Heart,
 	ListMusic,
@@ -17,9 +18,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type TranslationKey } from "@/i18n";
 import { PlatformIcon } from "@/features/music/components/PlatformIcons";
-import { type MusicPlayerSnapshot } from "@testify/shared";
+import { type TranslationKey } from "@/i18n";
 
 function formatMs(ms: number): string {
 	const totalSeconds = Math.max(0, Math.floor(ms / 1000));
@@ -77,7 +77,7 @@ export function PlayerDock({
 }): React.JSX.Element | null {
 	const { t } = useTranslation();
 	const track = state?.current;
-	const isPlaying = state?.status === "playing" && !state?.paused;
+	const isPlaying = state?.status === "playing" && !state.paused;
 	const currentVolume = state?.volume ?? 100;
 
 	const [volumeDraft, setVolumeDraft] = useState(currentVolume);
@@ -88,12 +88,12 @@ export function PlayerDock({
 		setVolumeDraft(currentVolume);
 	}, [currentVolume]);
 
-	if (!state || !state.active) {
+	if (!state?.active) {
 		return null;
 	}
 
 	const totalMs = track?.length ?? 0;
-	const elapsedMs = seekingPos !== null ? seekingPos : (track?.elapsed ?? 0);
+	const elapsedMs = seekingPos ?? track?.elapsed ?? 0;
 	const progressPct = totalMs > 0 ? Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100)) : 0;
 
 	const handleScrub = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -118,6 +118,7 @@ export function PlayerDock({
 						src={track.artworkUrl}
 						alt={track.title}
 						className="h-12 w-12 shrink-0 rounded-card object-cover shadow-md"
+						style={{ boxShadow: "0 0 24px -8px var(--studio-accent)" }}
 					/>
 				) : (
 					<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-zinc-800 text-zinc-500 shadow-md">
@@ -172,7 +173,7 @@ export function PlayerDock({
 						type="button"
 						onClick={onPlayPause}
 						title={isPlaying ? t("studio.dock.pausePlayback") : t("studio.dock.resumePlayback")}
-						className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg transition-transform hover:scale-105 hover:bg-rose-500 active:scale-95"
+						className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--studio-accent)] text-white shadow-lg transition-transform hover:scale-105 hover:opacity-90 active:scale-95"
 					>
 						{isPlaying ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 fill-current ml-0.5" />}
 					</button>
@@ -216,7 +217,7 @@ export function PlayerDock({
 						<div className="h-1.5 w-full rounded-full bg-zinc-800 transition-all group-hover:h-2">
 							<div
 								style={{ width: `${progressPct}%` }}
-								className="h-full rounded-full bg-rose-500 relative transition-all"
+								className="h-full rounded-full bg-[var(--studio-accent)] relative transition-all"
 							>
 								<span className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-white opacity-0 shadow-md group-hover:opacity-100 transition-opacity" />
 							</div>
@@ -249,8 +250,8 @@ export function PlayerDock({
 								{t("studio.dock.audioEffects")}
 							</div>
 							{FILTER_PRESETS.map((p) => {
-								const active =
-									state.filters?.includes(p.id) || (p.id === "clear" && (!state.filters || state.filters.length === 0));
+								const filters = state.filters ?? [];
+								const active = filters.length === 0 ? p.id === "clear" : filters.includes(p.id);
 								return (
 									<button
 										key={p.id}

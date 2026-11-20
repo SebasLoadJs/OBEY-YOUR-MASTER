@@ -48,10 +48,3 @@ export const FEATURES: readonly {
 	},
 	{ look: "community", titleKey: "landing.features.community", bodyKey: "landing.features.communityBody" },
 ];
-
-export const SELF_HOST_STEPS: readonly { slug: string; labelKey: TranslationKey }[] = [
-	{ slug: "requirements", labelKey: "landing.selfHost.requirements" },
-	{ slug: "setup", labelKey: "landing.selfHost.setup" },
-	{ slug: "quick-start", labelKey: "landing.selfHost.start" },
-	{ slug: "docker", labelKey: "landing.selfHost.host" },
-];

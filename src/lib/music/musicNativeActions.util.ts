@@ -187,8 +187,13 @@ export async function enqueueNative(
 		if (error instanceof Error && error.message === "music_other_voice_channel") {
 			throw new UserFacingError("You need to be in the voice channel I am playing in.");
 		}
-		if (error instanceof Error && (error.message.includes("Voice connection timed out") || error.message.includes("VOICE_CONNECT_FAILED"))) {
-			throw new UserFacingError("Could not connect to your voice channel. Please verify channel permissions and try again.");
+		if (
+			error instanceof Error &&
+			(error.message.includes("Voice connection timed out") || error.message.includes("VOICE_CONNECT_FAILED"))
+		) {
+			throw new UserFacingError(
+				"Could not connect to your voice channel. Please verify channel permissions and try again.",
+			);
 		}
 		throw error;
 	}

@@ -1597,7 +1597,10 @@
 			"delete": "削除",
 			"playlistsEmpty": "保存されたプレイリストはありません。",
 			"historyEmpty": "再生履歴はまだありません。"
-		}
+		},
+		"sponsorBlock": "SponsorBlock（スポンサーとイントロを自動スキップ）",
+		"loudness": "音量ノーマライザー",
+		"fading": "スムーズなクロスフェード"
 	},
 	"casino": {
 		"title": "カジノ",
@@ -2570,7 +2573,6 @@
 		"title": "メッセージ欄からサーバーを動かそう。",
 		"lede": "{{bot}} は Discord にモデレーション、レベル、音楽、チケット、カジノをもたらします。コマンドを入力するか、ブラウザで同じ設定ができます。",
 		"invite": "Discord に追加",
-		"runYourOwn": "自分で動かす",
 		"featuresTitle": "{{bot}} でできること",
 		"features": {
 			"moderation": "モデレーション",
@@ -2586,20 +2588,6 @@
 			"community": "コミュニティ",
 			"communityBody": "ようこそカード、ロールメニュー、スターボード、アイデアボード、誕生日、リマインダー。"
 		},
-		"openSource": "オープンソース",
-		"selfHost": {
-			"title": "自分で動かす",
-			"body": "{{bot}} はオープンソースです。この 4 ページで、何もない状態から自分のサーバーでボットを動かすところまで進めます。",
-			"requirements": "必要なものを確認",
-			"setup": "Discord アプリケーションを作る",
-			"start": "起動する",
-			"host": "Docker で動かし続ける"
-		},
-		"source": {
-			"title": "コードを読む",
-			"body": "このサイトが動かしているリリース v{{version}} の全ファイルと、リポジトリのスター、フォーク、トラフィック。",
-			"browse": "ソースコードを見る"
-		},
 		"composer": {
 			"channel": "雑談",
 			"query": "lofi beats",
@@ -2607,6 +2595,21 @@
 			"reason": "招待リンクの投稿",
 			"twin": "スラッシュなしでも入力できます:",
 			"example": "Discord で入力したコマンドの例: {{command}}"
+		},
+		"studioSection": "OBEY スタジオとコントロール",
+		"studio": {
+			"eyebrow": "OBEY Music Studio",
+			"title": "ライブ音楽、歌詞、個人ライブラリ",
+			"body": "サーバーのキューをリアルタイムで操作し、履歴とお気に入りをSpotify風に閲覧し、Apple Music風のぼかし同期歌詞で歌えます。",
+			"lrclib": "LRCLIB 同期",
+			"sources": "複数ソース"
+		},
+		"control": {
+			"eyebrow": "コミュニティパネル",
+			"title": "コマンド、モデレーション、ステータスを一か所に",
+			"body": "Discordの検証済み権限で、DJロール、ウェルカム、チケット、経済、レベル、監査ログを管理します。",
+			"commands": "コマンドを見る",
+			"status": "ライブステータス"
 		}
 	},
 	"docs": {
@@ -3122,7 +3125,9 @@
 			"viewQueue": "キューを表示",
 			"fx": "FX",
 			"pausePlayback": "再生を一時停止",
-			"resumePlayback": "再生を再開"
+			"resumePlayback": "再生を再開",
+			"speed": "速度",
+			"pitch": "ピッチ"
 		},
 		"search": {
 			"all": "すべて",
@@ -3204,7 +3209,11 @@
 			"likedBody": "❤️ で保存した曲",
 			"playlistsTitle": "保存したプレイリスト",
 			"playlistsBody": "個人の音楽コレクション",
-			"tracks": "曲数: {{count}}"
+			"tracks": "曲数: {{count}}",
+			"library": "ライブラリ",
+			"titleColumn": "タイトル",
+			"actions": "操作",
+			"addToQueue": "キューに追加"
 		},
 		"nodes": {
 			"title": "Lavalink オーディオノード",

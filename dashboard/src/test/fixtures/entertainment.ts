@@ -3,6 +3,9 @@ import { type GiveawayList, type MusicSettings } from "@testify/shared";
 export const musicSettings: MusicSettings = {
 	enabled: true,
 	djRoleIds: [],
+	sponsorBlock: true,
+	loudnessNormalizer: false,
+	fadingEnabled: false,
 	configured: true,
 };
 

@@ -1651,7 +1651,10 @@
 			"delete": "Verwijderen",
 			"playlistsEmpty": "Nog geen afspeellijsten opgeslagen.",
 			"historyEmpty": "Nog geen afspeelgeschiedenis."
-		}
+		},
+		"sponsorBlock": "SponsorBlock (sponsors en intro's automatisch overslaan)",
+		"loudness": "Volume-normalisatie",
+		"fading": "Vloeiende crossfade"
 	},
 	"casino": {
 		"title": "Casino",
@@ -2644,7 +2647,6 @@
 		"title": "Beheer je server vanuit het berichtvak.",
 		"lede": "{{bot}} brengt moderatie, levels, muziek, tickets en een casino naar Discord. Typ een commando, of stel hier in je browser hetzelfde in.",
 		"invite": "Toevoegen aan Discord",
-		"runYourOwn": "Draai je eigen kopie",
 		"featuresTitle": "Wat {{bot}} doet",
 		"features": {
 			"moderation": "Moderatie",
@@ -2660,20 +2662,6 @@
 			"community": "Community",
 			"communityBody": "Welkomstkaarten, rolmenu’s, een starboard, ideeënborden, verjaardagen en herinneringen."
 		},
-		"openSource": "Opensource",
-		"selfHost": {
-			"title": "Draai je eigen kopie",
-			"body": "{{bot}} is opensource. Deze vier pagina’s brengen je van niets naar een bot in je eigen server.",
-			"requirements": "Kijk wat je nodig hebt",
-			"setup": "Maak de Discord-applicatie",
-			"start": "Start hem",
-			"host": "Houd hem draaiende met Docker"
-		},
-		"source": {
-			"title": "Lees de code",
-			"body": "Elk bestand van v{{version}}, de release die deze site draait, met de sterren, forks en het verkeer van de repository.",
-			"browse": "Blader door de broncode"
-		},
 		"composer": {
 			"channel": "algemeen",
 			"query": "lofi beats",
@@ -2681,6 +2669,21 @@
 			"reason": "Uitnodigingslinks plaatsen",
 			"twin": "Of typ het zonder de slash:",
 			"example": "Een voorbeeld van een commando getypt in Discord: {{command}}"
+		},
+		"studioSection": "OBEY Studio en bediening",
+		"studio": {
+			"eyebrow": "OBEY Music Studio",
+			"title": "Livemuziek, songteksten en een persoonlijke bibliotheek",
+			"body": "Beheer de wachtrij van je server in realtime, blader door je geschiedenis en favorieten op Spotify-wijze en zing mee met vervaagde gesynchroniseerde songteksten op Apple Music-wijze.",
+			"lrclib": "LRCLIB-synchronisatie",
+			"sources": "Meerdere bronnen"
+		},
+		"control": {
+			"eyebrow": "Communitypaneel",
+			"title": "Commando's, moderatie en status op één plek",
+			"body": "Beheer DJ-rollen, welkom, tickets, economie, levels en auditlogs van je server met geverifieerde Discord-rechten.",
+			"commands": "Commando's verkennen",
+			"status": "Livestatus"
 		}
 	},
 	"docs": {
@@ -3213,7 +3216,9 @@
 			"viewQueue": "Wachtrij bekijken",
 			"fx": "FX",
 			"pausePlayback": "Weergave pauzeren",
-			"resumePlayback": "Weergave hervatten"
+			"resumePlayback": "Weergave hervatten",
+			"speed": "Snelheid",
+			"pitch": "Toonhoogte"
 		},
 		"search": {
 			"all": "Alles",
@@ -3295,7 +3300,11 @@
 			"likedBody": "Nummers die je met ❤️ hebt opgeslagen",
 			"playlistsTitle": "Jouw opgeslagen playlists",
 			"playlistsBody": "Persoonlijke muziekcollecties",
-			"tracks": "Nummers: {{count}}"
+			"tracks": "Nummers: {{count}}",
+			"library": "Bibliotheek",
+			"titleColumn": "Titel",
+			"actions": "Acties",
+			"addToQueue": "Aan wachtrij toevoegen"
 		},
 		"nodes": {
 			"title": "Lavalink-audionodes",
