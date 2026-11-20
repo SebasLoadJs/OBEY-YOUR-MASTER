@@ -82,6 +82,33 @@ function MusicGuildPage({ guildId }: { guildId: string }): React.JSX.Element {
 							save.mutate({ enabled });
 						}}
 					/>
+					<Toggle
+						label="SponsorBlock (auto-skip sponsors & intros)"
+						checked={settings.sponsorBlock}
+						disabled={save.isPending}
+						onChange={(sponsorBlock) => {
+							setSource("state");
+							save.mutate({ sponsorBlock });
+						}}
+					/>
+					<Toggle
+						label="Loudness normalizer"
+						checked={settings.loudnessNormalizer}
+						disabled={save.isPending}
+						onChange={(loudnessNormalizer) => {
+							setSource("state");
+							save.mutate({ loudnessNormalizer });
+						}}
+					/>
+					<Toggle
+						label="Smooth track fading"
+						checked={settings.fadingEnabled}
+						disabled={save.isPending}
+						onChange={(fadingEnabled) => {
+							setSource("state");
+							save.mutate({ fadingEnabled });
+						}}
+					/>
 					{refusal("state")}
 				</SettingRows>
 

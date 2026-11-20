@@ -508,6 +508,44 @@ export function LivePlayerCard({
 																		</button>
 																	);
 																})}
+																<div className="mt-1 border-t border-white/10 pt-2">
+																	<div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+																		Speed
+																	</div>
+																	<div className="grid grid-cols-3 gap-1 px-1">
+																		{[0.85, 1, 1.25].map((rate) => (
+																			<button
+																				key={`speed-${rate}`}
+																				type="button"
+																				onClick={() => {
+																					action.mutate({ action: "speed", rate });
+																					setFiltersOpen(false);
+																				}}
+																				className="rounded-chip bg-white/[0.06] px-2 py-1 text-center font-medium text-zinc-200 transition-colors hover:bg-white/15"
+																			>
+																				{rate}x
+																			</button>
+																		))}
+																	</div>
+																	<div className="mt-1 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+																		Pitch
+																	</div>
+																	<div className="grid grid-cols-3 gap-1 px-1">
+																		{[0.85, 1, 1.25].map((rate) => (
+																			<button
+																				key={`pitch-${rate}`}
+																				type="button"
+																				onClick={() => {
+																					action.mutate({ action: "pitch", rate });
+																					setFiltersOpen(false);
+																				}}
+																				className="rounded-chip bg-white/[0.06] px-2 py-1 text-center font-medium text-zinc-200 transition-colors hover:bg-white/15"
+																			>
+																				{rate}x
+																			</button>
+																		))}
+																	</div>
+																</div>
 															</div>
 														)}
 													</div>

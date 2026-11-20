@@ -29,7 +29,9 @@ export type MusicPlayerAction =
 	| { action: "jump"; position: number }
 	| { action: "move"; from: number; to: number }
 	| { action: "autoplay"; enabled?: boolean }
-	| { action: "filter"; preset: string };
+	| { action: "filter"; preset: string }
+	| { action: "speed"; rate: number }
+	| { action: "pitch"; rate: number };
 
 export interface LyricsResponse {
 	synced: boolean;
