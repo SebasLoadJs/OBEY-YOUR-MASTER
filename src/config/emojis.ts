@@ -90,6 +90,11 @@ export const EMOJIS = {
 	search: { id: "1571042411722055861", name: "obey_search_a5ceffdd", fallback: "🔍" },
 	clock: { id: "1571042515241541762", name: "obey_clock_a40d8fb1", fallback: "🕒" },
 	favorite: { id: "1559654902840692736", name: "obey_motion_favorito_1bb961e6", animated: true, fallback: "❤️" },
+	successMotion: { id: "1559654893243867176", name: "obey_motion_exito_6ffcbc50", animated: true, fallback: "✅" },
+	specialCard: { id: "1559654891905876088", name: "obey_motion_carta_espec_107ff923", animated: true, fallback: "🃏" },
+	ticketWaiting: { id: "1559654905726369932", name: "obey_motion_ticket_espe_47ebadbd", animated: true, fallback: "⏳" },
+	ticketActive: { id: "1559654907068293180", name: "obey_motion_ticket_aten_6ce0e34e", animated: true, fallback: "🎫" },
+	ticketConfirm: { id: "1559654908481773638", name: "obey_motion_ticket_conf_abeae545", animated: true, fallback: "✅" },
 	help: { id: "1571042561944981565", name: "obey_book_6d3c0c6d", fallback: "📚" },
 } as const satisfies Record<string, EmojiEntry>;
 

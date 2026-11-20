@@ -1,6 +1,7 @@
 import { createTranscript } from "discord-html-transcripts";
 import { ButtonStyle, ChannelType, type Guild, PermissionFlagsBits, type TextChannel, type User } from "discord.js";
 import { TICKET } from "@config/constants";
+import { emojiText } from "@config/emojis";
 import { strings } from "@config/strings";
 import { customId } from "@core/button";
 import { type TestifyClient } from "@core/client";
@@ -99,7 +100,7 @@ export async function openTicket(guild: Guild, setup: TicketSetupRecord, owner: 
 					name: owner.username,
 					...(ownerAvatar ? { iconURL: ownerAvatar } : {}),
 				},
-				title: strings.ticket.welcomeTitle,
+				title: `${emojiText("ticketActive")} ${strings.ticket.welcomeTitle}`,
 				description: strings.ticket.welcomeDescription,
 				fields: [
 					{ name: "Solicitante", value: `${owner.toString()} (\`${owner.id}\`)`, inline: true },
