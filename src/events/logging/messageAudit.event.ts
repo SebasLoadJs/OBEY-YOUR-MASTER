@@ -10,16 +10,29 @@ export default defineEvent({
 		if (!message.guild || message.author?.bot === true) return;
 		if (message.channel.isDMBased()) return;
 
+		const authorName = message.author?.username ?? "Usuario desconocido";
+		const content = truncate(message.content?.trim() ? message.content : "*Mensaje no en caché*", 1_000);
+
 		await writeAuditLog(client, message.guild, {
 			event: "messageDelete",
 			sourceChannel: message.channel,
-			title: "Message deleted",
+			icon: "🗑️",
+			title: "Mensaje eliminado",
 			tone: "deleted",
-			fields: [
-				{ name: "Author", value: message.author ? `${message.author}` : "Unknown", inline: true },
-				{ name: "Channel", value: `<#${message.channelId}>`, inline: true },
-				{ name: "Content", value: truncate(message.content ?? "*Not cached.*", 1_000) },
-			],
+			...(message.author
+				? {
+						author: {
+							name: authorName,
+							iconURL: message.author.displayAvatarURL({ size: 128 }),
+						},
+					}
+				: {}),
+			description: [
+				`${message.author ?? "**Usuario desconocido**"} eliminó un mensaje en <#${message.channelId}>`,
+				"",
+				`>>> ${content}`,
+			].join("\n"),
+			footerText: `ID: ${message.author?.id ?? message.id}`,
 		});
 	},
 });

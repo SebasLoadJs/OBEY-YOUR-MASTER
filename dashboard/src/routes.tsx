@@ -185,6 +185,12 @@ export const routes = [
 									{ path: "/guilds/:guildId/commands", element: lazily(<CommandsPage />) },
 								],
 							},
+							{ path: "/music", element: lazily(<MusicPage />) },
+							{
+								path: "/music/:guildId",
+								element: <RequireGuild />,
+								children: [{ index: true, element: lazily(<MusicPage />) }],
+							},
 							{ path: "/commands", element: lazily(<CommandsPage />) },
 							{ path: "/help", element: lazily(<HelpPage />) },
 							{ path: "/notifications", element: lazily(<NotificationsPage />) },

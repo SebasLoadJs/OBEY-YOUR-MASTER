@@ -54,7 +54,7 @@ export function AppShell(): React.JSX.Element {
 		setMenuOpen(false);
 	}, [location.pathname]);
 
-	const isMusicStudio = /\/guilds\/[^/]+\/music\/?$/.test(location.pathname);
+	const isMusicStudio = /(\/guilds\/[^/]+)?\/music(\/[^/]+)?\/?$/.test(location.pathname);
 
 	return (
 		<UndoProvider>

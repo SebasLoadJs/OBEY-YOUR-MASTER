@@ -11,17 +11,29 @@ export default defineEvent({
 		if (after.channel.isDMBased()) return;
 		if (before.content === after.content) return;
 
+		const beforeText = truncate(before.content?.trim() ? before.content : "*No en caché*", 900);
+		const afterText = truncate(after.content?.trim() ? after.content : "*Vacío*", 900);
+
 		await writeAuditLog(client, after.guild, {
 			event: "messageUpdate",
 			sourceChannel: after.channel,
-			title: "Message edited",
+			icon: "✏️",
+			title: "Mensaje editado",
 			tone: "updated",
+			...(after.author
+				? {
+						author: {
+							name: after.author.username,
+							iconURL: after.author.displayAvatarURL({ size: 128 }),
+						},
+					}
+				: {}),
+			description: `${after.author ?? "**Usuario desconocido**"} editó un mensaje en <#${after.channelId}> · [Ir al mensaje](${after.url})`,
 			fields: [
-				{ name: "Author", value: after.author ? `${after.author}` : "Unknown", inline: true },
-				{ name: "Channel", value: `<#${after.channelId}>`, inline: true },
-				{ name: "Before", value: truncate(before.content ?? "*Not cached.*", 900) },
-				{ name: "After", value: truncate(after.content ?? "*Not cached.*", 900) },
+				{ name: "Antes", value: beforeText },
+				{ name: "Después", value: afterText },
 			],
+			footerText: `ID: ${after.author?.id ?? after.id}`,
 		});
 	},
 });

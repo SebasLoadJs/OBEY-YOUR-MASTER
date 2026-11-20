@@ -1,7 +1,7 @@
 import { MUSIC_LIMITS } from "@testify/shared";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router";
+import { Navigate, useParams } from "react-router";
 import { ErrorState } from "@/app/ErrorState";
 import {
 	Refusal,
@@ -13,6 +13,7 @@ import {
 	Warning,
 } from "@/components/form";
 import { Disclosure, Skeleton, Summary } from "@/components/primitives";
+import { useMe } from "@/features/auth/useMe";
 import { useGuildOverview } from "@/features/guild-overview/useGuildOverview";
 import { useRoles } from "@/features/levelling/useLevelling";
 import { LivePlayerCard } from "@/features/music/LivePlayerCard";
@@ -21,8 +22,23 @@ import { useMusic, useSaveMusic } from "@/features/music/useMusic";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 export function MusicPage(): React.JSX.Element {
-	const { t } = useTranslation();
 	const { guildId = "" } = useParams();
+	const me = useMe();
+
+	if (!guildId) {
+		if (me.isPending) return <Skeleton className="h-96 w-full" />;
+		if (me.isError) return <ErrorState error={me.error} onRetry={() => void me.refetch()} />;
+		const guilds = me.data?.guilds ?? [];
+		const firstGuild = guilds.find((g) => g.botInGuild) ?? guilds[0];
+		if (firstGuild) return <Navigate to={`/music/${firstGuild.id}`} replace />;
+		return <Navigate to="/guilds" replace />;
+	}
+
+	return <MusicGuildPage guildId={guildId} />;
+}
+
+function MusicGuildPage({ guildId }: { guildId: string }): React.JSX.Element {
+	const { t } = useTranslation();
 
 	const music = useMusic(guildId);
 	const roles = useRoles(guildId);
