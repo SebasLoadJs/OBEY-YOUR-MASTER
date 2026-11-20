@@ -174,6 +174,8 @@ function fitAndDrawText(
 		align?: "left" | "right" | "center";
 		colour?: string;
 		weight?: string;
+		family?: typeof SANS | typeof DISPLAY;
+		outline?: { colour: string; width: number };
 	} = {},
 ): void {
 	const [x, y, width, height] = spec.rect;
@@ -204,7 +206,8 @@ function fitAndDrawText(
 		colour: options.colour ?? "#F6F0FF",
 		weight,
 		align,
-		family: SANS,
+		family: options.family ?? SANS,
+		...(options.outline !== undefined ? { outline: options.outline } : {}),
 	});
 }
 
@@ -440,18 +443,21 @@ export async function renderMusicTemplate(data: {
 	ctx.restore();
 
 	fitAndDrawText(ctx, layout.title, data.title || "Sin título", {
-		maxSize: 40,
-		minSize: 20,
+		maxSize: 44,
+		minSize: 22,
 		align: "left",
 		colour: "#FFFFFF",
 		weight: "700",
+		family: DISPLAY,
+		outline: { colour: "rgba(9, 7, 20, 0.9)", width: 5 },
 	});
 	fitAndDrawText(ctx, layout.artist, data.author || "Artista desconocido", {
 		maxSize: 26,
 		minSize: 16,
 		align: "left",
-		colour: "#D5C7F2",
-		weight: "500",
+		colour: "#E2D7FA",
+		weight: "600",
+		outline: { colour: "rgba(9, 7, 20, 0.8)", width: 3 },
 	});
 	fitAndDrawText(ctx, layout.requester, data.requester ?? "OBEY", {
 		maxSize: 24,
@@ -459,6 +465,7 @@ export async function renderMusicTemplate(data: {
 		align: "center",
 		colour: "#F6F0FF",
 		weight: "600",
+		outline: { colour: "rgba(9, 7, 20, 0.75)", width: 3 },
 	});
 	fitAndDrawText(ctx, layout.source, sourceDisplayName(data.sourceName), {
 		maxSize: 24,
@@ -466,6 +473,8 @@ export async function renderMusicTemplate(data: {
 		align: "center",
 		colour: "#FFD36F",
 		weight: "700",
+		family: DISPLAY,
+		outline: { colour: "rgba(9, 7, 20, 0.75)", width: 3 },
 	});
 	fitAndDrawText(ctx, layout.queue, `${String(data.queueTotal)} en cola`, {
 		maxSize: 24,
@@ -473,6 +482,7 @@ export async function renderMusicTemplate(data: {
 		align: "center",
 		colour: "#F6F0FF",
 		weight: "600",
+		outline: { colour: "rgba(9, 7, 20, 0.75)", width: 3 },
 	});
 
 	return canvas.toBuffer("image/jpeg", 95);

@@ -45,6 +45,9 @@ const EMOJI_FONTS = ["Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", 
 const SYSTEM_FONTS = [
 	"Segoe UI",
 	"Segoe UI Symbol",
+	"Segoe UI Historic",
+	"Javanese Text",
+	"Cambria Math",
 	"Yu Gothic UI",
 	"Meiryo",
 	"Malgun Gothic",
@@ -54,6 +57,9 @@ const SYSTEM_FONTS = [
 	"PingFang SC",
 	"Apple SD Gothic Neo",
 	"Noto Sans",
+	"Noto Sans Symbols",
+	"Noto Sans Symbols 2",
+	"Noto Sans Egyptian Hieroglyphs",
 	"Noto Sans CJK JP",
 	"Noto Sans JP",
 	"IPAGothic",
@@ -61,6 +67,7 @@ const SYSTEM_FONTS = [
 	"DejaVu Sans",
 	"FreeSans",
 	"Arial Unicode MS",
+	"Symbola",
 	"Unifont",
 ];
 
