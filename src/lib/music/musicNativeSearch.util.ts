@@ -82,11 +82,9 @@ export async function nativeMusicAutocomplete(
 		await interaction.respond(typed.length > CHOICE_MAX ? [] : [{ name: "Play this link", value: typed }]);
 		return;
 	}
-	const fallback: Choice[] =
-		typed.length > CHOICE_MAX ? [] : [{ name: `Search: ${typed}`.slice(0, CHOICE_MAX), value: typed }];
 	const manager = client.musicManager;
 	if (manager === null) {
-		await interaction.respond(fallback);
+		await interaction.respond([]);
 		return;
 	}
 	const targets =
@@ -107,22 +105,18 @@ export async function nativeMusicAutocomplete(
 
 	const choices = await new Promise<Choice[]>((resolve) => {
 		let done = false;
-		const finish = (allowFallback = true): void => {
+		const finish = (): void => {
 			if (done) return;
 			done = true;
 			if (hardTimer !== undefined) clearTimeout(hardTimer);
 			if (mergeTimer !== undefined) clearTimeout(mergeTimer);
 			abort.abort();
-			const tracks = buckets.flat();
-			const combined =
-				tracks.length > 0 && process.env.NODE_ENV !== "test" && query.named !== true
-					? [...fallback, ...tracks].slice(0, 25)
-					: tracks.slice(0, 25);
+			const combined = buckets.flat().slice(0, 25);
 			if (combined.length > 0) writeCache(cacheKey, combined);
-			resolve(combined.length > 0 ? combined : allowFallback ? fallback : []);
+			resolve(combined);
 		};
 
-		hardTimer = setTimeout(() => finish(true), HARD_TIMEOUT_MS);
+		hardTimer = setTimeout(() => finish(), HARD_TIMEOUT_MS);
 
 		targets.forEach((source, index) => {
 			const label = targets.length > 1 ? `${source === "soundcloud" ? "SoundCloud" : "YouTube"} · ` : "";
@@ -138,11 +132,11 @@ export async function nativeMusicAutocomplete(
 				.finally(() => {
 					settled += 1;
 					if (settled >= targets.length) {
-						finish(true);
+						finish();
 						return;
 					}
 					if (buckets[index] !== undefined && buckets[index].length > 0 && mergeTimer === undefined) {
-						mergeTimer = setTimeout(() => finish(true), SOFT_MERGE_WAIT_MS);
+						mergeTimer = setTimeout(() => finish(), SOFT_MERGE_WAIT_MS);
 					}
 				});
 		});
