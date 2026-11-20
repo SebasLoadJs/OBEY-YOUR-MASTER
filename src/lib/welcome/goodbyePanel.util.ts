@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { channelSelect, row } from "@lib/discord/components.util";
 import { withoutPings } from "@lib/discord/containers.util";
@@ -29,7 +30,7 @@ export function goodbyePanel(
 			id: GOODBYE_PANEL_ID,
 			ownerId,
 			category: "settings",
-			title: "👋 Goodbye messages",
+			title: `${emojiText("claim")} Goodbye messages`,
 			status,
 			...(note !== undefined ? { note } : {}),
 			rows: [
@@ -44,7 +45,12 @@ export function goodbyePanel(
 					},
 				},
 				...(settings.channelId !== null && !settings.canSend
-					? [{ label: "⚠️ I cannot post there", value: "Let me send messages in that channel, or pick another." }]
+					? [
+							{
+								label: `${emojiText("warning")} I cannot post there`,
+								value: "Let me send messages in that channel, or pick another.",
+							},
+						]
 					: []),
 			],
 			pickers: [

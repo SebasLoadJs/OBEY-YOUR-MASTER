@@ -1,4 +1,5 @@
 import { ButtonStyle, ChannelType } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { channelSelect, row } from "@lib/discord/components.util";
 import { type ContainerMessage } from "@lib/discord/discord.types";
@@ -17,7 +18,7 @@ export function tempVoiceSettingsPanel(settings: TempVoiceSettings, ownerId: str
 		id: TEMP_VOICE_SETTINGS_ID,
 		ownerId,
 		category: "community",
-		title: "🔊 Join to create",
+		title: `${emojiText("voice")} Join to create`,
 		status,
 		...(note !== undefined ? { note } : {}),
 		rows: [
@@ -41,7 +42,7 @@ export function tempVoiceSettingsPanel(settings: TempVoiceSettings, ownerId: str
 				? []
 				: [
 						{
-							label: "⚠️ I cannot make channels",
+							label: `${emojiText("warning")} I cannot make channels`,
 							value: "Give me Manage Channels and Move Members, or nothing will happen in the lobby.",
 						},
 					]),

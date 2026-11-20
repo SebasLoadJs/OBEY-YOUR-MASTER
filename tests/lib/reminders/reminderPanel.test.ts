@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { parseCustomId } from "@core/button";
 import { type StoredReminder } from "@database/repositories/reminderRepository";
 import { deliveredText, reminderConfirm, reminderList } from "@lib/reminders/reminderPanel.util";
@@ -44,7 +45,9 @@ describe("the list of reminders", () => {
 
 describe("the delivered reminder", () => {
 	it("mentions its owner in the channel, and links back to where it was set by DM", () => {
-		expect(deliveredText(REMINDER, "channel")).toMatch(/^⏰ <@100000000000000001>, you asked me to remind you/);
+		expect(deliveredText(REMINDER, "channel")).toContain(
+			`${emojiText("clock")} <@100000000000000001>, you asked me to remind you`,
+		);
 
 		const direct = deliveredText(REMINDER, "dm");
 		expect(direct).not.toContain("<@");

@@ -1,5 +1,6 @@
 import { type Guild, type GuildMember, PermissionFlagsBits, PermissionsBitField } from "discord.js";
 import { DAY_MS } from "@config/constants";
+import { emojiText } from "@config/emojis";
 import { getRaidSettings, saveRaidSettings } from "@database/repositories/raidRepository";
 import { canPostIn } from "@lib/discord/channels.util";
 import { JoinWatch } from "@lib/raid/raid.util";
@@ -224,7 +225,11 @@ describe("guardJoin", () => {
 		}
 
 		const titles = guild.send.mock.calls.map((call) => /"title":"([^"]+)"/.exec(JSON.stringify(call[0]))?.[1]);
-		expect(titles).toEqual(["🛡️ Held back a new account", "🛡️ Held back a new account", "🚨 Joins are spiking"]);
+		expect(titles).toEqual([
+			`${emojiText("shield")} Held back a new account`,
+			`${emojiText("shield")} Held back a new account`,
+			`${emojiText("warning")} Joins are spiking`,
+		]);
 	});
 
 	/** A failure here must not stop the welcome, auto-roles and the rest of the join from running. */

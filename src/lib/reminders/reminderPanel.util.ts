@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { type StoredReminder } from "@database/repositories/reminderRepository";
 import { button, navRow, row } from "@lib/discord/components.util";
@@ -37,7 +38,9 @@ function whereLine(reminder: Pick<StoredReminder, "guildId" | "channelId" | "del
 export function reminderConfirm(reminder: StoredReminder, ownerId: string, note?: string): ContainerMessage {
 	const due = seconds(reminder.dueAt);
 	const parts: ContainerPart[] = [
-		text(`## ⏰ Reminder set\nI will remind you <t:${due}:R> (<t:${due}:f>), ${whereLine(reminder)}.`),
+		text(
+			`## ${emojiText("clock")} Reminder set\nI will remind you <t:${due}:R> (<t:${due}:f>), ${whereLine(reminder)}.`,
+		),
 		text(quoted(reminder.text)),
 	];
 	if (note !== undefined) parts.push(text(`-# ${note}`));
@@ -64,7 +67,10 @@ export function reminderConfirm(reminder: StoredReminder, ownerId: string, note?
 
 export function reminderCancelled(reminder: Pick<StoredReminder, "text">): ContainerMessage {
 	return containerMessage(
-		container({ category: "community", parts: [text(`## ⏰ Reminder cancelled\n${quoted(reminder.text)}`)] }),
+		container({
+			category: "community",
+			parts: [text(`## ${emojiText("clock")} Reminder cancelled\n${quoted(reminder.text)}`)],
+		}),
 	);
 }
 
@@ -83,7 +89,7 @@ export function reminderList(
 	const shown = Math.min(Math.max(0, page), pages - 1);
 	const parts: ContainerPart[] = [
 		text(
-			`## ⏰ Your reminders\n${
+			`## ${emojiText("clock")} Your reminders\n${
 				reminders.length === 0
 					? "None. Set one with `/remind me`, such as `/remind me in:2h about:check the oven`."
 					: `${String(reminders.length)} of ${String(REMINDER_LIMITS.maxActive)}, soonest first.`
@@ -112,8 +118,8 @@ export function deliveredText(reminder: StoredReminder, where: "channel" | "dm")
 	const set = `<t:${seconds(reminder.createdAt)}:R>`;
 	const lines = [
 		where === "channel"
-			? `⏰ <@${reminder.userId}>, you asked me to remind you ${set}:`
-			: `⏰ You asked me to remind you ${set}:`,
+			? `${emojiText("clock")} <@${reminder.userId}>, you asked me to remind you ${set}:`
+			: `${emojiText("clock")} You asked me to remind you ${set}:`,
 		quoted(reminder.text),
 	];
 

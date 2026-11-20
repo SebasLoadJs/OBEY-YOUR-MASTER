@@ -1,4 +1,5 @@
 import { type MessageCreateOptions } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { channelSelect, linkButton, row } from "@lib/discord/components.util";
 import { type ContainerMessage } from "@lib/discord/discord.types";
@@ -84,7 +85,12 @@ export function starboardSettingsPanel(settings: StarboardSettings, ownerId: str
 			},
 			{ label: "Messages on the board", value: String(settings.posts) },
 			...(settings.channelId !== null && !settings.canSend
-				? [{ label: "⚠️ I cannot post there", value: "Let me send messages in that channel, or pick another." }]
+				? [
+						{
+							label: `${emojiText("warning")} I cannot post there`,
+							value: "Let me send messages in that channel, or pick another.",
+						},
+					]
 				: []),
 		],
 		pickers: [

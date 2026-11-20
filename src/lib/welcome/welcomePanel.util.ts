@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { button, channelSelect, row } from "@lib/discord/components.util";
 import { container, containerMessage, divider, text } from "@lib/discord/containers.util";
@@ -28,14 +29,14 @@ function control(action: string, ownerId: string, ...args: (string | number)[]):
 function summary(config: WelcomeConfig | null): string {
 	if (config === null) {
 		return (
-			"## 👋 Welcome messages\n" +
+			`## ${emojiText("claim")} Welcome messages\n` +
 			"Nobody is greeted yet. Pick a channel below and I will start.\n" +
 			"-# You can change the wording and the look afterwards."
 		);
 	}
 
 	return (
-		"## 👋 Welcome messages\n" +
+		`## ${emojiText("claim")} Welcome messages\n` +
 		`New members are greeted in <#${config.channelId}> as a **${STYLE_LABELS[config.style].toLowerCase()}**.\n` +
 		`-# ${backgroundNote(config)}`
 	);
