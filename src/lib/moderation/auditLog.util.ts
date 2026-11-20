@@ -31,10 +31,13 @@ type AuditTone = keyof typeof TONES;
 interface AuditEntry {
 	event: AuditEvent;
 	title: string;
+	icon?: string;
 	description?: string;
 	fields?: APIEmbedField[];
 	tone?: AuditTone;
 	thumbnail?: string;
+	author?: { name: string; iconURL?: string };
+	footerText?: string;
 	sourceChannel?: GuildBasedChannel | GuildChannel;
 }
 
@@ -63,11 +66,12 @@ export async function writeAuditLog(client: TestifyClient, guild: Guild, entry: 
 			embeds: [
 				embed({
 					colour: entry.tone === undefined ? theme.colours.audit : TONES[entry.tone],
-					title: `${theme.emoji.auditLog} ${entry.title}`,
+					title: `${entry.icon ?? theme.emoji.auditLog} ${entry.title}`,
+					...(entry.author !== undefined ? { author: entry.author } : {}),
 					...(entry.description !== undefined ? { description: entry.description } : {}),
 					...(entry.fields !== undefined ? { fields: entry.fields } : {}),
 					...(entry.thumbnail !== undefined ? { thumbnail: entry.thumbnail } : {}),
-					footer: entry.event,
+					footer: entry.footerText ?? entry.event,
 				}),
 			],
 		});
