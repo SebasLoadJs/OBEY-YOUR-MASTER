@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { button, channelSelect, roleSelect, row } from "@lib/discord/components.util";
 import { container, containerMessage, divider, sectionWithButton, text } from "@lib/discord/containers.util";
@@ -39,8 +40,8 @@ function tabRow(state: LevelPanelState, ownerId: string): ContainerPart {
 }
 
 function heading(state: LevelPanelState): string {
-	const status = state.config.enabled ? "🟢 On" : "🔴 Off";
-	return `## 📈 Levelling — ${TAB_LABELS[state.tab]}\n-# ${status} · ${state.config.boosts.length} boost roles · ${state.config.rewards.length} rewards`;
+	const status = state.config.enabled ? `${emojiText("successMotion")} On` : `${emojiText("error")} Off`;
+	return `## ${emojiText("chart")} Levelling — ${TAB_LABELS[state.tab]}\n-# ${status} · ${state.config.boosts.length} boost roles · ${state.config.rewards.length} rewards`;
 }
 
 function overview(state: LevelPanelState, ownerId: string): ContainerPart[] {

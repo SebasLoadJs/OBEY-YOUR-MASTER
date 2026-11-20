@@ -1,4 +1,5 @@
 import { type EmbedBuilder, type Guild, SnowflakeUtil } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { type TestifyClient } from "@core/client";
 import { toError } from "@core/errors";
@@ -48,7 +49,7 @@ export async function buildGuildEmbed(
 
 	return embed({
 		colour: kind === "joined" ? theme.colours.success : theme.colours.error,
-		title: kind === "joined" ? "📥 Joined a new server" : "📤 Left a server",
+		title: kind === "joined" ? `${emojiText("new")} Joined a new server` : `${emojiText("kick")} Left a server`,
 		description:
 			kind === "joined"
 				? `**${escapeMarkdown(guild.name)}** added ${botName} to their server.`

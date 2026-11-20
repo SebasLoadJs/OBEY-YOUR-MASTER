@@ -1,4 +1,5 @@
 import { type APIEmbed, type MessageCreateOptions } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type Command } from "@core/command";
 import { AttemptThrottle, evalLogMessage, OWNER_AUDIT_LIMITS, reportOwnerAttempt } from "@lib/bot/ownerAudit.util";
 import { createMockClient, createMockInteraction, createMockUser, OWNER_ID, USER_ID } from "@tests/helpers/mocks";
@@ -77,7 +78,7 @@ describe("a refused owner-only attempt", () => {
 		expect(sent).toHaveLength(1);
 		const built = embedOf(sent[0]!.payload);
 		expect(sent[0]!.channelId).toBe(EVAL_CHANNEL);
-		expect(built.title).toBe("🚨 Owner-only command refused · /eval");
+		expect(built.title).toBe(`${emojiText("warning")} Owner-only command refused · /eval`);
 		expect(built.description).toContain("client.token");
 		expect(JSON.stringify(built.fields)).toContain(USER_ID);
 		expect(sent[0]!.payload.allowedMentions).toEqual({ parse: [] });
@@ -119,6 +120,6 @@ describe("an eval run", () => {
 
 		expect(message.files).toHaveLength(1);
 		expect(embedOf(message).description).toContain("attached in full");
-		expect(embedOf(message).title).toBe("🧪 /eval threw");
+		expect(embedOf(message).title).toBe(`${emojiText("blueprint")} /eval threw`);
 	});
 });

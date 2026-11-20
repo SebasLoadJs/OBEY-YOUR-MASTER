@@ -6,6 +6,7 @@ import {
 	TextInputBuilder,
 	TextInputStyle,
 } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { botName } from "@core/brand";
 import { customId } from "@core/button";
@@ -21,7 +22,7 @@ export function erasePanel(userId: string, notice?: string): ContainerMessage {
 
 	parts.push(
 		text(
-			`## 🗑️ Delete my data\nThis deletes everything ${botName()} keeps about you, in every server, straight away. **It can’t be undone, and there is no way to bring it back.**`,
+			`## ${emojiText("close")} Delete my data\nThis deletes everything ${botName()} keeps about you, in every server, straight away. **It can’t be undone, and there is no way to bring it back.**`,
 		),
 		divider(),
 		text(

@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { customId } from "@core/button";
 import { type StoredAppeal } from "@database/repositories/appealRepository";
@@ -19,9 +20,12 @@ function quoted(value: string): string {
 }
 
 function statusLine(appeal: StoredAppeal): string {
-	if (appeal.status === "open") return "🟡 **Waiting** for somebody with Ban Members to decide.";
+	if (appeal.status === "open") return `${emojiText("info")} **Waiting** for somebody with Ban Members to decide.`;
 
-	const word = appeal.status === "accepted" ? "✅ **Accepted** — the ban was lifted" : "❌ **Refused**";
+	const word =
+		appeal.status === "accepted"
+			? `${emojiText("successMotion")} **Accepted** — the ban was lifted`
+			: `${emojiText("error")} **Refused**`;
 	const by = appeal.decidedByName === null ? "" : ` by ${appeal.decidedByName}`;
 	const when = appeal.decidedAt === null ? "" : ` <t:${seconds(appeal.decidedAt)}:R>`;
 	const line = `${word}${by}${when}`;
@@ -32,7 +36,7 @@ function statusLine(appeal: StoredAppeal): string {
 /** What staff are shown in the appeals channel; the buttons go once it is decided. */
 export function appealPost(appeal: StoredAppeal): ContainerMessage {
 	const parts: ContainerPart[] = [
-		text(`## ⚖️ Ban appeal\n${appeal.text}`),
+		text(`## ${emojiText("shield")} Ban appeal\n${appeal.text}`),
 		text(`-# From <@${appeal.userId}> (${appeal.username}) · ${appeal.userId} · <t:${seconds(appeal.createdAt)}:R>`),
 		divider(),
 		text(statusLine(appeal)),

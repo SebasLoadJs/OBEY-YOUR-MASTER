@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiComponent, emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { AUTO_RESPONDER_PANEL_ID } from "@lib/autoResponders/autoResponders.constants";
 import { ANSWER_EVERY_MS, MATCH_LABELS } from "@lib/autoResponders/autoResponders.util";
@@ -21,7 +22,7 @@ export function autoResponderHub(responders: readonly AutoResponder[], ownerId: 
 	const full = responders.length >= AUTO_RESPONDER_LIMITS.maxPerGuild;
 	const parts: ContainerPart[] = [
 		text(
-			`## 💬 Auto-responders\n${
+			`## ${emojiText("channel")} Auto-responders\n${
 				responders.length === 0
 					? "None yet. Add one, and it answers the words you choose with the reply you write."
 					: `${String(responders.length)} of ${String(AUTO_RESPONDER_LIMITS.maxPerGuild)}.`
@@ -62,7 +63,7 @@ export function autoResponderHub(responders: readonly AutoResponder[], ownerId: 
 			button({
 				id: customId(AUTO_RESPONDER_PANEL_ID, "new", ownerId),
 				label: "New auto-responder",
-				emoji: "➕",
+				emoji: emojiComponent("new"),
 				style: ButtonStyle.Success,
 				disabled: full,
 			}),
@@ -103,7 +104,7 @@ export function autoResponderEditor(state: AutoResponderEditorState, ownerId: st
 			id: AUTO_RESPONDER_PANEL_ID,
 			ownerId,
 			category: "settings",
-			title: "💬 Auto-responder",
+			title: `${emojiText("channel")} Auto-responder`,
 			status: state.confirmingDelete
 				? "Delete this auto-responder? It stops answering straight away."
 				: "Every change applies the moment you make it.",

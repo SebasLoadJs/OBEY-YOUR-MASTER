@@ -1,5 +1,6 @@
 import { AttachmentBuilder, type EmbedBuilder, type MessageCreateOptions } from "discord.js";
 import { MINUTE_MS } from "@config/constants";
+import { emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { type TestifyClient } from "@core/client";
 import { chosenSubcommand, type Command, type CommandInput, givenOptions } from "@core/command";
@@ -76,7 +77,7 @@ function ownerAttemptEmbed(input: CommandInput, command: Command, held: number):
 	return embed({
 		colour: theme.colours.severe,
 		author: logAuthor(user),
-		title: `🚨 Owner-only command refused · /${commandName(input, command)}`,
+		title: `${emojiText("warning")} Owner-only command refused · /${commandName(input, command)}`,
 		description: `Somebody who is not in \`DISCORD_OWNER_IDS\` tried to run it. Nothing ran.${tried === "" ? "" : `\n\n${tried}`}`,
 		fields,
 		thumbnail: user.avatarUrl,
@@ -127,7 +128,7 @@ export function evalLogMessage(input: CommandInput, record: EvalRecord): Message
 	const built = embed({
 		colour: record.failed ? theme.colours.error : theme.colours.success,
 		author: logAuthor(user),
-		title: `🧪 /eval ${record.failed ? "threw" : "ran"}`,
+		title: `${emojiText("blueprint")} /eval ${record.failed ? "threw" : "ran"}`,
 		description: long
 			? `The code is ${String(record.code.length)} characters long, so it is attached in full.`
 			: codeBlock(record.code, OWNER_AUDIT_LIMITS.inlineCode),

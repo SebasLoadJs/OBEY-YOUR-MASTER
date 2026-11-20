@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { type StoredStanding } from "@database/repositories/inviteRepository";
 import { channelSelect, row } from "@lib/discord/components.util";
@@ -18,12 +19,17 @@ export function inviteSettingsPanel(settings: InviteSettings, ownerId: string, n
 		id: INVITE_SETTINGS_ID,
 		ownerId,
 		category: "community",
-		title: "📨 Invite tracking",
+		title: `${emojiText("channel")} Invite tracking`,
 		status,
 		...(note !== undefined ? { note } : {}),
 		rows:
 			settings.logChannelId !== null && !settings.canSend
-				? [{ label: "⚠️ I cannot post there", value: "Let me send messages in that channel, or pick another." }]
+				? [
+						{
+							label: `${emojiText("warning")} I cannot post there`,
+							value: "Let me send messages in that channel, or pick another.",
+						},
+					]
 				: [],
 		pickers: [
 			{
