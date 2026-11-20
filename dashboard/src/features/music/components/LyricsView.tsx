@@ -20,15 +20,17 @@ export function LyricsView({
 }: {
 	lyrics: LyricsResponse | null | undefined;
 	isLoading: boolean;
-	currentTrack: { title: string; author: string } | null;
+	currentTrack: { title: string; author: string; artworkUrl?: string | null } | null;
 	elapsedMs: number;
 	onSeek?: (ms: number) => void;
 }): React.JSX.Element {
 	const { t } = useTranslation();
 	const [copied, setCopied] = useState(false);
 	const [autoScroll, setAutoScroll] = useState(true);
+	const [userScrolling, setUserScrolling] = useState(false);
 	const scrollRef = useRef<HTMLDivElement | null>(null);
 	const activeLineRef = useRef<HTMLButtonElement | null>(null);
+	const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	const lines = lyrics?.lines ?? [];
 	const isSynced = Boolean(lyrics?.synced && lines.length > 0);
@@ -46,12 +48,24 @@ export function LyricsView({
 
 	// Auto-scroll to active lyric line
 	useEffect(() => {
-		if (!autoScroll || !activeLineRef.current || !scrollRef.current) return;
+		if (!autoScroll || userScrolling || !activeLineRef.current || !scrollRef.current) return;
 		activeLineRef.current.scrollIntoView({
 			behavior: "smooth",
 			block: "center",
 		});
-	}, [activeIdx, autoScroll]);
+	}, [activeIdx, autoScroll, userScrolling]);
+
+	useEffect(() => {
+		return () => {
+			if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+		};
+	}, []);
+
+	const markManualScroll = () => {
+		setUserScrolling(true);
+		if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+		resumeTimerRef.current = setTimeout(() => setUserScrolling(false), 4500);
+	};
 
 	const copyToClipboard = () => {
 		const text = isSynced ? lines.map((l) => l.text).join("\n") : (lyrics?.plain ?? "");
@@ -93,8 +107,18 @@ export function LyricsView({
 	}
 
 	return (
-		<div className="relative flex flex-col rounded-card border border-white/10 bg-[#0d0d12]/90 p-5 shadow-2xl backdrop-blur-md">
-			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+		<div className="relative flex flex-col overflow-hidden rounded-card border border-white/10 bg-[#0d0d12]/90 p-5 shadow-2xl backdrop-blur-md">
+			{currentTrack.artworkUrl && (
+				<div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+					<img
+						src={currentTrack.artworkUrl}
+						alt=""
+						className="h-full w-full scale-125 object-cover opacity-25 blur-[90px] saturate-150"
+					/>
+					<div className="absolute inset-0 bg-gradient-to-b from-black/50 via-[#0d0d12]/70 to-black/85" />
+				</div>
+			)}
+			<div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
 				<div className="flex items-center gap-3">
 					<div className="flex h-10 w-10 items-center justify-center rounded-tile bg-rose-500/10 text-rose-400">
 						<Mic2 className="h-5 w-5" />
@@ -133,12 +157,22 @@ export function LyricsView({
 
 			<div
 				ref={scrollRef}
-				className="mt-4 max-h-[500px] overflow-y-auto px-2 py-4 space-y-3 font-sans text-center transition-all select-none"
+				onWheel={markManualScroll}
+				onTouchStart={markManualScroll}
+				className="relative z-10 mt-4 max-h-[500px] overflow-y-auto px-2 py-4 space-y-3 font-sans text-center transition-all select-none"
 			>
 				{isSynced ? (
 					lines.map((line, idx) => {
 						const isActive = idx === activeIdx;
 						const isPast = activeIdx !== -1 && idx < activeIdx;
+						const distance = activeIdx !== -1 ? Math.abs(idx - activeIdx) : idx;
+						const inactiveBlur = userScrolling
+							? "blur-0 opacity-85"
+							: isPast
+								? "blur-[0.5px] opacity-60 hover:blur-0 hover:opacity-95"
+								: distance >= 4
+									? "blur-[1.2px] opacity-55 hover:blur-0 hover:opacity-95"
+									: "opacity-80 hover:opacity-100";
 
 						return (
 							<button
@@ -148,10 +182,8 @@ export function LyricsView({
 								onClick={() => onSeek?.(line.ms)}
 								className={`group w-full rounded-card px-4 py-2 text-center transition-all duration-300 cursor-pointer ${
 									isActive
-										? "scale-105 bg-rose-500/20 font-bold text-rose-200 shadow-md ring-1 ring-rose-500/30 text-lg sm:text-xl"
-										: isPast
-											? "text-zinc-500 text-sm hover:text-zinc-300"
-											: "text-zinc-300 text-base hover:text-white"
+										? "scale-105 bg-rose-500/20 font-bold text-white shadow-md ring-1 ring-rose-500/35 text-lg sm:text-xl"
+										: `${inactiveBlur} text-zinc-200 text-base`
 								}`}
 							>
 								<span className="block">{line.text || "♪ ♪ ♪"}</span>
