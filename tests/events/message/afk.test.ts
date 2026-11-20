@@ -34,7 +34,7 @@ describe("the afk message handler", () => {
 		await handler.run(message, createMockClient());
 
 		expect(message.sent[0]).toMatchObject({ allowedMentions: { parse: [], repliedUser: false } });
-		expect(JSON.stringify(message.sent[0])).toContain("Welcome back");
+		expect(JSON.stringify(message.sent[0])).toContain("¡Bienvenido/a de vuelta!");
 	});
 
 	/** The message that sets a note would otherwise be the one that clears it again. */
@@ -51,7 +51,7 @@ describe("the afk message handler", () => {
 		await handler.run(message, createMockClient());
 
 		expect(findAway).toHaveBeenCalledWith(expect.any(String), [away.id]);
-		expect(JSON.stringify(message.sent)).toContain("is away: lunch");
+		expect(JSON.stringify(message.sent)).toContain("está ausente — *lunch*");
 	});
 
 	it("counts a reply to an away member as a mention", async () => {

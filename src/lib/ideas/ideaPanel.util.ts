@@ -19,17 +19,17 @@ function quoted(value: string): string {
 }
 
 const STATUS_WORD: Record<Exclude<IdeaStatus, "open">, string> = {
-	accepted: "✅ **Accepted**",
-	declined: "❌ **Declined**",
+	accepted: "✅ **Aprobada**",
+	declined: "❌ **Rechazada**",
 };
 
 const STATUS_ACCENT = { accepted: theme.colours.success, declined: theme.colours.error } as const;
 
 function ideaStatusLine(idea: Pick<StoredIdea, "status" | "reason" | "decidedByName" | "decidedAt">): string {
-	if (idea.status === "open") return "🟡 **Open** — vote with the buttons below.";
+	if (idea.status === "open") return "🟡 **Abierta** — vota con los botones de abajo.";
 
-	const by = idea.decidedByName === null ? "" : ` by ${idea.decidedByName}`;
-	const when = idea.decidedAt === null ? "" : ` <t:${seconds(idea.decidedAt)}:R>`;
+	const by = idea.decidedByName === null ? "" : ` por **${idea.decidedByName}**`;
+	const when = idea.decidedAt === null ? "" : ` · <t:${seconds(idea.decidedAt)}:R>`;
 	const line = `${STATUS_WORD[idea.status]}${by}${when}`;
 
 	return idea.reason === "" ? line : `${line}\n${quoted(idea.reason)}`;

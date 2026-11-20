@@ -23,15 +23,17 @@ export async function goAway(guildId: string, userId: string, note: string | nul
 }
 
 export function awayConfirm(record: StoredAfk): EmbedBuilder {
+	const lines = [
+		record.note === ""
+			? "Quien te mencione en este servidor verá que estás ausente."
+			: `Quien te mencione verá tu nota:\n> **${record.note}**`,
+		"",
+		`-# Se desactivará automáticamente en tu próximo mensaje · ${discordTime(record.updatedAt, "R")}`,
+	];
 	return embed({
 		category: "community",
-		title: "💤 You are away",
-		description: [
-			record.note === ""
-				? "Anybody who mentions you here is told you are away."
-				: `Anybody who mentions you here is told: ${record.note}`,
-			"It comes off the next time you send a message in this server.",
-		].join("\n"),
+		title: "💤 Modo AFK activado",
+		description: lines.join("\n"),
 	});
 }
 
@@ -41,8 +43,8 @@ export function awayNotice(members: readonly AwayMember[]): EmbedBuilder {
 		category: "community",
 		description: members
 			.map((member) => {
-				const note = member.note === "" ? "" : `: ${member.note}`;
-				return `💤 **${escapeMarkdown(member.name)}** is away${note} · ${discordTime(member.since, "R")}`;
+				const note = member.note === "" ? "" : ` — *${member.note}*`;
+				return `💤 **${escapeMarkdown(member.name)}** está ausente${note} · ${discordTime(member.since, "R")}`;
 			})
 			.join("\n"),
 	});
@@ -51,7 +53,7 @@ export function awayNotice(members: readonly AwayMember[]): EmbedBuilder {
 export function welcomeBack(record: StoredAfk, now: number = Date.now()): EmbedBuilder {
 	return embed({
 		category: "community",
-		description: `👋 Welcome back. Your away note is off — you were away for ${formatDurationLong(now - record.updatedAt.getTime())}.`,
+		description: `👋 **¡Bienvenido/a de vuelta!** Tu estado AFK se desactivó (estuviste ausente \`${formatDurationLong(now - record.updatedAt.getTime())}\`).`,
 	});
 }
 
