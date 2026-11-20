@@ -72,6 +72,13 @@ describe("bannerLines", () => {
 		expect(bannerLines(FACTS, true).join("")).toContain(ESCAPE);
 	});
 
+	it("does not leak array indices or comma-joined lines into coloured art", () => {
+		const lines = bannerLines(FACTS, true, ["LINE_A", "LINE_B"]);
+		const joined = lines.join("\n");
+		expect(joined).not.toContain("0 LINE_A");
+		expect(joined).not.toContain("LINE_A,LINE_B");
+	});
+
 	it("survives a bot named something it cannot draw", () => {
 		expect(() => bannerLines({ ...FACTS, name: "!!!" }, false)).not.toThrow();
 	});

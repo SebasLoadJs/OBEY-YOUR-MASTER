@@ -147,6 +147,32 @@ export function sameNativeChannel(snapshot: MusicPlayerSnapshot, member: GuildMe
 	}
 }
 
+const ENGINE_USER_ERRORS: Record<string, string> = {
+	music_no_player: "Nothing is playing. Use `/play` to start something.",
+	music_not_playing: "Nothing is playing right now.",
+	music_no_previous_track: "There is no previous track to go back to.",
+	music_skip_failed: "Could not skip to the next track.",
+	music_already_paused: "Playback is already paused.",
+	music_not_paused: "Playback is not paused.",
+	music_other_voice_channel: "You need to be in the voice channel I am playing in.",
+	music_no_results: "Nothing turned up for that search.",
+};
+
+/** Maps internal MusicEngine state error codes into UserFacingError so Discord never logs them as crashes. */
+export function throwMusicEngineError(error: unknown): never {
+	if (error instanceof UserFacingError) throw error;
+	if (error instanceof Error) {
+		const mapped = ENGINE_USER_ERRORS[error.message];
+		if (mapped !== undefined) throw new UserFacingError(mapped);
+		if (error.message.includes("Voice connection timed out") || error.message.includes("VOICE_CONNECT_FAILED")) {
+			throw new UserFacingError(
+				"Could not connect to your voice channel. Please verify channel permissions and try again.",
+			);
+		}
+	}
+	throw error;
+}
+
 export async function enqueueNative(
 	client: TestifyClient,
 	options: {
@@ -181,21 +207,7 @@ export async function enqueueNative(
 			next: options.next,
 		});
 	} catch (error) {
-		if (error instanceof Error && error.message === "music_no_results") {
-			throw new UserFacingError("Nothing turned up for that search.");
-		}
-		if (error instanceof Error && error.message === "music_other_voice_channel") {
-			throw new UserFacingError("You need to be in the voice channel I am playing in.");
-		}
-		if (
-			error instanceof Error &&
-			(error.message.includes("Voice connection timed out") || error.message.includes("VOICE_CONNECT_FAILED"))
-		) {
-			throw new UserFacingError(
-				"Could not connect to your voice channel. Please verify channel permissions and try again.",
-			);
-		}
-		throw error;
+		throwMusicEngineError(error);
 	}
 }
 

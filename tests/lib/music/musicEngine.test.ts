@@ -301,3 +301,34 @@ it("plays a recommended next track on queueEnd when autoplay is active", async (
 	);
 	expect(engine.snapshot(GUILD)).toMatchObject({ status: "playing", current: { title: "Next Hit" } });
 });
+
+it("stops cleanly when skip returns false on an empty queue, and throws when queued tracks fail to skip", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	const player = players.get(GUILD) as {
+		skip: () => Promise<boolean>;
+		stop: () => Promise<void>;
+		current: Track | null;
+		queue: { add: (tracks: Track[]) => void };
+	};
+	player.skip = jest.fn().mockResolvedValue(false);
+	player.stop = jest.fn().mockImplementation(() => {
+		player.current = null;
+		return Promise.resolve();
+	});
+
+	await expect(engine.skip(GUILD)).resolves.toMatchObject({ current: null });
+	expect(player.stop).toHaveBeenCalledTimes(1);
+
+	player.current = track("First");
+	player.queue.add([track("Second")]);
+	await expect(engine.skip(GUILD)).rejects.toThrow("music_skip_failed");
+});

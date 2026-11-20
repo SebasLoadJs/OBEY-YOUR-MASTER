@@ -21,6 +21,7 @@ import {
 	recommendSimilarTracks,
 	requireMusicEngine,
 	sameNativeChannel,
+	throwMusicEngineError,
 	toggleLiveLyrics,
 } from "@lib/music";
 import { recordsSettings } from "@lib/settings";
@@ -178,147 +179,151 @@ export default recordsSettings(
 			let page = 0;
 			let note: string | undefined;
 			await interaction.deferUpdate();
-			switch (action) {
-				case "pause":
-					await engine.pause(guild.id);
-					break;
-				case "resume":
-					await engine.resume(guild.id);
-					break;
-				case "previous":
-					await engine.previous(guild.id);
-					break;
-				case "skip":
-					await engine.skip(guild.id);
-					break;
-				case "stop":
-					await engine.stop(guild.id);
-					break;
-				case "loop":
-					await engine.loop(guild.id, NEXT_LOOP[snapshot.loop]);
-					break;
-				case "shuffle":
-					await engine.shuffle(guild.id);
-					break;
-				case "volume":
-					await engine.volume(guild.id, Number(args.at(0)));
-					break;
-				case "autoplay": {
-					const updated = await engine.autoplay(guild.id);
-					note =
-						updated.autoPlay === true
-							? es
-								? "Autoplay activado."
-								: "Autoplay enabled."
-							: es
-								? "Autoplay desactivado."
-								: "Autoplay disabled.";
-					break;
-				}
-				case "filter": {
-					const preset = interaction.isStringSelectMenu() ? interaction.values[0] : args[0];
-					if (preset === undefined || !FILTER_SET.has(preset)) return;
-					await engine.filter(guild.id, preset as MusicFilterPreset);
-					note =
-						preset === "clear"
-							? es
-								? "Filtros limpiados."
-								: "Cleared audio filters."
-							: es
-								? `Filtro actualizado: **${preset}**.`
-								: `Updated filter: **${preset}**.`;
-					break;
-				}
-				case "speed-slow":
-				case "speed-normal":
-				case "speed-fast": {
-					const rate = action === "speed-slow" ? 0.85 : action === "speed-fast" ? 1.25 : 1.0;
-					await engine.setSpeed(guild.id, rate);
-					note = es ? `Velocidad ajustada a **${rate}x**.` : `Playback speed set to **${rate}x**.`;
-					break;
-				}
-				case "chapters": {
-					const chapters = await engine.loadChapters(guild.id);
-					await interaction
-						.followUp({
-							embeds: [
-								embed({
-									category: "music",
-									title: `${emojiText("music")} ${es ? "Capítulos" : "Track chapters"}`,
-									description:
-										chapters.length === 0
-											? es
-												? "Esta canción no tiene capítulos disponibles."
-												: "No chapters available for this track."
-											: chapters
-													.slice(0, 20)
-													.map(
-														(ch, idx) =>
-															`\`${String(idx + 1).padStart(2, "0")}.\` **${formatDuration(ch.startMs)}** — ${ch.name}`,
-													)
-													.join("\n"),
-								}),
-							],
-							ephemeral: true,
-						})
-						.catch(() => undefined);
-					return;
-				}
-				case "meaning": {
-					const meaning = await engine.loadMeaning(guild.id, language);
-					await interaction
-						.followUp({
-							embeds: [
-								embed({
-									category: "music",
-									title: `${emojiText("lyrics")} ${snapshot.current?.title ?? (es ? "Significado" : "Track meaning")}`,
-									description:
-										meaning?.slice(0, 4_000) ??
-										(es
-											? "No hay significado disponible para esta canción en el nodo."
-											: "No meaning available for this track on this node."),
-								}),
-							],
-							ephemeral: true,
-						})
-						.catch(() => undefined);
-					return;
-				}
-				case "mix": {
-					const current = snapshot.current;
-					if (current === null) return;
-					const similar = await recommendSimilarTracks(client, { title: current.title, author: current.author }, 6);
-					if (similar.length === 0) {
+			try {
+				switch (action) {
+					case "pause":
+						await engine.pause(guild.id);
+						break;
+					case "resume":
+						await engine.resume(guild.id);
+						break;
+					case "previous":
+						await engine.previous(guild.id);
+						break;
+					case "skip":
+						await engine.skip(guild.id);
+						break;
+					case "stop":
+						await engine.stop(guild.id);
+						break;
+					case "loop":
+						await engine.loop(guild.id, NEXT_LOOP[snapshot.loop]);
+						break;
+					case "shuffle":
+						await engine.shuffle(guild.id);
+						break;
+					case "volume":
+						await engine.volume(guild.id, Number(args.at(0)));
+						break;
+					case "autoplay": {
+						const updated = await engine.autoplay(guild.id);
+						note =
+							updated.autoPlay === true
+								? es
+									? "Autoplay activado."
+									: "Autoplay enabled."
+								: es
+									? "Autoplay desactivado."
+									: "Autoplay disabled.";
+						break;
+					}
+					case "filter": {
+						const preset = interaction.isStringSelectMenu() ? interaction.values[0] : args[0];
+						if (preset === undefined || !FILTER_SET.has(preset)) return;
+						await engine.filter(guild.id, preset as MusicFilterPreset);
+						note =
+							preset === "clear"
+								? es
+									? "Filtros limpiados."
+									: "Cleared audio filters."
+								: es
+									? `Filtro actualizado: **${preset}**.`
+									: `Updated filter: **${preset}**.`;
+						break;
+					}
+					case "speed-slow":
+					case "speed-normal":
+					case "speed-fast": {
+						const rate = action === "speed-slow" ? 0.85 : action === "speed-fast" ? 1.25 : 1.0;
+						await engine.setSpeed(guild.id, rate);
+						note = es ? `Velocidad ajustada a **${rate}x**.` : `Playback speed set to **${rate}x**.`;
+						break;
+					}
+					case "chapters": {
+						const chapters = await engine.loadChapters(guild.id);
 						await interaction
 							.followUp({
-								content: es
-									? "No encontré canciones similares en este momento."
-									: "Could not find similar tracks right now.",
+								embeds: [
+									embed({
+										category: "music",
+										title: `${emojiText("music")} ${es ? "Capítulos" : "Track chapters"}`,
+										description:
+											chapters.length === 0
+												? es
+													? "Esta canción no tiene capítulos disponibles."
+													: "No chapters available for this track."
+												: chapters
+														.slice(0, 20)
+														.map(
+															(ch, idx) =>
+																`\`${String(idx + 1).padStart(2, "0")}.\` **${formatDuration(ch.startMs)}** — ${ch.name}`,
+														)
+														.join("\n"),
+									}),
+								],
 								ephemeral: true,
 							})
 							.catch(() => undefined);
 						return;
 					}
-					await enqueueCatalogTracks(client, {
-						guildId: guild.id,
-						member,
-						textChannelId: interaction.channelId,
-						requesterId: interaction.user.id,
-						tracks: similar,
-						limit: 6,
-					});
-					note = es
-						? `Añadidas ${String(similar.length)} canciones similares a la cola.`
-						: `Added ${String(similar.length)} similar tracks to the queue.`;
-					break;
+					case "meaning": {
+						const meaning = await engine.loadMeaning(guild.id, language);
+						await interaction
+							.followUp({
+								embeds: [
+									embed({
+										category: "music",
+										title: `${emojiText("lyrics")} ${snapshot.current?.title ?? (es ? "Significado" : "Track meaning")}`,
+										description:
+											meaning?.slice(0, 4_000) ??
+											(es
+												? "No hay significado disponible para esta canción en el nodo."
+												: "No meaning available for this track on this node."),
+									}),
+								],
+								ephemeral: true,
+							})
+							.catch(() => undefined);
+						return;
+					}
+					case "mix": {
+						const current = snapshot.current;
+						if (current === null) return;
+						const similar = await recommendSimilarTracks(client, { title: current.title, author: current.author }, 6);
+						if (similar.length === 0) {
+							await interaction
+								.followUp({
+									content: es
+										? "No encontré canciones similares en este momento."
+										: "Could not find similar tracks right now.",
+									ephemeral: true,
+								})
+								.catch(() => undefined);
+							return;
+						}
+						await enqueueCatalogTracks(client, {
+							guildId: guild.id,
+							member,
+							textChannelId: interaction.channelId,
+							requesterId: interaction.user.id,
+							tracks: similar,
+							limit: 6,
+						});
+						note = es
+							? `Añadidas ${String(similar.length)} canciones similares a la cola.`
+							: `Added ${String(similar.length)} similar tracks to the queue.`;
+						break;
+					}
+					case "page":
+						page = Number(args.at(0) ?? 0);
+						break;
+					case "refresh":
+						break;
+					default:
+						return;
 				}
-				case "page":
-					page = Number(args.at(0) ?? 0);
-					break;
-				case "refresh":
-					break;
-				default:
-					return;
+			} catch (error) {
+				throwMusicEngineError(error);
 			}
 			await interaction.editReply(
 				await buildLivePanelPayload(engine.snapshot(guild.id), interaction.user.id, page, note, language, client),

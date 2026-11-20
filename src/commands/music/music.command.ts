@@ -24,6 +24,7 @@ import {
 	showNativePanel,
 	showPaginatedLyrics,
 	sourcesLine,
+	throwMusicEngineError,
 	toggleLiveLyrics,
 } from "@lib/music";
 import { recordsSettings } from "@lib/settings";
@@ -131,8 +132,12 @@ export default recordsSettings(
 						playerOf(interaction, client);
 						const engine = requireMusicEngine(client);
 						const guildId = inGuild(interaction).id;
-						const result = await engine[name === "leave" ? "stop" : name](guildId);
-						await showNativePanel(interaction, result);
+						try {
+							const result = await engine[name === "leave" ? "stop" : name](guildId);
+							await showNativePanel(interaction, result);
+						} catch (error) {
+							throwMusicEngineError(error);
+						}
 					},
 				}),
 			),

@@ -600,7 +600,13 @@ export class MusicEngine {
 	async skip(guildId: string): Promise<MusicPlayerSnapshot> {
 		return this.#run(guildId, async () => {
 			const player = this.#playing(guildId);
-			if (!(await player.skip())) throw new Error("music_skip_failed");
+			if (!(await player.skip())) {
+				if (player.queue.size === 0) {
+					await player.stop();
+				} else {
+					throw new Error("music_skip_failed");
+				}
+			}
 			this.#publish(guildId);
 			return this.snapshot(guildId);
 		});

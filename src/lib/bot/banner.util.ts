@@ -116,7 +116,7 @@ export function bannerLines(facts: BannerFacts, colour: boolean, artLines = bigT
 	return [
 		"",
 		accent(rule),
-		...art.map(accent),
+		...art.map((line) => accent(line)),
 		accent(rule),
 		"",
 		`  ${paint(ansi.green, "✓")} ${paint(ansi.bold, "Online and ready")}`,
