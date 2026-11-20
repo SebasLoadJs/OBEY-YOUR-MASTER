@@ -1,5 +1,6 @@
 import { type ColorResolvable, type User } from "discord.js";
 import { ECONOMY, ECONOMY_COOLDOWNS } from "@config/constants";
+import { emojiText } from "@config/emojis";
 import { strings } from "@config/strings";
 import { theme } from "@config/theme";
 import { defineCommand, inGuild } from "@core/command";
@@ -90,7 +91,7 @@ export default defineCommand({
 		if (padlocked) {
 			await incrementCounters(guild.id, interaction.user.id, { robberyFailed: 1 });
 			await send({
-				title: `🔒 ${target.displayName}'s padlock held`,
+				title: `${emojiText("lock")} ${target.displayName}'s padlock held`,
 				line: `You went for ${name}'s wallet, but their padlock held. It broke in the process, so next time it will not.`,
 				result: "Nothing taken, nothing lost",
 				colour: theme.colours.warning,
@@ -110,7 +111,7 @@ export default defineCommand({
 			const after = await adjustWallet(guild.id, interaction.user.id, plan.amount);
 			await incrementCounters(guild.id, interaction.user.id, { robberySuccess: 1 });
 			await send({
-				title: `💰 You robbed ${target.displayName}`,
+				title: `${emojiText("rob")} You robbed ${target.displayName}`,
 				line: line(plan.amount),
 				result: `+${formatNumber(plan.amount)}`,
 				colour: theme.colours.success,
@@ -126,7 +127,7 @@ export default defineCommand({
 		await incrementCounters(guild.id, interaction.user.id, { robberyFailed: 1 });
 
 		await send({
-			title: `🚨 Your robbery of ${target.displayName} failed`,
+			title: `${emojiText("warning")} Your robbery of ${target.displayName} failed`,
 			line:
 				lost > 0 || plan.amount === 0
 					? line(lost)

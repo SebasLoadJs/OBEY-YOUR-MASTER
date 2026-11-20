@@ -1,5 +1,6 @@
 import { ButtonStyle } from "discord.js";
 import { type Category } from "@config/categories";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { button, row } from "@lib/discord/components.util";
 import { container, containerMessage, divider, sectionWithButton, text } from "@lib/discord/containers.util";
@@ -119,7 +120,7 @@ export function settingsScreen(options: SettingsScreenOptions): ContainerMessage
 
 /** `🟢 On` / `🔴 Off`, so status reads at a glance rather than as a word. */
 export function statusDot(enabled: boolean): string {
-	return enabled ? "🟢 On" : "🔴 Off";
+	return enabled ? `${emojiText("successMotion")} On` : `${emojiText("error")} Off`;
 }
 
 /** A channel mention, or a plain "not set" — never an empty cell. */

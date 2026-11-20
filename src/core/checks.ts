@@ -1,4 +1,5 @@
 import { PermissionFlagsBits, type PermissionResolvable, PermissionsBitField } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type BotLanguage } from "@config/languages";
 import { theme } from "@config/theme";
 import { botName } from "@core/brand";
@@ -131,7 +132,7 @@ function blacklistRefusal(
 	const bot = botName();
 
 	return {
-		title: `🚫 ${say(language, "blockedTitle", { bot })}`,
+		title: `${emojiText("error")} ${say(language, "blockedTitle", { bot })}`,
 		message: say(language, "blocked", { bot }),
 		fields: [
 			{

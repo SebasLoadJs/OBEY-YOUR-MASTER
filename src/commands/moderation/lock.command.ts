@@ -1,4 +1,5 @@
 import { PermissionFlagsBits } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { channelOption, defineCommand, inGuild, inTextChannel } from "@core/command";
 import { embed, reply } from "@lib/discord";
 import { DEFAULT_REASON, setLocked } from "@lib/moderation";
@@ -30,7 +31,7 @@ export default defineCommand({
 			embeds: [
 				embed({
 					category: "moderation",
-					title: "🔒 Channel locked",
+					title: `${emojiText("lock")} Channel locked`,
 					description: `${channel} has been locked.`,
 					fields: [{ name: "Reason", value: reason }],
 				}),

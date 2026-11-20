@@ -1,4 +1,5 @@
 import { PermissionFlagsBits } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { defineCommand, inGuild } from "@core/command";
 import { latestJoinOf, standingOf, topInviters } from "@database/repositories/inviteRepository";
 import { embed, reply } from "@lib/discord";
@@ -32,7 +33,11 @@ export default defineCommand({
 
 				await reply(interaction, {
 					embeds: [
-						embed({ category: "community", title: `📨 ${target.username}'s invites`, description: lines.join("\n") }),
+						embed({
+							category: "community",
+							title: `${emojiText("channel")} ${target.username}'s invites`,
+							description: lines.join("\n"),
+						}),
 					],
 					allowedMentions: { parse: [] },
 				});
@@ -46,7 +51,13 @@ export default defineCommand({
 				const top = await topInviters(guild.id, INVITE_LIMITS.top);
 
 				await reply(interaction, {
-					embeds: [embed({ category: "community", title: "📨 Top inviters", description: standingLines(top) })],
+					embeds: [
+						embed({
+							category: "community",
+							title: `${emojiText("channel")} Top inviters`,
+							description: standingLines(top),
+						}),
+					],
 					allowedMentions: { parse: [] },
 				});
 			},

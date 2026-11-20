@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { roleSelect, row } from "@lib/discord/components.util";
 import { type ContainerMessage } from "@lib/discord/discord.types";
@@ -21,7 +22,7 @@ export function autoRolePanel(state: AutoRolePanelState, ownerId: string): Conta
 		id: AUTOROLE_PANEL_ID,
 		ownerId,
 		category: "settings",
-		title: "🎭 Auto-roles",
+		title: `${emojiText("roles")} Auto-roles`,
 		status:
 			state.roleIds.length === 0
 				? "New members are given nothing yet. Pick the roles below."
@@ -32,7 +33,7 @@ export function autoRolePanel(state: AutoRolePanelState, ownerId: string): Conta
 				? []
 				: [
 						{
-							label: "⚠️ I cannot assign these",
+							label: `${emojiText("warning")} I cannot assign these`,
 							value: `${roleValue(unusable)}\nMove my role above them in Server Settings → Roles, or deselect them.`,
 						},
 					],

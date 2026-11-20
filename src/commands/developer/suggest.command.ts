@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { strings } from "@config/strings";
 import { theme } from "@config/theme";
 import { defineCommand } from "@core/command";
@@ -27,7 +28,7 @@ export default defineCommand({
 				embed({
 					colour: theme.colours.info,
 					author: logAuthor(user),
-					title: "💡 Suggestion",
+					title: `${emojiText("info")} Suggestion`,
 					description: suggestion,
 					fields: [{ name: "Suggested by", value: loggedUserText(user), inline: true }, ...placeFields(interaction)],
 					thumbnail: user.avatarUrl,

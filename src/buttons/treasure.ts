@@ -1,4 +1,5 @@
 import { ButtonStyle, MessageFlags, PermissionFlagsBits } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { defineButton } from "@core/button";
 import { UserFacingError } from "@core/errors";
 import { getTreasureConfig, saveTreasureConfig } from "@database/repositories/treasureRepository";
@@ -25,7 +26,7 @@ export function treasurePanel(settings: Settings, configured: boolean): Rendered
 	return settingsPanel({
 		id: TREASURE_PANEL_ID,
 		category: "economy",
-		title: "⚙️ Treasure drops — settings",
+		title: `${emojiText("settings")} Treasure drops — settings`,
 		description: configured
 			? "Random money drops in chat. Press a setting to change it."
 			: "Not set up yet. These are the defaults — press **Toggle** to switch drops on.",
