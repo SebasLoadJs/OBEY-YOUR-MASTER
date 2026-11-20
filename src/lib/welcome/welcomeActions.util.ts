@@ -32,13 +32,21 @@ export async function greetingFor(
 	if (config.style === "text") return { content: message, allowedMentions };
 
 	if (config.style === "embed") {
+		const avatarUrl = member.user.displayAvatarURL({ size: 256 });
+		const createdUnix = Math.floor(member.user.createdTimestamp / 1000);
 		return {
 			embeds: [
 				embed({
 					category: "community",
-					title: `Welcome to ${member.guild.name}`,
+					author: { name: member.displayName, iconURL: avatarUrl },
+					title: `¡Bienvenido/a a ${member.guild.name}!`,
 					description: message,
-					thumbnail: member.user.displayAvatarURL({ size: 256 }),
+					fields: [
+						{ name: "Miembro", value: `\`#${String(member.guild.memberCount)}\``, inline: true },
+						{ name: "Cuenta creada", value: `<t:${String(createdUnix)}:R>`, inline: true },
+					],
+					thumbnail: avatarUrl,
+					footer: `${member.guild.name} · ID: ${member.id}`,
 				}),
 			],
 			content: `<@${member.id}>`,

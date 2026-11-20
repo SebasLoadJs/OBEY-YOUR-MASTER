@@ -4,15 +4,10 @@ import { theme } from "@config/theme";
 import { defineMessageHandler } from "@core/message";
 import { awardXp, getLevelSettings } from "@database/repositories/levelRepository";
 import { getTuning } from "@database/repositories/tuningRepository";
+import { container, containerMessage, sectionWithThumbnail } from "@lib/discord";
+import { formatNumber } from "@lib/format";
 import { applyLevelRewards, earnsXp, multiplierFor, normaliseSettings } from "@lib/levelling";
 import { atRate } from "@testify/shared";
-
-const CONGRATULATIONS = [
-	"Congratulations {user}, you reached level **{level}**!",
-	"{user} just hit level **{level}**. Nice work!",
-	"Well done {user} — level **{level}**!",
-	"{user} levelled up to **{level}**!",
-];
 
 export default defineMessageHandler({
 	name: "levelling",
@@ -31,7 +26,7 @@ export default defineMessageHandler({
 		if (!result?.levelledUp) return;
 
 		const level = result.record.level;
-		await applyLevelRewards(message.member, config, level, client.logger);
+		const rewards = await applyLevelRewards(message.member, config, level, client.logger);
 
 		if (!config.announce) return;
 
@@ -42,11 +37,30 @@ export default defineMessageHandler({
 
 		if (!target?.isTextBased() || !target.isSendable()) return;
 
-		const template = CONGRATULATIONS[randomInt(CONGRATULATIONS.length)]!;
+		const lines = [
+			`## ${theme.emoji.confetti} ¡Subiste de nivel!`,
+			`<@${message.author.id}> alcanzó el **Nivel ${String(level)}**`,
+		];
+		if (rewards.added.length > 0) {
+			lines.push(`**Recompensa:** ${rewards.added.map((id) => `<@&${id}>`).join(", ")}`);
+		}
+		lines.push(`-# XP total: \`${formatNumber(result.record.xp)}\``);
+
+		const card = containerMessage(
+			container({
+				category: "levelling",
+				parts: [
+					sectionWithThumbnail(
+						lines.join("\n"),
+						message.author.displayAvatarURL({ size: 128 }),
+						message.author.username,
+					),
+				],
+			}),
+		);
+
 		await target.send({
-			content: `${theme.emoji.confetti} ${template
-				.replace("{user}", `<@${message.author.id}>`)
-				.replace("{level}", String(level))}`,
+			...card,
 			allowedMentions: { users: [message.author.id] },
 		});
 	},
