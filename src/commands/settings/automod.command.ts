@@ -1,4 +1,5 @@
 import { PermissionFlagsBits } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { embed, reply, successEmbed } from "@lib/discord";
@@ -100,8 +101,12 @@ export default defineCommand({
 							category: "settings",
 							title: `AutoMod rules (${String(rules.length)})`,
 							description:
-								rules.map((rule) => `${rule.enabled ? "🟢" : "⚪"} **${rule.name}** — ${rule.trigger}`).join("\n") ||
-								"No rules configured.",
+								rules
+									.map(
+										(rule) =>
+											`${rule.enabled ? emojiText("successMotion") : emojiText("error")} **${rule.name}** — ${rule.trigger}`,
+									)
+									.join("\n") || "No rules configured.",
 						}),
 					],
 				});

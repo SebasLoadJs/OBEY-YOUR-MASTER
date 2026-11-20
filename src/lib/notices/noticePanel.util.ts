@@ -1,4 +1,5 @@
 import { ButtonStyle, type EmbedBuilder } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { botName } from "@core/brand";
 import { customId } from "@core/button";
 import { button, option, row, select } from "@lib/discord/components.util";
@@ -13,9 +14,9 @@ import { isScheduled, type Notice, NOTICE_LIMITS, NOTICE_TONES, type NoticeTone 
 type QuietPanel = ContainerMessage & { allowedMentions: { parse: [] } };
 
 const NOTICE_TONE_LOOK: Record<NoticeTone, { emoji: string; label: string }> = {
-	info: { emoji: "📣", label: "Notice" },
-	problem: { emoji: "⚠️", label: "Problem" },
-	fixed: { emoji: "✅", label: "Fixed" },
+	info: { emoji: emojiText("info"), label: "Notice" },
+	problem: { emoji: emojiText("warning"), label: "Problem" },
+	fixed: { emoji: emojiText("successMotion"), label: "Fixed" },
 };
 
 /** An edit within this long of posting is the same moment, not an edit worth mentioning. */
@@ -35,7 +36,7 @@ function noticeText(notice: Notice, now: Date): string {
 	const look = NOTICE_TONE_LOOK[notice.tone];
 	const edited = Date.parse(notice.updatedAt) - Date.parse(notice.publishedAt) > EDIT_GRACE_MS;
 	const when = isScheduled(notice, now)
-		? `⏳ goes up ${stamp(notice.publishedAt)}`
+		? `${emojiText("loading")} goes up ${stamp(notice.publishedAt)}`
 		: `posted ${stamp(notice.publishedAt)}${edited ? ` · edited ${stamp(notice.updatedAt)}` : ""}`;
 	const ends = notice.endsAt === null ? "" : ` · comes down ${stamp(notice.endsAt)}`;
 
@@ -51,7 +52,9 @@ export function noticeBoard(
 	note?: string,
 	now = new Date(),
 ): QuietPanel {
-	const parts: ContainerPart[] = [text(`## 📣 Bot notifications\n-# From the people who run ${botName()}.`)];
+	const parts: ContainerPart[] = [
+		text(`## ${emojiText("info")} Bot notifications\n-# From the people who run ${botName()}.`),
+	];
 	if (note !== undefined) parts.push(text(`-# ${note}`));
 
 	if (notices.length === 0) {

@@ -1,4 +1,5 @@
 import { setTimeout as wait } from "node:timers/promises";
+import { emojiText } from "@config/emojis";
 import { defineCommand } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { embed, reply } from "@lib/discord";
@@ -42,6 +43,6 @@ export default defineCommand({
 			footer: `Requested by ${interaction.user.username}`,
 		});
 
-		await interaction.editReply({ content: "✅ Mission complete.", embeds: [result] });
+		await interaction.editReply({ content: `${emojiText("successMotion")} Mission complete.`, embeds: [result] });
 	},
 });

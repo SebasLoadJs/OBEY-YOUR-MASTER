@@ -40,18 +40,18 @@ export default defineCommand({
 				{
 					name: "General",
 					value: [
-						`📜 **Created** ${discordTime(guild.createdAt, "R")}`,
-						`💳 **ID** ${guild.id}`,
+						`${emojiText("lyrics")} **Created** ${discordTime(guild.createdAt, "R")}`,
+						`${emojiText("info")} **ID** ${guild.id}`,
 						`${emojiText("crown")} **Owner** <@${guild.ownerId}>`,
-						`🌍 **Language** ${localeName(guild.preferredLocale)}`,
-						`💻 **Vanity URL** ${guild.vanityURLCode ?? "None"}`,
+						`${emojiText("channel")} **Language** ${localeName(guild.preferredLocale)}`,
+						`${emojiText("blueprint")} **Vanity URL** ${guild.vanityURLCode ?? "None"}`,
 					].join("\n"),
 				},
 				{
 					name: "Security",
 					value: [
-						`👀 **Explicit filter** ${titleCase(GuildExplicitContentFilter[guild.explicitContentFilter])}`,
-						`🔞 **NSFW level** ${titleCase(GuildNSFWLevel[guild.nsfwLevel])}`,
+						`${emojiText("search")} **Explicit filter** ${titleCase(GuildExplicitContentFilter[guild.explicitContentFilter])}`,
+						`${emojiText("warning")} **NSFW level** ${titleCase(GuildNSFWLevel[guild.nsfwLevel])}`,
 						`${emojiText("lock")} **Verification** ${titleCase(GuildVerificationLevel[guild.verificationLevel])}`,
 					].join("\n"),
 					inline: true,
@@ -75,19 +75,19 @@ export default defineCommand({
 				{
 					name: `Channels (${guild.channels.cache.size})`,
 					value: [
-						`💬 **Text** ${count(TEXT_TYPES)}`,
+						`${emojiText("channel")} **Text** ${count(TEXT_TYPES)}`,
 						`${emojiText("volume")} **Voice** ${count(VOICE_TYPES)}`,
-						`🧵 **Threads** ${count(THREAD_TYPES)}`,
-						`📑 **Categories** ${count([ChannelType.GuildCategory])}`,
+						`${emojiText("channel")} **Threads** ${count(THREAD_TYPES)}`,
+						`${emojiText("template")} **Categories** ${count([ChannelType.GuildCategory])}`,
 					].join("\n"),
 					inline: true,
 				},
 				{
 					name: `Emojis & stickers (${guild.emojis.cache.size + guild.stickers.cache.size})`,
 					value: [
-						`📺 **Animated** ${guild.emojis.cache.filter((emoji) => emoji.animated).size}`,
-						`🗿 **Static** ${guild.emojis.cache.filter((emoji) => !emoji.animated).size}`,
-						`🏷 **Stickers** ${guild.stickers.cache.size}`,
+						`${emojiText("video")} **Animated** ${guild.emojis.cache.filter((emoji) => emoji.animated).size}`,
+						`${emojiText("star")} **Static** ${guild.emojis.cache.filter((emoji) => !emoji.animated).size}`,
+						`${emojiText("specialCard")} **Stickers** ${guild.stickers.cache.size}`,
 					].join("\n"),
 					inline: true,
 				},

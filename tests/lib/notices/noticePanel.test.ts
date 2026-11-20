@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { parseCustomId } from "@core/button";
 import { nextTone, noticeBoard, noticeEditor, noticeHint } from "@lib/notices/noticePanel.util";
 import { type Notice, NOTICE_LIMITS, NOTICE_TONES, type NoticeTone } from "@testify/shared";
@@ -110,7 +111,7 @@ describe("a notification with a time", () => {
 	it("says when one goes up and comes down", () => {
 		const text = textOf(noticeBoard([waiting, notice(2)], OWNER, undefined, NOW));
 
-		expect(text).toContain("⏳ goes up <t:1793523600:R> · comes down <t:1793610000:R>");
+		expect(text).toContain(`${emojiText("loading")} goes up <t:1793523600:R> · comes down <t:1793610000:R>`);
 		expect(text).toContain("posted <t:1793440800:R>");
 	});
 
