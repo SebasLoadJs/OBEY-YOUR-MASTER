@@ -14,6 +14,9 @@ export function normaliseMusicSettings(stored: StoredMusicSettings): MusicSettin
 	return {
 		enabled: stored?.enabled ?? true,
 		djRoleIds: stored?.djRoleIds ?? [],
+		sponsorBlock: stored?.sponsorBlock ?? true,
+		loudnessNormalizer: stored?.loudnessNormalizer ?? false,
+		fadingEnabled: stored?.fadingEnabled ?? false,
 		configured: stored !== null,
 	};
 }
@@ -53,10 +56,23 @@ export async function applyMusicSettings(
 	const next: MusicSettings = {
 		enabled: patch.enabled ?? current.enabled,
 		djRoleIds: (patch.djRoleIds ?? current.djRoleIds).slice(0, MUSIC_LIMITS.maxDjRoles),
+		sponsorBlock: patch.sponsorBlock ?? current.sponsorBlock,
+		loudnessNormalizer: patch.loudnessNormalizer ?? current.loudnessNormalizer,
+		fadingEnabled: patch.fadingEnabled ?? current.fadingEnabled,
 		configured: true,
 	};
 
-	await saveMusicSettings(guildId, { enabled: next.enabled, djRoleIds: next.djRoleIds }, actorId);
+	await saveMusicSettings(
+		guildId,
+		{
+			enabled: next.enabled,
+			djRoleIds: next.djRoleIds,
+			sponsorBlock: next.sponsorBlock,
+			loudnessNormalizer: next.loudnessNormalizer,
+			fadingEnabled: next.fadingEnabled,
+		},
+		actorId,
+	);
 
 	return next;
 }

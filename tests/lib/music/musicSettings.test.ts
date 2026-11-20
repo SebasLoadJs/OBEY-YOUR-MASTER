@@ -3,13 +3,28 @@ import { musicRefusal, normaliseMusicSettings } from "@lib/music/musicSettings.u
 import { type MusicSettings } from "@testify/shared";
 
 function settings(overrides: Partial<MusicSettings> = {}): MusicSettings {
-	return { enabled: true, djRoleIds: [], configured: true, ...overrides };
+	return {
+		enabled: true,
+		djRoleIds: [],
+		sponsorBlock: true,
+		loudnessNormalizer: false,
+		fadingEnabled: false,
+		configured: true,
+		...overrides,
+	};
 }
 
 describe("normaliseMusicSettings", () => {
 	/** A fresh install should play music without anybody having to find a switch first. */
 	it("leaves a server with no record on and open to everybody", () => {
-		expect(normaliseMusicSettings(null)).toEqual({ enabled: true, djRoleIds: [], configured: false });
+		expect(normaliseMusicSettings(null)).toEqual({
+			enabled: true,
+			djRoleIds: [],
+			sponsorBlock: true,
+			loudnessNormalizer: false,
+			fadingEnabled: false,
+			configured: false,
+		});
 	});
 });
 

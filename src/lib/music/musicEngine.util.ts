@@ -1,6 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { type Manager, type Player, Track } from "nyxlink";
 import { type MusicSessionRecord } from "@database/models/musicSession.schema";
+import { readMusicSettings } from "@lib/music/musicSettings.util";
+import {
+	extractYouTubeVideoId,
+	fetchSponsorSegments,
+	findActiveSponsorSegment,
+	type SponsorSegment,
+} from "@lib/music/sponsorBlock.util";
 import { type MusicPlaybackState, type MusicPlayerSnapshot, type MusicPlayerTrack } from "@testify/shared";
 
 interface EngineState {
@@ -45,6 +52,12 @@ export const MUSIC_FILTER_PRESETS = [
 	"bassboost-low",
 	"bassboost-medium",
 	"bassboost-high",
+	"echo",
+	"chorus",
+	"compressor",
+	"highpass",
+	"phaser",
+	"spatial",
 ] as const;
 
 export type MusicFilterPreset = (typeof MUSIC_FILTER_PRESETS)[number];
@@ -236,6 +249,8 @@ export class MusicEngine {
 	readonly #generations = new Map<string, number>();
 	readonly #actions = new Map<string, Promise<void>>();
 	readonly #listeners = new Set<Listener>();
+	readonly #sponsorSegments = new Map<string, SponsorSegment[]>();
+	readonly #sponsorSeekLock = new Map<string, number>();
 
 	constructor(manager: Manager) {
 		this.#manager = manager;
@@ -247,6 +262,8 @@ export class MusicEngine {
 			state.positionAt = Date.now();
 			state.autoplayBusy = false;
 			state.error = null;
+			this.#sponsorSegments.delete(player.guildId);
+			this.#sponsorSeekLock.delete(player.guildId);
 			if (player.current !== null) {
 				const req = typeof player.current.requester === "string" ? player.current.requester : undefined;
 				state.lastTrack = {
@@ -257,6 +274,7 @@ export class MusicEngine {
 				};
 				this.#rememberHistory(state, player.current.title, player.current.author, player.current.uri);
 			}
+			void this.#prepareTrackFeatures(player);
 			this.#publish(player.guildId);
 		});
 		manager.on("playerUpdate", (player, track) => {
@@ -265,6 +283,14 @@ export class MusicEngine {
 				const state = this.#state(player.guildId);
 				state.positionMs = pos;
 				state.positionAt = Date.now();
+				const segments = this.#sponsorSegments.get(player.guildId);
+				if (segments && segments.length > 0 && typeof player.seek === "function") {
+					const active = findActiveSponsorSegment(segments, pos);
+					if (active !== null && this.#sponsorSeekLock.get(player.guildId) !== active.endMs) {
+						this.#sponsorSeekLock.set(player.guildId, active.endMs);
+						void player.seek(active.endMs).catch(() => undefined);
+					}
+				}
 			}
 		});
 		manager.on("autoPlayed", (player, track) => {
@@ -286,6 +312,8 @@ export class MusicEngine {
 			this.#publish(player.guildId);
 		});
 		manager.on("queueEnd", (player, lastTrack?: Track) => {
+			this.#sponsorSegments.delete(player.guildId);
+			this.#sponsorSeekLock.delete(player.guildId);
 			const state = this.#state(player.guildId);
 			if (player.autoPlay && !player.destroyed) {
 				void this.#autoplayFallback(player, lastTrack ?? null);
@@ -517,6 +545,8 @@ export class MusicEngine {
 
 	async stop(guildId: string): Promise<MusicPlayerSnapshot> {
 		this.#generations.set(guildId, this.#generation(guildId) + 1);
+		this.#sponsorSegments.delete(guildId);
+		this.#sponsorSeekLock.delete(guildId);
 		return this.#run(guildId, async () => {
 			const state = this.#state(guildId);
 			state.status = "stopping";
@@ -747,6 +777,170 @@ export class MusicEngine {
 			this.#publish(guildId);
 			return this.snapshot(guildId);
 		});
+	}
+
+	async setSpeed(guildId: string, speed: number): Promise<MusicPlayerSnapshot> {
+		return this.#run(guildId, async () => {
+			const player = this.#player(guildId);
+			player.filters.setSpeed(speed);
+			await player.filters.apply();
+			this.#publish(guildId);
+			return this.snapshot(guildId);
+		});
+	}
+
+	async setPitch(guildId: string, pitch: number): Promise<MusicPlayerSnapshot> {
+		return this.#run(guildId, async () => {
+			const player = this.#player(guildId);
+			player.filters.setPitch(pitch);
+			await player.filters.apply();
+			this.#publish(guildId);
+			return this.snapshot(guildId);
+		});
+	}
+
+	async setLoudnessNormalizer(guildId: string, enabled: boolean): Promise<void> {
+		await this.#run(guildId, async () => {
+			const player = this.#manager.players.get(guildId);
+			if (player && !player.destroyed && typeof player.setLoudnessNormalizer === "function") {
+				await player.setLoudnessNormalizer(enabled);
+			}
+		});
+	}
+
+	async setFading(guildId: string, enabled: boolean): Promise<void> {
+		await this.#run(guildId, async () => {
+			const player = this.#manager.players.get(guildId);
+			if (!player || player.destroyed) return;
+			if (enabled && typeof player.setFading === "function") {
+				await player.setFading({
+					enabled: true,
+					trackStart: { duration: 600, curve: "linear" },
+					trackEnd: { duration: 1_200, curve: "linear" },
+				});
+			} else if (!enabled && typeof player.clearFading === "function") {
+				await player.clearFading();
+			}
+		});
+	}
+
+	async loadChapters(guildId: string): Promise<{ name: string; startMs: number; endMs?: number }[]> {
+		const player = this.#playing(guildId);
+		if (typeof player.loadChapters !== "function") return [];
+		const response = (await player.loadChapters().catch(() => null)) as {
+			data?: unknown;
+		} | null;
+		const items = Array.isArray(response) ? response : Array.isArray(response?.data) ? response.data : [];
+		return items
+			.map((raw) => {
+				if (typeof raw !== "object" || raw === null) return null;
+				const item = raw as {
+					name?: unknown;
+					title?: unknown;
+					start?: unknown;
+					startMs?: unknown;
+					end?: unknown;
+					endMs?: unknown;
+				};
+				const name = typeof item.name === "string" ? item.name : typeof item.title === "string" ? item.title : null;
+				const startMs =
+					typeof item.startMs === "number" ? item.startMs : typeof item.start === "number" ? item.start : null;
+				if (name === null || startMs === null) return null;
+				const endMs = typeof item.endMs === "number" ? item.endMs : typeof item.end === "number" ? item.end : undefined;
+				return { name, startMs, ...(endMs !== undefined ? { endMs } : {}) };
+			})
+			.filter((entry): entry is { name: string; startMs: number; endMs?: number } => entry !== null);
+	}
+
+	async loadMeaning(guildId: string, lang?: string): Promise<string | null> {
+		const player = this.#playing(guildId);
+		if (typeof player.loadMeaning !== "function") return null;
+		const response = (await player.loadMeaning(undefined, lang).catch(() => null)) as {
+			data?: unknown;
+			meaning?: unknown;
+			summary?: unknown;
+			description?: unknown;
+		} | null;
+		if (!response) return null;
+		const payload = (typeof response.data === "object" && response.data !== null ? response.data : response) as Record<
+			string,
+			unknown
+		>;
+		for (const key of ["meaning", "summary", "description", "text", "explanation"]) {
+			if (typeof payload[key] === "string" && payload[key].trim() !== "") return payload[key].trim();
+		}
+		return null;
+	}
+
+	async addMix(guildId: string, query: string, volume = 35, requesterId = "mix"): Promise<unknown> {
+		return this.#run(guildId, async () => {
+			const player = this.#playing(guildId);
+			if (typeof player.addMix !== "function") throw new Error("music_mix_unavailable");
+			const result: unknown = await this.#manager.search({ query, requester: requesterId });
+			const tracks = extractTracks(result, requesterId, 1, true);
+			const track = tracks[0];
+			if (!track) throw new Error("music_no_matches");
+			const created: unknown = await player.addMix(track, {
+				volume: Math.max(0, Math.min(100, Math.round(volume))),
+			});
+			return created;
+		});
+	}
+
+	async getMixes(guildId: string): Promise<unknown[]> {
+		const player = this.#playing(guildId);
+		if (typeof player.getMixes !== "function") return [];
+		const raw: unknown = await player.getMixes().catch(() => null);
+		return Array.isArray(raw) ? (raw as unknown[]) : [];
+	}
+
+	async updateMixVolume(guildId: string, mixId: string, volume: number): Promise<void> {
+		await this.#run(guildId, async () => {
+			const player = this.#playing(guildId);
+			if (typeof player.updateMixVolume !== "function") throw new Error("music_mix_unavailable");
+			await player.updateMixVolume(mixId, Math.max(0, Math.min(100, Math.round(volume))));
+		});
+	}
+
+	async removeMix(guildId: string, mixId: string): Promise<void> {
+		await this.#run(guildId, async () => {
+			const player = this.#playing(guildId);
+			if (typeof player.removeMix !== "function") throw new Error("music_mix_unavailable");
+			await player.removeMix(mixId);
+		});
+	}
+
+	async #prepareTrackFeatures(player: Player): Promise<void> {
+		const settings = await readMusicSettings(player.guildId).catch(() => null);
+		if (settings !== null) {
+			if (typeof player.setLoudnessNormalizer === "function") {
+				await player.setLoudnessNormalizer(settings.loudnessNormalizer).catch(() => undefined);
+			}
+			if (settings.fadingEnabled && typeof player.setFading === "function") {
+				await player
+					.setFading({
+						enabled: true,
+						trackStart: { duration: 600, curve: "linear" },
+						trackEnd: { duration: 1_200, curve: "linear" },
+					})
+					.catch(() => undefined);
+			} else if (!settings.fadingEnabled && typeof player.clearFading === "function") {
+				await player.clearFading().catch(() => undefined);
+			}
+			if (settings.sponsorBlock) {
+				const videoId = extractYouTubeVideoId(player.current?.uri, player.current?.identifier);
+				if (videoId !== null) {
+					const segments = await fetchSponsorSegments(videoId);
+					if (!player.destroyed && extractYouTubeVideoId(player.current?.uri, player.current?.identifier) === videoId) {
+						this.#sponsorSegments.set(player.guildId, segments);
+					}
+				}
+			}
+		}
+		const nextTrack = player.queue.tracks[0];
+		if (nextTrack && typeof player.setNextTrack === "function") {
+			await player.setNextTrack(nextTrack).catch(() => undefined);
+		}
 	}
 
 	/** Fetches synced or plain lyrics directly from the active audio node before external fallback. */

@@ -10,6 +10,12 @@ export interface MusicSettings {
 	enabled: boolean;
 	/** Empty means anybody may use the player; otherwise a member needs one of these roles. */
 	djRoleIds: string[];
+	/** Automatically skip SponsorBlock segments on YouTube tracks. */
+	sponsorBlock: boolean;
+	/** Enable NodeLink loudness normalizer when supported by the active node. */
+	loudnessNormalizer: boolean;
+	/** Enable smooth track fading/crossfade when supported by the active node. */
+	fadingEnabled: boolean;
 	/** False while the guild has no record, so a page can say the settings shown are only defaults. */
 	configured: boolean;
 }
@@ -18,6 +24,9 @@ export const musicPatch = z
 	.object({
 		enabled: z.boolean(),
 		djRoleIds: z.array(snowflake).max(MUSIC_LIMITS.maxDjRoles),
+		sponsorBlock: z.boolean(),
+		loudnessNormalizer: z.boolean(),
+		fadingEnabled: z.boolean(),
 	})
 	.partial();
 

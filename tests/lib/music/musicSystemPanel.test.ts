@@ -6,7 +6,15 @@ import { buttonsOf, duplicateIds, idsOf } from "@tests/helpers/containers";
 const OWNER = "100000000000000001";
 
 function settings(overrides: Partial<MusicSettings> = {}): MusicSettings {
-	return { enabled: true, djRoleIds: [], configured: true, ...overrides };
+	return {
+		enabled: true,
+		djRoleIds: [],
+		sponsorBlock: true,
+		loudnessNormalizer: false,
+		fadingEnabled: false,
+		configured: true,
+		...overrides,
+	};
 }
 
 describe("musicSystemPanel", () => {

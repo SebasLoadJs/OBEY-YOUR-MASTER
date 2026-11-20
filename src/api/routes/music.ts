@@ -71,6 +71,8 @@ const playerActionSchema = z.discriminatedUnion("action", [
 	}),
 	z.object({ action: z.literal("autoplay"), enabled: z.boolean().optional() }),
 	z.object({ action: z.literal("filter"), preset: z.enum(MUSIC_FILTER_PRESETS) }),
+	z.object({ action: z.literal("speed"), rate: z.number().min(0.5).max(2) }),
+	z.object({ action: z.literal("pitch"), rate: z.number().min(0.5).max(2) }),
 ]);
 
 function requireEngine(client: ApiBindings["Variables"]["client"]): MusicEngine {
@@ -93,7 +95,11 @@ function mapEngineError(error: unknown): ApiProblem {
 		return new ApiProblem(404, code, "No playable tracks matched that query.");
 	}
 	if (code.includes("Voice connection timed out") || code.includes("VOICE_CONNECT_FAILED")) {
-		return new ApiProblem(504, "voice_connection_timeout", "Could not connect to the voice channel in time. Check channel permissions.");
+		return new ApiProblem(
+			504,
+			"voice_connection_timeout",
+			"Could not connect to the voice channel in time. Check channel permissions.",
+		);
 	}
 	if (
 		code === "music_invalid_query" ||
@@ -166,6 +172,15 @@ music.patch("/", async (context) => {
 	const before = await readMusicSettings(guildId);
 
 	const settings = await applyMusicSettings(guildId, body, context.get("session")?.userId ?? null);
+	const engine = context.get("client").musicEngine;
+	if (engine) {
+		if (body.loudnessNormalizer !== undefined) {
+			await engine.setLoudnessNormalizer(guildId, settings.loudnessNormalizer).catch(() => undefined);
+		}
+		if (body.fadingEnabled !== undefined) {
+			await engine.setFading(guildId, settings.fadingEnabled).catch(() => undefined);
+		}
+	}
 	await auditSettings(context, { action: "music.update", summary: summaryOf(body), before, after: settings });
 
 	return context.json(settings);
@@ -364,11 +379,56 @@ music.post("/player/action", async (context) => {
 			case "filter":
 				snapshot = await engine.filter(guild.id, body.preset);
 				break;
+			case "speed":
+				snapshot = await engine.setSpeed(guild.id, body.rate);
+				break;
+			case "pitch":
+				snapshot = await engine.setPitch(guild.id, body.rate);
+				break;
 		}
 		return context.json({ snapshot });
 	} catch (error) {
 		throw mapEngineError(error);
 	}
+});
+
+music.get("/player/chapters", async (context) => {
+	const engine = requireEngine(context.get("client"));
+	return context.json({ chapters: await engine.loadChapters(guildIdOf(context)) });
+});
+
+music.get("/player/meaning", async (context) => {
+	const engine = requireEngine(context.get("client"));
+	const lang = context.req.query("lang")?.trim();
+	return context.json({ meaning: await engine.loadMeaning(guildIdOf(context), lang || undefined) });
+});
+
+music.get("/player/mixes", async (context) => {
+	const engine = requireEngine(context.get("client"));
+	return context.json({ mixes: await engine.getMixes(guildIdOf(context)) });
+});
+
+music.post("/player/mixes", async (context) => {
+	const engine = requireEngine(context.get("client"));
+	const body = await parseBody(
+		context,
+		z.object({ query: z.string().trim().min(1).max(300), volume: z.number().int().min(0).max(100).default(35) }),
+	);
+	const mix = await engine.addMix(guildIdOf(context), body.query, body.volume, requireUserId(context));
+	return context.json({ mix });
+});
+
+music.patch("/player/mixes/:mixId", async (context) => {
+	const engine = requireEngine(context.get("client"));
+	const body = await parseBody(context, z.object({ volume: z.number().int().min(0).max(100) }));
+	await engine.updateMixVolume(guildIdOf(context), context.req.param("mixId"), body.volume);
+	return context.json({ ok: true });
+});
+
+music.delete("/player/mixes/:mixId", async (context) => {
+	const engine = requireEngine(context.get("client"));
+	await engine.removeMix(guildIdOf(context), context.req.param("mixId"));
+	return context.json({ ok: true });
 });
 
 function summaryOf(patch: Record<string, unknown>): string {
