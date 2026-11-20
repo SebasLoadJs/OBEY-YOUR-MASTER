@@ -34,6 +34,10 @@ export function createLogger(
 ): Logger {
 	const options: pino.LoggerOptions = {
 		level,
+		serializers: {
+			err: pino.stdSerializers.err,
+			error: pino.stdSerializers.err,
+		},
 		hooks: {
 			logMethod(args, method, methodLevel) {
 				// Redact before both the terminal and the log archive consume the payload.
