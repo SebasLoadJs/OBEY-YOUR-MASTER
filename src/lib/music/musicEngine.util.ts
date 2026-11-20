@@ -273,6 +273,7 @@ export class MusicEngine {
 					...(req !== undefined ? { requester: req } : {}),
 				};
 				this.#rememberHistory(state, player.current.title, player.current.author, player.current.uri);
+				this.#pruneRecommendations(player, state);
 			}
 			void this.#prepareTrackFeatures(player);
 			this.#publish(player.guildId);
@@ -309,6 +310,7 @@ export class MusicEngine {
 				...(req !== undefined ? { requester: req } : {}),
 			};
 			this.#rememberHistory(state, track.title, track.author, track.uri);
+			this.#pruneRecommendations(player, state);
 			this.#publish(player.guildId);
 		});
 		manager.on("queueEnd", (player, lastTrack?: Track) => {
@@ -1046,6 +1048,16 @@ export class MusicEngine {
 		return false;
 	}
 
+	#pruneRecommendations(player: Player, state: EngineState): void {
+		if (!Array.isArray(player.recommendations) || player.recommendations.length === 0) return;
+		const currentEncoded = player.current?.encoded;
+		player.recommendations = player.recommendations.filter(
+			(t) =>
+				(currentEncoded === undefined || t.encoded !== currentEncoded) &&
+				!this.#isRecentlyPlayed(state, t.title, t.author, t.uri),
+		);
+	}
+
 	async #autoplayFallback(player: Player, endedTrack: Track | null): Promise<void> {
 		const state = this.#state(player.guildId);
 		const generation = this.#generation(player.guildId);
@@ -1153,9 +1165,10 @@ export class MusicEngine {
 			}
 
 			const live = chosen !== null ? this.#canContinueAutoplay(player.guildId, generation) : null;
-			if (chosen !== null && live !== null && live.current === null && live.queue.size === 0) {
+			if (chosen !== null && live !== null && (!live.playing || live.current === null) && live.queue.size === 0) {
 				this.#rememberHistory(state, chosen.title, chosen.author, chosen.uri);
 				if (mixTail.length > 0) live.recommendations = mixTail;
+				this.#pruneRecommendations(live, state);
 				live.queue.add([chosen]);
 				const started = await live.play().catch(() => false);
 				if (started) {
