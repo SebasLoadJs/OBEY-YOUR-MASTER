@@ -79,6 +79,23 @@ function makeApp(withEngine = true) {
 		subscribe: jest.fn(() => () => undefined),
 	};
 	const musicManager = {
+		nodes: {
+			nodes: new Map([
+				[
+					"node-1",
+					{
+						identifier: "node-1",
+						host: "127.0.0.1",
+						port: 2333,
+						secure: false,
+						connected: true,
+						isNodeLink: false,
+						stats: { players: 1, playingPlayers: 1, uptime: 1000, memory: {}, cpu: {} },
+						latency: 12,
+					},
+				],
+			]),
+		},
 		search: jest.fn(() =>
 			Promise.resolve({
 				tracks: [
@@ -209,5 +226,12 @@ describe("music player API routes", () => {
 		const lyricsBody = (await lyricsRes.json()) as { synced: boolean; source: string };
 		expect(lyricsBody.synced).toBe(true);
 		expect(lyricsBody.source).toBe("lrclib");
+
+		const nodesRes = await instance.request(`/guilds/${GUILD}/music/player/nodes`);
+		expect(nodesRes.status).toBe(200);
+		const nodesBody = (await nodesRes.json()) as { nodes: { id: string; online: boolean }[] };
+		expect(nodesBody.nodes).toHaveLength(1);
+		expect(nodesBody.nodes[0]?.id).toBe("node-1");
+		expect(nodesBody.nodes[0]?.online).toBe(true);
 	});
 });

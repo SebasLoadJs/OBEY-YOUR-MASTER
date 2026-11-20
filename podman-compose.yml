@@ -21,7 +21,7 @@ services:
       - source: music_nodes
         uid: "1000"
         gid: "1000"
-        mode: 0400
+        mode: "0400"
     healthcheck:
       test: ["CMD", "node", "dist/healthcheck.js"]
       interval: 30s

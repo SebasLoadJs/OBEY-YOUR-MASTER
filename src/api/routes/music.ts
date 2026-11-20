@@ -92,6 +92,9 @@ function mapEngineError(error: unknown): ApiProblem {
 	if (code === "music_no_results") {
 		return new ApiProblem(404, code, "No playable tracks matched that query.");
 	}
+	if (code.includes("Voice connection timed out") || code.includes("VOICE_CONNECT_FAILED")) {
+		return new ApiProblem(504, "voice_connection_timeout", "Could not connect to the voice channel in time. Check channel permissions.");
+	}
 	if (
 		code === "music_invalid_query" ||
 		code === "music_queue_invalid" ||
@@ -204,7 +207,17 @@ music.get("/player/nodes", (context) => {
 	if (!manager) {
 		return context.json({ nodes: [] });
 	}
-	const nodes = [...manager.nodes.values()].map((node) => ({
+	const nodeManager = manager.nodes as unknown as {
+		nodes?: Map<string, any>;
+		values?: () => Iterable<any>;
+	};
+	const rawNodes: any[] =
+		nodeManager.nodes instanceof Map
+			? [...nodeManager.nodes.values()]
+			: typeof nodeManager.values === "function"
+				? [...nodeManager.values()]
+				: [];
+	const nodes = rawNodes.map((node) => ({
 		id: node.identifier,
 		host: node.host,
 		port: node.port,
