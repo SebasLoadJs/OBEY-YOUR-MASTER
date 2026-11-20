@@ -1,7 +1,7 @@
 const { AsyncLocalStorage } = require('node:async_hooks')
 const { createHash, randomUUID } = require('node:crypto')
 const { performance } = require('node:perf_hooks')
-const obeyUi = require("../assets/system")
+const emojiUi = require("../assets/system")
 // Shared utility functions for the music system
 
 // Own application emoji URL after upload; omit the author image while no ID exists.
@@ -46,15 +46,15 @@ function progressBar(current, total, len = 17) {
 const { platform } = require('./platforms')
 
 function loopEmoji(loop) {
-  if (loop === 'track') return obeyUi.owned('🔂')
-  if (loop === 'queue') return obeyUi.owned('🔁')
-  return obeyUi.owned('➡️')
+  if (loop === 'track') return emojiUi.owned('🔂')
+  if (loop === 'queue') return emojiUi.owned('🔁')
+  return emojiUi.owned('➡️')
 }
 
 function volEmoji(vol) {
-  if (vol === 0) return obeyUi.owned('🔇')
-  if (vol < 40)  return obeyUi.owned('🔉')
-  return obeyUi.owned('🔊')
+  if (vol === 0) return emojiUi.owned('🔇')
+  if (vol < 40)  return emojiUi.owned('🔉')
+  return emojiUi.owned('🔊')
 }
 
 function filterLabel(f) {
@@ -101,6 +101,7 @@ function normalizePublicTrack(track, extra = {}) {
     author:      cleanText(info.author || pluginInfo.author || pluginInfo.artist || extra.author, 'Artista desconocido'),
     uri,
     artworkUrl,
+    canvasUrl:   safeUrl(info.canvasUrl || pluginInfo.canvasUrl || extra.canvasUrl),
     length:      Number(info.length || info.durationMs || pluginInfo.durationMs || extra.length || 0),
     elapsed:     Number(extra.elapsed || 0),
     requester:   cleanText(info.requester || pluginInfo.requester || extra.requester),

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { formatDuration, formatSourceName, safeImageUrl } from '../../lib/api'
 import type { LyricsResponse, PlayerState } from '../../lib/types'
+import { useArtworkColor } from '../../lib/use-artwork-color'
 import {
   computeLineTiming,
   DEFAULT_SYNC_LEAD_MS,
@@ -68,11 +69,14 @@ export function LyricsModal({
 }) {
   const track = state?.active ? state.current : null
   const artwork = safeImageUrl(track?.artworkUrl)
+  const canvasVideo = safeImageUrl(track?.canvasUrl)
+  const accentRgb = useArtworkColor(artwork)
   const getLiveElapsed = useSmoothElapsedReader(state)
 
   const [activeIndex, setActiveIndex] = useState(-1)
   const [inTrailingBreak, setInTrailingBreak] = useState(false)
   const [userScrolling, setUserScrolling] = useState(false)
+  const [canvasAmbient, setCanvasAmbient] = useState(true)
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null)
   const lineRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -198,24 +202,60 @@ export function LyricsModal({
       transition={{ duration: 0.22 }}
       className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#07070a]"
     >
-      {/* Dynamic ambient artwork background */}
-      {artwork ? (
+      {/* Dynamic Apple Music-style mesh + blurred artwork / Video Canvas background */}
+      {artwork || canvasVideo ? (
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <motion.img
-            src={artwork}
-            alt=""
-            animate={{ scale: [1.28, 1.38, 1.28], rotate: [0, 3, 0] }}
-            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-full w-full object-cover opacity-40 blur-[95px] saturate-[1.8]"
+          {canvasVideo && canvasAmbient ? (
+            <video
+              key={canvasVideo}
+              src={canvasVideo}
+              poster={artwork || undefined}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-[48px] saturate-[1.8]"
+            />
+          ) : null}
+          {artwork ? (
+            <>
+              <motion.img
+                src={artwork}
+                alt=""
+                animate={
+                  canvasAmbient && !state?.paused
+                    ? { scale: [1.3, 1.42, 1.3], rotate: [0, 4, 0] }
+                    : { scale: 1.3, rotate: 0 }
+                }
+                transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+                className="h-full w-full object-cover opacity-45 blur-[100px] saturate-[1.9]"
+              />
+              <motion.img
+                src={artwork}
+                alt=""
+                animate={
+                  canvasAmbient && !state?.paused
+                    ? { scale: [1.38, 1.24, 1.38], x: ['-5%', '6%', '-5%'], y: ['5%', '-5%', '5%'] }
+                    : { scale: 1.32, x: '0%', y: '0%' }
+                }
+                transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-screen blur-[120px] saturate-200"
+              />
+            </>
+          ) : null}
+          <motion.div
+            animate={
+              canvasAmbient && !state?.paused
+                ? { x: ['-6%', '6%', '-6%'], y: ['-4%', '5%', '-4%'], scale: [1, 1.12, 1] }
+                : undefined
+            }
+            transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+            style={{
+              background: `radial-gradient(circle at 28% 32%, rgba(${accentRgb}, 0.42), transparent 55%), radial-gradient(circle at 75% 72%, rgba(${accentRgb}, 0.28), transparent 58%)`,
+            }}
+            className="absolute -inset-12 blur-3xl"
           />
-          <motion.img
-            src={artwork}
-            alt=""
-            animate={{ scale: [1.35, 1.22, 1.35], x: ['-4%', '5%', '-4%'], y: ['4%', '-5%', '4%'] }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-screen blur-[115px] saturate-200"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-[#07070a]/65 to-black/85" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-[#07070a]/60 to-black/85" />
         </div>
       ) : null}
 
@@ -235,21 +275,55 @@ export function LyricsModal({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Cerrar letras"
-          className="rounded-full border border-white/15 bg-black/35 p-2 text-white/80 backdrop-blur-md transition hover:bg-white/15 hover:text-white"
-        >
-          <X className="h-4 w-4" />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCanvasAmbient((v) => !v)}
+            aria-pressed={canvasAmbient}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold backdrop-blur-md transition ${
+              canvasAmbient
+                ? 'border-white/25 bg-white/15 text-white'
+                : 'border-white/10 bg-black/35 text-white/60 hover:text-white'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5 text-rose-300" />
+            {canvasVideo ? 'Video Canvas' : 'Fondo vivo'}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar letras"
+            className="rounded-full border border-white/15 bg-black/35 p-2 text-white/80 backdrop-blur-md transition hover:bg-white/15 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
       </header>
 
       {/* Main Content */}
       <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-cols-1 gap-6 px-5 py-6 lg:grid-cols-[340px_1fr] lg:gap-12 lg:px-10 lg:py-8">
         {/* Left Player Column */}
         <div className="flex flex-row items-center gap-4 lg:flex-col lg:items-stretch lg:justify-center">
-          {artwork ? (
+          {canvasVideo && canvasAmbient ? (
+            <motion.div
+              key={canvasVideo}
+              initial={{ opacity: 0.6, scale: 0.96 }}
+              animate={{ opacity: 1, scale: state?.paused ? 0.96 : 1 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              style={{ boxShadow: `0 24px 60px rgba(${accentRgb}, 0.35)` }}
+              className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl ring-1 ring-white/20 lg:aspect-square lg:h-auto lg:w-full"
+            >
+              <video
+                src={canvasVideo}
+                poster={artwork || undefined}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
+          ) : artwork ? (
             <motion.img
               key={artwork}
               initial={{ opacity: 0.5, scale: 0.96 }}
@@ -257,7 +331,8 @@ export function LyricsModal({
               transition={{ duration: 0.4, ease: 'easeOut' }}
               src={artwork}
               alt={track?.title || 'Portada'}
-              className="h-16 w-16 shrink-0 rounded-2xl object-cover shadow-[0_24px_60px_rgba(0,0,0,0.65)] ring-1 ring-white/15 lg:aspect-square lg:h-auto lg:w-full"
+              style={{ boxShadow: `0 24px 60px rgba(${accentRgb}, 0.35)` }}
+              className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-white/15 lg:aspect-square lg:h-auto lg:w-full"
             />
           ) : (
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white/40 lg:aspect-square lg:h-auto lg:w-full">
@@ -414,13 +489,15 @@ export function LyricsModal({
                       )
                     }
 
-                    const inactiveBlur = isPast
-                      ? 'blur-[0.6px] hover:blur-0'
-                      : distance >= 5
-                        ? 'blur-[1.6px] hover:blur-0'
-                        : distance >= 3
-                          ? 'blur-[0.85px] hover:blur-0'
-                          : ''
+                    const inactiveBlur = userScrolling
+                      ? 'blur-0 opacity-85'
+                      : isPast
+                        ? 'blur-[0.6px] hover:blur-0'
+                        : distance >= 5
+                          ? 'blur-[1.6px] hover:blur-0'
+                          : distance >= 3
+                            ? 'blur-[0.85px] hover:blur-0'
+                            : ''
 
                     return (
                       <div key={`${line.ms}-${idx}`}>

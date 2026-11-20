@@ -13,6 +13,7 @@ import {
   LogOut,
   Plus,
   Search,
+  Settings,
   Volume2,
 } from 'lucide-react'
 import { safeImageUrl } from '../../lib/api'
@@ -39,6 +40,7 @@ export function MusicSidebar({
   onNavigate,
   onSelectPlaylist,
   onCreatePlaylist,
+  onOpenServerSettings,
   onBackToPanel,
   onLogout,
 }: {
@@ -57,6 +59,7 @@ export function MusicSidebar({
   onNavigate: (view: StudioView) => void
   onSelectPlaylist: (playlistId: string) => void
   onCreatePlaylist: (name: string) => Promise<void>
+  onOpenServerSettings?: () => void
   onBackToPanel?: () => void
   onLogout: () => void
 }) {
@@ -83,7 +86,7 @@ export function MusicSidebar({
 
   return (
     <aside
-      className={`flex h-full shrink-0 flex-col border-r border-white/10 bg-[#0d0d11] transition-all duration-200 ${
+      className={`hidden h-full shrink-0 flex-col border-r border-white/10 bg-[#0d0d11] transition-all duration-200 md:flex ${
         collapsed ? 'w-[74px]' : 'w-[250px]'
       }`}
     >
@@ -129,9 +132,22 @@ export function MusicSidebar({
       {/* Playing in */}
       <div className="px-3 pb-3">
         {!collapsed ? (
-          <p className="mb-1.5 px-1 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
-            Reproduciendo en
-          </p>
+          <div className="mb-1.5 flex items-center justify-between px-1">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
+              Reproduciendo en
+            </p>
+            {onOpenServerSettings ? (
+              <button
+                type="button"
+                onClick={onOpenServerSettings}
+                title={`Configuración del servidor: ${activeGuild.name}`}
+                aria-label="Configuración rápida del servidor"
+                className="rounded-md p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+              >
+                <Settings className="h-3.5 w-3.5" />
+              </button>
+            ) : null}
+          </div>
         ) : null}
         <GuildSwitcher
           guilds={guilds}
@@ -141,7 +157,11 @@ export function MusicSidebar({
           subtitle={
             <span className="flex items-center gap-1">
               <Volume2 className="h-3 w-3 shrink-0 text-rose-400" />
-              <span className="truncate">{activeChannel ? activeChannel.name : 'Sin canal de voz'}</span>
+              <span className="truncate">
+                {activeChannel
+                  ? `${activeChannel.name}${activeChannel.members > 0 ? ` · ${activeChannel.members}` : ''}`
+                  : 'Sin canal de voz'}
+              </span>
             </span>
           }
         />

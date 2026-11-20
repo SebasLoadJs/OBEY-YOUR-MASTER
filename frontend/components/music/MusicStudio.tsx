@@ -53,6 +53,7 @@ import { LyricsModal } from './LyricsModal'
 import { NodeSwitcher } from './NodeSwitcher'
 import { PlatformIcon } from './PlatformIcons'
 import { CustomSelect } from '../CustomSelect'
+import { ServerSettingsModule } from '../panel/ServerSettingsModule'
 
 type SearchTab = 'tracks' | 'albums' | 'artists'
 type SessionActivityEntry = { id: string; text: string; time: string }
@@ -98,6 +99,7 @@ export function MusicStudio({
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [rightPanelOpen, setRightPanelOpen] = useState(true)
   const [lyricsOpen, setLyricsOpen] = useState(false)
+  const [serverSettingsOpen, setServerSettingsOpen] = useState(false)
   const { lyrics, loading: lyricsLoading } = useLyrics(activeGuild.id, state)
   const [viewHistory, setViewHistory] = useState<StudioView[]>(['queue'])
   const [historyIdx, setHistoryIdx] = useState(0)
@@ -674,6 +676,7 @@ export function MusicStudio({
           onNavigate={navigate}
           onSelectPlaylist={handleSelectPlaylist}
           onCreatePlaylist={handleCreatePlaylist}
+          onOpenServerSettings={() => setServerSettingsOpen(true)}
           onBackToPanel={onBackToPanel}
           onLogout={onLogout}
         />
@@ -1244,6 +1247,53 @@ export function MusicStudio({
         ) : null}
       </AnimatePresence>
 
+      {/* Quick Server Settings Modal (Kennyy-style) */}
+      <AnimatePresence>
+        {serverSettingsOpen ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setServerSettingsOpen(false)
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Configuración de ${activeGuild.name}`}
+              className="relative flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111116] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-400">
+                    Configuración del servidor
+                  </p>
+                  <h2 className="text-base font-bold text-white">{activeGuild.name}</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setServerSettingsOpen(false)}
+                  aria-label="Cerrar configuración del servidor"
+                  className="rounded-full border border-white/10 bg-white/5 p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto p-5">
+                <ServerSettingsModule guildId={activeGuild.id} csrfToken={csrfToken} />
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
       <PlayerDock
         state={state}
         elapsed={elapsed}
@@ -1259,6 +1309,37 @@ export function MusicStudio({
         }}
         onAction={handleAction}
       />
+
+      {/* Mobile Bottom Tab Bar (Beatra / Rythm style) */}
+      <nav
+        aria-label="Navegación móvil del estudio"
+        className="grid grid-cols-4 border-t border-white/10 bg-[#0d0d12]/95 px-2 py-1.5 backdrop-blur-xl md:hidden"
+      >
+        {(
+          [
+            { id: 'home', label: 'Inicio', icon: Home },
+            { id: 'queue', label: 'Cola', icon: ListMusic },
+            { id: 'search', label: 'Buscar', icon: Search },
+            { id: 'liked', label: 'Me gusta', icon: Heart },
+          ] as const
+        ).map((tab) => {
+          const Icon = tab.icon
+          const active = activeView === tab.id
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => navigate(tab.id)}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
+                active ? 'text-rose-400' : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Icon className={`h-4 w-4 ${active && tab.id === 'liked' ? 'fill-current' : ''}`} />
+              <span>{tab.label}</span>
+            </button>
+          )
+        })}
+      </nav>
     </div>
   )
 }

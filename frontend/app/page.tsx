@@ -27,7 +27,7 @@ import {
 import { BotAvatar, GitHubIcon, PublicFooter, PublicNavbar } from '../components/PublicChrome'
 import { OBEY_LINKS, usePublicHealth } from '../lib/use-public-health'
 
-type PreviewTab = 'music' | 'logs' | 'community'
+type PreviewTab = 'music' | 'lyrics' | 'canvas' | 'logs'
 
 const PREVIEW_TABS: Record<
   PreviewTab,
@@ -41,40 +41,52 @@ const PREVIEW_TABS: Record<
   }
 > = {
   music: {
-    label: 'Estudio Musical',
+    label: 'Estudio',
     badge: 'Lavalink v4 · Multi-Nodo',
     title: 'Audio sin cortes ni reinicios',
-    subtitle: 'Spotify · YouTube Music · Apple Music',
+    subtitle: 'Spotify · YouTube Music · Apple Music · Deezer',
     items: [
       'Cola sincronizada en tiempo real por Socket.IO',
-      'Letras LRC sincronizadas línea por línea',
+      'Buscador multiproveedor con catálogo de artistas y álbumes',
       'Playlists personales y Favoritos con arranque instantáneo',
     ],
     accent: 'Controla reproducción, volumen, filtros y nodos desde Discord o el navegador.',
   },
-  logs: {
-    label: 'Logs & Auditoría',
-    badge: 'Cero eventos omitidos',
-    title: 'Auditoría detallada en tu servidor',
-    subtitle: 'Mensajes · Roles · Moderación · Voz',
+  lyrics: {
+    label: 'Lyrics',
+    badge: 'Apple Music Sync · LRCLIB',
+    title: 'Letras sincronizadas palabra por palabra',
+    subtitle: 'Fondo difuminado dinámico · Seek al instante',
     items: [
-      'Caché ampliado y recuperación por Audit Log de Discord',
-      'Canales separados para mensajes, miembros, moderación y voz',
-      'Control granular de contenido y canales excluidos desde /panel',
+      'Fondo mesh vivo extraído de la portada o Video Canvas',
+      'Resaltado palabra por palabra a 60fps con rAF',
+      'Desenfoque de profundidad y salto directo al hacer clic',
     ],
-    accent: 'Cada edición, borrado o cambio de rol queda registrado con autor y contexto.',
+    accent: 'Modo inmersivo a pantalla completa con pausa instrumental animada.',
   },
-  community: {
-    label: 'Comunidad & Panel',
+  canvas: {
+    label: 'Canvas & Voz',
+    badge: 'Kennyy + Rythm UX',
+    title: 'Video Canvas y sala en vivo',
+    subtitle: 'Servidor activo · Canal de voz · DJ & 24/7',
+    items: [
+      'Video Canvas en bucle o Ken Burns dinámico por pista',
+      'Indicador del servidor y canal de voz conectado',
+      'Cambio rápido de nodo, rol DJ y modo 24/7 por guild',
+    ],
+    accent: 'Pasa de tu biblioteca personal a la sala compartida en un clic.',
+  },
+  logs: {
+    label: 'Panel & Logs',
     badge: 'ManageGuild · MongoDB',
     title: 'Gestión completa en segundos',
-    subtitle: 'Bienvenida · Tickets · Niveles · Embeds',
+    subtitle: 'Logs · Bienvenida v6 · Tickets · AutoMod',
     items: [
+      'Auditoría completa de mensajes, roles, moderación y voz',
       'Editor visual de bienvenida y tarjetas gráficas OBEY v6',
-      'Sistema de tickets, AutoMod y moderación configurables',
       'Ranking público en tiempo real y constructor de canales',
     ],
-    accent: 'Administra tu servidor desde desktop o móvil con cambios guardados al instante.',
+    accent: 'Cada ajuste valida permisos reales de Discord y persiste al instante.',
   },
 }
 
@@ -262,17 +274,62 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-between rounded-xl bg-gradient-to-br from-rose-900/60 to-[#161219] p-3 ring-1 ring-white/10">
-                    <div>
-                      <div className="flex items-center justify-between text-[10px] text-rose-200">
-                        <span className="inline-flex items-center gap-1">
-                          <Mic2 className="h-3 w-3" /> OBEY
-                        </span>
-                        <Heart className="h-3 w-3 fill-rose-400 text-rose-400" />
+                  <div className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br from-rose-900/60 via-[#221226] to-[#161219] p-3 ring-1 ring-white/10">
+                    {previewTab === 'lyrics' ? (
+                      <div className="space-y-1.5 py-1">
+                        <div className="flex items-center justify-between text-[10px] text-rose-200/80">
+                          <span className="inline-flex items-center gap-1">
+                            <Mic2 className="h-3 w-3" /> LRCLIB
+                          </span>
+                          <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] text-white">Sync</span>
+                        </div>
+                        <p className="text-[11px] font-semibold text-white/35 blur-[0.5px]">Tú no me escribe&apos;, ey</p>
+                        <motion.p
+                          animate={{ opacity: [0.85, 1, 0.85] }}
+                          transition={{ duration: 2.2, repeat: Infinity }}
+                          className="text-xs font-extrabold text-white drop-shadow-[0_0_12px_rgba(244,63,94,0.6)]"
+                        >
+                          Si yo no te escribo
+                        </motion.p>
+                        <p className="text-[11px] font-semibold text-white/40 blur-[0.6px]">Si tú quieres, te busco</p>
                       </div>
-                      <p className="mt-2.5 text-xs font-bold leading-snug text-white">{activeTab.title}</p>
-                      <p className="mt-1.5 text-[11px] leading-snug text-rose-100/75">{activeTab.accent}</p>
-                    </div>
+                    ) : previewTab === 'canvas' ? (
+                      <div className="space-y-2 py-0.5">
+                        <div className="flex items-center justify-between text-[10px] text-rose-200">
+                          <span className="inline-flex items-center gap-1 font-semibold">
+                            <Radio className="h-3 w-3 text-emerald-400" /> En voz
+                          </span>
+                          <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] text-emerald-300">
+                            general
+                          </span>
+                        </div>
+                        <p className="text-xs font-bold leading-snug text-white">{activeTab.title}</p>
+                        <div className="flex items-center gap-1 pt-1">
+                          {['bg-rose-400', 'bg-fuchsia-400', 'bg-amber-300'].map((c, idx) => (
+                            <span
+                              key={c}
+                              className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${c} text-[9px] font-bold text-black ring-2 ring-[#161219] ${
+                                idx > 0 ? '-ml-2' : ''
+                              }`}
+                            >
+                              {idx + 1}
+                            </span>
+                          ))}
+                          <span className="ml-1 text-[10px] text-zinc-300">+ sala activa</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <div className="flex items-center justify-between text-[10px] text-rose-200">
+                          <span className="inline-flex items-center gap-1">
+                            <Mic2 className="h-3 w-3" /> OBEY
+                          </span>
+                          <Heart className="h-3 w-3 fill-rose-400 text-rose-400" />
+                        </div>
+                        <p className="mt-2.5 text-xs font-bold leading-snug text-white">{activeTab.title}</p>
+                        <p className="mt-1.5 text-[11px] leading-snug text-rose-100/75">{activeTab.accent}</p>
+                      </div>
+                    )}
                     <div className="mt-4 flex items-center justify-between">
                       <span className="text-[10px] text-rose-200/80">{activeTab.badge}</span>
                       <Link
@@ -306,6 +363,56 @@ export default function HomePage() {
             icon={<Terminal className="h-4 w-4 text-rose-400" />}
           />
         </motion.section>
+
+        {/* 3-Pillar Music Experience Strip */}
+        <section className="mt-10 grid gap-4 md:grid-cols-3">
+          {[
+            {
+              tag: 'Catálogo & Cola en Vivo',
+              title: 'Búsqueda multiproveedor sin fricción',
+              description:
+                'Explora pistas, artistas y álbumes de Spotify, YouTube, YT Music, Deezer y Qobuz con cola compartida en tiempo real.',
+              href: '/panel?view=music',
+              cta: 'Abrir Estudio',
+            },
+            {
+              tag: 'Apple Music Sync + Video Canvas',
+              title: 'Letras inmersivas y fondo vivo',
+              description:
+                'Sincronización palabra por palabra a 60fps, desenfoque de profundidad, salto por frase y soporte de Video Canvas en bucle.',
+              href: '/panel?view=music',
+              cta: 'Ver Reproductor',
+            },
+            {
+              tag: 'Control de Servidor & Comunidad',
+              title: 'Permisos DJ, Nodos, Logs y Ranking',
+              description:
+                'Administra nodos Lavalink v4, rol DJ, bienvenida v6, tickets y auditoría completa sin salir del navegador.',
+              href: '/commands',
+              cta: 'Ver Comandos',
+            },
+          ].map((pillar) => (
+            <div
+              key={pillar.tag}
+              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-5"
+            >
+              <div>
+                <span className="inline-block rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-300">
+                  {pillar.tag}
+                </span>
+                <h3 className="mt-2.5 text-base font-bold text-white">{pillar.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">{pillar.description}</p>
+              </div>
+              <Link
+                href={pillar.href}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-rose-300 transition hover:text-rose-200"
+              >
+                {pillar.cta}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          ))}
+        </section>
 
         {/* Bento Grid: Music & Bot Features */}
         <section id="funciones" className="mt-16">
