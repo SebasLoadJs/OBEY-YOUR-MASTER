@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import {
 	getCasinoSettings,
 	saveCasinoSettings,
@@ -26,12 +27,12 @@ export const CASINO_GAME_LABELS: Record<CasinoGame, string> = {
 };
 
 export const CASINO_GAME_EMOJI: Record<CasinoGame, string> = {
-	roulette: "🎡",
-	blackjack: "🃏",
-	slots: "🎰",
-	hilo: "🔼",
-	coinflip: "🪙",
-	dice: "🎲",
+	roulette: emojiText("star"),
+	blackjack: emojiText("specialCard"),
+	slots: emojiText("crown"),
+	hilo: emojiText("chart"),
+	coinflip: emojiText("coin"),
+	dice: emojiText("fire"),
 };
 
 /** A server with no record gets every game open and no ceiling, which is what a fresh install expects. */

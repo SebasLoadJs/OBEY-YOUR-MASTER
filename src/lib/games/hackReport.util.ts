@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
+import { emojiText } from "@config/emojis";
 import { dataPath } from "@core/paths";
 
 /** The joke `/fun hack` report: every value is invented, and some are impossible on purpose. */
@@ -25,13 +26,13 @@ export function hackData(): HackData {
 }
 
 export const HACK_STAGES = [
-	"💻 Getting the process ready…",
-	"📦 Installing the payload on their devices…",
-	"🔑 Recovering device passwords…",
-	"📡 Breaking into their Wi-Fi…",
-	"💳 Locating their mum’s credit card…",
-	"🔍 Reading their search history…",
-	"☁️ Uploading everything to the cloud…",
+	`${emojiText("blueprint")} Getting the process ready…`,
+	`${emojiText("template")} Installing the payload on their devices…`,
+	`${emojiText("unlock")} Recovering device passwords…`,
+	`${emojiText("live")} Breaking into their Wi-Fi…`,
+	`${emojiText("rob")} Locating their mum’s credit card…`,
+	`${emojiText("search")} Reading their search history…`,
+	`${emojiText("loading")} Uploading everything to the cloud…`,
 ] as const;
 
 /** An upper bound, exclusive, like `crypto.randomInt`; injected so a test can choose each value. */

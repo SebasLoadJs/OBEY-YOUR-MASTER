@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiComponent, emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { CASINO_SETTINGS_ID } from "@lib/casino/casino.constants";
 import {
@@ -19,7 +20,7 @@ import { type CasinoGame, type CasinoSettings } from "@testify/shared";
 /** The casino's switch, its games and its limits, applied the moment each control is used. */
 
 export function casinoSettingsPanel(settings: CasinoSettings, userId: string, note?: string): ContainerMessage {
-	const parts: ContainerPart[] = [text("## 🎰 Casino settings")];
+	const parts: ContainerPart[] = [text(`## ${emojiText("crown")} Casino settings`)];
 	if (note !== undefined) parts.push(text(`-# ${note}`));
 
 	parts.push(
@@ -32,19 +33,19 @@ export function casinoSettingsPanel(settings: CasinoSettings, userId: string, no
 			button({
 				id: customId(CASINO_SETTINGS_ID, settings.enabled ? "close" : "open", userId),
 				label: settings.enabled ? "Close the casino" : "Open the casino",
-				emoji: settings.enabled ? "🚫" : "✅",
+				emoji: settings.enabled ? emojiComponent("error") : emojiComponent("successMotion"),
 				style: settings.enabled ? ButtonStyle.Danger : ButtonStyle.Success,
 			}),
 		),
 		divider(),
-		text("### 🎲 Games\nPress a game to switch it on or off."),
+		text(`### ${emojiText("specialCard")} Games\nPress a game to switch it on or off.`),
 	);
 
 	const gameButton = (game: CasinoGame): ReturnType<typeof button> =>
 		button({
 			id: customId(CASINO_SETTINGS_ID, "game", game, userId),
 			label: CASINO_GAME_LABELS[game],
-			emoji: settings.games[game] ? CASINO_GAME_EMOJI[game] : "🚫",
+			emoji: settings.games[game] ? CASINO_GAME_EMOJI[game] : emojiComponent("error"),
 			style: settings.games[game] ? ButtonStyle.Success : ButtonStyle.Secondary,
 			disabled: !settings.enabled,
 		});
@@ -53,7 +54,7 @@ export function casinoSettingsPanel(settings: CasinoSettings, userId: string, no
 		row(...CASINO_GAMES.slice(0, 3).map(gameButton)),
 		row(...CASINO_GAMES.slice(3).map(gameButton)),
 		divider(),
-		text(`### 💰 Bet limits\n${limitsLine(settings)}`),
+		text(`### ${emojiText("coin")} Bet limits\n${limitsLine(settings)}`),
 		row(
 			button({
 				id: customId(CASINO_SETTINGS_ID, "limits", userId),

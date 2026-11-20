@@ -1,4 +1,5 @@
 import { type EmbedBuilder } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type CasinoStandout, type CasinoStatsReport } from "@database/repositories/casinoStatsRepository";
 import { CASINO_GAME_EMOJI, CASINO_GAME_LABELS } from "@lib/casino/casinoSettings.util";
 import { embed } from "@lib/discord/embeds.util";
@@ -69,7 +70,7 @@ export function casinoStatsEmbed(
 	options: { game: CasinoGame | null; guildName: string },
 ): EmbedBuilder {
 	const { game } = options;
-	const title = game === null ? "🎰 Casino stats" : `${gameName(game)} stats`;
+	const title = game === null ? `${emojiText("crown")} Casino stats` : `${gameName(game)} stats`;
 	const { totals } = report;
 
 	if (totals.plays === 0) {
@@ -83,33 +84,37 @@ export function casinoStatsEmbed(
 
 	const fields = [
 		{
-			name: "🎲 Games played",
+			name: `${emojiText("specialCard")} Games played`,
 			value: `**${formatNumber(totals.plays)}**\n-# by ${formatNumber(totals.players)} ${totals.players === 1 ? "player" : "players"}`,
 			inline: true,
 		},
-		{ name: "💰 Wagered", value: `**${formatNumber(totals.wagered)}**`, inline: true },
-		{ name: "🏦 Paid out", value: `**${formatNumber(totals.returned)}**`, inline: true },
-		{ name: "🏠 House take", value: houseLine(totals), inline: true },
-		{ name: "📈 Win rate", value: winRate(totals), inline: true },
-		{ name: "🔁 Paid back", value: `**${percent(totals.returned, totals.wagered)}** of every coin bet`, inline: true },
+		{ name: `${emojiText("coin")} Wagered`, value: `**${formatNumber(totals.wagered)}**`, inline: true },
+		{ name: `${emojiText("rob")} Paid out`, value: `**${formatNumber(totals.returned)}**`, inline: true },
+		{ name: `${emojiText("shield")} House take`, value: houseLine(totals), inline: true },
+		{ name: `${emojiText("chart")} Win rate`, value: winRate(totals), inline: true },
 		{
-			name: "🏆 Biggest win",
+			name: `${emojiText("loop")} Paid back`,
+			value: `**${percent(totals.returned, totals.wagered)}** of every coin bet`,
+			inline: true,
+		},
+		{
+			name: `${emojiText("crown")} Biggest win`,
 			value: who(report.biggestWin, (amount) => `**${formatNumber(amount)}**`, game === null),
 			inline: true,
 		},
 		{
-			name: "💎 Biggest bet",
+			name: `${emojiText("boost")} Biggest bet`,
 			value: who(report.biggestBet, (amount) => `**${formatNumber(amount)}**`, game === null),
 			inline: true,
 		},
 		{ name: "​", value: "​", inline: true },
 		{
-			name: "🍀 Furthest ahead",
+			name: `${emojiText("star")} Furthest ahead`,
 			value: who(report.topWinner, (amount) => `**${signed(amount)}**`, false),
 			inline: true,
 		},
 		{
-			name: "💸 Furthest behind",
+			name: `${emojiText("error")} Furthest behind`,
 			value: who(report.topLoser, (amount) => `**${signed(amount)}**`, false),
 			inline: true,
 		},
@@ -120,14 +125,14 @@ export function casinoStatsEmbed(
 		const played = new Set(report.byGame.map((row) => row.game));
 		const unplayed = CASINO_GAMES.filter((each) => !played.has(each)).map((each) => CASINO_GAME_LABELS[each]);
 		fields.push({
-			name: "🎮 By game",
+			name: `${emojiText("specialCard")} By game`,
 			value:
 				report.byGame.map(gameRow).join("\n") +
 				(unplayed.length === 0 ? "" : `\n-# Not played yet: ${unplayed.join(", ")}`),
 			inline: false,
 		});
 	}
-	fields.push({ name: "🙋 Your record", value: mineLine(report.mine), inline: false });
+	fields.push({ name: `${emojiText("artist")} Your record`, value: mineLine(report.mine), inline: false });
 
 	const since = totals.since === null ? "" : ` since ${discordTime(totals.since.getTime(), "D")}`;
 	return embed({

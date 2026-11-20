@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { type CasinoStatsReport } from "@database/repositories/casinoStatsRepository";
 import { casinoStatsEmbed, percent } from "@lib/casino/casinoStats.util";
 
@@ -43,10 +44,10 @@ describe("the casino stats card", () => {
 	it("titles one game's card after it, with no per-game breakdown", () => {
 		const built = casinoStatsEmbed(report(), { game: "roulette", guildName: "Rice" });
 
-		expect(built.data.title).toBe("🎡 Roulette stats");
-		expect(fieldsOf(built)["🎮 By game"]).toBeUndefined();
+		expect(built.data.title).toBe(`${emojiText("star")} Roulette stats`);
+		expect(fieldsOf(built)[`${emojiText("specialCard")} By game`]).toBeUndefined();
 		// On one game's card the game is already named, so the standouts do not repeat it.
-		expect(fieldsOf(built)["🏆 Biggest win"]).toBe(`**35,000** by <@${ALICE}>`);
+		expect(fieldsOf(built)[`${emojiText("crown")} Biggest win`]).toBe(`**35,000** by <@${ALICE}>`);
 	});
 
 	it("says when the reader has not played, and when nobody stands out yet", () => {
@@ -54,7 +55,7 @@ describe("the casino stats card", () => {
 			casinoStatsEmbed(report({ mine: null, topLoser: null }), { game: null, guildName: "Rice" }),
 		);
 
-		expect(fields["🙋 Your record"]).toBe("You have not played here yet.");
-		expect(fields["💸 Furthest behind"]).toBe("*Nobody yet*");
+		expect(fields[`${emojiText("artist")} Your record`]).toBe("You have not played here yet.");
+		expect(fields[`${emojiText("error")} Furthest behind`]).toBe("*Nobody yet*");
 	});
 });

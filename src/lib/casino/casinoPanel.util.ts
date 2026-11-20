@@ -1,4 +1,5 @@
 import { AttachmentBuilder, ButtonStyle, type ColorResolvable } from "discord.js";
+import { emojiComponent, emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { customId } from "@core/button";
 import { blackjackTable, hiloTable, type TableBanner } from "@lib/canvas/cardTable.util";
@@ -54,11 +55,11 @@ function resultTone(staked: number, returned: number): ResultTone {
 function resultHeadline(staked: number, returned: number): string {
 	switch (resultTone(staked, returned)) {
 		case "win":
-			return `# ${theme.emoji.confetti} Congratulations, you won ${formatNumber(returned - staked)}!`;
+			return `# ${emojiText("successMotion")} Congratulations, you won ${formatNumber(returned - staked)}!`;
 		case "even":
-			return `# 🤝 Your ${formatNumber(staked)} came back`;
+			return `# ${emojiText("info")} Your ${formatNumber(staked)} came back`;
 		case "lose":
-			return `# 💸 You lost ${formatNumber(staked - returned)}`;
+			return `# ${emojiText("error")} You lost ${formatNumber(staked - returned)}`;
 	}
 }
 
@@ -268,14 +269,14 @@ export function hiloMessage(view: HiLoView, userId: string): ContainerMessageWit
 				button({
 					id: customId(CASINO_ID, "hl-lower", userId),
 					label: `Lower ${stepLabel(lower)}`,
-					emoji: "⬇️",
+					emoji: emojiComponent("back"),
 					style: ButtonStyle.Primary,
 					disabled: lower === null,
 				}),
 				button({
 					id: customId(CASINO_ID, "hl-cash", userId),
 					label: `Cash out · ${formatNumber(pot)}`,
-					emoji: "💰",
+					emoji: emojiComponent("rob"),
 					style: ButtonStyle.Success,
 				}),
 			),
