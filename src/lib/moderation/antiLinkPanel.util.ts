@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { option, select, selectRow } from "@lib/discord/components.util";
 import { type ContainerMessage } from "@lib/discord/discord.types";
@@ -17,7 +18,7 @@ export function antiLinkPanel(state: AntiLinkPanelState, ownerId: string): Conta
 		id: ANTILINK_PANEL_ID,
 		ownerId,
 		category: "settings",
-		title: "🔗 Link removal",
+		title: `${emojiText("channel")} Link removal`,
 		status: state.enabled
 			? `Links posted by members without **${humanisePermission(state.bypass)}** are deleted, and the member is warned.`
 			: "Members can post links freely. Turn it on below.",

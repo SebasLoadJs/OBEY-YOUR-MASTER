@@ -7,7 +7,7 @@ import {
 	HIDDEN_CATEGORIES,
 	isCategory,
 } from "@config/categories";
-import { emojiComponent } from "@config/emojis";
+import { emojiComponent, emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { botName } from "@core/brand";
 import { customId } from "@core/button";
@@ -69,19 +69,22 @@ export function helpHome(client: TestifyClient, surface: Surface, prefix: string
 		thumbnail: client.user?.displayAvatarURL(),
 		fields: [
 			{
-				name: "📊 Commands",
+				name: `${emojiText("chart")} Commands`,
 				value: `> **${total}** commands and **${subcommands}** subcommands across **${categories.length}** categories.`,
 			},
 			{
-				name: "🔤 Prefix here",
+				name: `${emojiText("settings")} Prefix here`,
 				value: `> \`${prefix}\` — change it with \`/prefix set\`. Mentioning me works too.`,
 			},
 			{
-				name: "📂 Categories",
+				name: `${emojiText("template")} Categories`,
 				value: `> ${categories.map((category) => `${categoryEmoji(category)} **${categoryLabel(category)}**`).join(" • ")}`,
 			},
 			...dashboardField(client),
-			{ name: "💬 Feedback", value: "> Use `/suggest` or `/bug-report` to tell me what to fix next." },
+			{
+				name: `${emojiText("channel")} Feedback`,
+				value: "> Use `/suggest` or `/bug-report` to tell me what to fix next.",
+			},
 		],
 		footer: `Showing ${surface === "slash" ? "slash" : "prefix"} commands`,
 	});

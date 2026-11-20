@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { type EconomyAccount } from "@database/models/economy.schema";
 import { button, row } from "@lib/discord/components.util";
@@ -210,13 +211,13 @@ function catalogue(state: ShopState, balances: Balances, ownerId: string, note?:
 
 	const parts: ContainerPart[] = [
 		text(
-			`## 🛒 Shop — ${SECTION_LABELS[state.section]}\n` +
+			`## ${emojiText("rob")} Shop — ${SECTION_LABELS[state.section]}\n` +
 				`Wallet **${formatNumber(balances.wallet)}** · ${entries.length} for sale`,
 		),
 		divider(),
 	];
 
-	if (note !== undefined) parts.push(text(`✅ ${note}`), divider());
+	if (note !== undefined) parts.push(text(`${emojiText("successMotion")} ${note}`), divider());
 
 	for (const entry of shown) {
 		const owned = entry.owned === true;

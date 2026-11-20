@@ -11,6 +11,7 @@ import {
 	type User,
 } from "discord.js";
 import { MINUTE_MS } from "@config/constants";
+import { emojiText } from "@config/emojis";
 import { checkOpenControl, refusalText } from "@core/checks";
 import { type TestifyClient } from "@core/client";
 import { toError, UserFacingError } from "@core/errors";
@@ -223,7 +224,7 @@ export async function relayFromMember(
 	if (thread?.isThread() !== true || thread.locked === true) {
 		await closeConversation(conversation.guildId, conversation.id, null);
 		await message.reply({
-			content: "📬 That conversation was closed by the server's staff. Write to me again to start a new one.",
+			content: `${emojiText("channel")} That conversation was closed by the server's staff. Write to me again to start a new one.`,
 			...SILENT,
 		});
 		return;
@@ -236,7 +237,10 @@ export async function relayFromMember(
 			{ err: toError(error), guildId: conversation.guildId },
 			"[MODMAIL] A message could not be passed to staff. Check the bot can send messages in threads there.",
 		);
-		await message.reply({ content: "⚠️ I could not pass that on. Try again in a moment.", ...SILENT });
+		await message.reply({
+			content: `${emojiText("warning")} I could not pass that on. Try again in a moment.`,
+			...SILENT,
+		});
 		return;
 	}
 	await noteMessage(conversation.id, true);

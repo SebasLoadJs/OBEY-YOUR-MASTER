@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiComponent, emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { type StoredConversation } from "@database/repositories/modmailRepository";
 import { button, channelSelect, option, roleSelect, row, select } from "@lib/discord/components.util";
@@ -30,7 +31,9 @@ export function openingPost(
 ): ContainerMessage {
 	const ping = pingRoleId === null ? "" : `<@&${pingRoleId}> `;
 	const parts: ContainerPart[] = [
-		text(`## 📬 Mod mail\n${ping}<@${conversation.userId}> (${conversation.username}) · ${conversation.userId}`),
+		text(
+			`## ${emojiText("channel")} Mod mail\n${ping}<@${conversation.userId}> (${conversation.username}) · ${conversation.userId}`,
+		),
 		text(quoted(firstMessage)),
 		divider(),
 		text(
@@ -49,9 +52,15 @@ export function writePanel(guildName: string, guildId: string, userId: string): 
 			category: "moderation",
 			parts: [
 				text(
-					`## 📬 Write to the staff of ${guildName}\nOnly they read it. Their replies come to you in a direct message, and anything you send me there goes back to them until one of you closes it.`,
+					`## ${emojiText("channel")} Write to the staff of ${guildName}\nOnly they read it. Their replies come to you in a direct message, and anything you send me there goes back to them until one of you closes it.`,
 				),
-				row(button({ id: customId(MODMAIL_ID, "write", guildId, userId), label: "Write to the staff", emoji: "✏️" })),
+				row(
+					button({
+						id: customId(MODMAIL_ID, "write", guildId, userId),
+						label: "Write to the staff",
+						emoji: emojiComponent("lyrics"),
+					}),
+				),
 			],
 		}),
 	);

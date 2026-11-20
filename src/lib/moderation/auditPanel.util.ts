@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { button, channelSelect, option, row, select, selectRow } from "@lib/discord/components.util";
 import { container, containerMessage, divider, text } from "@lib/discord/containers.util";
@@ -55,7 +56,7 @@ function controlId(action: string, state: AuditPanelState, ownerId: string): str
 function summary(state: AuditPanelState): string {
 	if (state.channelId === null) {
 		return (
-			"## 📋 Audit logging\n" +
+			`## ${emojiText("lyrics")} Audit logging\n` +
 			"Pick a channel below to start logging server events.\n" +
 			`-# ${AUDIT_EVENTS.length} event types available`
 		);
@@ -66,9 +67,9 @@ function summary(state: AuditPanelState): string {
 
 	if (state.dirty === true) {
 		return (
-			"## 📋 Audit logging\n" +
+			`## ${emojiText("lyrics")} Audit logging\n` +
 			`Ready to log ${scope} to <#${state.channelId}>.\n` +
-			"-# ⚠️ Nothing is saved yet — press **Save** to apply these changes."
+			`-# ${emojiText("warning")} Nothing is saved yet — press **Save** to apply these changes.`
 		);
 	}
 

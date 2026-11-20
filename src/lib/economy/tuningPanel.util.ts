@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { customId } from "@core/button";
 import { option, row, select } from "@lib/discord/components.util";
 import { type ContainerMessage } from "@lib/discord/discord.types";
@@ -24,7 +25,7 @@ export function tuningPanel(tuning: ServerTuning, ownerId: string, note?: string
 		id: TUNING_PANEL_ID,
 		ownerId,
 		category: "economy",
-		title: "⚙️ Economy and XP rates",
+		title: `${emojiText("settings")} Economy and XP rates`,
 		status: "How this server's money and XP differ from the bot's own numbers.",
 		...(note !== undefined ? { note } : {}),
 		rows: [
