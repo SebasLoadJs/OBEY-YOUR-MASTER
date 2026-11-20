@@ -1,11 +1,11 @@
 import commandList from "@repo/docs/commands.md?raw";
 import { inviteUrl } from "@testify/shared";
-import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Disc3, Mic2, Shield, Sparkles } from "lucide-react";
 import { useMemo } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import { Button, Card, CARD_HEADING, SectionHeading, Skeleton } from "@/components/primitives";
-import { INLINE_TARGET } from "@/components/primitives/targetStyles";
 import { featureLook } from "@/config/features";
 import { useBot } from "@/features/auth/useBot";
 import { useMe } from "@/features/auth/useMe";
@@ -13,7 +13,7 @@ import { withoutSwitchedOff } from "@/features/docs/commandList.utils";
 import { Composer } from "@/features/site/components/Composer";
 import { PlatformShowcase } from "@/features/site/components/PlatformShowcase";
 import { paletteFrom } from "@/features/site/composer.utils";
-import { FEATURES, SELF_HOST_STEPS } from "@/features/site/landing.content";
+import { FEATURES } from "@/features/site/landing.content";
 import { useFeaturesOff } from "@/features/site/useFeaturesOff";
 import { useSite } from "@/features/site/useSite";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -77,8 +77,8 @@ export function LandingPage(): React.JSX.Element {
 									{t("landing.invite")}
 								</a>
 							)}
-							<Link to="/docs" className={SECONDARY}>
-								{t("landing.runYourOwn")}
+							<Link to="/commands" className={SECONDARY}>
+								{t("nav.commands", "Comandos")}
 							</Link>
 						</div>
 					)}
@@ -112,39 +112,61 @@ export function LandingPage(): React.JSX.Element {
 				</ul>
 			</section>
 
-			<section aria-label={t("landing.openSource")} className="grid gap-4 py-10 lg:grid-cols-2">
-				<Card className="flex flex-col gap-4">
-					<h2 className={SECTION_TITLE}>{t("landing.selfHost.title")}</h2>
-					<p className="text-muted-foreground text-sm">{t("landing.selfHost.body")}</p>
-					<ol className="flex flex-col gap-2">
-						{SELF_HOST_STEPS.map((step, index) => (
-							<li key={step.slug}>
-								<Link
-									to={`/docs/${step.slug}`}
-									className={cn(INLINE_TARGET, "hover:text-accent group gap-3 text-sm font-medium")}
-								>
-									<span className="text-muted-foreground font-mono text-xs tabular-nums">{index + 1}</span>
-									{t(step.labelKey)}
-									<ArrowRight
-										size={14}
-										aria-hidden="true"
-										className="text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5"
-									/>
-								</Link>
-							</li>
-						))}
-					</ol>
-				</Card>
+			<section aria-label="OBEY Studio y Control" className="grid gap-4 py-10 lg:grid-cols-2">
+				<motion.div
+					initial={{ opacity: 0, y: 12 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, amount: 0.2 }}
+					transition={{ duration: 0.28 }}
+				>
+					<Card className="flex h-full flex-col gap-4 border-rose-500/20 bg-gradient-to-br from-rose-500/10 via-transparent to-transparent">
+						<div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-400">
+							<Disc3 size={16} aria-hidden="true" />
+							<span>OBEY Music Studio</span>
+						</div>
+						<h2 className={SECTION_TITLE}>Música en vivo, Lyrics y Biblioteca personal</h2>
+						<p className="text-muted-foreground text-sm">
+							Controla la cola de tu servidor en tiempo real, explora tu historial y favoritos al estilo Spotify y canta
+							con letras sincronizadas difuminadas estilo Apple Music.
+						</p>
+						<div className="mt-auto flex flex-wrap items-center gap-3 pt-2 text-xs text-muted-foreground">
+							<span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1">
+								<Mic2 size={13} className="text-rose-400" /> LRCLIB Sync
+							</span>
+							<span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1">
+								<Sparkles size={13} className="text-rose-400" /> Multi-fuente
+							</span>
+						</div>
+					</Card>
+				</motion.div>
 
-				<Card className="flex flex-col gap-4">
-					<h2 className={SECTION_TITLE}>{t("landing.source.title")}</h2>
-					<p className="text-muted-foreground text-sm">
-						{t("landing.source.body", { version: site.data?.version ?? "" })}
-					</p>
-					<Link to="/source-code" className={cn(SECONDARY, "mt-auto self-start")}>
-						{t("landing.source.browse")}
-					</Link>
-				</Card>
+				<motion.div
+					initial={{ opacity: 0, y: 12 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, amount: 0.2 }}
+					transition={{ duration: 0.28, delay: 0.06 }}
+				>
+					<Card className="flex h-full flex-col gap-4">
+						<div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+							<Shield size={16} aria-hidden="true" />
+							<span>Panel de Comunidad</span>
+						</div>
+						<h2 className={SECTION_TITLE}>Comandos, moderación y estado en un solo lugar</h2>
+						<p className="text-muted-foreground text-sm">
+							Administra roles DJ, bienvenida, tickets, economía, niveles y auditoría de tu servidor con permisos
+							verificados de Discord.
+						</p>
+						<div className="mt-auto flex flex-wrap gap-3 pt-2">
+							<Link to="/commands" className={SECONDARY}>
+								Explorar comandos
+								<ArrowRight size={14} aria-hidden="true" />
+							</Link>
+							<Link to="/status" className={SECONDARY}>
+								Estado en vivo
+							</Link>
+						</div>
+					</Card>
+				</motion.div>
 			</section>
 		</div>
 	);
