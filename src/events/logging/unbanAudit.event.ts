@@ -8,10 +8,16 @@ export default defineEvent({
 	async run(client: TestifyClient, ban: GuildBan) {
 		await writeAuditLog(client, ban.guild, {
 			event: "banRemove",
-			title: "Member unbanned",
+			icon: "🔓",
+			title: "Baneo revocado",
 			tone: "restored",
-			fields: [{ name: "User", value: `${ban.user} (\`${ban.user.id}\`)`, inline: true }],
-			thumbnail: ban.user.displayAvatarURL(),
+			author: {
+				name: ban.user.username,
+				iconURL: ban.user.displayAvatarURL({ size: 128 }),
+			},
+			description: `${ban.user} fue desbaneado del servidor`,
+			thumbnail: ban.user.displayAvatarURL({ size: 256 }),
+			footerText: `ID: ${ban.user.id}`,
 		});
 	},
 });

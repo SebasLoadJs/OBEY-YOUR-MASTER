@@ -7,24 +7,28 @@ export default defineEvent({
 	name: Events.ThreadUpdate,
 	async run(client: TestifyClient, before: AnyThreadChannel, after: AnyThreadChannel) {
 		const changes: string[] = [];
-		if (before.name !== after.name) changes.push(`Name: \`${before.name}\` → \`${after.name}\``);
+		if (before.name !== after.name) changes.push(`**Nombre:** \`${before.name}\` → \`${after.name}\``);
 		if (before.archived !== after.archived) {
-			changes.push(`Archived: \`${String(before.archived)}\` → \`${String(after.archived)}\``);
+			changes.push(`**Archivado:** \`${before.archived ? "Sí" : "No"}\` → \`${after.archived ? "Sí" : "No"}\``);
 		}
 		if (before.locked !== after.locked) {
-			changes.push(`Locked: \`${String(before.locked)}\` → \`${String(after.locked)}\``);
+			changes.push(`**Bloqueado:** \`${before.locked ? "Sí" : "No"}\` → \`${after.locked ? "Sí" : "No"}\``);
 		}
 		if (changes.length === 0) return;
 
+		const guildIcon = after.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, after.guild, {
 			event: "threadUpdate",
 			...(after.parent ? { sourceChannel: after.parent } : {}),
-			title: "Thread updated",
+			icon: "🧵",
+			title: "Hilo actualizado",
 			tone: "updated",
-			fields: [
-				{ name: "Thread", value: `${after} (\`${after.name}\`)`, inline: true },
-				{ name: "Changes", value: changes.join("\n").slice(0, 1024), inline: false },
-			],
+			author: {
+				name: after.guild.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: [`El hilo ${after} (\`${after.name}\`) fue modificado:`, "", changes.join("\n")].join("\n"),
+			footerText: `ID: ${after.id}`,
 		});
 	},
 });

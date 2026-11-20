@@ -6,14 +6,22 @@ import { writeAuditLog } from "@lib/moderation";
 export default defineEvent({
 	name: Events.GuildRoleDelete,
 	async run(client: TestifyClient, role: Role) {
+		const guildIcon = role.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, role.guild, {
 			event: "roleDelete",
-			title: "Role deleted",
+			icon: "🗑️",
+			title: "Rol eliminado",
 			tone: "deleted",
-			fields: [
-				{ name: "Role", value: `\`${role.name}\``, inline: true },
-				{ name: "Members", value: String(role.members.size), inline: true },
-			],
+			author: {
+				name: role.guild.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: [
+				`Se eliminó el rol \`${role.name}\``,
+				"",
+				`**Miembros afectados:** \`${String(role.members.size)}\``,
+			].join("\n"),
+			footerText: `ID: ${role.id}`,
 		});
 	},
 });

@@ -7,16 +7,23 @@ export default defineEvent({
 	name: Events.GuildUpdate,
 	async run(client: TestifyClient, before: Guild, after: Guild) {
 		const changes: string[] = [];
-		if (before.name !== after.name) changes.push(`Name: \`${before.name}\` → \`${after.name}\``);
-		if (before.icon !== after.icon) changes.push("Server icon updated");
-		if (before.verificationLevel !== after.verificationLevel) changes.push("Verification level updated");
+		if (before.name !== after.name) changes.push(`**Nombre:** \`${before.name}\` → \`${after.name}\``);
+		if (before.icon !== after.icon) changes.push("**Ícono:** actualizado");
+		if (before.verificationLevel !== after.verificationLevel) changes.push("**Nivel de verificación:** actualizado");
 		if (changes.length === 0) return;
 
+		const guildIcon = after.iconURL({ size: 128 });
 		await writeAuditLog(client, after, {
 			event: "guildUpdate",
-			title: "Server updated",
+			icon: "🏰",
+			title: "Servidor actualizado",
 			tone: "updated",
-			fields: [{ name: "Changes", value: changes.join("\n").slice(0, 1024), inline: false }],
+			author: {
+				name: after.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: changes.join("\n"),
+			footerText: `ID: ${after.id}`,
 		});
 	},
 });

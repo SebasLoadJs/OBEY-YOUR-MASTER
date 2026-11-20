@@ -8,14 +8,19 @@ export default defineEvent({
 	async run(client: TestifyClient, before: GuildEmoji, after: GuildEmoji) {
 		if (before.name === after.name) return;
 
+		const guildIcon = after.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, after.guild, {
 			event: "emojiUpdate",
-			title: "Emoji updated",
+			icon: "😄",
+			title: "Emoji actualizado",
 			tone: "updated",
-			fields: [
-				{ name: "Before", value: `\`${before.name}\``, inline: true },
-				{ name: "After", value: `\`${after.name}\``, inline: true },
-			],
+			author: {
+				name: after.guild.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: `Se renombró el emoji ${after} (\`:${before.name}:\` → \`:${after.name}:\`)`,
+			thumbnail: after.imageURL(),
+			footerText: `ID: ${after.id}`,
 		});
 	},
 });

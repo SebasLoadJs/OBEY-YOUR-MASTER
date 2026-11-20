@@ -8,16 +8,27 @@ export default defineEvent({
 	async run(client: TestifyClient, invite: Invite) {
 		if (!(invite.guild instanceof Guild)) return;
 
+		const lines = [`Se creó la invitación \`${invite.code}\``];
+		if (invite.channel) lines.push(`**Canal:** ${invite.channel}`);
+		if (invite.inviter) lines.push(`**Creada por:** ${invite.inviter}`);
+		if (invite.maxUses) lines.push(`**Usos máximos:** \`${String(invite.maxUses)}\``);
+
 		await writeAuditLog(client, invite.guild, {
 			event: "inviteUpdate",
 			...(invite.channel && !invite.channel.isDMBased() ? { sourceChannel: invite.channel } : {}),
-			title: "Invite created",
+			icon: "🔗",
+			title: "Invitación creada",
 			tone: "created",
-			fields: [
-				{ name: "Code", value: `\`${invite.code}\``, inline: true },
-				...(invite.inviter ? [{ name: "Created by", value: `${invite.inviter}`, inline: true }] : []),
-				...(invite.channel ? [{ name: "Channel", value: `${invite.channel}`, inline: true }] : []),
-			],
+			...(invite.inviter
+				? {
+						author: {
+							name: invite.inviter.username,
+							iconURL: invite.inviter.displayAvatarURL({ size: 128 }),
+						},
+					}
+				: {}),
+			description: lines.join("\n"),
+			footerText: `Código: ${invite.code}`,
 		});
 	},
 });

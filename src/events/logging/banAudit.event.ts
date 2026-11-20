@@ -8,13 +8,20 @@ export default defineEvent({
 	async run(client: TestifyClient, ban: GuildBan) {
 		await writeAuditLog(client, ban.guild, {
 			event: "banAdd",
-			title: "Member banned",
+			icon: "🔨",
+			title: "Miembro baneado",
 			tone: "moderated",
-			fields: [
-				{ name: "User", value: `${ban.user} (\`${ban.user.id}\`)`, inline: true },
-				{ name: "Reason", value: ban.reason ?? "No reason recorded" },
-			],
-			thumbnail: ban.user.displayAvatarURL(),
+			author: {
+				name: ban.user.username,
+				iconURL: ban.user.displayAvatarURL({ size: 128 }),
+			},
+			description: [
+				`${ban.user} fue baneado del servidor`,
+				"",
+				`**Motivo:** ${ban.reason ?? "Sin motivo especificado"}`,
+			].join("\n"),
+			thumbnail: ban.user.displayAvatarURL({ size: 256 }),
+			footerText: `ID: ${ban.user.id}`,
 		});
 	},
 });

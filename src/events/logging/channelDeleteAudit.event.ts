@@ -8,15 +8,21 @@ export default defineEvent({
 	async run(client: TestifyClient, channel: DMChannel | GuildChannel) {
 		if (!("guild" in channel)) return;
 
+		const guildIcon = channel.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, channel.guild, {
 			event: "channelDelete",
 			sourceChannel: channel,
-			title: "Channel deleted",
+			icon: "🗑️",
+			title: "Canal eliminado",
 			tone: "deleted",
-			fields: [
-				{ name: "Channel", value: `\`${channel.name}\``, inline: true },
-				{ name: "Type", value: ChannelType[channel.type], inline: true },
-			],
+			author: {
+				name: channel.guild.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: [`Se eliminó el canal \`#${channel.name}\``, "", `**Tipo:** \`${ChannelType[channel.type]}\``].join(
+				"\n",
+			),
+			footerText: `ID: ${channel.id}`,
 		});
 	},
 });

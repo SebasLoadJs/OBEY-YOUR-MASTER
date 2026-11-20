@@ -13,25 +13,32 @@ export default defineEvent({
 		if (after.isDMBased() || before.isDMBased()) return;
 
 		const changes: string[] = [];
-		if (before.name !== after.name) changes.push(`Name: \`${before.name}\` → \`${after.name}\``);
+		if (before.name !== after.name) changes.push(`**Nombre:** \`${before.name}\` → \`${after.name}\``);
 		if ("nsfw" in before && "nsfw" in after && before.nsfw !== after.nsfw) {
-			changes.push(`NSFW: \`${String(before.nsfw)}\` → \`${String(after.nsfw)}\``);
+			changes.push(`**NSFW:** \`${before.nsfw ? "Sí" : "No"}\` → \`${after.nsfw ? "Sí" : "No"}\``);
 		}
 		if ("topic" in before && "topic" in after && before.topic !== after.topic) {
-			changes.push("Topic updated");
+			changes.push("**Tema:** actualizado");
 		}
 		if (changes.length === 0) return;
 
+		const guildIcon = after.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, after.guild, {
 			event: "channelUpdate",
 			sourceChannel: after,
-			title: "Channel updated",
+			icon: "✏️",
+			title: "Canal actualizado",
 			tone: "updated",
-			fields: [
-				{ name: "Channel", value: `${after} (\`${after.name}\`)`, inline: true },
-				{ name: "Type", value: ChannelType[after.type], inline: true },
-				{ name: "Changes", value: changes.join("\n").slice(0, 1024), inline: false },
-			],
+			author: {
+				name: after.guild.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: [
+				`El canal ${after} (\`${after.name}\`) · \`${ChannelType[after.type]}\` fue modificado:`,
+				"",
+				changes.join("\n"),
+			].join("\n"),
+			footerText: `ID: ${after.id}`,
 		});
 	},
 });

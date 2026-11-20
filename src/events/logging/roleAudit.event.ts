@@ -6,14 +6,18 @@ import { writeAuditLog } from "@lib/moderation";
 export default defineEvent({
 	name: Events.GuildRoleCreate,
 	async run(client: TestifyClient, role: Role) {
+		const guildIcon = role.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, role.guild, {
 			event: "roleCreate",
-			title: "Role created",
+			icon: "🏷️",
+			title: "Rol creado",
 			tone: "created",
-			fields: [
-				{ name: "Role", value: `${role} (\`${role.name}\`)`, inline: true },
-				{ name: "Colour", value: role.hexColor, inline: true },
-			],
+			author: {
+				name: role.guild.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: [`Se creó el rol ${role} (\`${role.name}\`)`, "", `**Color:** \`${role.hexColor}\``].join("\n"),
+			footerText: `ID: ${role.id}`,
 		});
 	},
 });

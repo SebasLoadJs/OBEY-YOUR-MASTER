@@ -7,20 +7,26 @@ export default defineEvent({
 	name: Events.GuildRoleUpdate,
 	async run(client: TestifyClient, before: Role, after: Role) {
 		const changes: string[] = [];
-		if (before.name !== after.name) changes.push(`Name: \`${before.name}\` → \`${after.name}\``);
-		if (before.hexColor !== after.hexColor) changes.push(`Colour: \`${before.hexColor}\` → \`${after.hexColor}\``);
-		if (before.hoist !== after.hoist) changes.push(`Hoisted: \`${String(before.hoist)}\` → \`${String(after.hoist)}\``);
-		if (before.permissions.bitfield !== after.permissions.bitfield) changes.push("Permissions updated");
+		if (before.name !== after.name) changes.push(`**Nombre:** \`${before.name}\` → \`${after.name}\``);
+		if (before.hexColor !== after.hexColor) changes.push(`**Color:** \`${before.hexColor}\` → \`${after.hexColor}\``);
+		if (before.hoist !== after.hoist) {
+			changes.push(`**Separado en lista:** \`${before.hoist ? "Sí" : "No"}\` → \`${after.hoist ? "Sí" : "No"}\``);
+		}
+		if (before.permissions.bitfield !== after.permissions.bitfield) changes.push("**Permisos:** modificados");
 		if (changes.length === 0) return;
 
+		const guildIcon = after.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, after.guild, {
 			event: "roleUpdate",
-			title: "Role updated",
+			icon: "🏷️",
+			title: "Rol actualizado",
 			tone: "updated",
-			fields: [
-				{ name: "Role", value: `${after} (\`${after.name}\`)`, inline: true },
-				{ name: "Changes", value: changes.join("\n").slice(0, 1024), inline: false },
-			],
+			author: {
+				name: after.guild.name,
+				...(guildIcon ? { iconURL: guildIcon } : {}),
+			},
+			description: [`El rol ${after} (\`${after.name}\`) fue modificado:`, "", changes.join("\n")].join("\n"),
+			footerText: `ID: ${after.id}`,
 		});
 	},
 });
