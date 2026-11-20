@@ -1,4 +1,5 @@
 import { Events, type Message, type PartialMessage } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { truncate } from "@lib/format";
@@ -16,7 +17,7 @@ export default defineEvent({
 		await writeAuditLog(client, message.guild, {
 			event: "messageDelete",
 			sourceChannel: message.channel,
-			icon: "🗑️",
+			icon: emojiText("close"),
 			title: "Mensaje eliminado",
 			tone: "deleted",
 			...(message.author

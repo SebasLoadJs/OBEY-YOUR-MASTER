@@ -1,4 +1,5 @@
 import { Events, type Role } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { writeAuditLog } from "@lib/moderation";
@@ -9,7 +10,7 @@ export default defineEvent({
 		const guildIcon = role.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, role.guild, {
 			event: "roleDelete",
-			icon: "🗑️",
+			icon: emojiText("close"),
 			title: "Rol eliminado",
 			tone: "deleted",
 			author: {

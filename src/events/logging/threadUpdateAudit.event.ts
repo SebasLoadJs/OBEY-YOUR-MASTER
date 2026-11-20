@@ -1,4 +1,5 @@
 import { type AnyThreadChannel, Events } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { writeAuditLog } from "@lib/moderation";
@@ -20,7 +21,7 @@ export default defineEvent({
 		await writeAuditLog(client, after.guild, {
 			event: "threadUpdate",
 			...(after.parent ? { sourceChannel: after.parent } : {}),
-			icon: "🧵",
+			icon: emojiText("channel"),
 			title: "Hilo actualizado",
 			tone: "updated",
 			author: {

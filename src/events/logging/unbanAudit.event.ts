@@ -1,4 +1,5 @@
 import { Events, type GuildBan } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { writeAuditLog } from "@lib/moderation";
@@ -8,7 +9,7 @@ export default defineEvent({
 	async run(client: TestifyClient, ban: GuildBan) {
 		await writeAuditLog(client, ban.guild, {
 			event: "banRemove",
-			icon: "🔓",
+			icon: emojiText("unlock"),
 			title: "Baneo revocado",
 			tone: "restored",
 			author: {

@@ -1,4 +1,5 @@
 import { ChannelType, type DMChannel, Events, type GuildChannel } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { writeAuditLog } from "@lib/moderation";
@@ -12,7 +13,7 @@ export default defineEvent({
 		await writeAuditLog(client, channel.guild, {
 			event: "channelDelete",
 			sourceChannel: channel,
-			icon: "🗑️",
+			icon: emojiText("close"),
 			title: "Canal eliminado",
 			tone: "deleted",
 			author: {

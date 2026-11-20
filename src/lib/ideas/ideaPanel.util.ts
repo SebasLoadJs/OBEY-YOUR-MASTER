@@ -1,4 +1,5 @@
 import { ButtonStyle } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { theme } from "@config/theme";
 import { customId } from "@core/button";
 import { type StoredIdea } from "@database/repositories/ideaRepository";
@@ -19,14 +20,14 @@ function quoted(value: string): string {
 }
 
 const STATUS_WORD: Record<Exclude<IdeaStatus, "open">, string> = {
-	accepted: "✅ **Aprobada**",
-	declined: "❌ **Rechazada**",
+	accepted: `${emojiText("successMotion")} **Aprobada**`,
+	declined: `${emojiText("error")} **Rechazada**`,
 };
 
 const STATUS_ACCENT = { accepted: theme.colours.success, declined: theme.colours.error } as const;
 
 function ideaStatusLine(idea: Pick<StoredIdea, "status" | "reason" | "decidedByName" | "decidedAt">): string {
-	if (idea.status === "open") return "🟡 **Abierta** — vota con los botones de abajo.";
+	if (idea.status === "open") return `${emojiText("info")} **Abierta** — vota con los botones de abajo.`;
 
 	const by = idea.decidedByName === null ? "" : ` por **${idea.decidedByName}**`;
 	const when = idea.decidedAt === null ? "" : ` · <t:${seconds(idea.decidedAt)}:R>`;

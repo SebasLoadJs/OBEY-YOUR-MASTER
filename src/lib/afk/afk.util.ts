@@ -1,5 +1,6 @@
 import { type EmbedBuilder } from "discord.js";
 import { AFK } from "@config/constants";
+import { emojiText } from "@config/emojis";
 import { UserFacingError } from "@core/errors";
 import { setAfk, type StoredAfk } from "@database/repositories/afkRepository";
 import { embed } from "@lib/discord/embeds.util";
@@ -32,7 +33,7 @@ export function awayConfirm(record: StoredAfk): EmbedBuilder {
 	];
 	return embed({
 		category: "community",
-		title: "💤 Modo AFK activado",
+		title: `${emojiText("clock")} Modo AFK activado`,
 		description: lines.join("\n"),
 	});
 }
@@ -44,7 +45,7 @@ export function awayNotice(members: readonly AwayMember[]): EmbedBuilder {
 		description: members
 			.map((member) => {
 				const note = member.note === "" ? "" : ` — *${member.note}*`;
-				return `💤 **${escapeMarkdown(member.name)}** está ausente${note} · ${discordTime(member.since, "R")}`;
+				return `${emojiText("clock")} **${escapeMarkdown(member.name)}** está ausente${note} · ${discordTime(member.since, "R")}`;
 			})
 			.join("\n"),
 	});
@@ -53,7 +54,7 @@ export function awayNotice(members: readonly AwayMember[]): EmbedBuilder {
 export function welcomeBack(record: StoredAfk, now: number = Date.now()): EmbedBuilder {
 	return embed({
 		category: "community",
-		description: `👋 **¡Bienvenido/a de vuelta!** Tu estado AFK se desactivó (estuviste ausente \`${formatDurationLong(now - record.updatedAt.getTime())}\`).`,
+		description: `${emojiText("claim")} **¡Bienvenido/a de vuelta!** Tu estado AFK se desactivó (estuviste ausente \`${formatDurationLong(now - record.updatedAt.getTime())}\`).`,
 	});
 }
 

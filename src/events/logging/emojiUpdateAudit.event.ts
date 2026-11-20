@@ -1,4 +1,5 @@
 import { Events, type GuildEmoji } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { writeAuditLog } from "@lib/moderation";
@@ -11,7 +12,7 @@ export default defineEvent({
 		const guildIcon = after.guild.iconURL({ size: 128 });
 		await writeAuditLog(client, after.guild, {
 			event: "emojiUpdate",
-			icon: "😄",
+			icon: emojiText("star"),
 			title: "Emoji actualizado",
 			tone: "updated",
 			author: {

@@ -1,4 +1,5 @@
 import { Events, type GuildMember, type PartialGuildMember } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { writeAuditLog } from "@lib/moderation";
@@ -18,7 +19,7 @@ export default defineEvent({
 
 		await writeAuditLog(client, after.guild, {
 			event: "memberUpdate",
-			icon: "👤",
+			icon: emojiText("artist"),
 			title: "Miembro actualizado",
 			tone: "updated",
 			author: {

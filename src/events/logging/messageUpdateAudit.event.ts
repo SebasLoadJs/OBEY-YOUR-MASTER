@@ -1,4 +1,5 @@
 import { Events, type Message, type PartialMessage } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { truncate } from "@lib/format";
@@ -17,7 +18,7 @@ export default defineEvent({
 		await writeAuditLog(client, after.guild, {
 			event: "messageUpdate",
 			sourceChannel: after.channel,
-			icon: "✏️",
+			icon: emojiText("settings"),
 			title: "Mensaje editado",
 			tone: "updated",
 			...(after.author

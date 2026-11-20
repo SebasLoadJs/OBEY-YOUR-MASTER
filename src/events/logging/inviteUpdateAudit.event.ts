@@ -1,4 +1,5 @@
 import { Events, Guild, type Invite } from "discord.js";
+import { emojiText } from "@config/emojis";
 import { type TestifyClient } from "@core/client";
 import { defineEvent } from "@core/event";
 import { writeAuditLog } from "@lib/moderation";
@@ -16,7 +17,7 @@ export default defineEvent({
 		await writeAuditLog(client, invite.guild, {
 			event: "inviteUpdate",
 			...(invite.channel && !invite.channel.isDMBased() ? { sourceChannel: invite.channel } : {}),
-			icon: "🔗",
+			icon: emojiText("new"),
 			title: "Invitación creada",
 			tone: "created",
 			...(invite.inviter
