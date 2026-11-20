@@ -99,10 +99,7 @@ export function progressLine(track: Track, playedMs: number, now = Date.now(), p
 		? `-# ${emojiText("pause")} Paused · ${formatClock(track.durationMs - played)} left`
 		: `-# Ends <t:${String(endsAt)}:R>`;
 
-	return [
-		`\`${formatClock(played)} ${musicBar(played, track.durationMs)} ${formatClock(track.durationMs)}\``,
-		when,
-	].join("\n");
+	return [`${emojiText("clock")} \`${formatClock(played)} / ${formatClock(track.durationMs)}\``, when].join("\n");
 }
 
 const LOOP_WORDS = { off: "off", track: "track", queue: "queue" } as const;

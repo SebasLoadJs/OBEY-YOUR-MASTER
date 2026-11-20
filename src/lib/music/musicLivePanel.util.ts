@@ -151,13 +151,6 @@ function platformMeta(sourceName: string, uri: string | null, paused: boolean): 
 	return { accent: paused ? 0x4f545c : accent, badge };
 }
 
-function progressBar(elapsed: number, length: number, slots = 12): string {
-	if (length <= 0) return `\`${"━".repeat(slots)}\``;
-	const ratio = Math.max(0, Math.min(1, elapsed / length));
-	const dot = Math.min(slots - 1, Math.floor(ratio * slots));
-	return `\`${"━".repeat(dot)}●${"─".repeat(Math.max(0, slots - 1 - dot))}\``;
-}
-
 function title(track: MusicPlayerTrack, liveLabel: string): string {
 	const author = track.author.trim() === "" ? "" : ` — ${truncate(track.author, 40)}`;
 	const length = track.length > 0 ? formatClock(track.length) : liveLabel;
@@ -192,7 +185,6 @@ export function musicLivePanel(
 		parts.push(text(state.queueTotal === 0 ? copy.empty : copy.waiting));
 	} else {
 		const progress = `${formatClock(current.elapsed)} / ${current.length > 0 ? formatClock(current.length) : copy.live}`;
-		const bar = progressBar(current.elapsed, current.length);
 		const ends =
 			current.length > 0 && !state.paused && state.clockRunning !== false
 				? ` · ${copy.ends} <t:${String(Math.floor((Date.now() + Math.max(0, current.length - current.elapsed)) / 1_000))}:R>`
@@ -203,7 +195,7 @@ export function musicLivePanel(
 			extras.push(`${emojiText("equalizer")} ${state.filters.join(", ")}`);
 		}
 		const extraLine = extras.length > 0 ? `\n-# ${extras.join(" · ")}` : "";
-		const content = `${title(current, copy.live)}\n${bar} \`${progress}\`${ends}\n-# ${emojiText("volume")} ${String(state.volume)}% · ${emojiText("loop")} ${state.loop}${extraLine}`;
+		const content = `${title(current, copy.live)}\n${emojiText("clock")} \`${progress}\`${ends}\n-# ${emojiText("volume")} ${String(state.volume)}% · ${emojiText("loop")} ${state.loop}${extraLine}`;
 
 		if (hasCanvas) {
 			parts.push(text(content), gallery("attachment://now-playing.jpg", `${current.title} — ${current.author}`));
