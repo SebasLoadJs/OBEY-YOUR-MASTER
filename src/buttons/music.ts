@@ -2,9 +2,12 @@ import { type GuildMember, PermissionFlagsBits } from "discord.js";
 import { emojiText } from "@config/emojis";
 import { type ComponentInteraction, defineButton } from "@core/button";
 import { checkMusicControl, refusalText } from "@core/checks";
+import { type TestifyClient } from "@core/client";
 import { UserFacingError } from "@core/errors";
 import { readerLanguage } from "@core/language";
 import { toggleLikedSong } from "@database/repositories/musicLibraryRepository";
+import { embed } from "@lib/discord";
+import { formatDuration } from "@lib/format";
 import {
 	applyMusicSettings,
 	buildLivePanelPayload,
@@ -22,7 +25,14 @@ import {
 } from "@lib/music";
 import { recordsSettings } from "@lib/settings";
 
-const SYSTEM_ACTIONS = new Set(["system-on", "system-off", "djroles"]);
+const SYSTEM_ACTIONS = new Set([
+	"system-on",
+	"system-off",
+	"djroles",
+	"toggle-sponsorblock",
+	"toggle-normalize",
+	"toggle-fading",
+]);
 const PLAYER_ACTIONS = new Set([
 	"pause",
 	"resume",
@@ -39,11 +49,20 @@ const PLAYER_ACTIONS = new Set([
 	"lyrics",
 	"page",
 	"refresh",
+	"chapters",
+	"meaning",
+	"speed-slow",
+	"speed-normal",
+	"speed-fast",
 ]);
 const NEXT_LOOP = { none: "track", track: "queue", queue: "none" } as const;
 const FILTER_SET = new Set<string>(MUSIC_FILTER_PRESETS);
 
-async function runSystemAction(interaction: ComponentInteraction, action: string): Promise<void> {
+async function runSystemAction(
+	interaction: ComponentInteraction,
+	action: string,
+	client: TestifyClient,
+): Promise<void> {
 	const guild = interaction.guild;
 	if (guild === null || !interaction.isMessageComponent()) return;
 	const member = interaction.member as GuildMember;
@@ -56,6 +75,23 @@ async function runSystemAction(interaction: ComponentInteraction, action: string
 		const djRoleIds = interaction.values.slice(0, MUSIC_LIMITS.maxDjRoles);
 		await applyMusicSettings(guild.id, { djRoleIds }, interaction.user.id);
 		note = djRoleIds.length === 0 ? "Opened the player up to everybody." : "Updated the DJ roles.";
+	} else if (action === "toggle-sponsorblock") {
+		const current = await readMusicSettings(guild.id);
+		const sponsorBlock = !current.sponsorBlock;
+		await applyMusicSettings(guild.id, { sponsorBlock }, interaction.user.id);
+		note = `SponsorBlock ${sponsorBlock ? "enabled" : "disabled"}.`;
+	} else if (action === "toggle-normalize") {
+		const current = await readMusicSettings(guild.id);
+		const loudnessNormalizer = !current.loudnessNormalizer;
+		await applyMusicSettings(guild.id, { loudnessNormalizer }, interaction.user.id);
+		await client.musicEngine?.setLoudnessNormalizer(guild.id, loudnessNormalizer).catch(() => undefined);
+		note = `Loudness normalizer ${loudnessNormalizer ? "enabled" : "disabled"}.`;
+	} else if (action === "toggle-fading") {
+		const current = await readMusicSettings(guild.id);
+		const fadingEnabled = !current.fadingEnabled;
+		await applyMusicSettings(guild.id, { fadingEnabled }, interaction.user.id);
+		await client.musicEngine?.setFading(guild.id, fadingEnabled).catch(() => undefined);
+		note = `Smooth fading ${fadingEnabled ? "enabled" : "disabled"}.`;
 	} else {
 		const enabled = action === "system-on";
 		await applyMusicSettings(guild.id, { enabled }, interaction.user.id);
@@ -72,7 +108,7 @@ export default recordsSettings(
 			const guild = interaction.guild;
 			if (guild === null) return;
 			if (SYSTEM_ACTIONS.has(action)) {
-				await runSystemAction(interaction, action);
+				await runSystemAction(interaction, action, client);
 				return;
 			}
 			if (!interaction.isMessageComponent() || !PLAYER_ACTIONS.has(action)) return;
@@ -180,8 +216,7 @@ export default recordsSettings(
 					break;
 				}
 				case "filter": {
-					if (!interaction.isStringSelectMenu()) return;
-					const preset = interaction.values[0];
+					const preset = interaction.isStringSelectMenu() ? interaction.values[0] : args[0];
 					if (preset === undefined || !FILTER_SET.has(preset)) return;
 					await engine.filter(guild.id, preset as MusicFilterPreset);
 					note =
@@ -193,6 +228,61 @@ export default recordsSettings(
 								? `Filtro actualizado: **${preset}**.`
 								: `Updated filter: **${preset}**.`;
 					break;
+				}
+				case "speed-slow":
+				case "speed-normal":
+				case "speed-fast": {
+					const rate = action === "speed-slow" ? 0.85 : action === "speed-fast" ? 1.25 : 1.0;
+					await engine.setSpeed(guild.id, rate);
+					note = es ? `Velocidad ajustada a **${rate}x**.` : `Playback speed set to **${rate}x**.`;
+					break;
+				}
+				case "chapters": {
+					const chapters = await engine.loadChapters(guild.id);
+					await interaction
+						.followUp({
+							embeds: [
+								embed({
+									category: "music",
+									title: `${emojiText("music")} ${es ? "Capítulos" : "Track chapters"}`,
+									description:
+										chapters.length === 0
+											? es
+												? "Esta canción no tiene capítulos disponibles."
+												: "No chapters available for this track."
+											: chapters
+													.slice(0, 20)
+													.map(
+														(ch, idx) =>
+															`\`${String(idx + 1).padStart(2, "0")}.\` **${formatDuration(ch.startMs)}** — ${ch.name}`,
+													)
+													.join("\n"),
+								}),
+							],
+							ephemeral: true,
+						})
+						.catch(() => undefined);
+					return;
+				}
+				case "meaning": {
+					const meaning = await engine.loadMeaning(guild.id, language);
+					await interaction
+						.followUp({
+							embeds: [
+								embed({
+									category: "music",
+									title: `${emojiText("lyrics")} ${snapshot.current?.title ?? (es ? "Significado" : "Track meaning")}`,
+									description:
+										meaning?.slice(0, 4_000) ??
+										(es
+											? "No hay significado disponible para esta canción en el nodo."
+											: "No meaning available for this track on this node."),
+								}),
+							],
+							ephemeral: true,
+						})
+						.catch(() => undefined);
+					return;
 				}
 				case "mix": {
 					const current = snapshot.current;

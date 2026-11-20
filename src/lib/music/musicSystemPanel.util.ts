@@ -49,6 +49,35 @@ export function musicSystemPanel(settings: MusicSettings, userId: string, note?:
 			}),
 		),
 		text("-# Anybody with Manage Server can always use the player, whatever is chosen here."),
+		divider(),
+		text(`### ${emojiText("music")} NyxLink audio`),
+		text(
+			[
+				`${emojiText(settings.sponsorBlock ? "successMotion" : "error")} **SponsorBlock:** ${settings.sponsorBlock ? "On" : "Off"}`,
+				`${emojiText(settings.loudnessNormalizer ? "successMotion" : "error")} **Loudness:** ${settings.loudnessNormalizer ? "On" : "Off"}`,
+				`${emojiText(settings.fadingEnabled ? "successMotion" : "error")} **Fading:** ${settings.fadingEnabled ? "On" : "Off"}`,
+			].join(" · "),
+		),
+		row(
+			button({
+				id: customId(MUSIC_ID, "toggle-sponsorblock", userId),
+				label: "SponsorBlock",
+				emoji: emojiComponent(settings.sponsorBlock ? "success" : "error"),
+				style: settings.sponsorBlock ? ButtonStyle.Success : ButtonStyle.Secondary,
+			}),
+			button({
+				id: customId(MUSIC_ID, "toggle-normalize", userId),
+				label: "Loudness",
+				emoji: emojiComponent(settings.loudnessNormalizer ? "success" : "error"),
+				style: settings.loudnessNormalizer ? ButtonStyle.Success : ButtonStyle.Secondary,
+			}),
+			button({
+				id: customId(MUSIC_ID, "toggle-fading", userId),
+				label: "Fading",
+				emoji: emojiComponent(settings.fadingEnabled ? "success" : "error"),
+				style: settings.fadingEnabled ? ButtonStyle.Success : ButtonStyle.Secondary,
+			}),
+		),
 	);
 
 	return containerMessage(container({ category: "music", parts }));
