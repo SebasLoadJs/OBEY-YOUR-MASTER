@@ -3,7 +3,7 @@ import path from "node:path";
 import { type Image, loadImage } from "@napi-rs/canvas";
 import { type AttachmentBuilder } from "discord.js";
 import { createCanvas, fetchPicture, roundedRect, type SKRSContext2D, toAttachment } from "@lib/canvas/canvas.util";
-import { drawText, SANS } from "@lib/canvas/text.util";
+import { DISPLAY, drawText, SANS } from "@lib/canvas/text.util";
 
 function sanitizeText(value: string, fallback = "—"): string {
 	const cleaned = [...value.normalize("NFC")]
