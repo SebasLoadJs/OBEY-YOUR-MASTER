@@ -137,8 +137,8 @@ export function noticeEditor(state: NoticeEditorState, ownerId: string, now = ne
 			]
 		: [
 				waiting
-					? { action: "again", label: "Post now", emoji: "📣", style: ButtonStyle.Success, args }
-					: { action: "again", label: "Tell everybody again", emoji: "🔔", args },
+					? { action: "again", label: "Post now", emoji: emojiText("channel"), style: ButtonStyle.Success, args }
+					: { action: "again", label: "Tell everybody again", emoji: emojiText("info"), args },
 				{ action: "remove", label: "Remove", style: ButtonStyle.Danger, args },
 				{ action: "board", label: "All notifications" },
 			];
@@ -148,7 +148,7 @@ export function noticeEditor(state: NoticeEditorState, ownerId: string, now = ne
 			id: NOTICE_PANEL_ID,
 			ownerId,
 			category: "info",
-			title: "📣 Notification",
+			title: `${emojiText("info")} Notification`,
 			status: state.confirmingRemove
 				? "Remove this notification? Nobody sees it after this."
 				: "Every change applies the moment you make it. Changing the words tells nobody again.",

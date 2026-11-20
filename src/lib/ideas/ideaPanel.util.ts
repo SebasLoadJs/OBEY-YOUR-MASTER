@@ -56,7 +56,7 @@ export function ideaPost(idea: StoredIdea): ContainerMessage {
 			];
 
 	const parts: ContainerPart[] = [
-		text(`## 💡 Idea #${String(idea.number)}\n${idea.text}`),
+		text(`## ${emojiText("info")} Idea #${String(idea.number)}\n${idea.text}`),
 		text(`-# From <@${idea.authorId}> (${idea.authorName}) · <t:${seconds(idea.createdAt)}:R>`),
 		divider(),
 		text(ideaStatusLine(idea)),
@@ -73,7 +73,7 @@ export function ideaPost(idea: StoredIdea): ContainerMessage {
 /** The private note staff get on deciding, and the DM the idea's author gets. */
 export function decisionText(idea: StoredIdea, guildName: string, link: string | null): string {
 	const verb = idea.status === "accepted" ? "accepted" : idea.status === "declined" ? "declined" : "reopened";
-	const lines = [`💡 Your idea #${String(idea.number)} in **${guildName}** was ${verb}.`];
+	const lines = [`${emojiText("info")} Your idea #${String(idea.number)} in **${guildName}** was ${verb}.`];
 	if (idea.reason !== "") lines.push(quoted(idea.reason));
 	if (link !== null) lines.push(`-# ${link}`);
 

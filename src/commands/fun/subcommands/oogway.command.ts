@@ -1,3 +1,4 @@
+import { emojiText } from "@config/emojis";
 import { strings } from "@config/strings";
 import { defineCommand } from "@core/command";
 import { UserFacingError } from "@core/errors";
@@ -27,7 +28,7 @@ export default defineCommand({
 			embeds: [
 				embed({
 					category: "fun",
-					title: "🐢 Master Oogway's wisdom",
+					title: `${emojiText("help")} Master Oogway's wisdom`,
 					description: `> *"${quote}"*\n> — Master Oogway`,
 					footer: `Requested by ${interaction.user.username}`,
 					footerIcon: interaction.user.displayAvatarURL(),

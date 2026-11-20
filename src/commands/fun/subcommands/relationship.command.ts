@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { emojiText } from "@config/emojis";
 import { defineCommand } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { embed, reply } from "@lib/discord";
@@ -11,11 +12,11 @@ function compatibility(firstId: string, secondId: string): number {
 }
 
 function verdict(score: number): string {
-	if (score >= 90) return "A perfect match. 💞";
-	if (score >= 70) return "There is real potential here. 💖";
-	if (score >= 50) return "Could work with some effort. 💗";
-	if (score >= 30) return "It would be complicated. 💔";
-	return "Best left as friends. 🙃";
+	if (score >= 90) return `A perfect match. ${emojiText("favorite")}`;
+	if (score >= 70) return `There is real potential here. ${emojiText("heart")}`;
+	if (score >= 50) return `Could work with some effort. ${emojiText("heart")}`;
+	if (score >= 30) return `It would be complicated. ${emojiText("error")}`;
+	return `Best left as friends. ${emojiText("info")}`;
 }
 
 export default defineCommand({
@@ -41,7 +42,7 @@ export default defineCommand({
 			embeds: [
 				embed({
 					category: "fun",
-					title: "💘 Compatibility check",
+					title: `${emojiText("heart")} Compatibility check`,
 					description: [
 						`**${first.displayName}** 💞 **${second.displayName}**`,
 						"",

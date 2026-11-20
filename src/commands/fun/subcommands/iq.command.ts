@@ -1,4 +1,5 @@
 import { randomInt } from "node:crypto";
+import { emojiText } from "@config/emojis";
 import { defineCommand } from "@core/command";
 import { embed, reply } from "@lib/discord";
 
@@ -12,7 +13,12 @@ export default defineCommand({
 	async run(interaction) {
 		const target = interaction.options.getUser("user") ?? interaction.user;
 		const iq = randomInt(2, 201);
-		const verdict = iq >= 120 ? "A genius. 🧠" : iq <= 50 ? "Keep learning and growing. 📚" : "Comfortably average.";
+		const verdict =
+			iq >= 120
+				? `A genius. ${emojiText("boost")}`
+				: iq <= 50
+					? `Keep learning and growing. ${emojiText("help")}`
+					: "Comfortably average.";
 
 		await reply(interaction, {
 			embeds: [
