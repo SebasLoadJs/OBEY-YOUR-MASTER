@@ -88,13 +88,26 @@ export async function openTicket(guild: Guild, setup: TicketSetupRecord, owner: 
 	});
 
 	await createTicket({ guildId: guild.id, ownerId: owner.id, channelId: channel.id });
+	const ownerAvatar = typeof owner.displayAvatarURL === "function" ? owner.displayAvatarURL({ size: 128 }) : undefined;
+	const openedAt = Math.floor(Date.now() / 1000);
 	await channel.send({
 		content: `${owner.toString()} <@&${setup.handlerRoleId}>`,
 		embeds: [
 			embed({
 				category: "tickets",
+				author: {
+					name: owner.username,
+					...(ownerAvatar ? { iconURL: ownerAvatar } : {}),
+				},
 				title: strings.ticket.welcomeTitle,
 				description: strings.ticket.welcomeDescription,
+				fields: [
+					{ name: "Solicitante", value: `${owner.toString()} (\`${owner.id}\`)`, inline: true },
+					{ name: "Equipo", value: `<@&${setup.handlerRoleId}>`, inline: true },
+					{ name: "Abierto", value: `<t:${String(openedAt)}:R>`, inline: true },
+				],
+				...(ownerAvatar ? { thumbnail: ownerAvatar } : {}),
+				footer: `${guild.name} · ID: ${owner.id}`,
 			}),
 		],
 		components: [ticketControls()],

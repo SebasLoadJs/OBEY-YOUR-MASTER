@@ -68,17 +68,24 @@ export function actionEmbed(options: {
 	reason: string;
 	extra?: { name: string; value: string; inline?: boolean }[];
 }): EmbedBuilder {
+	const targetAvatar =
+		typeof options.target.displayAvatarURL === "function" ? options.target.displayAvatarURL({ size: 128 }) : undefined;
+
 	return embed({
 		category: "moderation",
 		title: `${options.emoji} ${options.action}`,
+		author: {
+			name: options.target.username,
+			...(targetAvatar ? { iconURL: targetAvatar } : {}),
+		},
 		fields: [
-			{ name: "User", value: `${options.target} (\`${options.target.id}\`)`, inline: true },
-			{ name: "Moderator", value: `${options.moderator}`, inline: true },
-			{ name: "Reason", value: options.reason },
+			{ name: "Usuario", value: `${options.target} (\`${options.target.id}\`)`, inline: true },
+			{ name: "Moderador", value: `${options.moderator}`, inline: true },
+			{ name: "Motivo", value: options.reason },
 			...(options.extra ?? []),
 		],
-		thumbnail: options.target.displayAvatarURL(),
-		footer: options.guild.name,
+		...(targetAvatar ? { thumbnail: targetAvatar } : {}),
+		footer: `${options.guild.name} · ID: ${options.target.id}`,
 	});
 }
 
@@ -91,16 +98,21 @@ export function timedOutEmbed(options: {
 	durationMs: number;
 	notified: boolean;
 }): EmbedBuilder {
+	const endsUnix = Math.floor((Date.now() + Math.max(0, options.durationMs)) / 1000);
 	return actionEmbed({
-		action: "Member timed out",
+		action: "Miembro silenciado",
 		emoji: theme.emoji.moderation,
 		guild: options.guild,
 		target: options.target,
 		moderator: options.moderator,
 		reason: options.reason,
 		extra: [
-			{ name: "Duration", value: formatDurationLong(options.durationMs), inline: true },
-			{ name: "Notified", value: options.notified ? "Yes" : "No", inline: true },
+			{
+				name: "Duración",
+				value: `\`${formatDurationLong(options.durationMs)}\` (<t:${String(endsUnix)}:R>)`,
+				inline: true,
+			},
+			{ name: "Notificado por DM", value: options.notified ? "Sí" : "No", inline: true },
 		],
 	});
 }
@@ -113,13 +125,15 @@ export function dmEmbed(options: {
 	reason: string;
 	extra?: { name: string; value: string; inline?: boolean }[];
 }): EmbedBuilder {
+	const guildIcon = typeof options.guild.iconURL === "function" ? options.guild.iconURL({ size: 128 }) : null;
 	return embed({
 		category: "moderation",
-		title: `${options.emoji} You were ${options.action}`,
+		title: `${options.emoji} Has recibido una sanción: ${options.action}`,
+		...(guildIcon ? { author: { name: options.guild.name, iconURL: guildIcon } } : {}),
 		fields: [
-			{ name: "Server", value: options.guild.name, inline: true },
-			{ name: "Moderator", value: options.moderator.username, inline: true },
-			{ name: "Reason", value: options.reason },
+			{ name: "Servidor", value: options.guild.name, inline: true },
+			{ name: "Moderador", value: options.moderator.username, inline: true },
+			{ name: "Motivo", value: options.reason },
 			...(options.extra ?? []),
 		],
 		footer: options.guild.name,

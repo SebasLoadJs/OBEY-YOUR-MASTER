@@ -112,7 +112,7 @@ describe("dmEmbed", () => {
 	it("names the server and the reason, not the recipient", () => {
 		const data = dmEmbed(base).toJSON();
 
-		expect(data.fields?.map((field) => field.name)).toEqual(["Server", "Moderator", "Reason"]);
+		expect(data.fields?.map((field) => field.name)).toEqual(["Servidor", "Moderador", "Motivo"]);
 		expect(JSON.stringify(data)).toContain("spamming");
 	});
 });
