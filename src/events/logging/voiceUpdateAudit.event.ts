@@ -29,20 +29,17 @@ export default defineEvent({
 		const now = Date.now();
 
 		let title: string;
-		let icon: string;
 		let description: string;
 		let tone: "created" | "left" | "updated";
 
 		if (before.channelId === null && after.channel) {
 			voiceJoinedAt.set(key, now);
 			title = "Canal unido";
-			icon = "🔊";
 			tone = "created";
 			description = `${member.user} se unió al canal de voz ${after.channel}`;
 		} else if (after.channelId === null && before.channel) {
 			voiceJoinedAt.delete(key);
 			title = "Canal abandonado";
-			icon = "🔇";
 			tone = "left";
 			const lines = [`${member.user} abandonó el canal de voz ${before.channel}`];
 			if (joinedAt !== undefined) {
@@ -53,7 +50,6 @@ export default defineEvent({
 		} else {
 			voiceJoinedAt.set(key, now);
 			title = "Canal cambiado";
-			icon = "🔁";
 			tone = "updated";
 			const lines = [`${member.user} cambió de ${before.channel} → ${after.channel}`];
 			if (joinedAt !== undefined) {
@@ -68,7 +64,7 @@ export default defineEvent({
 		await writeAuditLog(client, after.guild, {
 			event: "voiceUpdate",
 			...(sourceChannel ? { sourceChannel } : {}),
-			icon,
+			icon: "",
 			title,
 			tone,
 			author: {

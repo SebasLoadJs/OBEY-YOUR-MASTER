@@ -61,12 +61,14 @@ export async function writeAuditLog(client: TestifyClient, guild: Guild, entry: 
 		if (source && "nsfw" in source && source.nsfw && (!("nsfw" in channel) || !channel.nsfw)) return;
 		if (entry.sourceChannel !== undefined && !auditAudienceFits(entry.sourceChannel, channel, guild)) return;
 
+		const titlePrefix = entry.icon === undefined ? `${theme.emoji.auditLog} ` : entry.icon ? `${entry.icon} ` : "";
+
 		await channel.send({
 			allowedMentions: { parse: [] },
 			embeds: [
 				embed({
 					colour: entry.tone === undefined ? theme.colours.audit : TONES[entry.tone],
-					title: `${entry.icon ?? theme.emoji.auditLog} ${entry.title}`,
+					title: `${titlePrefix}${entry.title}`,
 					...(entry.author !== undefined ? { author: entry.author } : {}),
 					...(entry.description !== undefined ? { description: entry.description } : {}),
 					...(entry.fields !== undefined ? { fields: entry.fields } : {}),
