@@ -22,7 +22,9 @@ module.exports = (options) => {
 		messageFormat(log, messageKey) {
 			const message = String(log[messageKey] ?? "");
 			const prefix = /^\[([^\]]+)\]\s*/.exec(message);
-			return `[${prefix?.[1] ?? "OBEY"}] ${prefix ? message.slice(prefix[0].length) : message}`;
+			const tag = `[${prefix?.[1] ?? "OBEY"}]`;
+			const body = prefix ? message.slice(prefix[0].length) : message;
+			return `${options.colorize ? paint.cyan.bold(tag) : tag} ${body}`;
 		},
 		customPrettifiers: {
 			level(value) {

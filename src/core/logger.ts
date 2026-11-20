@@ -26,10 +26,10 @@ function splitLogArgs(args: unknown[]): Pick<LogRecord, "message" | "context"> {
 	return { context: {}, message: typeof first === "string" ? first : "" };
 }
 
-/** Pretty on a terminal or through `npm run dev:all`'s pipe, JSON otherwise, and every line copied into `ring`. */
+/** Pretty by default (via `pino-pretty` + `chalk`), JSON when `LOG_FORMAT=json` or `pretty=false`, and every line copied into `ring`. */
 export function createLogger(
 	level: LogLevel,
-	pretty: boolean = process.stdout.isTTY === true || colourEnabled(),
+	pretty: boolean = process.env.LOG_FORMAT !== "json",
 	ring: LogRing = logRing,
 ): Logger {
 	const options: pino.LoggerOptions = {
