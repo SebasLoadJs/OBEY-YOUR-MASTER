@@ -1,4 +1,5 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 import { GlobalFonts, type SKRSContext2D } from "@napi-rs/canvas";
 import { assetPath } from "@core/paths";
 
@@ -41,11 +42,13 @@ const FILE_FAMILIES: [RegExp, string][] = [
 ];
 
 // Colour emoji first for pictographs, so a heart is drawn as an emoji rather than as a symbol-font outline.
-const EMOJI_FONTS = ["Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Twemoji Mozilla"];
+const EMOJI_FONTS = ["Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Noto Emoji", "Twemoji Mozilla"];
 const SYSTEM_FONTS = [
 	"Segoe UI",
 	"Segoe UI Symbol",
 	"Segoe UI Historic",
+	"Apple Symbols",
+	"STIXGeneral",
 	"Javanese Text",
 	"Cambria Math",
 	"Yu Gothic UI",
@@ -92,6 +95,23 @@ function registerCardFonts(directory = assetPath("fonts")): void {
 			(a, b) => b[0].source.length - a[0].source.length,
 		)[0];
 		if (match !== undefined) GlobalFonts.registerFromPath(`${directory}/${file}`, match[1]);
+	}
+
+	const fallbackDirs = [assetPath("obey-v7", "fonts"), resolve(process.cwd(), "assets/obey-v7/fonts")];
+	const seen = new Set<string>();
+	for (const dir of fallbackDirs) {
+		const normalized = resolve(dir);
+		if (seen.has(normalized) || !existsSync(normalized)) continue;
+		seen.add(normalized);
+		try {
+			for (const file of readdirSync(normalized)) {
+				if (/\.(ttf|otf|woff2)$/i.test(file)) {
+					GlobalFonts.registerFromPath(resolve(normalized, file));
+				}
+			}
+		} catch {
+			// Ignore unreadable fallback font directory.
+		}
 	}
 }
 

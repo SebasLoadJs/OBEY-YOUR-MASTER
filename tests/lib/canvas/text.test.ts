@@ -53,6 +53,14 @@ describe("drawing with the bundled fonts", () => {
 		expect(fontCovers(draw, SANS, "")).toBe(false);
 	});
 
+	it("renders emojis, fancy Unicode letters, CJK and symbols using bundled fallback fonts", () => {
+		const width = drawText(draw, "𝓐𝓵𝓮𝔁 🔥 ツ ★ あ", 0, 50, { size: 26, colour: "#fff" });
+		expect(width).toBeGreaterThan(0);
+		expect(fontCovers(draw, "Noto Emoji", "🔥")).toBe(true);
+		expect(fontCovers(draw, "STIXGeneral", "𝓐")).toBe(true);
+		expect(fontCovers(draw, "Arial Unicode MS", "ツ")).toBe(true);
+	});
+
 	/** A long name ran under the figure beside it. */
 	it("keeps text inside its room, shrinking and then ending in an ellipsis", () => {
 		const long = "An extraordinarily long display name that cannot possibly fit";
