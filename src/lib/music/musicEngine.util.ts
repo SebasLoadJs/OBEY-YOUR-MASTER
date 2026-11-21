@@ -20,7 +20,8 @@ interface EngineState {
 	positionAt: number;
 	lastTrack: { title: string; author: string; uri: string | null; requester?: string } | null;
 	historyKeys: string[];
-	autoplayBusy: boolean;
+	/** Mirrors the player's native autoplay flag; NyxLink picks and plays the next track. */
+	autoPlay: boolean;
 	error: string | null;
 	voiceChannelId: string | null;
 	textChannelId: string | null;
@@ -81,18 +82,6 @@ function playerTrack(track: Track, elapsed = 0): MusicPlayerTrack {
 	};
 }
 
-const VERSION_MARKERS = [
-	/\bcover\b/i,
-	/\bkaraoke\b/i,
-	/\bremix(?:ed)?\b/i,
-	/\bnightcore\b/i,
-	/\b(?:sped|speed)[ -]?up\b/i,
-	/\bslowed\b/i,
-	/\breverb\b/i,
-	/\b(?:live|en vivo|concert)\b/i,
-	/\b(?:8d|bass boosted)\b/i,
-];
-
 function isYouTubeShortTrack(track: Track): boolean {
 	const uri = track.uri ?? "";
 	const source = track.sourceName.toLowerCase();
@@ -115,28 +104,6 @@ function isYouTubeChannelTrack(track: Track): boolean {
 	}
 }
 
-function hasUnrequestedVersion(candidateTitle: string, seedTitle: string): boolean {
-	return VERSION_MARKERS.some((marker) => marker.test(candidateTitle) && !marker.test(seedTitle));
-}
-
-function youtubeIdOf(uri: string | null, identifier?: string): string | null {
-	if (uri) {
-		try {
-			const parsed = new URL(uri);
-			if (/^(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)$/i.test(parsed.hostname)) {
-				const id = parsed.hostname === "youtu.be" ? parsed.pathname.slice(1) : parsed.searchParams.get("v");
-				if (id !== null && /^[\w-]{11}$/.test(id)) return id;
-			}
-		} catch {
-			// Fall back to identifier check when URI is missing or opaque.
-		}
-	}
-	if (identifier !== undefined && /^[\w-]{11}$/.test(identifier) && (!uri || /youtube|youtu\.be/i.test(uri))) {
-		return identifier;
-	}
-	return null;
-}
-
 function trackHistoryKey(title: string, author: string, uri?: string | null): string {
 	const clean = title
 		.toLowerCase()
@@ -144,21 +111,6 @@ function trackHistoryKey(title: string, author: string, uri?: string | null): st
 		.replace(/[^a-z0-9]+/g, " ")
 		.trim();
 	return clean || (uri ?? `${title}:${author}`).toLowerCase();
-}
-
-function cleanSeedAuthor(author: string): string {
-	return author
-		.replace(/\s+-\s+Topic$/i, "")
-		.replace(/VEVO$/i, "")
-		.replace(/\bOfficial$/i, "")
-		.trim();
-}
-
-function cleanSeedTitle(title: string): string {
-	return title
-		.replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
-		.replace(/\s+/g, " ")
-		.trim();
 }
 
 function extractTracks(result: unknown, requesterId: string, maxOverride?: number, filterSearch = false): Track[] {
@@ -194,33 +146,6 @@ function playableTracks(result: unknown, requesterId: string): Track[] {
 	const rows = extractTracks(result, requesterId);
 	if (rows.length === 0) throw new Error("music_no_results");
 	return rows;
-}
-
-interface DeezerTrackCandidate {
-	title?: string;
-	artist?: { name?: string };
-}
-
-async function fetchDeezerAutoplaySeeds(query: string): Promise<{ title: string; author: string }[]> {
-	try {
-		const res = await fetch(`https://api.deezer.com/search/track?q=${encodeURIComponent(query)}&limit=20`, {
-			signal: AbortSignal.timeout(2_500),
-		});
-		if (!res.ok) return [];
-		const json: unknown = await res.json();
-		if (typeof json !== "object" || json === null || !("data" in json) || !Array.isArray(json.data)) return [];
-		const list: { title: string; author: string }[] = [];
-		for (const item of json.data as unknown[]) {
-			if (typeof item !== "object" || item === null) continue;
-			const rec = item as DeezerTrackCandidate;
-			if (typeof rec.title === "string" && rec.title.trim()) {
-				list.push({ title: rec.title.trim(), author: rec.artist?.name?.trim() ?? "" });
-			}
-		}
-		return list;
-	} catch {
-		return [];
-	}
 }
 
 function serializedTrack(track: Track): Record<string, unknown> {
@@ -260,7 +185,6 @@ export class MusicEngine {
 			state.playbackId = randomUUID();
 			state.positionMs = 0;
 			state.positionAt = Date.now();
-			state.autoplayBusy = false;
 			state.error = null;
 			this.#sponsorSegments.delete(player.guildId);
 			this.#sponsorSeekLock.delete(player.guildId);
@@ -300,7 +224,6 @@ export class MusicEngine {
 			state.playbackId = randomUUID();
 			state.positionMs = 0;
 			state.positionAt = Date.now();
-			state.autoplayBusy = false;
 			state.error = null;
 			const req = typeof track.requester === "string" ? track.requester : undefined;
 			state.lastTrack = {
@@ -313,14 +236,10 @@ export class MusicEngine {
 			this.#pruneRecommendations(player, state);
 			this.#publish(player.guildId);
 		});
-		manager.on("queueEnd", (player, lastTrack?: Track) => {
+		manager.on("queueEnd", (player) => {
 			this.#sponsorSegments.delete(player.guildId);
 			this.#sponsorSeekLock.delete(player.guildId);
 			const state = this.#state(player.guildId);
-			if (player.autoPlay && !player.destroyed) {
-				void this.#autoplayFallback(player, lastTrack ?? null);
-				return;
-			}
 			state.status = "idle";
 			state.playbackId = undefined;
 			state.positionMs = 0;
@@ -368,7 +287,6 @@ export class MusicEngine {
 			const state = this.#state(player.guildId);
 			state.status = "disconnected";
 			state.playbackId = undefined;
-			state.autoplayBusy = false;
 			state.positionMs = 0;
 			this.#publish(player.guildId);
 		});
@@ -403,6 +321,7 @@ export class MusicEngine {
 			paused: player.paused,
 			volume: player.volume,
 			loop: player.loop === "off" ? "none" : player.loop,
+			autoplay: state.autoPlay,
 		};
 	}
 
@@ -421,6 +340,7 @@ export class MusicEngine {
 			const state = this.#state(record.guildId);
 			state.sessionId = record.sessionId ?? state.sessionId;
 			state.revision = record.revision;
+			state.autoPlay = record.autoplay === true;
 			state.status = "recovering";
 			state.voiceChannelId = record.voiceChannelId ?? null;
 			state.textChannelId = record.textChannelId ?? null;
@@ -431,7 +351,7 @@ export class MusicEngine {
 				voiceChannelId: record.voiceChannelId!,
 				...(record.textChannelId ? { textChannelId: record.textChannelId } : {}),
 				selfDeaf: true,
-				autoPlay: false,
+				autoPlay: state.autoPlay,
 			});
 
 			try {
@@ -485,7 +405,7 @@ export class MusicEngine {
 			paused: player?.paused ?? false,
 			volume: player?.volume ?? 100,
 			loop: player?.loop === "off" || player === undefined ? "none" : player.loop,
-			autoPlay: player?.autoPlay ?? false,
+			autoPlay: state.autoPlay,
 			filters: activeFilters(player),
 			...(state.playbackId === undefined ? {} : { playbackId: state.playbackId }),
 			...(current === null ? {} : { playbackRate: 1, clockRunning: state.status === "playing" }),
@@ -519,7 +439,7 @@ export class MusicEngine {
 					voiceChannelId: request.voiceChannelId,
 					...(request.textChannelId === null ? {} : { textChannelId: request.textChannelId }),
 					selfDeaf: true,
-					autoPlay: false,
+					autoPlay: state.autoPlay,
 				});
 			}
 			let phase: "connect" | "play" = "connect";
@@ -552,7 +472,6 @@ export class MusicEngine {
 		return this.#run(guildId, async () => {
 			const state = this.#state(guildId);
 			state.status = "stopping";
-			state.autoplayBusy = false;
 			this.#publish(guildId);
 			await this.#manager.players.get(guildId)?.destroy("Stopped by a listener");
 			state.status = "disconnected";
@@ -561,7 +480,6 @@ export class MusicEngine {
 			state.positionAt = Date.now();
 			state.lastTrack = null;
 			state.historyKeys = [];
-			state.autoplayBusy = false;
 			state.error = null;
 			state.voiceChannelId = null;
 			state.textChannelId = null;
@@ -763,12 +681,11 @@ export class MusicEngine {
 		return this.#run(guildId, () => {
 			const player = this.#player(guildId);
 			const state = this.#state(guildId);
-			const next = enabled ?? !player.autoPlay;
+			const next = enabled ?? !state.autoPlay;
+			state.autoPlay = next;
+			// NyxLink owns the recommendation lookup and playback; OBEY only mirrors the flag.
 			player.setAutoPlay(next);
 			this.#publish(guildId);
-			if (next && player.current === null && player.queue.size === 0 && state.lastTrack !== null) {
-				void this.#autoplayFallback(player, null);
-			}
 			return Promise.resolve(this.snapshot(guildId));
 		});
 	}
@@ -1064,145 +981,6 @@ export class MusicEngine {
 		);
 	}
 
-	async #autoplayFallback(player: Player, endedTrack: Track | null): Promise<void> {
-		const state = this.#state(player.guildId);
-		const generation = this.#generation(player.guildId);
-		if (state.autoplayBusy || player.destroyed || !player.autoPlay) return;
-		const seed =
-			endedTrack !== null
-				? {
-						title: endedTrack.title,
-						author: endedTrack.author,
-						uri: endedTrack.uri,
-						requester: typeof endedTrack.requester === "string" ? endedTrack.requester : "autoplay",
-					}
-				: state.lastTrack;
-		if (seed === null) {
-			state.status = "idle";
-			state.playbackId = undefined;
-			this.#publish(player.guildId);
-			return;
-		}
-		const requester = seed.requester ?? "autoplay";
-		const cleanAuthor = cleanSeedAuthor(seed.author);
-		const cleanTitle = cleanSeedTitle(seed.title);
-		state.autoplayBusy = true;
-		state.status = "loading";
-		this.#publish(player.guildId);
-
-		try {
-			this.#rememberHistory(state, seed.title, seed.author, seed.uri);
-			let chosen: Track | null = null;
-			let mixTail: Track[] = [];
-
-			let ytId = youtubeIdOf(seed.uri, endedTrack?.identifier);
-			if (ytId === null && (cleanAuthor !== "" || cleanTitle !== "")) {
-				const lookupQuery = `${cleanTitle} ${cleanAuthor}`.trim();
-				const resolved: unknown = await this.#manager
-					.search({ query: lookupQuery, source: "youtubemusic", requester })
-					.catch(() => null);
-				const resolvedTrack = extractTracks(resolved, requester, 5, true).at(0);
-				if (resolvedTrack !== undefined) {
-					ytId = youtubeIdOf(resolvedTrack.uri, resolvedTrack.identifier);
-				}
-			}
-
-			if (ytId !== null && this.#canContinueAutoplay(player.guildId, generation) !== null) {
-				const mixFound: unknown = await this.#manager
-					.search({ query: `https://www.youtube.com/watch?v=${ytId}&list=RD${ytId}`, requester })
-					.catch(() => null);
-				const mixCandidates = extractTracks(mixFound, requester, 30, true).filter(
-					(t) =>
-						!this.#isRecentlyPlayed(state, t.title, t.author, t.uri) && !hasUnrequestedVersion(t.title, seed.title),
-				);
-				if (mixCandidates.length > 0) {
-					chosen = mixCandidates[0] ?? null;
-					mixTail = mixCandidates.slice(1, 20);
-				}
-			}
-
-			if (chosen === null) {
-				const deezerQuery = cleanAuthor !== "" ? cleanAuthor : cleanTitle;
-				if (deezerQuery !== "") {
-					const deezerCandidates = (await fetchDeezerAutoplaySeeds(deezerQuery)).filter(
-						(item) => !this.#isRecentlyPlayed(state, item.title, item.author),
-					);
-					for (const candidate of deezerCandidates.slice(0, 3)) {
-						if (this.#canContinueAutoplay(player.guildId, generation) === null) return;
-						const q = `${candidate.title} ${candidate.author}`.trim();
-						const found: unknown = await this.#manager
-							.search({ query: q, source: "youtubemusic", requester })
-							.catch(() => null);
-						const tracks = extractTracks(found, requester, 10, true);
-						const fresh = tracks.find(
-							(t) =>
-								!this.#isRecentlyPlayed(state, t.title, t.author, t.uri) && !hasUnrequestedVersion(t.title, seed.title),
-						);
-						if (fresh !== undefined) {
-							chosen = fresh;
-							break;
-						}
-					}
-				}
-			}
-
-			if (chosen === null) {
-				const queries =
-					cleanAuthor !== "" && cleanTitle !== ""
-						? [`${cleanAuthor} ${cleanTitle}`, cleanAuthor]
-						: [cleanAuthor || cleanTitle];
-				for (const query of queries) {
-					if (query === "" || this.#canContinueAutoplay(player.guildId, generation) === null) {
-						break;
-					}
-					const found: unknown = await this.#manager
-						.search({ query, source: "youtubemusic", requester })
-						.catch(() => null);
-					const tracks = extractTracks(found, requester, 25, true);
-					const fresh = tracks.find(
-						(t) =>
-							!this.#isRecentlyPlayed(state, t.title, t.author, t.uri) && !hasUnrequestedVersion(t.title, seed.title),
-					);
-					if (fresh !== undefined) {
-						chosen = fresh;
-						break;
-					}
-				}
-			}
-
-			const live = chosen !== null ? this.#canContinueAutoplay(player.guildId, generation) : null;
-			if (chosen !== null && live !== null && (!live.playing || live.current === null) && live.queue.size === 0) {
-				this.#rememberHistory(state, chosen.title, chosen.author, chosen.uri);
-				if (mixTail.length > 0) live.recommendations = mixTail;
-				this.#pruneRecommendations(live, state);
-				live.queue.add([chosen]);
-				const started = await live.play().catch(() => false);
-				if (started) {
-					state.autoplayBusy = false;
-					return;
-				}
-			}
-		} catch {
-			// Fall through to idle state if recommendation resolution fails.
-		}
-
-		state.autoplayBusy = false;
-		if (player.current === null) {
-			state.status = "idle";
-			state.playbackId = undefined;
-			state.positionMs = 0;
-			state.positionAt = Date.now();
-			this.#publish(player.guildId);
-		}
-	}
-
-	#canContinueAutoplay(guildId: string, generation: number): Player | null {
-		if (this.#generation(guildId) !== generation) return null;
-		const live = this.#manager.players.get(guildId);
-		if (live === undefined || live.destroyed || !live.autoPlay) return null;
-		return live;
-	}
-
 	#state(guildId: string): EngineState {
 		let state = this.#states.get(guildId);
 		if (state === undefined) {
@@ -1216,7 +994,7 @@ export class MusicEngine {
 				positionAt: Date.now(),
 				lastTrack: null,
 				historyKeys: [],
-				autoplayBusy: false,
+				autoPlay: false,
 				error: null,
 				voiceChannelId: null,
 				textChannelId: null,

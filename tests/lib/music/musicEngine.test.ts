@@ -268,16 +268,9 @@ it("anchors live elapsed position on playerUpdate packets for lyrics synchroniza
 	expect(engine.snapshot(GUILD).current?.elapsed).toBeLessThan(43_500);
 });
 
-it("plays a recommended next track on queueEnd when autoplay is active", async () => {
+it("delegates autoplay to NyxLink instead of resolving its own next track", async () => {
 	const ytUri = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-	const search = jest
-		.fn()
-		.mockResolvedValueOnce({ loadType: "search", tracks: [track("First", ytUri)] })
-		.mockResolvedValueOnce({
-			loadType: "playlist",
-			tracks: [track("First", ytUri), track("Next Hit", "https://www.youtube.com/watch?v=oHg5SJYRHA0")],
-		});
-
+	const search = jest.fn().mockResolvedValueOnce({ loadType: "search", tracks: [track("First", ytUri)] });
 	const { manager, players } = fixture(search);
 	const engine = new MusicEngine(manager);
 	await engine.enqueue({
@@ -287,21 +280,24 @@ it("plays a recommended next track on queueEnd when autoplay is active", async (
 		query: "First",
 		requesterId: "1",
 	});
-	await engine.autoplay(GUILD, true);
 
 	const player = players.get(GUILD);
 	expect(player).toBeDefined();
+	expect(await engine.autoplay(GUILD, true)).toMatchObject({ autoPlay: true });
+	expect(player!.autoPlay).toBe(true);
+
 	const ended = player!.current as Track;
 	player!.current = null;
 	manager.emit("queueEnd", player as never, ended);
-
 	await new Promise((resolve) => setTimeout(resolve, 25));
-	expect(search).toHaveBeenLastCalledWith(
-		expect.objectContaining({ query: "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ" }),
-	);
-	expect(engine.snapshot(GUILD)).toMatchObject({ status: "playing", current: { title: "Next Hit" } });
-});
 
+	expect(search).toHaveBeenCalledTimes(1);
+	expect(player!.autoPlay).toBe(true);
+	expect(engine.snapshot(GUILD)).toMatchObject({ status: "idle", autoPlay: true });
+
+	expect((await engine.autoplay(GUILD, false)).autoPlay).toBe(false);
+	expect(player!.autoPlay).toBe(false);
+});
 it("stops cleanly when skip returns false on an empty queue, and throws when queued tracks fail to skip", async () => {
 	const { manager, players } = fixture();
 	const engine = new MusicEngine(manager);
