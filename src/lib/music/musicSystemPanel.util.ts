@@ -56,6 +56,7 @@ export function musicSystemPanel(settings: MusicSettings, userId: string, note?:
 				`${emojiText(settings.sponsorBlock ? "successMotion" : "error")} **SponsorBlock:** ${settings.sponsorBlock ? "On" : "Off"}`,
 				`${emojiText(settings.loudnessNormalizer ? "successMotion" : "error")} **Loudness:** ${settings.loudnessNormalizer ? "On" : "Off"}`,
 				`${emojiText(settings.fadingEnabled ? "successMotion" : "error")} **Fading:** ${settings.fadingEnabled ? "On" : "Off"}`,
+				`${emojiText(settings.crossfadeEnabled ? "successMotion" : "error")} **Crossfade:** ${settings.crossfadeEnabled ? "On" : "Off"}`,
 			].join(" · "),
 		),
 		row(
@@ -76,6 +77,12 @@ export function musicSystemPanel(settings: MusicSettings, userId: string, note?:
 				label: "Fading",
 				emoji: emojiComponent(settings.fadingEnabled ? "success" : "error"),
 				style: settings.fadingEnabled ? ButtonStyle.Success : ButtonStyle.Secondary,
+			}),
+			button({
+				id: customId(MUSIC_ID, "toggle-crossfade", userId),
+				label: "Crossfade",
+				emoji: emojiComponent(settings.crossfadeEnabled ? "success" : "error"),
+				style: settings.crossfadeEnabled ? ButtonStyle.Success : ButtonStyle.Secondary,
 			}),
 		),
 	);

@@ -8,6 +8,7 @@ function settings(overrides: Partial<MusicSettings> = {}): MusicSettings {
 		sponsorBlock: true,
 		loudnessNormalizer: false,
 		fadingEnabled: false,
+		crossfadeEnabled: false,
 		configured: true,
 		...overrides,
 	};

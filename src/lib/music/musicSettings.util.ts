@@ -17,6 +17,7 @@ export function normaliseMusicSettings(stored: StoredMusicSettings): MusicSettin
 		sponsorBlock: stored?.sponsorBlock ?? true,
 		loudnessNormalizer: stored?.loudnessNormalizer ?? false,
 		fadingEnabled: stored?.fadingEnabled ?? false,
+		crossfadeEnabled: stored?.crossfadeEnabled ?? false,
 		configured: stored !== null,
 	};
 }
@@ -59,6 +60,7 @@ export async function applyMusicSettings(
 		sponsorBlock: patch.sponsorBlock ?? current.sponsorBlock,
 		loudnessNormalizer: patch.loudnessNormalizer ?? current.loudnessNormalizer,
 		fadingEnabled: patch.fadingEnabled ?? current.fadingEnabled,
+		crossfadeEnabled: patch.crossfadeEnabled ?? current.crossfadeEnabled,
 		configured: true,
 	};
 
@@ -70,6 +72,7 @@ export async function applyMusicSettings(
 			sponsorBlock: next.sponsorBlock,
 			loudnessNormalizer: next.loudnessNormalizer,
 			fadingEnabled: next.fadingEnabled,
+			crossfadeEnabled: next.crossfadeEnabled,
 		},
 		actorId,
 	);

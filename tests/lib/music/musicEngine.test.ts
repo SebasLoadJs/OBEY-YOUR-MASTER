@@ -261,9 +261,11 @@ it("anchors live elapsed position on playerUpdate packets for lyrics synchroniza
 	const player = players.get(GUILD);
 	expect(player).toBeDefined();
 	const current = player!.current as Track;
+	delete (current as { duration?: number }).duration;
 	current.position = 42_500;
 	manager.emit("playerUpdate", player as never, current, {});
 
+	expect(engine.snapshot(GUILD).current?.length).toBe(0);
 	expect(engine.snapshot(GUILD).current?.elapsed).toBeGreaterThanOrEqual(42_500);
 	expect(engine.snapshot(GUILD).current?.elapsed).toBeLessThan(43_500);
 });

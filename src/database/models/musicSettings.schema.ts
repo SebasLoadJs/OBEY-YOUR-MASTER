@@ -9,6 +9,7 @@ export interface MusicSettingsRecord {
 	sponsorBlock: boolean;
 	loudnessNormalizer: boolean;
 	fadingEnabled: boolean;
+	crossfadeEnabled: boolean;
 	updatedBy: string | null;
 	createdAt: Date;
 	updatedAt: Date;
@@ -22,6 +23,7 @@ const musicSettingsSchema = new Schema<MusicSettingsRecord>(
 		sponsorBlock: { type: Boolean, required: true, default: true },
 		loudnessNormalizer: { type: Boolean, required: true, default: false },
 		fadingEnabled: { type: Boolean, required: true, default: false },
+		crossfadeEnabled: { type: Boolean, required: true, default: false },
 		updatedBy: { type: String, default: null },
 	},
 	{ timestamps: true },

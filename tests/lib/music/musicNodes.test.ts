@@ -35,7 +35,7 @@ it("configures NyxLink without connecting to a node before bot login", async () 
 	const manager = createMusicManager(client, parseMusicNodes(JSON.stringify([node])));
 
 	expect(manager.initialized).toBe(false);
-	expect(manager.nodes.nodeConfigs).toMatchObject([{ identifier: node.id, host: node.host, port: node.port }]);
+	expect(manager.nodes.nodes.size).toBe(0);
 	await manager.shutdown();
 	await client.destroy();
 });

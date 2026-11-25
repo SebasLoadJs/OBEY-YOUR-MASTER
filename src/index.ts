@@ -1,3 +1,4 @@
+import { diagnoseError, formatFailover } from "nyxlink";
 import { startApi } from "@api/server";
 import { dashboardBuilt } from "@api/static";
 import { envFile, loadEnv } from "@config/env";
@@ -94,10 +95,29 @@ async function main(): Promise<void> {
 		if (nodes !== null) {
 			client.musicManager = createMusicManager(client, nodes);
 			client.musicManager.on("nodeReady", (node) => {
-				client.logger.info({ node: node.identifier }, "[MUSIC] Audio node ready.");
+				client.logger.info(
+					{ node: node.identifier, backend: node.isNodeLink ? "nodelink" : "lavalink" },
+					"[MUSIC] Audio node ready.",
+				);
 			});
 			client.musicManager.on("nodeError", (node, error) => {
-				client.logger.warn({ node: node.identifier, err: error }, "[MUSIC] Audio node error.");
+				const diagnostic = diagnoseError(error, { nodeId: node.identifier });
+				client.logger.warn(
+					{
+						node: node.identifier,
+						err: error,
+						code: diagnostic.code,
+						action: diagnostic.action,
+						retryable: diagnostic.retryable,
+					},
+					"[MUSIC] Audio node error.",
+				);
+			});
+			client.musicManager.on("playerNodeFailover", (player, failoverReport) => {
+				client.logger.info(
+					{ guildId: player.guildId, summary: formatFailover(failoverReport) },
+					"[MUSIC] Player node failover.",
+				);
 			});
 			client.musicEngine = new MusicEngine(client.musicManager);
 			attachMusicSessionPersistence(client.musicEngine, client.logger);

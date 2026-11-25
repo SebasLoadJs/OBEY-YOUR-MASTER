@@ -6,7 +6,9 @@ import { MusicSettingsConfig, type MusicSettingsRecord } from "@database/models/
 /** What a server that has never been configured gets: on, and open to everybody. */
 export type StoredMusicSettings =
 	| (Pick<MusicSettingsRecord, "enabled" | "djRoleIds"> &
-			Partial<Pick<MusicSettingsRecord, "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled">>)
+			Partial<
+				Pick<MusicSettingsRecord, "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled" | "crossfadeEnabled">
+			>)
 	| null;
 
 const cache = new Map<string, { record: StoredMusicSettings; expiresAt: number }>();
@@ -28,9 +30,12 @@ export async function getMusicSettings(guildId: string): Promise<StoredMusicSett
 	if (cached && cached.expiresAt > Date.now()) return cached.record;
 
 	const record = await MusicSettingsConfig.findOne({ guildId })
-		.select("enabled djRoleIds sponsorBlock loudnessNormalizer fadingEnabled")
+		.select("enabled djRoleIds sponsorBlock loudnessNormalizer fadingEnabled crossfadeEnabled")
 		.lean<
-			Pick<MusicSettingsRecord, "enabled" | "djRoleIds" | "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled">
+			Pick<
+				MusicSettingsRecord,
+				"enabled" | "djRoleIds" | "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled" | "crossfadeEnabled"
+			>
 		>()
 		.exec();
 
@@ -40,7 +45,10 @@ export async function getMusicSettings(guildId: string): Promise<StoredMusicSett
 export async function saveMusicSettings(
 	guildId: string,
 	changes: Partial<
-		Pick<MusicSettingsRecord, "enabled" | "djRoleIds" | "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled">
+		Pick<
+			MusicSettingsRecord,
+			"enabled" | "djRoleIds" | "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled" | "crossfadeEnabled"
+		>
 	>,
 	updatedBy: string | null,
 ): Promise<void> {

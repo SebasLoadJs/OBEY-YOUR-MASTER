@@ -181,6 +181,9 @@ music.patch("/", async (context) => {
 		if (body.fadingEnabled !== undefined) {
 			await engine.setFading(guildId, settings.fadingEnabled).catch(() => undefined);
 		}
+		if (body.crossfadeEnabled !== undefined) {
+			await engine.setCrossfade(guildId, settings.crossfadeEnabled).catch(() => undefined);
+		}
 	}
 	await auditSettings(context, { action: "music.update", summary: summaryOf(body), before, after: settings });
 

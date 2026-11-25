@@ -33,6 +33,7 @@ const SYSTEM_ACTIONS = new Set([
 	"toggle-sponsorblock",
 	"toggle-normalize",
 	"toggle-fading",
+	"toggle-crossfade",
 ]);
 const PLAYER_ACTIONS = new Set([
 	"pause",
@@ -93,6 +94,12 @@ async function runSystemAction(
 		await applyMusicSettings(guild.id, { fadingEnabled }, interaction.user.id);
 		await client.musicEngine?.setFading(guild.id, fadingEnabled).catch(() => undefined);
 		note = `Smooth fading ${fadingEnabled ? "enabled" : "disabled"}.`;
+	} else if (action === "toggle-crossfade") {
+		const current = await readMusicSettings(guild.id);
+		const crossfadeEnabled = !current.crossfadeEnabled;
+		await applyMusicSettings(guild.id, { crossfadeEnabled }, interaction.user.id);
+		await client.musicEngine?.setCrossfade(guild.id, crossfadeEnabled).catch(() => undefined);
+		note = `Crossfade ${crossfadeEnabled ? "enabled (4s smart)" : "disabled"}.`;
 	} else {
 		const enabled = action === "system-on";
 		await applyMusicSettings(guild.id, { enabled }, interaction.user.id);

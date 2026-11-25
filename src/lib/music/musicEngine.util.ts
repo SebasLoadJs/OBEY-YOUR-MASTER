@@ -1,5 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { type Manager, type Player, Track } from "nyxlink";
+import {
+	lavalinkSponsorBlockCategories,
+	type Manager,
+	type Player,
+	Track,
+	TrackCodec,
+	type TrackSnapshot,
+} from "nyxlink";
 import { type MusicSessionRecord } from "@database/models/musicSession.schema";
 import { readMusicSettings } from "@lib/music/musicSettings.util";
 import {
@@ -68,23 +75,29 @@ function activeFilters(player: Player | undefined): string[] {
 	return filters?.active === undefined ? [] : [...filters.active];
 }
 
+function finiteDuration(track: Track): number {
+	const value = track.duration;
+	return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
+}
+
 function playerTrack(track: Track, elapsed = 0): MusicPlayerTrack {
 	const requester: unknown = track.requester;
+	const duration = finiteDuration(track);
 	return {
 		title: track.title,
 		author: track.author,
-		uri: track.uri,
-		artworkUrl: track.artworkUrl,
-		length: Math.max(0, track.duration),
-		elapsed: Math.max(0, Math.min(elapsed, Math.max(0, track.duration))),
-		sourceName: track.sourceName,
+		uri: track.uri ?? null,
+		artworkUrl: track.artworkUrl ?? null,
+		length: duration,
+		elapsed: Math.max(0, duration > 0 ? Math.min(elapsed, duration) : elapsed),
+		sourceName: track.sourceName ?? "unknown",
 		...(typeof requester === "string" ? { requester } : {}),
 	};
 }
 
 function isYouTubeShortTrack(track: Track): boolean {
 	const uri = track.uri ?? "";
-	const source = track.sourceName.toLowerCase();
+	const source = (track.sourceName ?? "").toLowerCase();
 	const isYoutube = /youtube\.com|youtu\.be/i.test(uri) || /^(?:youtube|ytmusic|youtubemusic)$/.test(source);
 	if (!isYoutube) return false;
 	if (/\/shorts(?:\/|$)/i.test(uri) || /(?:^|\s)#shorts?\b/i.test(track.title)) return true;
@@ -149,9 +162,9 @@ function playableTracks(result: unknown, requesterId: string): Track[] {
 }
 
 function serializedTrack(track: Track): Record<string, unknown> {
-	const json = track.toJSON() as unknown as Record<string, unknown>;
+	const snapshot = TrackCodec.serialize(track) as unknown as Record<string, unknown>;
 	return {
-		...json,
+		...snapshot,
 		...(typeof track.requester === "string" ? { requester: track.requester } : {}),
 	};
 }
@@ -159,9 +172,8 @@ function serializedTrack(track: Track): Record<string, unknown> {
 function hydrateTrack(raw: unknown): Track | null {
 	if (raw instanceof Track) return raw;
 	if (typeof raw !== "object" || raw === null || !("encoded" in raw) || typeof raw.encoded !== "string") return null;
-	const requester = "requester" in raw && typeof raw.requester === "string" ? raw.requester : undefined;
 	try {
-		return new Track(raw, requester);
+		return TrackCodec.restore(raw as Partial<TrackSnapshot> & { encoded: string; position?: number });
 	} catch {
 		return null;
 	}
@@ -193,7 +205,7 @@ export class MusicEngine {
 				state.lastTrack = {
 					title: player.current.title,
 					author: player.current.author,
-					uri: player.current.uri,
+					uri: player.current.uri ?? null,
 					...(req !== undefined ? { requester: req } : {}),
 				};
 				this.#rememberHistory(state, player.current.title, player.current.author, player.current.uri);
@@ -229,7 +241,7 @@ export class MusicEngine {
 			state.lastTrack = {
 				title: track.title,
 				author: track.author,
-				uri: track.uri,
+				uri: track.uri ?? null,
 				...(req !== undefined ? { requester: req } : {}),
 			};
 			this.#rememberHistory(state, track.title, track.author, track.uri);
@@ -361,8 +373,8 @@ export class MusicEngine {
 				player.queue.add([current, ...queue]);
 				if (!(await player.play())) throw new Error("music_playback_failed");
 				if (record.position > 0 && current.isSeekable) {
-					const restoredPos = Math.min(record.position, Math.max(0, current.duration));
-					await player.seek(restoredPos).catch(() => undefined);
+					const restoredPos = Math.min(record.position, finiteDuration(current));
+					if (restoredPos > 0) await player.seek(restoredPos).catch(() => undefined);
 					state.positionMs = restoredPos;
 					state.positionAt = Date.now();
 				}
@@ -591,7 +603,8 @@ export class MusicEngine {
 	async seek(guildId: string, position: number): Promise<MusicPlayerSnapshot> {
 		return this.#run(guildId, async () => {
 			const player = this.#playing(guildId);
-			if (!Number.isSafeInteger(position) || position < 0 || position > player.current!.duration) {
+			const duration = finiteDuration(player.current!);
+			if (!Number.isSafeInteger(position) || position < 0 || duration === 0 || position > duration) {
 				throw new Error("music_seek_invalid");
 			}
 			await player.seek(position);
@@ -609,9 +622,13 @@ export class MusicEngine {
 			if (!Number.isSafeInteger(ms) || ms <= 0) throw new Error("music_seek_invalid");
 			const state = this.#state(guildId);
 			const currentPos = this.#elapsed(state, player);
-			const duration = player.current?.duration ?? 0;
+			const duration = finiteDuration(player.current!);
 			const target = duration > 0 ? Math.min(duration, currentPos + ms) : currentPos + ms;
-			await player.seek(target);
+			if (typeof player.forward === "function") {
+				await player.forward(ms);
+			} else {
+				await player.seek(target);
+			}
 			state.positionMs = target;
 			state.positionAt = Date.now();
 			this.#publish(guildId);
@@ -626,7 +643,11 @@ export class MusicEngine {
 			const state = this.#state(guildId);
 			const currentPos = this.#elapsed(state, player);
 			const target = Math.max(0, currentPos - ms);
-			await player.seek(target);
+			if (typeof player.rewind === "function") {
+				await player.rewind(ms);
+			} else {
+				await player.seek(target);
+			}
 			state.positionMs = target;
 			state.positionAt = Date.now();
 			this.#publish(guildId);
@@ -749,6 +770,23 @@ export class MusicEngine {
 		});
 	}
 
+	async setCrossfade(guildId: string, enabled: boolean, durationMs = 4_000): Promise<void> {
+		await this.#run(guildId, async () => {
+			const player = this.#manager.players.get(guildId);
+			if (!player || player.destroyed) return;
+			if (enabled && typeof player.setCrossfade === "function") {
+				await player.setCrossfade({
+					enabled: true,
+					duration: durationMs,
+					curve: "sinusoidal",
+					mode: "smart",
+				});
+			} else if (!enabled && typeof player.clearCrossfade === "function") {
+				await player.clearCrossfade();
+			}
+		});
+	}
+
 	async loadChapters(guildId: string): Promise<{ name: string; startMs: number; endMs?: number }[]> {
 		const player = this.#playing(guildId);
 		if (typeof player.loadChapters !== "function") return [];
@@ -837,6 +875,7 @@ export class MusicEngine {
 
 	async #prepareTrackFeatures(player: Player): Promise<void> {
 		const settings = await readMusicSettings(player.guildId).catch(() => null);
+		const node = (player as { node?: Player["node"] }).node;
 		if (settings !== null) {
 			if (typeof player.setLoudnessNormalizer === "function") {
 				await player.setLoudnessNormalizer(settings.loudnessNormalizer).catch(() => undefined);
@@ -852,15 +891,44 @@ export class MusicEngine {
 			} else if (!settings.fadingEnabled && typeof player.clearFading === "function") {
 				await player.clearFading().catch(() => undefined);
 			}
+			if (settings.crossfadeEnabled && typeof player.setCrossfade === "function") {
+				await player
+					.setCrossfade({
+						enabled: true,
+						duration: 4_000,
+						curve: "sinusoidal",
+						mode: "smart",
+					})
+					.catch(() => undefined);
+			} else if (!settings.crossfadeEnabled && typeof player.clearCrossfade === "function") {
+				await player.clearCrossfade().catch(() => undefined);
+			}
 			if (settings.sponsorBlock) {
-				const videoId = extractYouTubeVideoId(player.current?.uri, player.current?.identifier);
-				if (videoId !== null) {
-					const segments = await fetchSponsorSegments(videoId);
-					if (!player.destroyed && extractYouTubeVideoId(player.current?.uri, player.current?.identifier) === videoId) {
-						this.#sponsorSegments.set(player.guildId, segments);
+				let handledNatively = false;
+				if (typeof node?.setLavalinkSponsorBlockCategories === "function") {
+					handledNatively = await node
+						.setLavalinkSponsorBlockCategories(player.guildId, [...lavalinkSponsorBlockCategories])
+						.then(() => true)
+						.catch(() => false);
+				}
+				if (!handledNatively) {
+					const videoId = extractYouTubeVideoId(player.current?.uri, player.current?.identifier);
+					if (videoId !== null) {
+						const segments = await fetchSponsorSegments(videoId);
+						if (
+							!player.destroyed &&
+							extractYouTubeVideoId(player.current?.uri, player.current?.identifier) === videoId
+						) {
+							this.#sponsorSegments.set(player.guildId, segments);
+						}
 					}
 				}
+			} else if (typeof node?.clearLavalinkSponsorBlockCategories === "function") {
+				await node.clearLavalinkSponsorBlockCategories(player.guildId).catch(() => undefined);
 			}
+		}
+		if (typeof player.setQueuePreload === "function") {
+			player.setQueuePreload({ enabled: true });
 		}
 		const nextTrack = player.queue.tracks[0];
 		if (nextTrack && typeof player.setNextTrack === "function") {
@@ -868,7 +936,7 @@ export class MusicEngine {
 		}
 	}
 
-	/** Fetches synced or plain lyrics directly from the active audio node before external fallback. */
+	/** Fetches synced or plain lyrics directly from the active audio node via NyxLink before external fallback. */
 	async loadNodeLyrics(
 		guildId: string,
 	): Promise<{ synced: boolean; lines: { ms: number; text: string }[]; plain: string | null } | null> {
@@ -876,9 +944,8 @@ export class MusicEngine {
 		const current = player?.current ?? null;
 		const node = (player as { node?: unknown } | undefined)?.node as
 			| {
-					password?: string;
-					rest?: { url?: string };
 					loadLyrics?: (track: Track) => Promise<unknown>;
+					getLavaLyrics?: (track: Track) => Promise<unknown>;
 			  }
 			| undefined;
 		if (player === undefined || player.destroyed || !current?.encoded || node === undefined) {
@@ -888,17 +955,8 @@ export class MusicEngine {
 		if (typeof node.loadLyrics === "function") {
 			raw = await node.loadLyrics(current).catch(() => null);
 		}
-		if (raw === null && typeof node.rest?.url === "string" && typeof node.password === "string") {
-			try {
-				const url = `${node.rest.url.replace(/\/$/, "")}/v4/lyrics?track=${encodeURIComponent(current.encoded)}`;
-				const response = await fetch(url, {
-					headers: { Authorization: node.password },
-					signal: AbortSignal.timeout(2_500),
-				});
-				if (response.ok) raw = await response.json();
-			} catch {
-				raw = null;
-			}
+		if (raw === null && typeof node.getLavaLyrics === "function") {
+			raw = await node.getLavaLyrics(current).catch(() => null);
 		}
 		if (typeof raw !== "object" || raw === null) return null;
 		const data = "data" in raw && typeof raw.data === "object" && raw.data !== null ? raw.data : raw;
@@ -942,7 +1000,7 @@ export class MusicEngine {
 	#elapsed(state: EngineState, player: Player | undefined): number {
 		const current = player?.current ?? null;
 		if (current === null) return 0;
-		const duration = Math.max(0, current.duration);
+		const duration = finiteDuration(current);
 		if (player?.paused === true || state.status !== "playing") {
 			return duration > 0 ? Math.min(duration, Math.max(0, state.positionMs)) : Math.max(0, state.positionMs);
 		}

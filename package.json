@@ -102,7 +102,7 @@
 		"hono": "4.13.17",
 		"mathjs": "15.2.0",
 		"mongoose": "8.24.8",
-		"nyxlink": "file:vendor/nyxlink-0.1.0-dev.3.tgz",
+		"nyxlink": "file:vendor/nyxlink-5.3.0-rc.1.tgz",
 		"pino": "10.4.0",
 		"pino-pretty": "13.2.0",
 		"prompts": "2.4.2",

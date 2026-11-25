@@ -6,6 +6,7 @@ export const musicSettings: MusicSettings = {
 	sponsorBlock: true,
 	loudnessNormalizer: false,
 	fadingEnabled: false,
+	crossfadeEnabled: false,
 	configured: true,
 };
 

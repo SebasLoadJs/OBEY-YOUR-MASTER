@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { isIP } from "node:net";
 import path from "node:path";
 import { type Client } from "discord.js";
-import { Connectors, Manager, type IManagerNodeConfig } from "nyxlink";
+import { Connectors, Manager, type IManagerNodeConfig, type RecommendationCandidate } from "nyxlink";
 import { z } from "zod";
 
 const nodeSchema = z.object({
@@ -75,6 +75,21 @@ function resolveLavaSrcSearch(
 	});
 }
 
+function scoreRecommendation(candidate: RecommendationCandidate, context: { seed: RecommendationCandidate }): number {
+	const title = candidate.title.toLowerCase();
+	if (/(?:^|\s)#shorts?\b/i.test(title) || (candidate.durationMs > 0 && candidate.durationMs < 45_000)) {
+		return -1_000;
+	}
+	let score = 0;
+	if (candidate.author.length > 0 && candidate.author.toLowerCase() === context.seed.author.toLowerCase()) {
+		score += 10;
+	}
+	if (candidate.title.toLowerCase() === context.seed.title.toLowerCase()) {
+		score -= 500;
+	}
+	return score;
+}
+
 export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Manager {
 	const configured: IManagerNodeConfig[] = nodes
 		.filter((node) => node.enabled !== false)
@@ -97,16 +112,25 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 			node: {
 				selectionStrategy: "leastLoad",
 				autoMovePlayers: true,
+				autoRebalance: true,
 				avoidUnhealthyNodes: true,
 				retryAmount: 20,
 				retryDelay: 5_000,
+				circuitBreaker: { failureThreshold: 5, cooldownMs: 30_000 },
 				failover: { maxAttempts: 3, retryDelayMs: 250, preserveOnFailure: true },
 			},
 			search: {
 				defaultPlatform: "youtubemusic",
+				fallbackPlatforms: ["youtube", "soundcloud"],
+				deduplicate: true,
+				sourceHealth: true,
+				cache: { ttlMs: 30_000, maxEntries: 200 },
 				resultLimit: 50,
 				timeoutMs: 8_000,
 				resolver: resolveLavaSrcSearch as never,
+			},
+			recommendations: {
+				score: (candidate, context) => scoreRecommendation(candidate, context),
 			},
 			sources: {
 				disabledSources: ["pornhub", "soundgasm", "hentai", "nsfw", "tts"],

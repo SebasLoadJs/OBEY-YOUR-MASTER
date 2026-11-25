@@ -14,8 +14,10 @@ export interface MusicSettings {
 	sponsorBlock: boolean;
 	/** Enable NodeLink loudness normalizer when supported by the active node. */
 	loudnessNormalizer: boolean;
-	/** Enable smooth track fading/crossfade when supported by the active node. */
+	/** Enable smooth track fading when supported by the active node. */
 	fadingEnabled: boolean;
+	/** Enable automatic crossfade between tracks when supported by the active node. */
+	crossfadeEnabled: boolean;
 	/** False while the guild has no record, so a page can say the settings shown are only defaults. */
 	configured: boolean;
 }
@@ -27,6 +29,7 @@ export const musicPatch = z
 		sponsorBlock: z.boolean(),
 		loudnessNormalizer: z.boolean(),
 		fadingEnabled: z.boolean(),
+		crossfadeEnabled: z.boolean(),
 	})
 	.partial();
 
