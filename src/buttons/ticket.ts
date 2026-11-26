@@ -94,6 +94,7 @@ export default defineButton({
 			}
 
 			case "toggle-member": {
+				requireHandler();
 				if (!interaction.isStringSelectMenu()) return;
 
 				const userId = interaction.values[0];

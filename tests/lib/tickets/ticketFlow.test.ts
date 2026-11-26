@@ -176,19 +176,40 @@ describe("closeTicket", () => {
 		return createMockClient({ channels: { fetch: jest.fn(() => Promise.resolve(destination)) } } as never);
 	}
 
-	/** A transcript channel that has gone must not stop the ticket closing. */
-	it("still closes when the transcript channel cannot be posted in", async () => {
+	it("preserves the ticket when the transcript channel cannot be posted in", async () => {
 		const channel = ticketChannel();
 
-		await closeTicket(
-			clientWith({ isTextBased: () => true, isSendable: () => false }),
-			setup,
-			ticket(),
-			channel as unknown as TextChannel,
-			moderator,
-		);
+		await expect(
+			closeTicket(
+				clientWith({ isTextBased: () => true, isSendable: () => false }),
+				setup,
+				ticket(),
+				channel as unknown as TextChannel,
+				moderator,
+			),
+		).rejects.toThrow("The ticket remains open");
 
 		expect(createTranscript).not.toHaveBeenCalled();
-		expect(deleteTicket).toHaveBeenCalledWith(CHANNEL);
+		expect(deleteTicket).not.toHaveBeenCalled();
+		expect(channel.delete).not.toHaveBeenCalled();
+	});
+
+	it("preserves the ticket when posting the transcript fails", async () => {
+		const channel = ticketChannel();
+		const send = jest.fn().mockRejectedValue(new Error("Missing permissions"));
+
+		await expect(
+			closeTicket(
+				clientWith({ isTextBased: () => true, isSendable: () => true, send }),
+				setup,
+				ticket(),
+				channel as unknown as TextChannel,
+				moderator,
+			),
+		).rejects.toThrow("Missing permissions");
+
+		expect(createTranscript).toHaveBeenCalled();
+		expect(deleteTicket).not.toHaveBeenCalled();
+		expect(channel.delete).not.toHaveBeenCalled();
 	});
 });

@@ -162,7 +162,7 @@ export async function toggleTicketMember(
 	return "added";
 }
 
-/** Returns without filing anything when the configured channel has gone or the bot can no longer post in it. */
+/** A ticket must not be removed until its transcript has been filed. */
 async function fileTranscript(
 	client: TestifyClient,
 	setup: TicketSetupRecord,
@@ -171,7 +171,11 @@ async function fileTranscript(
 	closedBy: User,
 ): Promise<void> {
 	const destination = await client.channels.fetch(setup.transcriptChannelId).catch(() => null);
-	if (destination?.isTextBased() !== true || !destination.isSendable()) return;
+	if (destination?.isTextBased() !== true || !destination.isSendable()) {
+		throw new UserFacingError(
+			"The transcript channel is unavailable. The ticket remains open. Ask staff to fix the setup.",
+		);
+	}
 
 	const transcript = await createTranscript(channel, { filename: `ticket-${ticket.ticketId}.html`, poweredBy: false });
 
