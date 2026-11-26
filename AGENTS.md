@@ -8,6 +8,8 @@ here, so every agent reads the same rules.
 > [!IMPORTANT]
 > Companion documents, authoritative in their own area:
 >
+> - [`docs/research/README.md`](docs/research/README.md) — V9 target product research, feature acceptance matrix and cross-module engineering contract. Target choices: Next.js + React, npm Workspaces + Turborepo. Existing runtime instructions remain valid until migrated.
+>
 > - [`docs/plan-v7/README.md`](docs/plan-v7/README.md) & [`docs/implementation/REQUIREMENTS.md`](docs/implementation/REQUIREMENTS.md) — OBEY V7 master plan, 44-task backlog (`docs/plan-v7/07_BACKLOG.csv`), and live traceability matrix (`docs/implementation/requirements.json`).
 > - [`assets/obey-v7/INTEGRACION_TESTIFY_V7/README.md`](assets/obey-v7/INTEGRACION_TESTIFY_V7/README.md) — visual asset catalog, command/interaction maps, and Canvas V6 contracts.
 > - [`docs/dashboard/guide.md`](docs/dashboard/guide.md) — the dashboard's practical detail: its layout, the edits

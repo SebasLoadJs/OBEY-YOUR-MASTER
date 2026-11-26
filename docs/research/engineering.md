@@ -1,0 +1,19 @@
+# Cross-module product engineering contract
+
+Every module, not just tickets, must define a complete lifecycle, actor/owner cardinality, permissions per consequential action, settings defaults, feedback and recoverability. Prefer simple defaults with advanced options only when necessary. The feature matrix is a starting specification; detailed behavior must be reviewed against existing code before implementation.
+
+## Authorization
+
+Native Discord constraints are a hard boundary. Authenticate actor and guild scope; verify current membership, role hierarchy, bot capability, target ownership and contextual rules at execution. Shared server-side policy for slash/prefix, components, modals, HTTP and sockets. A restricted empty allow-list denies rather than opens access. Explicit everyone/restricted/disabled modes. Multiple roles/users for team actions; single owner with delegated collaborators for owned resources; one primary verification role unless use case requires more. Distinguish action permission, configure permission, notification recipient and reward recipient. Admin access must not leak private personal resources or cross-guild records. Audit changes and explicit recovery route; remove orphaned/deleted IDs safely without broadening access. Migrate old role field to equivalent array with compatibility reads and rollback; do not broaden by default.
+
+## States, feedback and durability
+
+Declare legal transitions and terminal states, reject stale/repeated operations, use revision or atomic update for contested ownership. Idempotent jobs and retry policy. Do not send success before committed side effect; differentiate partial failure. Notify only real events and authorized recipients; message templates, mention safety, opt-out and channel routing where appropriate. Do not claim staff read a ticket merely because a channel exists. Archive transcripts before deleting ticket; retry cleanup durably. For irreversible actions show preview/confirmation, audit result and recovery limitation. For economy use transaction or proven durable ledger, test Mongo topology; no real-money gambling or unauthorized artwork.
+
+## UI and assets
+
+Discord: Components V2 where suitable, clear text, contextual controls, select menus, modals, ephemeral denial, approved emojis/Canvas. Web: Next.js App Router, React, one shared token system with independent layouts, responsive navigation, keyboard, loading/empty/denied/error/offline/success states. Storybook candidate for components; shadcn, Once UI, React Bits, Magic UI, Aceternity, Motion, Rive, Lottie, Three/R3F/Drei and Konva evaluated per use case, not blindly installed. Test actual mobile and desktop. Asset catalog already has 547 approved + six proposed families; reuse by semantic mapping, preserve originals and approvals. Favicon, app icons, Open Graph and logo only as needed; review existing files before replacement. No made-up images/data in production. Brand in user-visible surfaces only; neutral internal naming, legal MIT attribution preserved.
+
+## Definition of done
+
+For each ID: inspect actual baseline, write acceptance cases and decision/limitations, implement full vertical slice, unit/integration/contract/UI tests, permissions and recovery cases, review accessibility/privacy, stage real Discord when needed, document verified evidence. Test failures block release; never reduce coverage threshold to get green. Record commit and test evidence per feature. Use SWEBOK, DORA, C4/arc42, OWASP ASVS, NIST SSDF and SRE as research references; specific controls need explicit mapping. No new branch by default, no unnecessary adapter layer, no duplicate logic, no rewriting working modules without measurable benefit. Existing AGENTS.md remains current runtime guide, new architecture is target until implemented.
