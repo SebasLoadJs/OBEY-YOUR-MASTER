@@ -22,6 +22,8 @@ export async function shutdown(client: TestifyClient, reason: string, code = 0):
 		client.timers.stopAll();
 		stopEventLoopMonitor();
 		if (client.musicEngine) await flushMusicSessions(client.musicEngine, client.logger);
+		client.stopMusicPersistence?.();
+		client.stopMusicPersistence = null;
 		await client.musicManager?.shutdown();
 		await client.api?.close();
 		// Counted messages live in memory until a flush, so the last minute's are written before the database goes.

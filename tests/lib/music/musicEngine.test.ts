@@ -330,3 +330,132 @@ it("stops cleanly when skip returns false on an empty queue, and throws when que
 	player.queue.add([track("Second")]);
 	await expect(engine.skip(GUILD)).rejects.toThrow("music_skip_failed");
 });
+
+it("normalizes mix layer volume to 0..1 and unwraps NyxLink getMixes envelope", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	const player = players.get(GUILD) as {
+		addMix: jest.Mock;
+		getMixes: jest.Mock;
+		updateMixVolume: jest.Mock;
+	};
+	player.addMix = jest.fn().mockResolvedValue({ id: "mix-1", volume: 0.35 });
+	player.getMixes = jest.fn().mockResolvedValue({ mixes: [{ id: "mix-1", volume: 0.35 }] });
+	player.updateMixVolume = jest.fn().mockResolvedValue(player);
+
+	await engine.addMix(GUILD, "Rain ambient", 35, "1");
+	expect(player.addMix).toHaveBeenCalledWith(expect.any(Track), { volume: 0.35 });
+
+	await expect(engine.getMixes(GUILD)).resolves.toEqual([{ id: "mix-1", volume: 0.35 }]);
+
+	await engine.updateMixVolume(GUILD, "mix-1", 80);
+	expect(player.updateMixVolume).toHaveBeenCalledWith("mix-1", 0.8);
+});
+
+it("parses NyxLink IChapter fields and delegates replay to player.replay()", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	const player = players.get(GUILD) as {
+		loadChapters: jest.Mock;
+		replay: jest.Mock;
+	};
+	player.loadChapters = jest.fn().mockResolvedValue({
+		data: [{ title: "Intro", startTime: 0, endTime: 15_000 }],
+	});
+	player.replay = jest.fn().mockResolvedValue(true);
+
+	await expect(engine.loadChapters(GUILD)).resolves.toEqual([{ name: "Intro", startMs: 0, endMs: 15_000 }]);
+	await engine.replay(GUILD);
+	expect(player.replay).toHaveBeenCalledTimes(1);
+});
+
+it("applies SponsorBlock natively on NodeLink and Lavalink nodes", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	const player = players.get(GUILD) as { node?: unknown };
+	const updateSponsorBlock = jest.fn().mockResolvedValue({});
+	const clearSponsorBlock = jest.fn().mockResolvedValue(undefined);
+	player.node = { isNodeLink: true, rest: { updateSponsorBlock, clearSponsorBlock } };
+
+	await engine.setSponsorBlock(GUILD, true);
+	expect(updateSponsorBlock).toHaveBeenCalledWith(GUILD, expect.objectContaining({ enabled: true }));
+	await engine.setSponsorBlock(GUILD, false);
+	expect(clearSponsorBlock).toHaveBeenCalledWith(GUILD);
+
+	const setCategories = jest.fn().mockResolvedValue(undefined);
+	const clearCategories = jest.fn().mockResolvedValue(undefined);
+	player.node = {
+		isNodeLink: false,
+		setLavalinkSponsorBlockCategories: setCategories,
+		clearLavalinkSponsorBlockCategories: clearCategories,
+	};
+
+	await engine.setSponsorBlock(GUILD, true);
+	expect(setCategories).toHaveBeenCalledWith(GUILD, expect.any(Array));
+	await engine.setSponsorBlock(GUILD, false);
+	expect(clearCategories).toHaveBeenCalledWith(GUILD);
+});
+
+it("parses both NodeLink ILyricsData and Lavalink LavaLyricsData in loadNodeLyrics", async () => {
+	const { manager, players } = fixture();
+	const engine = new MusicEngine(manager);
+	await engine.enqueue({
+		guildId: GUILD,
+		voiceChannelId: VOICE,
+		textChannelId: TEXT,
+		query: "First",
+		requesterId: "1",
+	});
+
+	const player = players.get(GUILD) as { node?: unknown };
+	player.node = {
+		isNodeLink: true,
+		loadLyrics: jest.fn().mockResolvedValue({
+			data: { synced: true, lines: [{ time: 2_000, text: "Hello world" }] },
+		}),
+	};
+	await expect(engine.loadNodeLyrics(GUILD)).resolves.toEqual({
+		synced: true,
+		lines: [{ ms: 2_000, text: "Hello world" }],
+		plain: null,
+		source: "node",
+	});
+
+	player.node = {
+		isNodeLink: false,
+		getLavaLyrics: jest.fn().mockResolvedValue({
+			text: "Plain line",
+			lines: [{ timestamp: 4_500, line: "Synced line" }],
+		}),
+	};
+	await expect(engine.loadNodeLyrics(GUILD)).resolves.toEqual({
+		synced: true,
+		lines: [{ ms: 4_500, text: "Synced line" }],
+		plain: "Plain line",
+		source: "node",
+	});
+});

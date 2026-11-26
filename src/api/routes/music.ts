@@ -1,5 +1,10 @@
 import { Hono } from "hono";
-import { type Node as MusicNode } from "nyxlink";
+import {
+	FeatureUnavailableError,
+	NoEligibleNodeError,
+	type Node as MusicNode,
+	PlayerOperationCancelledError,
+} from "nyxlink";
 import { z } from "zod";
 import { auditSettings } from "@api/audit";
 import { type ApiBindings, guildIdOf, guildOf } from "@api/context";
@@ -85,14 +90,28 @@ function requireEngine(client: ApiBindings["Variables"]["client"]): MusicEngine 
 
 function mapEngineError(error: unknown): ApiProblem {
 	if (error instanceof ApiProblem) return error;
+	if (error instanceof FeatureUnavailableError) {
+		return new ApiProblem(409, "feature_unavailable", "This audio feature is not supported by the active audio node.");
+	}
+	if (error instanceof NoEligibleNodeError) {
+		return new ApiProblem(503, "no_audio_node", "No healthy audio node is available right now.");
+	}
+	if (error instanceof PlayerOperationCancelledError) {
+		return new ApiProblem(409, "operation_cancelled", "That playback action was superseded by a newer request.");
+	}
 	const code = error instanceof Error ? error.message : "music_action_failed";
-	if (code === "music_no_player" || code === "music_not_playing" || code === "music_no_previous_track") {
+	if (
+		code === "music_no_player" ||
+		code === "music_not_playing" ||
+		code === "music_no_previous_track" ||
+		code === "music_mix_unavailable"
+	) {
 		return new ApiProblem(409, code, "No active audio player for this server.");
 	}
 	if (code === "music_other_voice_channel") {
 		return new ApiProblem(409, code, "The bot is already playing in another voice channel.");
 	}
-	if (code === "music_no_results") {
+	if (code === "music_no_results" || code === "music_no_matches") {
 		return new ApiProblem(404, code, "No playable tracks matched that query.");
 	}
 	if (code.includes("Voice connection timed out") || code.includes("VOICE_CONNECT_FAILED")) {
@@ -107,6 +126,7 @@ function mapEngineError(error: unknown): ApiProblem {
 		code === "music_queue_invalid" ||
 		code === "music_volume_invalid" ||
 		code === "music_seek_invalid" ||
+		code === "music_position_invalid" ||
 		code === "music_already_paused" ||
 		code === "music_not_paused"
 	) {
@@ -175,6 +195,9 @@ music.patch("/", async (context) => {
 	const settings = await applyMusicSettings(guildId, body, context.get("session")?.userId ?? null);
 	const engine = context.get("client").musicEngine;
 	if (engine) {
+		if (body.sponsorBlock !== undefined) {
+			await engine.setSponsorBlock(guildId, settings.sponsorBlock).catch(() => undefined);
+		}
 		if (body.loudnessNormalizer !== undefined) {
 			await engine.setLoudnessNormalizer(guildId, settings.loudnessNormalizer).catch(() => undefined);
 		}
@@ -243,6 +266,9 @@ music.get("/player/nodes", (context) => {
 		secure: node.secure,
 		online: Boolean(node.connected),
 		isNodeLink: Boolean(node.isNodeLink),
+		version: node.version ?? null,
+		state: (node as { state?: number }).state ?? null,
+		capabilities: node.capabilities instanceof Set ? [...node.capabilities] : [],
 		stats: node.stats
 			? {
 					players: node.stats.players,
@@ -290,10 +316,17 @@ music.delete("/player/playlists/:name", async (context) => {
 });
 
 music.get("/player/lyrics", async (context) => {
+	const guildId = guildIdOf(context);
 	const queryTitle = context.req.query("title")?.trim() ?? "";
 	const queryAuthor = context.req.query("author")?.trim() ?? "";
 	const engine = context.get("client").musicEngine;
-	const current = engine?.snapshot(guildIdOf(context)).current ?? null;
+	const current = engine?.snapshot(guildId).current ?? null;
+	if (queryTitle === "" && engine && typeof engine.loadNodeLyrics === "function") {
+		const nodeLyrics = await engine.loadNodeLyrics(guildId).catch(() => null);
+		if (nodeLyrics !== null && (nodeLyrics.synced || nodeLyrics.plain !== null)) {
+			return context.json(nodeLyrics);
+		}
+	}
 	const title = queryTitle !== "" ? queryTitle : (current?.title ?? "");
 	const author = queryAuthor !== "" ? queryAuthor : (current?.author ?? "");
 	if (!title) throw badRequest("Provide a song title or start playing a track.");
@@ -398,18 +431,30 @@ music.post("/player/action", async (context) => {
 
 music.get("/player/chapters", async (context) => {
 	const engine = requireEngine(context.get("client"));
-	return context.json({ chapters: await engine.loadChapters(guildIdOf(context)) });
+	try {
+		return context.json({ chapters: await engine.loadChapters(guildIdOf(context)) });
+	} catch (error) {
+		throw mapEngineError(error);
+	}
 });
 
 music.get("/player/meaning", async (context) => {
 	const engine = requireEngine(context.get("client"));
 	const lang = context.req.query("lang")?.trim();
-	return context.json({ meaning: await engine.loadMeaning(guildIdOf(context), lang === "" ? undefined : lang) });
+	try {
+		return context.json({ meaning: await engine.loadMeaning(guildIdOf(context), lang === "" ? undefined : lang) });
+	} catch (error) {
+		throw mapEngineError(error);
+	}
 });
 
 music.get("/player/mixes", async (context) => {
 	const engine = requireEngine(context.get("client"));
-	return context.json({ mixes: await engine.getMixes(guildIdOf(context)) });
+	try {
+		return context.json({ mixes: await engine.getMixes(guildIdOf(context)) });
+	} catch (error) {
+		throw mapEngineError(error);
+	}
 });
 
 music.post("/player/mixes", async (context) => {
@@ -418,21 +463,33 @@ music.post("/player/mixes", async (context) => {
 		context,
 		z.object({ query: z.string().trim().min(1).max(300), volume: z.number().int().min(0).max(100).default(35) }),
 	);
-	const mix = await engine.addMix(guildIdOf(context), body.query, body.volume, requireUserId(context));
-	return context.json({ mix });
+	try {
+		const mix = await engine.addMix(guildIdOf(context), body.query, body.volume, requireUserId(context));
+		return context.json({ mix });
+	} catch (error) {
+		throw mapEngineError(error);
+	}
 });
 
 music.patch("/player/mixes/:mixId", async (context) => {
 	const engine = requireEngine(context.get("client"));
 	const body = await parseBody(context, z.object({ volume: z.number().int().min(0).max(100) }));
-	await engine.updateMixVolume(guildIdOf(context), context.req.param("mixId"), body.volume);
-	return context.json({ ok: true });
+	try {
+		await engine.updateMixVolume(guildIdOf(context), context.req.param("mixId"), body.volume);
+		return context.json({ ok: true });
+	} catch (error) {
+		throw mapEngineError(error);
+	}
 });
 
 music.delete("/player/mixes/:mixId", async (context) => {
 	const engine = requireEngine(context.get("client"));
-	await engine.removeMix(guildIdOf(context), context.req.param("mixId"));
-	return context.json({ ok: true });
+	try {
+		await engine.removeMix(guildIdOf(context), context.req.param("mixId"));
+		return context.json({ ok: true });
+	} catch (error) {
+		throw mapEngineError(error);
+	}
 });
 
 function summaryOf(patch: Record<string, unknown>): string {

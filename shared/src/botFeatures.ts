@@ -57,7 +57,7 @@ export const BOT_FEATURES: Readonly<Record<BotFeature, BotFeatureParts>> = {
 		label: "Music",
 		commands: ["audio", "catalog", "music", "play"],
 		buttons: ["music", "musicadd"],
-		events: ["recoverMusic"],
+		events: ["musicVoiceState", "recoverMusic"],
 		routes: [guild("music"), "/control/music"],
 		screens: ["/music", "/music/:guildId"],
 		articles: ["music", "music-access", "music-not-playing", "music-queue", "music-volume"],

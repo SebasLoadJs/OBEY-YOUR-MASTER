@@ -6,9 +6,7 @@ import { MusicSettingsConfig, type MusicSettingsRecord } from "@database/models/
 /** What a server that has never been configured gets: on, and open to everybody. */
 export type StoredMusicSettings =
 	| (Pick<MusicSettingsRecord, "enabled" | "djRoleIds"> &
-			Partial<
-				Pick<MusicSettingsRecord, "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled" | "crossfadeEnabled">
-			>)
+			Partial<Pick<MusicSettingsRecord, "sponsorBlock" | "loudnessNormalizer" | "fadingEnabled" | "crossfadeEnabled">>)
 	| null;
 
 const cache = new Map<string, { record: StoredMusicSettings; expiresAt: number }>();

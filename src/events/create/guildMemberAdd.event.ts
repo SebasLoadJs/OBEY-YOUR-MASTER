@@ -30,6 +30,11 @@ export default defineEvent({
 			thumbnail: member.user.displayAvatarURL(),
 		});
 
+		if (member.isCommunicationDisabled()) {
+			await syncVoiceCounters(client, member.guild);
+			return;
+		}
+
 		const autoRoles = await getAutoRoles(member.guild.id);
 		if (autoRoles && autoRoles.roleIds.length > 0) {
 			await Promise.all(

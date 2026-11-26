@@ -36,6 +36,11 @@ it("configures NyxLink without connecting to a node before bot login", async () 
 
 	expect(manager.initialized).toBe(false);
 	expect(manager.nodes.nodes.size).toBe(0);
+	expect(manager.options.search?.resolver).toBeUndefined();
+	expect(manager.options.node?.mixRecovery).toEqual({ mode: "restart" });
+	expect(Object.keys(manager.options.customFilters ?? {})).toEqual(
+		expect.arrayContaining(["echo", "chorus", "compressor", "highpass", "phaser", "spatial"]),
+	);
 	await manager.shutdown();
 	await client.destroy();
 });

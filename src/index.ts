@@ -23,6 +23,7 @@ import {
 import { MusicEngine } from "@lib/music/musicEngine.util";
 import { createMusicManager, loadMusicNodes } from "@lib/music/musicNodes.util";
 import { attachMusicSessionPersistence } from "@lib/music/musicSessionPersistence.util";
+import { attachMusicVoiceLeaveTracker } from "@lib/music/musicVoiceLeave.util";
 import { BOT_FEATURE_KEYS, BOT_FEATURES, switchedOff } from "@testify/shared";
 
 async function main(): Promise<void> {
@@ -119,8 +120,15 @@ async function main(): Promise<void> {
 					"[MUSIC] Player node failover.",
 				);
 			});
+			client.musicManager.on("playerDisconnected", (player) => {
+				client.logger.warn({ guildId: player.guildId }, "[MUSIC] Player disconnected from voice.");
+			});
+			client.musicManager.on("playerRecoveryFailed", (player) => {
+				client.logger.warn({ guildId: player.guildId }, "[MUSIC] Player voice recovery failed.");
+			});
 			client.musicEngine = new MusicEngine(client.musicManager);
-			attachMusicSessionPersistence(client.musicEngine, client.logger);
+			client.stopMusicPersistence = attachMusicSessionPersistence(client.musicEngine, client.logger);
+			attachMusicVoiceLeaveTracker(client);
 			const recordedPlaybacks = new Map<string, string>();
 			const activeVoiceChannels = new Map<string, string>();
 			client.musicEngine.subscribe((snapshot) => {

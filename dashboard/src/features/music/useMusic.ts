@@ -37,7 +37,7 @@ export interface LyricsResponse {
 	synced: boolean;
 	lines: { ms: number; text: string }[];
 	plain: string | null;
-	source: "lrclib" | null;
+	source: "node" | "lrclib" | null;
 }
 
 export interface LibraryTrackItem {

@@ -1,4 +1,5 @@
-import { AttachmentBuilder, type GuildMember } from "discord.js";
+import { AttachmentBuilder, type GuildMember, type VoiceBasedChannel } from "discord.js";
+import { FeatureUnavailableError, NoEligibleNodeError, PlayerOperationCancelledError } from "nyxlink";
 import { emojiText } from "@config/emojis";
 import { type BotLanguage } from "@config/languages";
 import { type TestifyClient } from "@core/client";
@@ -11,7 +12,6 @@ import { type ContainerMessage } from "@lib/discord/discord.types";
 import { reply } from "@lib/discord/reply.util";
 import { truncate } from "@lib/format/format.util";
 import { type Query } from "@lib/music/music.types";
-import { voiceChannelOf } from "@lib/music/musicActions.util";
 import { type MusicEngine } from "@lib/music/musicEngine.util";
 import { musicLivePanel } from "@lib/music/musicLivePanel.util";
 import { resolveQuery } from "@lib/music/musicQuery.util";
@@ -141,6 +141,14 @@ export function parseNativeQuery(raw: string): Query {
 	return query;
 }
 
+/** The voice channel the person is in, or advice on what to do about not being in one. */
+export function voiceChannelOf(member: GuildMember): VoiceBasedChannel {
+	const channel = member.voice.channel;
+	if (channel === null) throw new UserFacingError("Join a voice channel first, then try again.");
+
+	return channel;
+}
+
 export function sameNativeChannel(snapshot: MusicPlayerSnapshot, member: GuildMember): void {
 	if (snapshot.voiceChannelId !== null && member.voice.channelId !== snapshot.voiceChannelId) {
 		throw new UserFacingError("You need to be in the voice channel I am playing in.");
@@ -152,15 +160,28 @@ const ENGINE_USER_ERRORS: Record<string, string> = {
 	music_not_playing: "Nothing is playing right now.",
 	music_no_previous_track: "There is no previous track to go back to.",
 	music_skip_failed: "Could not skip to the next track.",
+	music_replay_failed: "Could not restart the current track.",
 	music_already_paused: "Playback is already paused.",
 	music_not_paused: "Playback is not paused.",
 	music_other_voice_channel: "You need to be in the voice channel I am playing in.",
 	music_no_results: "Nothing turned up for that search.",
+	music_no_matches: "Nothing turned up for that search.",
+	music_mix_unavailable: "Audio mix layers are not supported by the active audio node.",
+	music_position_invalid: "That queue position is not valid.",
 };
 
-/** Maps internal MusicEngine state error codes into UserFacingError so Discord never logs them as crashes. */
+/** Maps internal MusicEngine state error codes and typed NyxLink errors into UserFacingError. */
 export function throwMusicEngineError(error: unknown): never {
 	if (error instanceof UserFacingError) throw error;
+	if (error instanceof FeatureUnavailableError) {
+		throw new UserFacingError("This audio feature is not supported by the active audio node.");
+	}
+	if (error instanceof NoEligibleNodeError) {
+		throw new UserFacingError("No healthy audio node is available right now. Please try again shortly.");
+	}
+	if (error instanceof PlayerOperationCancelledError) {
+		throw new UserFacingError("That playback action was superseded by a newer request.");
+	}
 	if (error instanceof Error) {
 		const mapped = ENGINE_USER_ERRORS[error.message];
 		if (mapped !== undefined) throw new UserFacingError(mapped);
@@ -211,6 +232,55 @@ export async function enqueueNative(
 	}
 }
 
+/** Watches a posted panel message so live playback updates refresh it automatically. */
+export function attachPanelWatch(
+	client: TestifyClient,
+	channelId: string,
+	messageId: string,
+	messages: { edit(id: string, payload: Awaited<ReturnType<typeof buildLivePanelPayload>>): Promise<unknown> },
+	snapshot: MusicPlayerSnapshot,
+	userId: string,
+	language: BotLanguage,
+	page = 0,
+): void {
+	panelWatches.get(snapshot.guildId)?.();
+	let latest = snapshot.revision;
+	let queued: MusicPlayerSnapshot | null = null;
+	let writing = false;
+	const drain = async (): Promise<void> => {
+		if (writing) return;
+		writing = true;
+		try {
+			while (queued !== null) {
+				const next = queued;
+				queued = null;
+				const payload = await buildLivePanelPayload(
+					next,
+					userId,
+					page,
+					activeGuildPanelNote(next.guildId),
+					language,
+					client,
+				);
+				await messages.edit(messageId, payload);
+			}
+		} catch {
+			unsubscribe();
+			if (panelWatches.get(snapshot.guildId) === unsubscribe) panelWatches.delete(snapshot.guildId);
+		} finally {
+			writing = false;
+		}
+	};
+	const unsubscribe = requireMusicEngine(client).subscribe((next) => {
+		if (next.guildId !== snapshot.guildId || next.revision <= latest) return;
+		latest = next.revision;
+		queued = next;
+		void drain();
+	});
+	void channelId;
+	panelWatches.set(snapshot.guildId, unsubscribe);
+}
+
 export async function showNativePanel(
 	interaction: CommandInput,
 	snapshot: MusicPlayerSnapshot,
@@ -225,41 +295,7 @@ export async function showNativePanel(
 	if (channel === null || !("messages" in channel)) return;
 	try {
 		const message = await interaction.fetchReply();
-		panelWatches.get(snapshot.guildId)?.();
-		let latest = snapshot.revision;
-		let queued: MusicPlayerSnapshot | null = null;
-		let writing = false;
-		const drain = async (): Promise<void> => {
-			if (writing) return;
-			writing = true;
-			try {
-				while (queued !== null) {
-					const next = queued;
-					queued = null;
-					const payload = await buildLivePanelPayload(
-						next,
-						interaction.user.id,
-						page,
-						activeGuildPanelNote(next.guildId),
-						language,
-						client,
-					);
-					await channel.messages.edit(message.id, payload);
-				}
-			} catch {
-				unsubscribe();
-				if (panelWatches.get(snapshot.guildId) === unsubscribe) panelWatches.delete(snapshot.guildId);
-			} finally {
-				writing = false;
-			}
-		};
-		const unsubscribe = requireMusicEngine(interaction.client as TestifyClient).subscribe((next) => {
-			if (next.guildId !== snapshot.guildId || next.revision <= latest) return;
-			latest = next.revision;
-			queued = next;
-			void drain();
-		});
-		panelWatches.set(snapshot.guildId, unsubscribe);
+		attachPanelWatch(client, channel.id, message.id, channel.messages, snapshot, interaction.user.id, language, page);
 	} catch {
 		// A missing or deleted reply remains a valid one-time panel.
 	}

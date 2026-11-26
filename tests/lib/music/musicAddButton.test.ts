@@ -1,11 +1,42 @@
 import musicAdd from "@buttons/musicAdd";
 import type * as Checks from "@core/checks";
+import type * as MusicLib from "@lib/music";
 
 jest.mock("@core/checks", () => ({
 	...jest.requireActual<typeof Checks>("@core/checks"),
 	checkMusicControl: jest.fn(() => Promise.resolve(null)),
 }));
+jest.mock("@lib/music", () => ({
+	...jest.requireActual<typeof MusicLib>("@lib/music"),
+	enqueueNative: jest.fn(() =>
+		Promise.resolve({
+			guildId: "guild-1",
+			sessionId: "sess-1",
+			revision: 1,
+			status: "playing",
+			active: true,
+			updatedAt: Date.now(),
+			voiceChannelId: "voice-1",
+			textChannelId: "text-1",
+			current: {
+				title: "Track A",
+				author: "Artist",
+				uri: "https://open.spotify.com/track/abc",
+				artworkUrl: null,
+				length: 120_000,
+				elapsed: 0,
+				sourceName: "spotify",
+			},
+			queue: [],
+			queueTotal: 0,
+			paused: false,
+			volume: 100,
+			loop: "none",
+		}),
+	),
+}));
 const { checkMusicControl } = jest.requireMock("@core/checks");
+const { enqueueNative } = jest.requireMock("@lib/music");
 
 const USER = "100000000000000002";
 
@@ -69,10 +100,22 @@ describe("submitting the form", () => {
 		await expect(musicAdd.run(interaction as never, context("submit"))).rejects.toThrow(/switched off/);
 	});
 
-	it("refuses a Spotify link by name rather than playing nothing", async () => {
+	it("rejects an empty query before deferring", async () => {
+		const interaction = submitted("   ");
+
+		await expect(musicAdd.run(interaction as never, context("submit"))).rejects.toThrow(/what to play/i);
+		expect(interaction.deferReply).not.toHaveBeenCalled();
+	});
+
+	it("accepts a Spotify link and passes it to NyxLink enqueueNative", async () => {
 		const interaction = submitted("https://open.spotify.com/track/abc");
 
-		await expect(musicAdd.run(interaction as never, context("submit"))).rejects.toThrow(/Spotify/);
-		expect(interaction.deferReply).not.toHaveBeenCalled();
+		await musicAdd.run(interaction as never, context("submit"));
+		expect(interaction.deferReply).toHaveBeenCalledTimes(1);
+		expect(enqueueNative).toHaveBeenCalledWith(
+			expect.anything(),
+			expect.objectContaining({ guildId: "guild-1", rawQuery: "https://open.spotify.com/track/abc" }),
+		);
+		expect(interaction.editReply).toHaveBeenCalledTimes(1);
 	});
 });

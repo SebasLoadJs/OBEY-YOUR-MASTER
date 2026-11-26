@@ -25,10 +25,12 @@ export async function clearMusicSession(guildId: string): Promise<void> {
 			$set: {
 				currentTrack: null,
 				queue: [],
-				voiceChannelId: undefined,
-				textChannelId: undefined,
 				paused: false,
 				position: 0,
+			},
+			$unset: {
+				voiceChannelId: 1,
+				textChannelId: 1,
 			},
 		},
 	).exec();

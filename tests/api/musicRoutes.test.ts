@@ -1,5 +1,6 @@
 import { Collection } from "discord.js";
 import { Hono } from "hono";
+import { FeatureUnavailableError } from "nyxlink";
 import { answerLikeTheApp, withSession } from "../helpers/apiHarness";
 import { type ApiBindings } from "@api/context";
 import { music } from "@api/routes/music";
@@ -76,6 +77,8 @@ function makeApp(withEngine = true) {
 		remove: jest.fn(() => Promise.resolve(baseSnapshot())),
 		volume: jest.fn(() => Promise.resolve(baseSnapshot({ volume: 75 }))),
 		seek: jest.fn(() => Promise.resolve(baseSnapshot())),
+		loadNodeLyrics: jest.fn(() => Promise.resolve(null)),
+		loadChapters: jest.fn(() => Promise.resolve([])),
 		subscribe: jest.fn(() => () => undefined),
 	};
 	const musicManager = {
@@ -233,5 +236,31 @@ describe("music player API routes", () => {
 		expect(nodesBody.nodes).toHaveLength(1);
 		expect(nodesBody.nodes[0]?.id).toBe("node-1");
 		expect(nodesBody.nodes[0]?.online).toBe(true);
+	});
+
+	it("prefers node lyrics over LRCLIB when playing and maps FeatureUnavailableError to 409", async () => {
+		const { instance, engine } = makeApp(true);
+		engine.loadNodeLyrics.mockResolvedValueOnce({
+			synced: true,
+			lines: [{ ms: 500, text: "Node line" }],
+			plain: "Node line",
+			source: "node",
+		} as never);
+
+		const lyricsRes = await instance.request(`/guilds/${GUILD}/music/player/lyrics`);
+		expect(lyricsRes.status).toBe(200);
+		expect(await lyricsRes.json()).toEqual({
+			synced: true,
+			lines: [{ ms: 500, text: "Node line" }],
+			plain: "Node line",
+			source: "node",
+		});
+
+		engine.loadChapters.mockRejectedValueOnce(new FeatureUnavailableError("chapters", "lavalink"));
+		const chaptersRes = await instance.request(`/guilds/${GUILD}/music/player/chapters`);
+		expect(chaptersRes.status).toBe(409);
+		expect((await chaptersRes.json()) as { error: { code: string } }).toMatchObject({
+			error: { code: "feature_unavailable" },
+		});
 	});
 });

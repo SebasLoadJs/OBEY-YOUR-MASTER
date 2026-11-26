@@ -5,7 +5,17 @@ import { DISPLAY, drawText, measureText, type TextStyle, wrapLines } from "@lib/
 import { coverRect } from "@lib/canvas/welcomeCard.util";
 import { formatClock } from "@lib/format/format.util";
 import { MUSIC_SOURCE_NAMES } from "@lib/music/music.constants";
-import { type Track } from "@lib/music/music.types";
+import { type MusicSource } from "@lib/music/music.types";
+
+export interface MusicCardTrack {
+	url?: string;
+	title: string;
+	author: string | null;
+	durationMs: number | null;
+	thumbnail?: string | null;
+	source: MusicSource;
+	requestedBy?: string;
+}
 
 /** The now-playing card: the track's artwork, blurred behind itself, with its title and artist beside it. */
 
@@ -47,7 +57,7 @@ interface MusicCardText {
 	length: string;
 }
 
-export function musicCardText(track: Track): MusicCardText {
+export function musicCardText(track: MusicCardTrack): MusicCardText {
 	const source = MUSIC_SOURCE_NAMES[track.source];
 	const author = track.author?.trim() ?? "";
 
@@ -153,7 +163,7 @@ function paintText(ctx: SKRSContext2D, copy: MusicCardText): void {
 
 /** A JPEG, because the blurred artwork behind the text is a photograph and a PNG of it runs to megabytes. */
 export async function renderMusicCard(
-	track: Track,
+	track: MusicCardTrack,
 	artwork: Buffer | null,
 	queueTotal = 0,
 	requesterName?: string,

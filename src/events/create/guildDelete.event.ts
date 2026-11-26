@@ -6,6 +6,7 @@ import { announceGuildChange } from "@lib/bot";
 export default defineEvent({
 	name: Events.GuildDelete,
 	async run(client, guild: Guild) {
+		if (!guild.available) return;
 		await purgeGuild(guild.id);
 		await announceGuildChange(client, guild, "left");
 	},

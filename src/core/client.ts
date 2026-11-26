@@ -56,6 +56,7 @@ export class TestifyClient extends Client {
 	/** Set before login when the native audio nodes are configured. */
 	musicEngine: MusicEngine | null = null;
 	musicManager: Manager | null = null;
+	stopMusicPersistence: (() => void) | null = null;
 
 	/**
 	 * True while the owner has paused the bot: commands are refused, message handlers skipped and the bot shown

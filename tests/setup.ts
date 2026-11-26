@@ -15,6 +15,7 @@ const RESETS: readonly (readonly [module: string, name: string])[] = [
 	["@lib/invites/inviteTracker.util", "clearInviteSnapshots"],
 	["@lib/modmail/messageReport.util", "clearReports"],
 	["@lib/modmail/modmailActions.util", "clearModmailOffers"],
+	["@lib/music/musicVoiceLeave.util", "resetMusicVoiceLeaveTimers"],
 	["@lib/notices/noticeActions.util", "clearNoticeHints"],
 ];
 

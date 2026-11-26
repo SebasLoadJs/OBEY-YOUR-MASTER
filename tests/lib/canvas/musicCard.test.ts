@@ -1,13 +1,10 @@
-import { musicCardText, renderMusicCard } from "@lib/canvas/musicCard.util";
-import { type Track } from "@lib/music/music.types";
+import { type MusicCardTrack, musicCardText, renderMusicCard } from "@lib/canvas/musicCard.util";
 
-function track(overrides: Partial<Track> = {}): Track {
+function track(overrides: Partial<MusicCardTrack> = {}): MusicCardTrack {
 	return {
-		url: "https://youtu.be/a",
 		title: "Deli Girl",
 		author: "Sun Casino",
 		durationMs: 143_000,
-		thumbnail: null,
 		source: "youtube",
 		requestedBy: "100000000000000001",
 		...overrides,

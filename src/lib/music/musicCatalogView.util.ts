@@ -769,7 +769,14 @@ export async function showCatalogExplorer(
 						if (frame.tab === "artists") {
 							const picked = frame.bundle.artists.at(idx);
 							if (picked === undefined) return;
-							const profile = await fetchCatalogArtistProfile(picked.id);
+							let profile: Awaited<ReturnType<typeof fetchCatalogArtistProfile>>;
+							try {
+								profile = await fetchCatalogArtistProfile(picked.id);
+							} catch (error) {
+								const msg = error instanceof Error ? error.message : String(error);
+								await item.followUp({ content: msg, ephemeral: true }).catch(() => undefined);
+								return;
+							}
 							if (profile === null) {
 								await item.followUp({ content: copy.artistNotFound, ephemeral: true }).catch(() => undefined);
 								return;
@@ -781,7 +788,14 @@ export async function showCatalogExplorer(
 						if (frame.tab === "albums") {
 							const picked = frame.bundle.albums.at(idx);
 							if (picked === undefined) return;
-							const detail = await fetchCatalogAlbumDetail(picked.id);
+							let detail: Awaited<ReturnType<typeof fetchCatalogAlbumDetail>>;
+							try {
+								detail = await fetchCatalogAlbumDetail(picked.id);
+							} catch (error) {
+								const msg = error instanceof Error ? error.message : String(error);
+								await item.followUp({ content: msg, ephemeral: true }).catch(() => undefined);
+								return;
+							}
 							if (detail === null) {
 								await item.followUp({ content: copy.albumNotFound, ephemeral: true }).catch(() => undefined);
 								return;
@@ -820,7 +834,14 @@ export async function showCatalogExplorer(
 						if (frame.tab === "albums") {
 							const picked = frame.profile.albums.at(idx);
 							if (picked === undefined) return;
-							const detail = await fetchCatalogAlbumDetail(picked.id);
+							let detail: Awaited<ReturnType<typeof fetchCatalogAlbumDetail>>;
+							try {
+								detail = await fetchCatalogAlbumDetail(picked.id);
+							} catch (error) {
+								const msg = error instanceof Error ? error.message : String(error);
+								await item.followUp({ content: msg, ephemeral: true }).catch(() => undefined);
+								return;
+							}
 							if (detail === null) {
 								await item.followUp({ content: copy.albumNotFound, ephemeral: true }).catch(() => undefined);
 								return;

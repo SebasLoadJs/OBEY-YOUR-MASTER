@@ -73,10 +73,7 @@ const fields = z.object({
 	DASHBOARD_TRUST_PROXY: flag.default(false),
 	DASHBOARD_SESSION_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(7),
 
-	// Music. Both are paths to binaries the bot spawns; blank means "look on PATH".
-	MUSIC_YTDLP_PATH: z.string().min(1).optional(),
-	MUSIC_FFMPEG_PATH: z.string().min(1).optional(),
-	/** Private Lavalink node definitions for the replacement player; never log this value. */
+	// Music. Private Lavalink / NodeLink node definitions for NyxLink; never log this value.
 	MUSIC_NODES_JSON: z.string().min(1).optional(),
 
 	// Support assistant. Without a key it answers by search alone and never contacts anybody.

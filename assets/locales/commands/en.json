@@ -320,7 +320,7 @@
 	"music mix --query": "Seed song or artist (leave empty for current track).",
 	"music system": "Turns the music system on or off, and picks who may use it.",
 	"music system --action": "Leave it out to open the settings panel.",
-	"music status": "Shows where music comes from, and which players the host has installed.",
+	"music status": "Shows configured music sources and live NyxLink audio node status.",
 	"mute": "Times a member out.",
 	"mute --user": "The member to time out.",
 	"mute --duration": "How long, for example 10m, 2h or 3d.",

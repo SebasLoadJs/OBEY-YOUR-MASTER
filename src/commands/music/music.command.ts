@@ -1,10 +1,10 @@
-import { ButtonStyle, PermissionFlagsBits } from "discord.js";
-import { emojiComponent, emojiText } from "@config/emojis";
+import { PermissionFlagsBits } from "discord.js";
+import { NodeState } from "nyxlink";
 import { type TestifyClient } from "@core/client";
 import { asMember, type CommandInput, defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { readerLanguage } from "@core/language";
-import { button, container, containerMessage, divider, reply, row, text } from "@lib/discord";
+import { reply } from "@lib/discord";
 import {
 	applyMusicSettings,
 	enqueueCatalogTracks,
@@ -13,7 +13,6 @@ import {
 	MAX_VOLUME,
 	MIN_VOLUME,
 	MUSIC_FILTER_PRESETS,
-	MUSIC_ID,
 	MUSIC_SYSTEM_SUBCOMMAND,
 	type MusicFilterPreset,
 	musicSystemPanel,
@@ -471,82 +470,28 @@ export default recordsSettings(
 				},
 			},
 			{
-				name: "audio",
-				private: true,
-				description: "Opens 1-click audio tools for speed, chapters, song meaning, and FX.",
-				async run(interaction, client) {
-					const guild = inGuild(interaction);
-					const snapshot = requireMusicPlayer(client, guild.id);
-					const settings = await readMusicSettings(guild.id);
-					const ownerId = interaction.user.id;
-
-					await reply(
-						interaction,
-						containerMessage(
-							container({
-								category: "music",
-								parts: [
-									text(`## ${emojiText("equalizer")} Audio tools\n**${snapshot.current?.title ?? "Active player"}**`),
-									text(
-										`-# SponsorBlock: **${settings.sponsorBlock ? "On" : "Off"}** · Normalizer: **${settings.loudnessNormalizer ? "On" : "Off"}** · Fading: **${settings.fadingEnabled ? "On" : "Off"}** · Crossfade: **${settings.crossfadeEnabled ? "On" : "Off"}** (edit in \`/music system\`)`,
-									),
-									divider(),
-									row(
-										button({
-											id: `${MUSIC_ID}:speed-slow:${ownerId}`,
-											label: "0.85x",
-											emoji: emojiComponent("rewind"),
-											style: ButtonStyle.Secondary,
-										}),
-										button({
-											id: `${MUSIC_ID}:speed-normal:${ownerId}`,
-											label: "1.0x Normal",
-											emoji: emojiComponent("play"),
-											style: ButtonStyle.Primary,
-										}),
-										button({
-											id: `${MUSIC_ID}:speed-fast:${ownerId}`,
-											label: "1.25x",
-											emoji: emojiComponent("forward"),
-											style: ButtonStyle.Secondary,
-										}),
-									),
-									row(
-										button({
-											id: `${MUSIC_ID}:chapters:${ownerId}`,
-											label: "Chapters",
-											emoji: emojiComponent("music"),
-											style: ButtonStyle.Secondary,
-										}),
-										button({
-											id: `${MUSIC_ID}:meaning:${ownerId}`,
-											label: "Meaning",
-											emoji: emojiComponent("lyrics"),
-											style: ButtonStyle.Secondary,
-										}),
-										button({
-											id: `${MUSIC_ID}:filter:clear:${ownerId}`,
-											label: "Clear FX",
-											emoji: emojiComponent("close"),
-											style: ButtonStyle.Danger,
-										}),
-									),
-								],
-							}),
-						),
-					);
-				},
-			},
-			{
 				name: "status",
 				private: true,
-				description: "Shows where music comes from, and which players the host has installed.",
+				description: "Shows configured music sources and live NyxLink audio node status.",
 				async run(interaction, client) {
+					const manager = client.musicManager;
+					const nodeList = manager ? [...manager.nodes.nodes.values()] : [];
+					const nodeLines =
+						nodeList.length === 0
+							? ["Audio nodes are not configured."]
+							: [
+									`Audio nodes (${String(nodeList.filter((n) => n.connected).length)}/${String(nodeList.length)} connected):`,
+									...nodeList.map((node) => {
+										const kind = node.isNodeLink ? "NodeLink" : "Lavalink";
+										const stateLabel = Object.hasOwn(NodeState, node.state)
+											? NodeState[node.state]
+											: String(node.state);
+										const latency = Number.isFinite(node.latency) ? `${String(Math.round(node.latency))}ms` : "n/a";
+										return `- \`${node.identifier}\` · ${kind} · ${node.connected ? "online" : "offline"} (${stateLabel}, ${latency})`;
+									}),
+								];
 					await reply(interaction, {
-						content: [
-							client.musicManager === null ? "Audio nodes are not configured." : "Audio nodes are configured.",
-							sourcesLine(await readMusicSources()),
-						].join("\n"),
+						content: [...nodeLines, sourcesLine(await readMusicSources())].join("\n"),
 					});
 				},
 			},

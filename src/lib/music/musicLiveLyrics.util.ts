@@ -252,13 +252,15 @@ export async function toggleLiveLyrics(
 			if (snapshot.playbackId !== session.playbackId && snapshot.current !== null) {
 				session.playbackId = snapshot.playbackId;
 				session.lastLineIndex = -2;
-				void loadLyricsFor(engine, snapshot).then((nextLyrics) => {
-					if (session.stopped || snapshot.playbackId !== session.playbackId) return;
-					session.lines = nextLyrics.lines;
-					session.plain = nextLyrics.plain;
-					session.lastLineIndex = -2;
-					void tickSession(client, engine, session, true);
-				});
+				void loadLyricsFor(engine, snapshot)
+					.then((nextLyrics) => {
+						if (session.stopped || snapshot.playbackId !== session.playbackId) return;
+						session.lines = nextLyrics.lines;
+						session.plain = nextLyrics.plain;
+						session.lastLineIndex = -2;
+						void tickSession(client, engine, session, true);
+					})
+					.catch(() => undefined);
 				return;
 			}
 			if (snapshot.current !== null) {
@@ -271,13 +273,15 @@ export async function toggleLiveLyrics(
 	return true;
 }
 
+const editingSessions = new WeakSet<LiveSession>();
+
 async function tickSession(
 	_client: TestifyClient,
 	engine: MusicEngine,
 	session: LiveSession,
 	force: boolean,
 ): Promise<void> {
-	if (session.stopped) return;
+	if (session.stopped || editingSessions.has(session)) return;
 	const snapshot = engine.snapshot(session.guildId);
 	if (snapshot.current === null) return;
 	const idx = activeLyricIndex(session.lines, estimatePositionMs(snapshot));
@@ -288,9 +292,12 @@ async function tickSession(
 	session.lastLineIndex = idx;
 	session.lastPaused = snapshot.paused;
 	session.lastEditAt = Date.now();
+	editingSessions.add(session);
 	try {
 		await session.message.edit(renderLiveLyrics(snapshot, session.lines, session.plain, session.language));
 	} catch {
 		stopLiveLyrics(session.guildId);
+	} finally {
+		editingSessions.delete(session);
 	}
 }

@@ -42,13 +42,21 @@ export function attachMusicSocket(
 	const engine = client.musicEngine;
 	const guildBySocket = new WeakMap<object, string>();
 
-	async function authorized(guildId: string, cookie: string, csrf: string): Promise<boolean> {
+	async function authorized(guildId: string, cookie: string, csrf: string, remoteAddress?: string): Promise<boolean> {
 		if (!GUILD_ID.test(guildId) || !cookie || !csrf) return false;
 		try {
-			const response = await app.request(`/api/guilds/${guildId}/music/player/socket-authorize`, {
-				method: "POST",
-				headers: { cookie, "x-csrf-token": csrf },
-			});
+			const response = await app.request(
+				`/api/guilds/${guildId}/music/player/socket-authorize`,
+				{
+					method: "POST",
+					headers: {
+						cookie,
+						"x-csrf-token": csrf,
+						...(remoteAddress ? { "x-forwarded-for": remoteAddress } : {}),
+					},
+				},
+				remoteAddress ? { incoming: { socket: { remoteAddress } } } : undefined,
+			);
 			return response.status === 204;
 		} catch {
 			return false;
@@ -60,8 +68,9 @@ export function attachMusicSocket(
 		const guildId = auth.guildId;
 		const csrf = auth.csrf;
 		const cookie = socket.handshake.headers.cookie ?? "";
+		const remoteAddress = socket.handshake.address;
 		if (typeof guildId !== "string" || typeof csrf !== "string") return next(new Error("unauthorized"));
-		void authorized(guildId, cookie, csrf).then((allowed) => {
+		void authorized(guildId, cookie, csrf, remoteAddress).then((allowed) => {
 			if (!allowed) return next(new Error("unauthorized"));
 			guildBySocket.set(socket, guildId);
 			return next();
@@ -79,11 +88,14 @@ export function attachMusicSocket(
 
 		const recheck = setInterval(() => {
 			const csrf = (socket.handshake.auth as Record<string, unknown>).csrf;
-			void authorized(guildId, socket.handshake.headers.cookie ?? "", typeof csrf === "string" ? csrf : "").then(
-				(allowed) => {
-					if (!allowed) socket.disconnect(true);
-				},
-			);
+			void authorized(
+				guildId,
+				socket.handshake.headers.cookie ?? "",
+				typeof csrf === "string" ? csrf : "",
+				socket.handshake.address,
+			).then((allowed) => {
+				if (!allowed) socket.disconnect(true);
+			});
 		}, AUTHORIZE_EVERY_MS);
 		socket.on("disconnect", () => clearInterval(recheck));
 	});

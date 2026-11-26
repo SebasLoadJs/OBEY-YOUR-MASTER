@@ -6,10 +6,12 @@ import { UserFacingError } from "@core/errors";
 import { readerLanguage } from "@core/language";
 import { modalForm, successEmbed } from "@lib/discord";
 import {
+	attachPanelWatch,
+	buildLivePanelPayload,
 	describeEnqueuedNotice,
 	enqueueNative,
 	MUSIC_ADD_ID,
-	requestedQuery,
+	parseNativeQuery,
 	requireMusicEngine,
 	sameNativeChannel,
 	setGuildPanelNote,
@@ -65,7 +67,7 @@ export default defineButton({
 
 		const member = await requireMusicAccess(interaction, client);
 		const query = interaction.fields.getTextInputValue(QUERY_FIELD);
-		requestedQuery(query);
+		parseNativeQuery(query);
 		const guild = interaction.guild;
 		if (guild === null) return;
 
@@ -82,6 +84,20 @@ export default defineButton({
 		});
 		const notice = describeEnqueuedNotice(before, snapshot, language);
 		setGuildPanelNote(guild.id, notice);
+		if (before.status === "disconnected" || before.current === null) {
+			const payload = await buildLivePanelPayload(snapshot, interaction.user.id, 0, notice, language, client);
+			const channel = interaction.channel ?? null;
+			const message = interaction.message ?? null;
+			if (message !== null && channel !== null && "messages" in channel) {
+				await message.edit(payload).catch(() => undefined);
+				attachPanelWatch(client, channel.id, message.id, channel.messages, snapshot, interaction.user.id, language);
+			} else if (channel?.isSendable() === true) {
+				const posted = await channel.send(payload).catch(() => null);
+				if (posted !== null && "messages" in channel) {
+					attachPanelWatch(client, channel.id, posted.id, channel.messages, snapshot, interaction.user.id, language);
+				}
+			}
+		}
 		await interaction.editReply({
 			embeds: [successEmbed(notice)],
 		});

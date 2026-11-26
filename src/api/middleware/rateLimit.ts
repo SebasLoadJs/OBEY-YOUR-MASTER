@@ -105,7 +105,9 @@ export function rateLimit(
 		const [address, ...rest] = callerKeys(context, options.trustProxy);
 
 		const results = [
-			limiters.perAddress.check(`${options.name}:${address ?? "unknown"}`),
+			...(address === "unknown" && rest.length > 0
+				? []
+				: [limiters.perAddress.check(`${options.name}:${address ?? "unknown"}`)]),
 			...rest.map((key) => limiters.perCaller.check(`${options.name}:${key}`)),
 		];
 

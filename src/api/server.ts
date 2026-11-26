@@ -232,6 +232,7 @@ export function startApi(client: TestifyClient, env: Env, options: ListenOptions
 		if (closed) return;
 
 		server = serve({ fetch: app.fetch, port: env.DASHBOARD_PORT, hostname: env.DASHBOARD_BIND }, (info) => {
+			if (env.DASHBOARD_ENABLED && server !== null) musicSocket = attachMusicSocket(server, app, client);
 			const api = `http://${env.DASHBOARD_BIND}:${String(info.port)}`;
 			client.logger.info(
 				{ api, open: siteUrl(env) ?? api },
@@ -239,7 +240,6 @@ export function startApi(client: TestifyClient, env: Env, options: ListenOptions
 			);
 			listening(info.port);
 		}) as Server;
-		if (env.DASHBOARD_ENABLED) musicSocket = attachMusicSocket(server, app, client);
 
 		// A Node server throws on an unhandled `error` event, so a busy port needs a listener here.
 		server.on("error", (error: NodeJS.ErrnoException) => {

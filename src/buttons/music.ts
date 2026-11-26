@@ -81,6 +81,7 @@ async function runSystemAction(
 		const current = await readMusicSettings(guild.id);
 		const sponsorBlock = !current.sponsorBlock;
 		await applyMusicSettings(guild.id, { sponsorBlock }, interaction.user.id);
+		await client.musicEngine?.setSponsorBlock(guild.id, sponsorBlock).catch(() => undefined);
 		note = `SponsorBlock ${sponsorBlock ? "enabled" : "disabled"}.`;
 	} else if (action === "toggle-normalize") {
 		const current = await readMusicSettings(guild.id);

@@ -7,7 +7,7 @@ export interface LyricsResult {
 	synced: boolean;
 	lines: LyricLine[];
 	plain: string | null;
-	source: "lrclib" | null;
+	source: "node" | "lrclib" | null;
 }
 
 const LRC_TAG = /\[(\d{1,3}):(\d{2})(?:\.(\d{1,3}))?\]/g;

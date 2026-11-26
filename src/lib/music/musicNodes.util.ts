@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { isIP } from "node:net";
 import path from "node:path";
 import { type Client } from "discord.js";
-import { Connectors, Manager, type IManagerNodeConfig, type RecommendationCandidate } from "nyxlink";
+import { Connectors, type IFilters, type IManagerNodeConfig, Manager, type RecommendationCandidate } from "nyxlink";
 import { z } from "zod";
 
 const nodeSchema = z.object({
@@ -17,6 +17,17 @@ const nodeSchema = z.object({
 });
 
 export type MusicNodeConfig = z.infer<typeof nodeSchema>;
+
+const CUSTOM_FILTERS: Record<string, IFilters> = {
+	echo: { echo: { delay: 0.35, feedback: 0.4, mix: 0.4 } },
+	chorus: { chorus: { rate: 1.5, depth: 0.4, delay: 25, mix: 0.5, feedback: 0.25 } },
+	compressor: { compressor: { threshold: -18, ratio: 4, attack: 10, release: 150, gain: 3 } },
+	highpass: { highpass: { smoothing: 20 } },
+	phaser: {
+		phaser: { stages: 4, rate: 0.5, depth: 0.5, feedback: 0.3, mix: 0.5, minFrequency: 200, maxFrequency: 2000 },
+	},
+	spatial: { spatial: { depth: 0.6, rate: 0.25 } },
+};
 
 function validHost(host: string): boolean {
 	return isIP(host) !== 0 || /^[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*$/.test(host);
@@ -54,27 +65,6 @@ export function loadMusicNodes(
 	return null;
 }
 
-/**
- * Keeps standard LavaSrc prefixes (`spsearch`, `amsearch`) available on Java Lavalink nodes.
- * NyxLink's built-in feature gate otherwise classifies them as NodeLink-only.
- */
-function resolveLavaSrcSearch(
-	query: { query: string; source?: string; signal?: AbortSignal },
-	node: {
-		isNodeLink?: boolean;
-		rest: {
-			loadTracks: (identifier: string, options?: { signal?: AbortSignal; timeoutMs?: number }) => Promise<unknown>;
-		};
-		manager: { options: { search?: { timeoutMs?: number } } };
-	},
-): Promise<unknown> | null {
-	if (node.isNodeLink === true || (query.source !== "spsearch" && query.source !== "amsearch")) return null;
-	return node.rest.loadTracks(`${query.source}:${query.query}`, {
-		...(query.signal !== undefined ? { signal: query.signal } : {}),
-		timeoutMs: node.manager.options.search?.timeoutMs ?? 8_000,
-	});
-}
-
 function scoreRecommendation(candidate: RecommendationCandidate, context: { seed: RecommendationCandidate }): number {
 	const title = candidate.title.toLowerCase();
 	if (/(?:^|\s)#shorts?\b/i.test(title) || (candidate.durationMs > 0 && candidate.durationMs < 45_000)) {
@@ -107,6 +97,7 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 			database: { type: "memory" },
 			resume: true,
 			resumeTimeout: 60_000,
+			customFilters: CUSTOM_FILTERS,
 			spotify: { enabled: false },
 			deezer: { enabled: false },
 			node: {
@@ -118,6 +109,7 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 				retryDelay: 5_000,
 				circuitBreaker: { failureThreshold: 5, cooldownMs: 30_000 },
 				failover: { maxAttempts: 3, retryDelayMs: 250, preserveOnFailure: true },
+				mixRecovery: { mode: "restart" },
 			},
 			search: {
 				defaultPlatform: "youtubemusic",
@@ -127,7 +119,6 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 				cache: { ttlMs: 30_000, maxEntries: 200 },
 				resultLimit: 50,
 				timeoutMs: 8_000,
-				resolver: resolveLavaSrcSearch as never,
 			},
 			recommendations: {
 				score: (candidate, context) => scoreRecommendation(candidate, context),
@@ -136,6 +127,7 @@ export function createMusicManager(client: Client, nodes: MusicNodeConfig[]): Ma
 				disabledSources: ["pornhub", "soundgasm", "hentai", "nsfw", "tts"],
 			},
 			defaultPlayer: { selfDeaf: true, autoPlay: false, volume: 100, historySize: 25 },
+			playerDestruction: { autoDestroyOnIdle: true, idleTimeout: 300_000 },
 			playerHealth: {
 				checkInterval: 30_000,
 				silenceTimeout: 120_000,

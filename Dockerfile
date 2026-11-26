@@ -14,8 +14,6 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json ./shared/
 COPY dashboard/package.json ./dashboard/
-# NyxLink is installed from this vendored tarball so the patched autoplay ships with the image.
-COPY vendor ./vendor
 RUN npm ci --ignore-scripts
 
 COPY tsconfig.json tsup.config.ts ./
@@ -49,7 +47,6 @@ RUN apt-get update \
 COPY package.json package-lock.json ./
 COPY shared/package.json ./shared/
 COPY dashboard/package.json ./dashboard/
-COPY vendor ./vendor
 RUN npm ci --omit=dev --ignore-scripts --workspace @testify/shared --include-workspace-root \
 	&& npm cache clean --force
 
