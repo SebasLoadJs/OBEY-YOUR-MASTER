@@ -38,4 +38,3 @@ Run OB-001 through OB-004 from the work branch: obtain a complete checkout,
 inventory the current tree and instructions, install with the committed
 lockfile, and record real typecheck, lint, format, test and build results. Do not
 claim the baseline passes until those commands run in a full checkout.
-

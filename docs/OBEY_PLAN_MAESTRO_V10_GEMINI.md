@@ -20,16 +20,16 @@ Actúa como ingeniero principal de OBEY: desarrolla, audita, prueba, documenta y
 
 OBEY es una plataforma multipropósito de Discord con experiencia de producto profesional: administración, comunidad, música y herramientas web integradas. Debe funcionar como un único ecosistema con identidad visual consistente y código mantenible.
 
-| Superficie | Objetivo |
-|---|---|
-| OBEY Bot | Comandos, administración, música, comunidad, tickets, seguridad y utilidades en Discord. |
-| OBEY Web | Landing, información, instalación, documentación y acceso a la plataforma. |
-| OBEY Music | Interfaz de búsqueda y control de reproducción en servidores Discord; no un catálogo musical propio. |
-| OBEY Studio | Cola avanzada, audio DSP compatible, ecualizador, mezcla, visualizadores y herramientas DJ. |
-| OBEY Dashboard | Configuración, permisos, módulos, comandos, logs y gestión por servidor. |
-| OBEY Community | Niveles, perfiles, roles, economía, sorteos y utilidades de comunidad integradas en bot/web. |
-| OBEY Activity | Experiencia embebida de Discord, si su API y permisos permiten el flujo validado. |
-| OBEY Console | Consola operativa restringida al equipo; no un shell remoto público. |
+| Superficie     | Objetivo                                                                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------- |
+| OBEY Bot       | Comandos, administración, música, comunidad, tickets, seguridad y utilidades en Discord.             |
+| OBEY Web       | Landing, información, instalación, documentación y acceso a la plataforma.                           |
+| OBEY Music     | Interfaz de búsqueda y control de reproducción en servidores Discord; no un catálogo musical propio. |
+| OBEY Studio    | Cola avanzada, audio DSP compatible, ecualizador, mezcla, visualizadores y herramientas DJ.          |
+| OBEY Dashboard | Configuración, permisos, módulos, comandos, logs y gestión por servidor.                             |
+| OBEY Community | Niveles, perfiles, roles, economía, sorteos y utilidades de comunidad integradas en bot/web.         |
+| OBEY Activity  | Experiencia embebida de Discord, si su API y permisos permiten el flujo validado.                    |
+| OBEY Console   | Consola operativa restringida al equipo; no un shell remoto público.                                 |
 
 Fuera de alcance: crear un catálogo musical o un servicio de streaming propio, reemplazar NyxLink por un segundo motor, desarrollar un backend en otro lenguaje, copiar interfaces o activos ajenos sin derechos, implementar monetización no aprobada, rehacer NyxLink/MelodíaAPI dentro de OBEY.
 
@@ -279,18 +279,18 @@ Dependencias: F00 → F01 → F02; F03/F04 después de la base de datos/config; 
 
 Crear archivos en `docs/execution/` (o adaptar los equivalentes existentes, sin duplicar documentación):
 
-| Archivo | Contenido mínimo |
-|---|---|
-| `STATUS.md` | HEAD inicial/actual, fase, tareas, bloqueos, siguiente acción exacta. |
-| `BACKLOG.md` | IDs OB-001–110, estado, dependencia, prioridad y evidencia. |
-| `FEATURE_MATRIX.md` | Función heredada/objetivo, implementación, comando/API/UI, permisos, prueba, paridad. |
-| `COMMANDS.md` | Categoría, nombre, opciones, handler, permisos, registro, módulo y prueba. |
-| `NODE_CAPABILITIES.md` | Backend/version/plugin, capacidad, evidencia, fallback y limitación. |
-| `TEST_REPORT.md` | Comando, ambiente, fecha, commit, exit code, resultado y log redactado. |
-| `DECISIONS.md` | ADRs: contexto, alternativas, decisión, consecuencias, aprobaciones pendientes. |
-| `MIGRATION.md` | Esquemas, datos, dry-run, validación, restore y rollback. |
-| `DESIGN_INVENTORY.md` | Activos, procedencia, licencia, estado, referencias y aprobaciones. |
-| `RELEASE_CHECKLIST.md` | Gates, riesgos, autorización, versión y criterios de aceptación. |
+| Archivo                | Contenido mínimo                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `STATUS.md`            | HEAD inicial/actual, fase, tareas, bloqueos, siguiente acción exacta.                 |
+| `BACKLOG.md`           | IDs OB-001–110, estado, dependencia, prioridad y evidencia.                           |
+| `FEATURE_MATRIX.md`    | Función heredada/objetivo, implementación, comando/API/UI, permisos, prueba, paridad. |
+| `COMMANDS.md`          | Categoría, nombre, opciones, handler, permisos, registro, módulo y prueba.            |
+| `NODE_CAPABILITIES.md` | Backend/version/plugin, capacidad, evidencia, fallback y limitación.                  |
+| `TEST_REPORT.md`       | Comando, ambiente, fecha, commit, exit code, resultado y log redactado.               |
+| `DECISIONS.md`         | ADRs: contexto, alternativas, decisión, consecuencias, aprobaciones pendientes.       |
+| `MIGRATION.md`         | Esquemas, datos, dry-run, validación, restore y rollback.                             |
+| `DESIGN_INVENTORY.md`  | Activos, procedencia, licencia, estado, referencias y aprobaciones.                   |
+| `RELEASE_CHECKLIST.md` | Gates, riesgos, autorización, versión y criterios de aceptación.                      |
 
 Ejemplo de registro (ilustrativo, no resultado real):
 
@@ -305,23 +305,23 @@ Siguiente acción: provisionar ambos nodos y ejecutar prueba de voz
 
 ### Casos mínimos de aceptación final
 
-| Área | Evidencia exigida |
-|---|---|
-| Instalación | Checkout limpio, gestor fijado, lockfile reproducible, configuración documentada. |
-| Calidad | Lint, typecheck, test, build y smoke pasan con scripts reales. |
-| Paridad | Funciones heredadas rastreadas; eliminaciones deliberadas justificadas y aceptadas. |
-| Discord | Registro real, comandos accesibles, interacciones caducadas, permisos y errores probados. |
-| Datos | Migración idempotente, conteos/IDs/saldos/XP conservados y restore probado. |
-| Seguridad | OAuth, sesión, permisos, aislamiento guild, secretos y endpoints críticos verificados. |
-| Música | Prueba de voz en NodeLink y Lavalink; seek, stop, autoplay, recuperación y failover comprobados. |
-| Plugins | Matriz por capacidades/versiones; controles incompatibles deshabilitados. |
-| Web | Login, dashboard, player y acciones conectados a backend; responsive y accesibilidad. |
-| Realtime | Reconexión, snapshot, concurrencia, autorizaciones y orden de eventos. |
-| Workers | Idempotencia, reinicios, fallos y reintentos acotados. |
-| Infraestructura | Staging, métricas, logs, healthchecks, carga y rollback medidos. |
-| UX y marca | Assets aprobados, estados de UI, mensajes y revisión de flujos completos. |
-| Documentación | README, créditos, licencia, API, comandos, operación y troubleshooting actualizados. |
-| Release | CI verificado en commit candidato, sin errores críticos abiertos y autorización de producción. |
+| Área            | Evidencia exigida                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| Instalación     | Checkout limpio, gestor fijado, lockfile reproducible, configuración documentada.                |
+| Calidad         | Lint, typecheck, test, build y smoke pasan con scripts reales.                                   |
+| Paridad         | Funciones heredadas rastreadas; eliminaciones deliberadas justificadas y aceptadas.              |
+| Discord         | Registro real, comandos accesibles, interacciones caducadas, permisos y errores probados.        |
+| Datos           | Migración idempotente, conteos/IDs/saldos/XP conservados y restore probado.                      |
+| Seguridad       | OAuth, sesión, permisos, aislamiento guild, secretos y endpoints críticos verificados.           |
+| Música          | Prueba de voz en NodeLink y Lavalink; seek, stop, autoplay, recuperación y failover comprobados. |
+| Plugins         | Matriz por capacidades/versiones; controles incompatibles deshabilitados.                        |
+| Web             | Login, dashboard, player y acciones conectados a backend; responsive y accesibilidad.            |
+| Realtime        | Reconexión, snapshot, concurrencia, autorizaciones y orden de eventos.                           |
+| Workers         | Idempotencia, reinicios, fallos y reintentos acotados.                                           |
+| Infraestructura | Staging, métricas, logs, healthchecks, carga y rollback medidos.                                 |
+| UX y marca      | Assets aprobados, estados de UI, mensajes y revisión de flujos completos.                        |
+| Documentación   | README, créditos, licencia, API, comandos, operación y troubleshooting actualizados.             |
+| Release         | CI verificado en commit candidato, sin errores críticos abiertos y autorización de producción.   |
 
 No sustituir estas pruebas por screenshots, mocks, una compilación aislada o conteos de archivos. Los mocks complementan las pruebas reales; no las reemplazan. No ocultar warnings o fallos mediante cambios artificiales de configuración. Los criterios históricos de aceptación recuperados se agregan a esta matriz.
 
@@ -342,6 +342,7 @@ No es necesario pedir aprobación por cada refactor reversible. Sí es necesario
 
 ```markdown
 ## Ejecución: Fxx / OB-xxx…
+
 - Estado: PASS / FAIL / BLOCKED / NOT RUN / N/A / PENDING
 - HEAD inicial / actual:
 - Cambios implementados y motivos:
@@ -360,29 +361,29 @@ La fuente de verdad sigue siendo este plan. Las skills no sustituyen el código,
 
 ### 7.1 Selección externa
 
-| Origen | Skills seleccionadas (verificar nombre exacto en el catálogo) | Función |
-|---|---|---|
-| [obra/superpowers](https://github.com/obra/superpowers) | writing-plans, executing-plans, systematic-debugging, test-driven-development, requesting-code-review, verification-before-completion | Flujo general; evitar repetir TDD/verificación de ECC |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | backend-patterns, api-design, security-review | Backend y seguridad; comprobar nombres antes de instalar |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | vercel-react-best-practices (o react-best-practices según manifiesto), web-design-guidelines | React/Next, rendimiento y accesibilidad |
-| [anthropics/skills](https://github.com/anthropics/skills) | frontend-design, webapp-testing | Dirección visual y Playwright |
-| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | shadcn | Componentes existentes y CLI |
-| [mongodb/agent-skills](https://github.com/mongodb/agent-skills) | mongodb-schema-design | Modelado e índices |
-| [redis/agent-skills](https://github.com/redis/agent-skills) | redis-core, redis-connections, redis-security, redis-clustering, redis-observability | Cache, conexiones y operación |
+| Origen                                                                  | Skills seleccionadas (verificar nombre exacto en el catálogo)                                                                         | Función                                                  |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [obra/superpowers](https://github.com/obra/superpowers)                 | writing-plans, executing-plans, systematic-debugging, test-driven-development, requesting-code-review, verification-before-completion | Flujo general; evitar repetir TDD/verificación de ECC    |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC)                         | backend-patterns, api-design, security-review                                                                                         | Backend y seguridad; comprobar nombres antes de instalar |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | vercel-react-best-practices (o react-best-practices según manifiesto), web-design-guidelines                                          | React/Next, rendimiento y accesibilidad                  |
+| [anthropics/skills](https://github.com/anthropics/skills)               | frontend-design, webapp-testing                                                                                                       | Dirección visual y Playwright                            |
+| [shadcn-ui/ui](https://github.com/shadcn-ui/ui)                         | shadcn                                                                                                                                | Componentes existentes y CLI                             |
+| [mongodb/agent-skills](https://github.com/mongodb/agent-skills)         | mongodb-schema-design                                                                                                                 | Modelado e índices                                       |
+| [redis/agent-skills](https://github.com/redis/agent-skills)             | redis-core, redis-connections, redis-security, redis-clustering, redis-observability                                                  | Cache, conexiones y operación                            |
 
 ### 7.2 Skills específicas del proyecto
 
 El ZIP complementario incluye estas siete carpetas reales, cada una con su SKILL.md original, listas para copiar en `.agents/skills/`. Si solo tienes el Markdown, crea las carpetas a partir de las especificaciones completas del apéndice A. No reemplazar archivos existentes sin comparar y fusionar.
 
-| Skill | Activación |
-|---|---|
-| obey-repository-audit | F00, F01, F12 |
-| obey-discord-engineering | F03–F05, F10 |
-| obey-nyxlink-integration | F06, F09 |
-| obey-api-realtime | F07, F09, F10 |
-| obey-wild-joker-ui | F08–F10 |
-| obey-distributed-runtime | F02, F05, F11 |
-| obey-release-gate | cierre de cada fase, F12–F13 |
+| Skill                    | Activación                   |
+| ------------------------ | ---------------------------- |
+| obey-repository-audit    | F00, F01, F12                |
+| obey-discord-engineering | F03–F05, F10                 |
+| obey-nyxlink-integration | F06, F09                     |
+| obey-api-realtime        | F07, F09, F10                |
+| obey-wild-joker-ui       | F08–F10                      |
+| obey-distributed-runtime | F02, F05, F11                |
+| obey-release-gate        | cierre de cada fase, F12–F13 |
 
 ### 7.3 Bootstrap F00-SK (antes de OB-001)
 
@@ -395,16 +396,16 @@ El ZIP complementario incluye estas siete carpetas reales, cada una con su SKILL
 
 ### 7.4 Matriz de uso por fase
 
-| Fase | Skills externas a activar según la tarea | Skill local |
-|---|---|---|
-| F00–F01 | writing-plans, systematic-debugging | obey-repository-audit |
-| F02 | mongodb-schema-design, redis-core, redis-connections | obey-distributed-runtime |
-| F03–F05 | test-driven-development, security-review | obey-discord-engineering; distributed-runtime cuando aplique |
-| F06 | systematic-debugging, test-driven-development | obey-nyxlink-integration |
-| F07 | backend-patterns, api-design, security-review | obey-api-realtime |
-| F08–F10 | frontend-design, shadcn, React best practices, web-design-guidelines, webapp-testing | obey-wild-joker-ui; música/API/Discord según flujo |
-| F11 | redis-clustering, redis-security, redis-observability, security-review | obey-distributed-runtime |
-| F12–F13 y gates | requesting-code-review, verification-before-completion, systematic-debugging | obey-release-gate |
+| Fase            | Skills externas a activar según la tarea                                             | Skill local                                                  |
+| --------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| F00–F01         | writing-plans, systematic-debugging                                                  | obey-repository-audit                                        |
+| F02             | mongodb-schema-design, redis-core, redis-connections                                 | obey-distributed-runtime                                     |
+| F03–F05         | test-driven-development, security-review                                             | obey-discord-engineering; distributed-runtime cuando aplique |
+| F06             | systematic-debugging, test-driven-development                                        | obey-nyxlink-integration                                     |
+| F07             | backend-patterns, api-design, security-review                                        | obey-api-realtime                                            |
+| F08–F10         | frontend-design, shadcn, React best practices, web-design-guidelines, webapp-testing | obey-wild-joker-ui; música/API/Discord según flujo           |
+| F11             | redis-clustering, redis-security, redis-observability, security-review               | obey-distributed-runtime                                     |
+| F12–F13 y gates | requesting-code-review, verification-before-completion, systematic-debugging         | obey-release-gate                                            |
 
 Usar `executing-plans` en lotes, no cargar todas las skills simultáneamente. Si una instrucción externa exige confirmación para una operación reversible, aplicar el flujo autónomo aprobado por el plan; conservar los gates de seguridad y decisiones irreversibles. Adaptar ejemplos de comandos específicos de otros agentes a las herramientas reales de Gemini. Las skills de UI no autorizan reemplazar Wild Joker ni copiar diseño de terceros.
 
