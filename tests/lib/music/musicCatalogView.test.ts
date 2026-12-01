@@ -14,7 +14,7 @@ import { enqueueCatalogTracks, showCatalogExplorer } from "@lib/music/musicCatal
 import { enqueueNative, showNativePanel } from "@lib/music/musicNativeActions.util";
 
 jest.mock("discord.js", () => {
-	const actual = jest.requireActual<typeof import("discord.js")>("discord.js");
+	const actual = jest.requireActual<Record<string, unknown>>("discord.js");
 	return { ...actual, Message: class Message {} };
 });
 
@@ -116,7 +116,7 @@ function connectedInteraction() {
 
 function catalogPrefix(): string {
 	const call = jest.mocked(reply).mock.calls.at(-1);
-	const match = JSON.stringify(call?.[1]).match(/cat:[0-9a-f-]+:/);
+	const match = /cat:[0-9a-f-]+:/.exec(JSON.stringify(call?.[1]));
 	if (match === null) throw new Error("Catalog component prefix was not rendered.");
 	return match[0];
 }
@@ -294,8 +294,8 @@ describe("music catalog explorer", () => {
 		jest.mocked(asMember).mockReturnValue({ id: "member" } as never);
 		jest.mocked(searchMusicCatalog).mockResolvedValue({
 			query: "artists",
-			tracks: [],
-			albums: [],
+			tracks: [track("1")],
+			albums: [album("1")],
 			artists: [artist("1"), artist("2"), artist("3"), artist("4"), artist("5"), artist("6")],
 		});
 		jest.mocked(fetchCatalogArtistProfile).mockResolvedValue({
@@ -324,6 +324,23 @@ describe("music catalog explorer", () => {
 		harness.emit(foreign);
 		await flushCollector();
 		expect(foreign.reply).toHaveBeenCalledWith(expect.objectContaining({ ephemeral: true }));
+
+		const bundleAlbums = catalogComponent(`${prefix}tab:albums`);
+		harness.emit(bundleAlbums);
+		await flushCollector();
+
+		const bundleAlbum = catalogComponent(`${prefix}pick:0`);
+		harness.emit(bundleAlbum);
+		await flushCollector();
+		expect(fetchCatalogAlbumDetail).toHaveBeenCalledWith("1");
+
+		const bundleBack = catalogComponent(`${prefix}back`);
+		harness.emit(bundleBack);
+		await flushCollector();
+
+		const bundleArtists = catalogComponent(`${prefix}tab:artists`);
+		harness.emit(bundleArtists);
+		await flushCollector();
 
 		const invalidPage = catalogComponent(`${prefix}page:not-a-page`);
 		harness.emit(invalidPage);

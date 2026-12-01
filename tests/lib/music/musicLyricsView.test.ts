@@ -3,7 +3,7 @@ import { reply } from "@lib/discord/reply.util";
 import { paginateLyrics, showPaginatedLyrics } from "@lib/music/musicLyricsView.util";
 
 jest.mock("discord.js", () => {
-	const actual = jest.requireActual<typeof import("discord.js")>("discord.js");
+	const actual = jest.requireActual<Record<string, unknown>>("discord.js");
 	return { ...actual, Message: class Message {} };
 });
 jest.mock("@lib/discord/reply.util", () => ({ reply: jest.fn() }));
@@ -56,7 +56,7 @@ function interaction(message: Message | object) {
 
 function prefixFromReply(): string {
 	const call = jest.mocked(reply).mock.calls.at(-1);
-	const match = JSON.stringify(call?.[1]).match(/ly:[0-9a-f-]+:/);
+	const match = /ly:[0-9a-f-]+:/.exec(JSON.stringify(call?.[1]));
 	if (match === null) throw new Error("Lyrics component prefix was not rendered.");
 	return match[0];
 }
