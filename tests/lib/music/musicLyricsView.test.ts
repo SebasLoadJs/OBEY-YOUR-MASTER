@@ -17,11 +17,9 @@ function collectorHarness() {
 	const collector = {
 		on: jest.fn((event: string, callback: Callback) => {
 			if (event === "collect") collect = callback;
-			return collector;
 		}),
 		once: jest.fn((event: string, callback: Callback) => {
 			if (event === "end") end = callback;
-			return collector;
 		}),
 		stop: jest.fn((reason: string) => {
 			end?.(new Map() as never, reason as never);
@@ -105,8 +103,8 @@ describe("paginated lyrics", () => {
 		await showPaginatedLyrics(empty, { title: "Missing", body: "", language: "en" });
 		expect(reply).toHaveBeenCalledTimes(1);
 
-		const single = { user: { id: "requester" }, fetchReply: jest.fn() } as never;
-		await showPaginatedLyrics(single, {
+		const single = { user: { id: "requester" }, fetchReply: jest.fn() };
+		await showPaginatedLyrics(single as never, {
 			title: "Canción",
 			author: "Artista",
 			body: "Una sola página",

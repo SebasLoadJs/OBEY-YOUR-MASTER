@@ -87,11 +87,9 @@ function connectedInteraction() {
 	const collector = {
 		on: jest.fn((event: string, callback: CollectorCallback) => {
 			if (event === "collect") collect = callback;
-			return collector;
 		}),
 		once: jest.fn((event: string, callback: CollectorCallback) => {
 			if (event === "end") end = callback;
-			return collector;
 		}),
 		stop: jest.fn((reason: string) => {
 			end?.(new Map() as never, reason as never);
