@@ -1,4 +1,5 @@
-import { inGuild } from "@core/command";
+import { Message } from "discord.js";
+import { asMember, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
 import { readerLanguage } from "@core/language";
 import { listGuildHistory, listLikedSongs } from "@database/repositories/musicLibraryRepository";
@@ -10,7 +11,12 @@ import {
 	searchMusicCatalog,
 } from "@lib/music/musicCatalog.util";
 import { enqueueCatalogTracks, showCatalogExplorer } from "@lib/music/musicCatalogView.util";
-import { enqueueNative } from "@lib/music/musicNativeActions.util";
+import { enqueueNative, showNativePanel } from "@lib/music/musicNativeActions.util";
+
+jest.mock("discord.js", () => {
+	const actual = jest.requireActual<typeof import("discord.js")>("discord.js");
+	return { ...actual, Message: class Message {} };
+});
 
 jest.mock("@core/command", () => ({ asMember: jest.fn(), inGuild: jest.fn() }));
 jest.mock("@core/language", () => ({ readerLanguage: jest.fn() }));
@@ -71,6 +77,67 @@ function interaction() {
 		channel: { id: "text-1" },
 		fetchReply: jest.fn(() => Promise.resolve({})),
 	} as never;
+}
+
+type CollectorCallback = (...args: never[]) => void;
+
+function connectedInteraction() {
+	let collect: CollectorCallback | undefined;
+	let end: CollectorCallback | undefined;
+	const collector = {
+		on: jest.fn((event: string, callback: CollectorCallback) => {
+			if (event === "collect") collect = callback;
+			return collector;
+		}),
+		once: jest.fn((event: string, callback: CollectorCallback) => {
+			if (event === "end") end = callback;
+			return collector;
+		}),
+		stop: jest.fn((reason: string) => {
+			end?.(new Map() as never, reason as never);
+		}),
+	};
+	const message = Object.assign(Object.create(Message.prototype) as Message, {
+		edit: jest.fn(() => Promise.resolve()),
+		createMessageComponentCollector: jest.fn(() => collector),
+	});
+	const input = {
+		user: { id: "user-1", username: "Listener" },
+		channel: { id: "text-1" },
+		fetchReply: jest.fn(() => Promise.resolve(message)),
+	} as never;
+	return {
+		collector,
+		input,
+		message,
+		emit(item: Record<string, unknown>) {
+			collect?.(item as never);
+		},
+	};
+}
+
+function catalogPrefix(): string {
+	const call = jest.mocked(reply).mock.calls.at(-1);
+	const match = JSON.stringify(call?.[1]).match(/cat:[0-9a-f-]+:/);
+	if (match === null) throw new Error("Catalog component prefix was not rendered.");
+	return match[0];
+}
+
+function catalogComponent(customId: string, userId = "user-1") {
+	return {
+		customId,
+		user: { id: userId },
+		reply: jest.fn(() => Promise.resolve()),
+		deferUpdate: jest.fn(() => Promise.resolve()),
+		followUp: jest.fn(() => Promise.resolve()),
+	};
+}
+
+async function flushCollector(): Promise<void> {
+	await new Promise<void>((resolve) => {
+		setImmediate(resolve);
+	});
+	await Promise.resolve();
 }
 
 describe("music catalog explorer", () => {
@@ -223,6 +290,87 @@ describe("music catalog explorer", () => {
 				query: "none",
 			}),
 		).resolves.toBeUndefined();
+	});
+
+	it("handles ownership, navigation, nested selections, batch play, and close controls", async () => {
+		jest.mocked(asMember).mockReturnValue({ id: "member" } as never);
+		jest.mocked(searchMusicCatalog).mockResolvedValue({
+			query: "artists",
+			tracks: [],
+			albums: [],
+			artists: [artist("1"), artist("2"), artist("3"), artist("4"), artist("5"), artist("6")],
+		});
+		jest.mocked(fetchCatalogArtistProfile).mockResolvedValue({
+			artist: artist("1"),
+			topTracks: [track("1"), track("2")],
+			albums: [album("1")],
+		});
+		jest.mocked(fetchCatalogAlbumDetail).mockResolvedValue({
+			album: album("1"),
+			tracks: [track("1"), track("2"), track("3"), track("4"), track("5"), track("6")],
+		});
+		jest
+			.mocked(enqueueNative)
+			.mockResolvedValueOnce({ guildId: "guild-1", playbackId: "one" } as never)
+			.mockResolvedValueOnce({ guildId: "guild-1", playbackId: "two" } as never);
+
+		const harness = connectedInteraction();
+		await showCatalogExplorer(harness.input, {} as never, {
+			kind: "search",
+			query: "artists",
+			initialTab: "artists",
+		});
+		const prefix = catalogPrefix();
+
+		const foreign = catalogComponent(`${prefix}page:1`, "someone-else");
+		harness.emit(foreign);
+		await flushCollector();
+		expect(foreign.reply).toHaveBeenCalledWith(expect.objectContaining({ ephemeral: true }));
+
+		const invalidPage = catalogComponent(`${prefix}page:not-a-page`);
+		harness.emit(invalidPage);
+		await flushCollector();
+
+		const openArtist = catalogComponent(`${prefix}pick:0`);
+		harness.emit(openArtist);
+		await flushCollector();
+		expect(fetchCatalogArtistProfile).toHaveBeenCalledWith("1");
+
+		const albumsTab = catalogComponent(`${prefix}atab:albums`);
+		harness.emit(albumsTab);
+		await flushCollector();
+
+		const openAlbum = catalogComponent(`${prefix}pick:0`);
+		harness.emit(openAlbum);
+		await flushCollector();
+		expect(fetchCatalogAlbumDetail).toHaveBeenCalledWith("1");
+
+		const nextPage = catalogComponent(`${prefix}page:1`);
+		harness.emit(nextPage);
+		await flushCollector();
+
+		const back = catalogComponent(`${prefix}back`);
+		harness.emit(back);
+		await flushCollector();
+
+		const playAll = catalogComponent(`${prefix}playall`);
+		harness.emit(playAll);
+		await flushCollector();
+		expect(enqueueNative).toHaveBeenCalledTimes(2);
+		expect(showNativePanel).toHaveBeenCalledTimes(1);
+		expect(harness.collector.stop).toHaveBeenCalledWith("played");
+
+		const closeHarness = connectedInteraction();
+		await showCatalogExplorer(closeHarness.input, {} as never, {
+			kind: "search",
+			query: "artists",
+			initialTab: "artists",
+		});
+		const closePrefix = catalogPrefix();
+		closeHarness.emit(catalogComponent(`${closePrefix}close`));
+		await flushCollector();
+		expect(closeHarness.collector.stop).toHaveBeenCalledWith("closed");
+		expect(closeHarness.message.edit).toHaveBeenCalledTimes(1);
 	});
 });
 
