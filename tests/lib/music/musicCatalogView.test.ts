@@ -11,7 +11,7 @@ import {
 	searchMusicCatalog,
 } from "@lib/music/musicCatalog.util";
 import { enqueueCatalogTracks, showCatalogExplorer } from "@lib/music/musicCatalogView.util";
-import { enqueueNative, showNativePanel } from "@lib/music/musicNativeActions.util";
+import { enqueueNative, requireMusicEngine, showNativePanel } from "@lib/music/musicNativeActions.util";
 
 jest.mock("discord.js", () => {
 	const actual = jest.requireActual<Record<string, unknown>>("discord.js");
@@ -386,6 +386,26 @@ describe("music catalog explorer", () => {
 		await flushCollector();
 		expect(closeHarness.collector.stop).toHaveBeenCalledWith("closed");
 		expect(closeHarness.message.edit).toHaveBeenCalledTimes(1);
+
+		jest.mocked(searchMusicCatalog).mockResolvedValue({
+			query: "track",
+			tracks: [track("1")],
+			albums: [],
+			artists: [],
+		});
+		jest.mocked(requireMusicEngine).mockReturnValue({ snapshot: jest.fn(() => ({ playbackId: null })) } as never);
+		jest.mocked(enqueueNative).mockResolvedValue({ guildId: "guild-1", playbackId: "track" } as never);
+		const trackHarness = connectedInteraction();
+		await showCatalogExplorer(trackHarness.input, {} as never, {
+			kind: "search",
+			query: "track",
+			initialTab: "tracks",
+		});
+		const trackPrefix = catalogPrefix();
+		trackHarness.emit(catalogComponent(`${trackPrefix}pick:0`));
+		await flushCollector();
+		expect(trackHarness.collector.stop).toHaveBeenCalledWith("played");
+		expect(showNativePanel).toHaveBeenCalledTimes(2);
 	});
 });
 
