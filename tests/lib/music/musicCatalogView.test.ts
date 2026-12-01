@@ -60,8 +60,7 @@ const album = (id: string) => ({
   author: "Artist",
   uri: `https://deezer.com/album/${id}`,
   artworkUrl: id === "1" ? "album.jpg" : null,
-  totalTracks: id === "missing" ? undefined : 8,
-  releaseDate: id === "missing" ? undefined : "2026-01-02",
+	...(id === "missing" ? {} : { totalTracks: 8, releaseDate: "2026-01-02" }),
   sourceName: "deezer",
 });
 
@@ -71,7 +70,7 @@ const artist = (id: string) => ({
   title: `Artist ${id}`,
   uri: `https://deezer.com/artist/${id}`,
   artworkUrl: id === "1" ? "artist.jpg" : null,
-  fans: id === "missing" ? undefined : 2500,
+	...(id === "missing" ? {} : { fans: 2500 }),
   sourceName: "deezer",
 });
 
